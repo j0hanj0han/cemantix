@@ -16,7 +16,7 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
-    SITE_URL, DOCS_DIR, PARIS_TZ, _session, date_fr, date_fr_short, atomic_write,
+    SITE_URL, DOCS_DIR, PARIS_TZ, _session, _WIKI_UA, date_fr, date_fr_short, atomic_write,
     load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
@@ -115,7 +115,7 @@ def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
     try:
         resp = _session.get(
             f"https://fr.wikipedia.org/api/rest_v1/page/summary/{slug}",
-            timeout=10,
+            headers={"User-Agent": _WIKI_UA}, timeout=10,
         )
         if resp.status_code == 200:
             data = resp.json()
@@ -136,7 +136,7 @@ def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
             resp2 = _session.get(
                 f"https://fr.wikipedia.org/w/api.php?action=parse&page={slug}"
                 f"&prop=categories&format=json",
-                timeout=10,
+                headers={"User-Agent": _WIKI_UA}, timeout=10,
             )
             if resp2.status_code == 200:
                 cats = resp2.json().get("parse", {}).get("categories", [])

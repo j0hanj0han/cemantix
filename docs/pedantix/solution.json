@@ -1,25 +1,27 @@
 {
-  "date": "2026-11-27",
-  "puzzle_num": 1659,
-  "word": "Droits des femmes",
-  "title_slug": "Droits_des_femmes",
-  "title_display": "Droits des femmes",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Droits_des_femmes",
+  "date": "2026-11-28",
+  "puzzle_num": 1660,
+  "word": "iOS",
+  "title_slug": "IOS",
+  "title_display": "iOS",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/IOS",
   "hints": {
     "level1": [
-      "3 mots · 15 lettres",
-      "Premières lettres : D · D · F"
+      "1 mot · 3 lettres",
+      "Première lettre : I"
     ],
     "level2": [
-      "droits pour les femmes à travers le monde"
+      "système d'exploitation mobile développé par Apple Inc.",
+      "Produit lancé en 2007"
     ],
     "level3": [
-      "Les ___ sont des ___ revendiqués pour les ___ dans de nombreuses sociétés à travers le monde, qui constituent la base du mouvement pour les ___ du XIXe siècle ainsi que le combat des mouvements féministes depuis le XXe siècle."
+      "___ est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits."
     ]
   },
-  "extract": "Les droits des femmes sont des droits revendiqués pour les femmes dans de nombreuses sociétés à travers le monde, qui constituent la base du mouvement pour les droits des femmes du XIXe siècle ainsi que le combat des mouvements féministes depuis le XXe siècle.",
+  "extract": "iOS est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits.",
   "categories": [
-    "droits pour les femmes à travers le monde"
+    "système d'exploitation mobile développé par Apple Inc.",
+    "Produit lancé en 2007"
   ],
-  "generated_at": "2026-11-27T20:27:01.566083+00:00"
+  "generated_at": "2026-11-28T15:09:16.932583+00:00"
 }

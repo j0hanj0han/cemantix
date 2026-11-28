@@ -11,13 +11,17 @@
       "Premières lettres : T · C · O"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "sculpture monolithique représentant une tête humaine en ronde-bosse de grande taille, datant de la période olmèque au Mexique",
+      "Sculpture olmèque"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Les ___s ___s ___s sont des sculptures monolithiques représentant des ___s humaines en ronde-bosse de grande taille."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Les têtes colossales olmèques sont des sculptures monolithiques représentant des têtes humaines en ronde-bosse de grande taille.",
+  "categories": [
+    "sculpture monolithique représentant une tête humaine en ronde-bosse de grande taille, datant de la période olmèque au Mexique",
+    "Sculpture olmèque"
+  ],
   "generated_at": "2026-11-26T23:18:56.827074+00:00"
 }

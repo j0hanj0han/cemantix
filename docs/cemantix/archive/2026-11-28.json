@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-28",
+  "puzzle_num": 1732,
+  "word": "flagrant",
+  "first_letter": "F",
+  "word_length": 8,
+  "definition": "Qui est très visible, très évident.",
+  "hints": {
+    "level1": [
+      {
+        "word": "abusif",
+        "percentile": 200,
+        "definition": "Où il y a abus, qui est contraire à l’ordre, aux règles, aux lois."
+      },
+      {
+        "word": "demeuré",
+        "percentile": 267,
+        "definition": "Personne dont les facultés mentales ne se sont pas développées normalement."
+      },
+      {
+        "word": "déni",
+        "percentile": 334,
+        "definition": "Action de dénier un fait."
+      }
+    ],
+    "level2": [
+      {
+        "word": "étriquer",
+        "percentile": 500,
+        "definition": "Rendre étriqué."
+      },
+      {
+        "word": "désespérant",
+        "percentile": 567,
+        "definition": "Qui jette dans le désespoir."
+      },
+      {
+        "word": "absolument",
+        "percentile": 634,
+        "definition": "D’une manière absolue ; complètement ; tout à fait."
+      }
+    ],
+    "level3": [
+      {
+        "word": "superficialité",
+        "percentile": 800,
+        "definition": "État de ce qui est superficiel."
+      },
+      {
+        "word": "assez",
+        "percentile": 850,
+        "definition": "Suffisamment, d'une quantité adéquate, suffisante ou tolérable."
+      },
+      {
+        "word": "fausser",
+        "percentile": 900,
+        "definition": "Rendre faux, déformer la réalité, la vérité ou l'exactitude de quelque chose."
+      }
+    ]
+  },
+  "tried_count": 253,
+  "generated_at": "2026-11-28T15:06:38.598131+00:00",
+  "nearby_top": [
+    {
+      "word": "flagrant",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "évident",
+      "percentile": 999,
+      "similarity": 53.25
+    },
+    {
+      "word": "criant",
+      "percentile": 998,
+      "similarity": 49.39
+    },
+    {
+      "word": "constater",
+      "percentile": 997,
+      "similarity": 49.16
+    },
+    {
+      "word": "frappant",
+      "percentile": 996,
+      "similarity": 48.42
+    },
+    {
+      "word": "manque",
+      "percentile": 995,
+      "similarity": 47.61
+    },
+    {
+      "word": "incohérence",
+      "percentile": 994,
+      "similarity": 47.04
+    },
+    {
+      "word": "regrettable",
+      "percentile": 993,
+      "similarity": 45.21
+    },
+    {
+      "word": "patent",
+      "percentile": 992,
+      "similarity": 44.84
+    },
+    {
+      "word": "inexistant",
+      "percentile": 991,
+      "similarity": 44.48
+    },
+    {
+      "word": "certes",
+      "percentile": 990,
+      "similarity": 42.99
+    },
+    {
+      "word": "pourtant",
+      "percentile": 989,
+      "similarity": 42.72
+    },
+    {
+      "word": "différence",
+      "percentile": 988,
+      "similarity": 42.44
+    },
+    {
+      "word": "dénoter",
+      "percentile": 987,
+      "similarity": 42.34
+    },
+    {
+      "word": "remarquer",
+      "percentile": 986,
+      "similarity": 42.21
+    },
+    {
+      "word": "reprocher",
+      "percentile": 985,
+      "similarity": 42.2
+    },
+    {
+      "word": "inefficacité",
+      "percentile": 984,
+      "similarity": 42.19
+    },
+    {
+      "word": "désintérêt",
+      "percentile": 983,
+      "similarity": 42.19
+    },
+    {
+      "word": "montrer",
+      "percentile": 982,
+      "similarity": 41.99
+    },
+    {
+      "word": "indéniable",
+      "percentile": 981,
+      "similarity": 41.69
+    }
+  ]
+}

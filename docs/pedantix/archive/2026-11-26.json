@@ -11,13 +11,21 @@
       "Premières lettres : L · X"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "roi de France de 1461 à 1483",
+      "Typographie à vérifier",
+      "Roi de France du XVe siècle",
+      "Maison de Valois"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ XI, né le 3 juillet 1423 à Bourges et mort le 30 août 1483 au château de Plessis-lèz-Tours, est roi de France de 1461 à sa mort, sixième roi de la branche dite de Valois de la dynastie capétienne."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Louis XI, né le 3 juillet 1423 à Bourges et mort le 30 août 1483 au château de Plessis-lèz-Tours, est roi de France de 1461 à sa mort, sixième roi de la branche dite de Valois de la dynastie capétienne.",
+  "categories": [
+    "roi de France de 1461 à 1483",
+    "Typographie à vérifier",
+    "Roi de France du XVe siècle",
+    "Maison de Valois"
+  ],
   "generated_at": "2026-11-26T23:20:16.962497+00:00"
 }

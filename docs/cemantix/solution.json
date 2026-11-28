@@ -1,165 +1,165 @@
 {
-  "date": "2026-11-28",
-  "puzzle_num": 1732,
-  "word": "flagrant",
-  "first_letter": "F",
-  "word_length": 8,
-  "definition": "Qui est très visible, très évident.",
+  "date": "2026-11-29",
+  "puzzle_num": 1733,
+  "word": "casque",
+  "first_letter": "C",
+  "word_length": 6,
+  "definition": "Protection protègent et couvrant la tête, Armure défensive dans certains cas.",
   "hints": {
     "level1": [
       {
-        "word": "abusif",
+        "word": "bouton-pression",
         "percentile": 200,
-        "definition": "Où il y a abus, qui est contraire à l’ordre, aux règles, aux lois."
+        "definition": "Petit dispositif de fermeture tenant lieu de bouton, et constitué de deux éléments métalliques dont l'un s'engage dans l'autre par pression."
       },
       {
-        "word": "demeuré",
+        "word": "détachable",
         "percentile": 267,
-        "definition": "Personne dont les facultés mentales ne se sont pas développées normalement."
+        "definition": "Qui peut être détaché, autrement dit séparé de ce dont la chose qualifiée fait partie."
       },
       {
-        "word": "déni",
+        "word": "encliquetage",
         "percentile": 334,
-        "definition": "Action de dénier un fait."
+        "definition": "Dispositif mécanique qui permet un mouvement circulaire ou linéaire dans un seul sens, ce mécanisme peut être, ou non, réversible et/ou débrayable."
       }
     ],
     "level2": [
       {
-        "word": "étriquer",
+        "word": "vespa",
         "percentile": 500,
-        "definition": "Rendre étriqué."
+        "definition": "Scooter de marque Vespa."
       },
       {
-        "word": "désespérant",
+        "word": "nitro",
         "percentile": 567,
-        "definition": "Qui jette dans le désespoir."
+        "definition": "Groupement ."
       },
       {
-        "word": "absolument",
+        "word": "bluetooth",
         "percentile": 634,
-        "definition": "D’une manière absolue ; complètement ; tout à fait."
+        "definition": "Bluetooth, prononcé en français [blu.tus], est une norme de télécommunications permettant l'échange bidirectionnel de données à courte distance en utilisant des ondes radio UHF sur une bande de fréquence comprise entre 2,402 GHz et 2,480 GHz."
       }
     ],
     "level3": [
       {
-        "word": "superficialité",
+        "word": "enficher",
         "percentile": 800,
-        "definition": "État de ce qui est superficiel."
+        "definition": "Enfoncer un équipement dans un équipement prévu pour le recevoir (partie femelle)."
       },
       {
-        "word": "assez",
+        "word": "pare-balles",
         "percentile": 850,
-        "definition": "Suffisamment, d'une quantité adéquate, suffisante ou tolérable."
+        "definition": "Qui protège des tirs d’armes légères."
       },
       {
-        "word": "fausser",
+        "word": "chaussure",
         "percentile": 900,
-        "definition": "Rendre faux, déformer la réalité, la vérité ou l'exactitude de quelque chose."
+        "definition": "Ce que l’on met au pied pour se chausser. — Souvent au pluriel en référant à une paire de chaussures pour les deux pieds."
       }
     ]
   },
-  "tried_count": 253,
-  "generated_at": "2026-11-28T15:06:38.598131+00:00",
+  "tried_count": 269,
+  "generated_at": "2026-11-28T23:20:15.325975+00:00",
   "nearby_top": [
     {
-      "word": "flagrant",
+      "word": "casque",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "évident",
+      "word": "casquer",
       "percentile": 999,
-      "similarity": 53.25
+      "similarity": 57.56
     },
     {
-      "word": "criant",
+      "word": "visière",
       "percentile": 998,
-      "similarity": 49.39
+      "similarity": 56.28
     },
     {
-      "word": "constater",
+      "word": "écouteur",
       "percentile": 997,
-      "similarity": 49.16
+      "similarity": 54.77
     },
     {
-      "word": "frappant",
+      "word": "genouillère",
       "percentile": 996,
-      "similarity": 48.42
+      "similarity": 49.75
     },
     {
-      "word": "manque",
+      "word": "coudière",
       "percentile": 995,
-      "similarity": 47.61
+      "similarity": 49.55
     },
     {
-      "word": "incohérence",
+      "word": "serre-tête",
       "percentile": 994,
-      "similarity": 47.04
+      "similarity": 47.08
     },
     {
-      "word": "regrettable",
+      "word": "kevlar",
       "percentile": 993,
-      "similarity": 45.21
+      "similarity": 46.76
     },
     {
-      "word": "patent",
+      "word": "casqué",
       "percentile": 992,
-      "similarity": 44.84
+      "similarity": 46.73
     },
     {
-      "word": "inexistant",
+      "word": "ceinturon",
       "percentile": 991,
-      "similarity": 44.48
+      "similarity": 46.62
     },
     {
-      "word": "certes",
+      "word": "oreillette",
       "percentile": 990,
-      "similarity": 42.99
+      "similarity": 45.82
     },
     {
-      "word": "pourtant",
+      "word": "lunette",
       "percentile": 989,
-      "similarity": 42.72
+      "similarity": 44.22
     },
     {
-      "word": "différence",
+      "word": "jugulaire",
       "percentile": 988,
-      "similarity": 42.44
+      "similarity": 43.97
     },
     {
-      "word": "dénoter",
+      "word": "heaume",
       "percentile": 987,
-      "similarity": 42.34
+      "similarity": 43.37
     },
     {
-      "word": "remarquer",
+      "word": "blouson",
       "percentile": 986,
-      "similarity": 42.21
+      "similarity": 43.06
     },
     {
-      "word": "reprocher",
+      "word": "protège-dents",
       "percentile": 985,
-      "similarity": 42.2
+      "similarity": 42.68
     },
     {
-      "word": "inefficacité",
+      "word": "jambière",
       "percentile": 984,
-      "similarity": 42.19
+      "similarity": 42.67
     },
     {
-      "word": "désintérêt",
+      "word": "ceinture",
       "percentile": 983,
-      "similarity": 42.19
+      "similarity": 42.52
     },
     {
-      "word": "montrer",
+      "word": "cagoule",
       "percentile": 982,
-      "similarity": 41.99
+      "similarity": 41.72
     },
     {
-      "word": "indéniable",
+      "word": "gilet",
       "percentile": 981,
-      "similarity": 41.69
+      "similarity": 41.59
     }
   ]
 }

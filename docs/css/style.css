@@ -44,7 +44,7 @@
    --accent-ink = même teinte assombrie pour le texte et les boutons (contraste AA) */
 [data-game="loto"]         { --accent: #00a1d7; --accent-ink: #00739a; --accent-soft: #dff3fb; --ball: #38bde3; }
 [data-game="euromillions"] { --accent: #1e2a70; --accent-ink: #1e2a70; --accent-soft: #e4e7f3; --ball: #001367; }
-[data-game="keno"]         { --accent: #ff9020; --accent-ink: #b35a00; --accent-soft: #fff0df; --ball: #e24f61; }
+[data-game="keno"]         { --accent: #ff9020; --accent-ink: #a35100; --accent-soft: #fff0df; --ball: #e24f61; }
 
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

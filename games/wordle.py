@@ -24,6 +24,8 @@ from datetime import date, datetime, timedelta, timezone
 from html import escape as _html_escape, unescape as _html_unescape
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, _WIKI_UA, _page_wikitext, _clean_wikitext,
     date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, solution_box_html, hint_levels_html,
@@ -252,9 +254,9 @@ def _meaning_html(data: dict) -> str:
             f'{_html_escape(s["text"])}</li>'
             for s in senses
         )
-        parts.append(f'      <ul style="margin:.25rem 0 0 1.1rem;line-height:1.7;">\n{items}\n      </ul>')
+        parts.append(f'      <ul class="list mt-1">\n{items}\n      </ul>')
     if data.get("definition_en"):
-        parts.append(f'      <p style="margin-top:.5rem;"><em>Définition en anglais</em> : '
+        parts.append(f'      <p class="mt-2"><em>Définition en anglais</em> : '
                      f'{_html_escape(data["definition_en"])}</p>')
     return "\n".join(parts)
 
@@ -272,7 +274,7 @@ def _meaning_card(data: dict) -> str:
       <h2>Que veut dire {word} en français ?</h2>
       <p>{intro}</p>
 {body}
-      <p style="font-size:.8rem;color:#6b7280;margin-top:.75rem;">Sources : Wiktionnaire et Wiktionary (licence CC BY-SA).</p>
+      <p class="fs-xs muted mt-3">Sources : Wiktionnaire et Wiktionary (licence CC BY-SA).</p>
     </div>"""
 
 
@@ -337,39 +339,19 @@ def _progressive_hints_card(data: dict) -> str:
     return f"""
     <div class="card">
       <h2>Indices du Wordle du jour</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Pas envie de tout dévoiler ? Ouvrez les indices un par un avant de regarder la réponse.
       </p>{hint_levels_html(levels, "details")}
     </div>"""
 
 
 def _other_games_card() -> str:
-    links = [("../sutom/", "🔤 Sutom"), ("../tusmo/", "🟩 Tusmo"), ("../cemantix/", "🧠 Cémantix"),
-             ("../pedantix/", "📖 Pédantix"), ("../loto/", "🎱 Loto FDJ"), ("../euromillions/", "⭐ EuroMillions")]
-    items = "\n".join(
-        f'        <a href="{href}" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;'
-        f'text-decoration:none;color:#374151;font-weight:500;">{label}</a>'
-        for href, label in links
-    )
-    return f"""
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-{items}
-      </div>
-    </div>"""
+    return other_games_html('wordle')
 
 
 def _translation_suffix(e: dict) -> str:
     return f" — {_html_escape(e['translation'])}" if e.get("translation") else ""
 
-
-_HEAD_COMMON = """  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">"""
-
-_GOATCOUNTER = """  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>"""
 
 _DISCLAIMER = ("Site non officiel, sans lien avec le New York Times. "
                "Wordle est une marque de The New York Times Company.")
@@ -391,7 +373,7 @@ def _neighbors_card(data: dict, prev_entry: dict | None, next_entry: dict | None
     return f"""
     <div class="card">
       <h2>Les Wordle autour du {date_fr(date.fromisoformat(data["date"]))}</h2>{listing}
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Wordle est le jeu de mots quotidien du New York Times : un mot anglais de 5 lettres à trouver
         en 6 essais. La réponse d'aujourd'hui, avec ses indices, est sur la page
         <a href="../">Wordle du jour</a> ; pour jouer en français, voir les solutions
@@ -439,12 +421,9 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
     tr_sentence = (f" Il se traduit en français par <strong>{_html_escape(translation)}</strong>."
                    if translation else "")
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{_HEAD_COMMON}
-
-  <title>{title}</title>
+    html = page_shell(
+        game='wordle',
+        head=f"""  <title>{title}</title>
   <meta name="description" content="{_html_escape(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{WORDLE_SITE_URL}/archive/{date_str}">
@@ -494,20 +473,10 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-{_GOATCOUNTER}
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Réponse Wordle n°{num} du {date_display}</h1>
-  <p class="subtitle">Archive</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Réponse Wordle n°{num} du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Wordle</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -532,7 +501,7 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
 
     <div class="card">
       <h2>La réponse du {date_display}</h2>
-      <div style="text-align:center;margin:.5rem 0 1rem;">
+      <div class="solution-box">
         {_tiles(word)}
       </div>
       <p class="puzzle-meta">Wordle n°{num} · {date_display}</p>
@@ -548,20 +517,14 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
     {nav_prev}
     <a class="nav-center" href="./">Toutes les archives</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note=f"""  <p>
     <a href="../">Wordle du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">Jouer à Wordle</a>
   </p>
-  <p style="margin-top:.4rem;">{_DISCLAIMER}</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">{_DISCLAIMER}</p>""",
+    )
 
     atomic_write(WORDLE_ARCHIVE / f"{date_str}.html", html)
 
@@ -597,12 +560,9 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     link_prev = f'<link rel="prev" href="{prev_ym}">' if prev_ym else ''
     link_next = f'<link rel="next" href="{next_ym}">' if next_ym else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{_HEAD_COMMON}
-
-  <title>Wordle — Toutes les réponses {month_de}</title>
+    html = page_shell(
+        game='wordle',
+        head=f"""  <title>Wordle — Toutes les réponses {month_de}</title>
   <meta name="description" content="Liste complète des réponses du Wordle {month_de} ({num_range}) : les {count} mots du jour avec leur date et leur traduction en français.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{WORDLE_SITE_URL}/archive/{ym}">
@@ -640,20 +600,10 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
       {{"@type": "ListItem", "position": 4, "name": "{month_label}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-{_GOATCOUNTER}
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Wordle — Réponses {month_de}</h1>
-  <p class="subtitle">{_plural(count, "mot")} du jour</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Wordle — Réponses {month_de}""",
+        header_extra=f"""  <p class="subtitle">{_plural(count, "mot")} du jour</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Wordle</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -673,14 +623,14 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
         ({num_range}) : {count} mots anglais ({words_preview}…), chacun avec sa <strong>date</strong>
         et sa <strong>traduction en français</strong>. Cliquez sur un mot pour ouvrir la page du jour.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">N°</th>
-              <th style="text-align:left;">Mot</th>
-              <th style="text-align:left;">En français</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">N°</th>
+              <th class="ta-l">Mot</th>
+              <th class="ta-l">En français</th>
             </tr>
           </thead>
           <tbody>
@@ -697,22 +647,16 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Wordle du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note=f"""  <p>
     <a href="../">Wordle du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">Jouer à Wordle</a>
   </p>
-  <p style="margin-top:.4rem;">{_DISCLAIMER}</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">{_DISCLAIMER}</p>""",
+    )
 
     atomic_write(WORDLE_ARCHIVE / f"{ym}.html", html)
 
@@ -749,12 +693,9 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{_HEAD_COMMON}
-
-  <title>Archives Wordle — Toutes les réponses des jours précédents</title>
+    html = page_shell(
+        game='wordle',
+        head=f"""  <title>Archives Wordle — Toutes les réponses des jours précédents</title>
   <meta name="description" content="Toutes les réponses passées du Wordle, jour par jour : le mot d'hier, d'avant-hier et des jours précédents, avec leur numéro et leur traduction en français.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{WORDLE_SITE_URL}/archive/">
@@ -778,27 +719,17 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-{_GOATCOUNTER}
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Wordle</h1>
-  <p class="subtitle">{_plural(count, "réponse")} enregistrée{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Wordle""",
+        header_extra=f"""  <p class="subtitle">{_plural(count, "réponse")} enregistrée{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Wordle</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Toutes les réponses Wordle ({count})</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un mot pour voir sa traduction et le détail de ce jour.
     </p>
     <ul class="arch-list">
@@ -807,21 +738,15 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
   </div>
 {months_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Wordle du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note=f"""  <p>
     <a href="../">Wordle du jour</a> ·
     <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">Jouer à Wordle</a>
   </p>
-  <p style="margin-top:.4rem;">{_DISCLAIMER}</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">{_DISCLAIMER}</p>""",
+    )
 
     atomic_write(WORDLE_ARCHIVE / "index.html", html)
 
@@ -871,7 +796,7 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/">Voir toutes les archives &#8594;</a>
       </p>
     </div>"""
@@ -882,12 +807,12 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
         tr = (f'<p>En français : <strong>{_html_escape(data["translation"])}</strong>.</p>'
               if data.get("translation") else "")
         meaning_block = f"""
-      <details style="margin-top:.75rem;">
-        <summary style="cursor:pointer;font-weight:600;">Toutes les traductions et définitions du mot</summary>
-        <div style="margin-top:.5rem;">
+      <details class="mt-3">
+        <summary class="fw-6">Toutes les traductions et définitions du mot</summary>
+        <div class="mt-2">
           {tr}
 {meaning}
-          <p style="font-size:.8rem;color:#6b7280;margin-top:.5rem;">Sources : Wiktionnaire et Wiktionary (licence CC BY-SA).</p>
+          <p class="fs-xs muted mt-2">Sources : Wiktionnaire et Wiktionary (licence CC BY-SA).</p>
         </div>
       </details>"""
 
@@ -910,12 +835,9 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
          f"La réponse du Wordle n°{num} du {date_display} est : {word}."),
     ] + visible_faq
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{_HEAD_COMMON}
-
-  <title>{title}</title>
+    html = page_shell(
+        game='wordle',
+        head=f"""  <title>{title}</title>
   <meta name="description" content="{_html_escape(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{WORDLE_SITE_URL}/">
@@ -960,21 +882,11 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
       {{"@type": "ListItem", "position": 2, "name": "Wordle", "item": "{WORDLE_SITE_URL}/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-{_GOATCOUNTER}
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Réponse Wordle n°{num} du {date_display}</h1>
-  <p class="subtitle">Indices, réponse et traduction en français</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Réponse Wordle n°{num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Indices, réponse et traduction en français</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <span>Wordle</span>
 </nav>
@@ -1004,7 +916,7 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
         une lettre en <strong>vert</strong> est bien placée, une lettre en <strong>jaune</strong> est
         dans le mot mais ailleurs, une lettre en <strong>gris</strong> n'y est pas.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Cette page est mise à jour chaque nuit vers 0h20 avec la <strong>réponse du Wordle du jour</strong>,
         des indices et la traduction du mot. Vous préférez jouer en français ? Voir la
         <a href="../sutom/">solution Sutom du jour</a> et la <a href="../tusmo/">solution Tusmo du jour</a>.
@@ -1013,23 +925,16 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
 {faq_html(visible_faq)}
 {_other_games_card()}
 {recent_archives_card}
-  </article>
-</main>
-
-<footer>
-  <p>{_DISCLAIMER} · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">nytimes.com</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>{_DISCLAIMER} · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">nytimes.com</a></p>""",
+        scripts=f"""<script>
   function revealSolution() {{
     document.getElementById('solution-wrap').classList.add('revealed');
     document.getElementById('reveal-btn').style.display = 'none';
   }}
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(WORDLE_DIR / "index.html", html)
 
@@ -1038,38 +943,23 @@ def generate_unavailable_html(today: date) -> None:
     """Page 'réponse non disponible' (noindex)."""
     WORDLE_DIR.mkdir(parents=True, exist_ok=True)
     date_display = date_fr(today)
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{_HEAD_COMMON}
-  <title>Wordle {date_display} — Réponse non disponible</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Wordle — Réponse du jour</h1>
-  <p class="subtitle">{date_display}</p>
-</header>
-
-<main>
-  <div class="card">
+    html = page_shell(
+        game='wordle',
+        head=f"""  <title>Wordle {date_display} — Réponse non disponible</title>
+  <meta name="robots" content="noindex">""",
+        h1="""Wordle — Réponse du jour""",
+        header_extra=f"""  <p class="subtitle">{date_display}</p>""",
+        body=f"""  <div class="card">
     <h2>Réponse non disponible</h2>
     <p>
       La réponse du Wordle du {date_display} n'a pas pu être récupérée automatiquement.
       Réessayez plus tard ou jouez directement sur
       <a href="{WORDLE_PLAY_URL}" rel="noopener" target="_blank">nytimes.com</a>.
     </p>
-  </div>
-</main>
-
-<footer>
-  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Wordle</a></p>
-</footer>
-
-</body>
-</html>"""
+  </div>""",
+        footer_note=f"""  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Wordle</a></p>""",
+        analytics=False,
+    )
     atomic_write(WORDLE_DIR / "index.html", html)
 
 

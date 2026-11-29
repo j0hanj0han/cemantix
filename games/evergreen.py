@@ -24,7 +24,7 @@ from html import escape as _html_escape
 from pathlib import Path
 from typing import Callable
 
-from core import SITE_URL, DOCS_DIR, atomic_write, render_page, load_all_archives, faq_html, faq_jsonld
+from core import SITE_URL, DOCS_DIR, atomic_write, render_page, page_shell, other_games_html, load_all_archives, faq_html, faq_jsonld
 
 
 @dataclass
@@ -49,7 +49,7 @@ def _cemantix_comment_jouer_body() -> str:
         disponible sur <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">cemantix.certitudes.org</a>.
         Chaque jour, un nouveau mot secret est à deviner.
       </p>
-      <ol style="padding-left:1.2rem;line-height:1.8;">
+      <ol class="list">
         <li>Proposez un mot en français dans le champ de saisie.</li>
         <li>Le jeu affiche un <strong>score de température</strong> — la proximité sémantique entre
             votre proposition et la solution — de 0&#8201;% (aucun rapport) à 100&#8201;% (c'est le mot).</li>
@@ -67,7 +67,7 @@ def _cemantix_comment_jouer_body() -> str:
         que « chien » et « voiture ». Le score affiché reflète cette proximité de sens, pas une
         ressemblance orthographique ou phonétique.
       </p>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Bloqué aujourd'hui ? Retrouvez la <a href="../">solution et les indices du jour</a> ou
         juste des <a href="../indice/">indices sans la solution</a>.
       </p>
@@ -83,7 +83,7 @@ def _cemantix_astuces_body() -> str:
         d'animaux, de lieux ou de professions couvrent souvent une large zone sémantique et donnent
         un premier signal utile.
       </p>
-      <ul style="padding-left:1.2rem;line-height:1.8;">
+      <ul class="list">
         <li>Commencez par des mots très généraux (« chose », « personne », « temps »…) pour situer
             grossièrement le champ lexical de la solution.</li>
         <li>Affinez ensuite avec des mots concrets liés au meilleur score déjà obtenu.</li>
@@ -127,10 +127,10 @@ def _cemantix_statistiques_body() -> str:
 
     return f"""    <div class="card">
       <h2>Statistiques sur {len(words)} solutions Cémantix</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Calculées automatiquement à partir de toutes les archives disponibles.
       </p>
-      <ul style="padding-left:1.2rem;line-height:1.8;">
+      <ul class="list">
         <li>Longueur moyenne des mots : <strong>{avg_len:.1f} lettres</strong></li>
         <li>Mot le plus long : <strong>{_html_escape(longest.upper())}</strong> ({len(longest)} lettres)</li>
         <li>Mot le plus court : <strong>{_html_escape(shortest.upper())}</strong> ({len(shortest)} lettres)</li>
@@ -138,7 +138,7 @@ def _cemantix_statistiques_body() -> str:
     </div>
     <div class="card">
       <h2>Initiales les plus fréquentes</h2>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
           <thead><tr><th>Lettre</th><th>Occurrences</th></tr></thead>
           <tbody>
@@ -149,7 +149,7 @@ def _cemantix_statistiques_body() -> str:
     </div>
     <div class="card">
       <h2>Distribution des longueurs de mots</h2>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
           <thead><tr><th>Longueur</th><th>Nombre de mots</th></tr></thead>
           <tbody>
@@ -167,7 +167,7 @@ def _sutom_comment_jouer_body() -> str:
         <strong>Sutom</strong> est la version française du célèbre Wordle. Chaque jour, un mot
         secret est à deviner en <strong>6 tentatives maximum</strong>.
       </p>
-      <ol style="padding-left:1.2rem;line-height:1.8;">
+      <ol class="list">
         <li>La première lettre du mot est révélée dès le départ.</li>
         <li>Proposez un mot complet ayant le bon nombre de lettres.</li>
         <li>Chaque lettre est coloriée : <strong>vert</strong> si elle est bien placée,
@@ -175,7 +175,7 @@ def _sutom_comment_jouer_body() -> str:
             si elle n'y est pas.</li>
         <li>Utilisez ces indices de couleur pour affiner vos propositions suivantes.</li>
       </ol>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Bloqué aujourd'hui ? Retrouvez la <a href="../">solution du Sutom du jour</a>.
       </p>
     </div>"""
@@ -189,14 +189,14 @@ def _sutom_meilleurs_mots_body() -> str:
         maximum de <strong>lettres fréquentes en français</strong> — voyelles courantes (A, E, I, O)
         et consonnes fréquentes (R, S, T, N, L).
       </p>
-      <ul style="padding-left:1.2rem;line-height:1.8;">
+      <ul class="list">
         <li>Privilégiez un mot sans lettre répétée pour tester un maximum de lettres différentes.</li>
         <li>Un mot contenant 2 à 3 voyelles courantes maximise les chances de « toucher » une lettre
             bien placée dès le premier essai.</li>
         <li>Gardez en tête que la première lettre du mot est déjà donnée par Sutom — inutile de la
             re-tester dans votre stratégie de départ.</li>
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Bloqué aujourd'hui ? Retrouvez la <a href="../">solution du Sutom du jour</a>.
       </p>
     </div>"""
@@ -210,7 +210,7 @@ def _tusmo_comment_jouer_body() -> str:
         <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">tusmo.xyz</a>.
         Chaque jour à minuit, un nouveau mot secret est à deviner en <strong>6 essais maximum</strong>.
       </p>
-      <ol style="padding-left:1.2rem;line-height:1.8;">
+      <ol class="list">
         <li>La première lettre du mot et son nombre de lettres sont révélés dès le départ.</li>
         <li>Proposez un mot français complet ayant le bon nombre de lettres ; un mot inconnu du
             dictionnaire est refusé sans vous coûter d'essai.</li>
@@ -227,7 +227,7 @@ def _tusmo_comment_jouer_body() -> str:
         français d'origine ; Tusmo ajoute des modes supplémentaires : parties à la suite,
         multijoueur, défis entre amis et archives jouables des jours précédents.
       </p>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Bloqué aujourd'hui ? Retrouvez la <a href="../">solution du Tusmo du jour</a>,
         les <a href="../archive/">réponses des jours précédents</a> ou la
         <a href="../../sutom/">solution du Sutom du jour</a>.
@@ -284,7 +284,7 @@ def _tusmo_meilleurs_mots_body() -> str:
         déjà donnée par le jeu). Un bon premier mot teste un maximum de ces lettres :
         <strong>{", ".join(top_letters[:6])}</strong>.
       </p>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
           <thead><tr><th>Lettre</th><th>Fréquence</th><th>Type</th></tr></thead>
           <tbody>
@@ -295,11 +295,11 @@ def _tusmo_meilleurs_mots_body() -> str:
     </div>
     <div class="card">
       <h2>Meilleurs mots de départ selon la longueur</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Mots sans lettre répétée qui couvrent le plus de lettres fréquentes. Adaptez selon la
         première lettre imposée du jour.
       </p>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
           <thead><tr><th>Longueur</th><th>Mots conseillés</th></tr></thead>
           <tbody>
@@ -310,7 +310,7 @@ def _tusmo_meilleurs_mots_body() -> str:
     </div>
     <div class="card">
       <h2>Longueur des mots Tusmo</h2>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
           <thead><tr><th>Longueur</th><th>Nombre de mots</th><th>Part</th></tr></thead>
           <tbody>
@@ -318,12 +318,12 @@ def _tusmo_meilleurs_mots_body() -> str:
           </tbody>
         </table>
       </div>
-      <ul style="padding-left:1.2rem;line-height:1.8;margin-top:.75rem;">
+      <ul class="list mt-3">
         <li>Beaucoup de solutions sont des <strong>formes accordées</strong> (pluriels en -S,
             féminins en -EE, -ES) : pensez-y quand le mot finit par une voyelle.</li>
         <li>Ne rejouez pas une lettre déjà marquée absente : chaque essai doit tester du nouveau.</li>
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Bloqué aujourd'hui ? Retrouvez la <a href="../">solution du Tusmo du jour</a>.
       </p>
     </div>"""
@@ -420,7 +420,7 @@ def generate_evergreen(today: date) -> list[str]:
             h1=page.h1,
             body_html=body,
             breadcrumb=page.breadcrumb,
-            css_rel="../../css/style.css",
+            game=page.path.split("/")[0],
             og_type=page.og_type,
             extra_head=extra_head,
             footer_links=f'<a href="{"/".join(page.path.split("/")[:-1])}/">{page.breadcrumb[-2][0]}</a>',
@@ -444,7 +444,7 @@ _ABOUT_BODY = """    <div class="card">
         Tout le contenu est généré automatiquement, sans intervention humaine, à partir des
         publications officielles de chaque jeu ou de la Française des Jeux.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Les solutions Cémantix, Sutom, Tusmo, Pédantix et Wordle sont publiées chaque nuit vers <strong>0h20</strong>
         (heure de Paris). Les résultats Loto sont mis à jour après chaque tirage (lundi, mercredi, samedi) et
         les résultats EuroMillions après chaque tirage (mardi, vendredi). Le dernier tirage Keno est ajouté
@@ -478,9 +478,23 @@ def generate_about_page() -> None:
         h1="À propos de Solutions du Jour",
         body_html=_ABOUT_BODY,
         breadcrumb=[("Accueil", f"{SITE_URL}/"), ("À propos", canonical)],
-        css_rel="../css/style.css",
         jsonld=[organization_jsonld],
     )
     out_dir = DOCS_DIR / "a-propos"
     out_dir.mkdir(parents=True, exist_ok=True)
     atomic_write(out_dir / "index.html", html)
+
+
+def generate_404_page() -> None:
+    """Génère docs/404.html (servie par GitHub Pages pour toute URL inconnue) : noindex, non comptée."""
+    head = """  <title>Page introuvable — Solutions du Jour</title>
+  <meta name="robots" content="noindex">"""
+    body = f"""<div class="card ta-c">
+    <h2>Cette page n'existe pas</h2>
+    <p class="muted mb-4">La page que vous cherchez a peut-être été déplacée ou supprimée.</p>
+    <a class="btn" href="/">Retour à l'accueil</a>
+  </div>
+{other_games_html()}"""
+    html = page_shell(head=head, h1="Page introuvable", header_extra='<p class="subtitle">Erreur 404</p>',
+                      body=body, footer_note='<p><a href="/">Accueil</a> · Site non officiel</p>', analytics=False)
+    atomic_write(DOCS_DIR / "404.html", html)

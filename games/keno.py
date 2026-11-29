@@ -376,14 +376,14 @@ def generate_index_html(draws: list[dict]) -> None:
       <p>Les 16 numéros gagnants du tirage Keno du <strong>{date_fr(d_last)}</strong> :</p>
       {_balls_html(last["balls"])}
       <p class="keno-mult-line">Multiplicateur tiré : {_mult_html(last["mult"])}</p>
-      <p style="margin-top:.75rem;">Combien rapporte votre grille ? Le
+      <p class="mt-3">Combien rapporte votre grille ? Le
         <a href="calcul-gains/">calculateur de gains Keno</a> applique la grille officielle à vos numéros,
         à votre mise et au multiplicateur.{forclusion}</p>
     </div>
 
     <div class="card">
       <h2>Les 20 derniers tirages du Keno</h2>
-      <p style="font-size:.9rem;color:var(--color-muted);margin-bottom:.75rem;">
+      <p class="fs-sm muted mb-3">
         Du plus récent au plus ancien. L'historique complet ({n} tirages depuis le 3 novembre 2025) sert au
         <a href="calcul-gains/#test-numeros">test de vos numéros</a> et aux <a href="stats/">statistiques Keno</a>.
       </p>
@@ -427,7 +427,7 @@ def generate_index_html(draws: list[dict]) -> None:
         subtitle=f"Dernier tirage : {date_fr(d_last)} · calcul des gains · statistiques",
         body_html=body,
         breadcrumb=[("Accueil", f"{SITE_URL}/"), ("Keno", f"{KENO_SITE_URL}/")],
-        css_rel="../css/style.css",
+        game="keno",
         jsonld=[{
             "@context": "https://schema.org",
             "@type": "CollectionPage",
@@ -473,7 +473,7 @@ _CALC_JS = """<script>
       if (n === 10 && k === 10) h += '<p class="sim-result-detail">ou ' + eur(LIFE * s * m) + ' par an à vie</p>';
       co.classList.add('win');
     } else {
-      h += '<p class="sim-result-gain" style="color:var(--color-muted)">Pas de gain</p>';
+      h += '<p class="sim-result-gain muted">Pas de gain</p>';
       co.classList.remove('win');
     }
     h += '<p class="sim-result-detail">Prix de la grille : ' + eur(cost) + (m > 1 ? ' (multiplicateur compris)' : '')
@@ -705,7 +705,7 @@ def generate_calc_html(draws: list[dict]) -> None:
         </tbody>
       </table>
       </div>
-      <p style="margin-top:.75rem;">Dans tous les cas, le Keno rend moins que ce qu'il coûte. Pour 100&nbsp;€ joués à
+      <p class="mt-3">Dans tous les cas, le Keno rend moins que ce qu'il coûte. Pour 100&nbsp;€ joués à
         {best_trj} numéros, la FDJ en reverse en moyenne {round(expected_return(best_trj) * 100)}&nbsp;€.
         C'est à {most_often} numéros qu'on gagne le plus souvent, mais il s'agit surtout de petits gains qui remboursent à peine la mise.</p>
     </div>
@@ -723,7 +723,7 @@ def generate_calc_html(draws: list[dict]) -> None:
         </tbody>
       </table>
       </div>
-      <p style="margin-top:.75rem;">Le coefficient moyen vaut {mult_avg} pour un prix doublé : le multiplicateur rend donc en
+      <p class="mt-3">Le coefficient moyen vaut {mult_avg} pour un prix doublé : le multiplicateur rend donc en
         moyenne environ {round(mult_gain * 100)}&nbsp;% de plus que la grille seule, sans dépasser la mise. En contrepartie, il double la dépense.</p>
     </div>
 
@@ -732,7 +732,7 @@ def generate_calc_html(draws: list[dict]) -> None:
       <p>Pour 1&nbsp;€ misé, trouver les 10 numéros rapporte <strong>200&nbsp;000&nbsp;€ en une fois ou 10&nbsp;000&nbsp;€ par an à vie</strong>,
         au choix du gagnant. Le gain suit la mise : 2&nbsp;millions d'euros ou 100&nbsp;000&nbsp;€ par an pour 10&nbsp;€, et jusqu'à
         10&nbsp;millions d'euros avec 10&nbsp;€ et un multiplicateur ×5. La probabilité est de {_one_in(hit_probability(10, 10))}.</p>
-      <p style="margin-top:.6rem;">Le règlement prévoit deux limites. Au-delà de 20&nbsp;millions d'euros de gains sur un même tirage,
+      <p class="mt-2">Le règlement prévoit deux limites. Au-delà de 20&nbsp;millions d'euros de gains sur un même tirage,
         le gain à vie n'est plus proposé et le 10 sur 10 est versé en une fois. Le total des gains d'un tirage est plafonné
         à 75&nbsp;millions d'euros ; au-delà, les gains sont réduits à due proportion.</p>
     </div>
@@ -760,7 +760,7 @@ def generate_calc_html(draws: list[dict]) -> None:
         subtitle=f"Grille officielle FDJ depuis le 3 novembre 2025 · test sur {n_draws} tirages réels",
         body_html=body,
         breadcrumb=_breadcrumb(("Calcul des gains", canonical)),
-        css_rel="../../css/style.css",
+        game="keno",
         jsonld=[{
             "@context": "https://schema.org",
             "@type": "WebApplication",
@@ -854,7 +854,7 @@ def generate_stats_html(draws: list[dict], stats: dict | None = None) -> None:
       <p>Ces statistiques portent sur les <strong>{n} tirages Keno</strong> {period}, tous tirés avec la formule actuelle
         (16 numéros sur 56). Les tirages de l'ancienne formule (20 numéros sur 70) ne sont pas comparables et sont exclus.
         La page est mise à jour chaque jour après le tirage.</p>
-      <p style="margin-top:.6rem;">Chaque numéro sort en moyenne dans 28,6&nbsp;% des tirages, soit <strong>{exp_txt} sorties</strong>
+      <p class="mt-2">Chaque numéro sort en moyenne dans 28,6&nbsp;% des tirages, soit <strong>{exp_txt} sorties</strong>
         attendues sur la période. Le Keno est un jeu de hasard : ces chiffres décrivent le passé et ne prédisent pas le prochain tirage.</p>
     </div>
 
@@ -886,7 +886,7 @@ def generate_stats_html(draws: list[dict], stats: dict | None = None) -> None:
       <h2>Numéros chauds et froids sur les {s["recent_n"]} derniers tirages</h2>
       <p>🔥 Les plus sortis récemment :</p>
       <div class="keno-balls keno-balls-left">{hot}</div>
-      <p style="margin-top:.6rem;">❄️ Les moins sortis récemment :</p>
+      <p class="mt-2">❄️ Les moins sortis récemment :</p>
       <div class="keno-balls keno-balls-left">{cold}</div>
     </div>
 
@@ -941,7 +941,7 @@ def generate_stats_html(draws: list[dict], stats: dict | None = None) -> None:
         </tbody>
       </table>
       </div>
-      <p style="margin-top:.75rem;">Envie de voir ce qu'aurait donné une grille avec ces numéros ?
+      <p class="mt-3">Envie de voir ce qu'aurait donné une grille avec ces numéros ?
         <a href="../calcul-gains/#test-numeros">Testez-la sur les {n} tirages</a>.</p>
     </div>
 {faq_html(faq_items)}
@@ -959,7 +959,7 @@ def generate_stats_html(draws: list[dict], stats: dict | None = None) -> None:
         subtitle=f"{n} tirages {period} · mis à jour chaque jour",
         body_html=body,
         breadcrumb=_breadcrumb(("Statistiques", canonical)),
-        css_rel="../../css/style.css",
+        game="keno",
         jsonld=[{
             "@context": "https://schema.org",
             "@type": "Dataset",

@@ -22,6 +22,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
     fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html,
     load_all_archives as _load_archives,
@@ -385,14 +387,9 @@ def generate_archive_html(
     else:
         nav_next = '<a class="nav-link" href="../">Dernier tirage &#8594;</a>'
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
   <meta name="description" content="Résultats du tirage Loto du {date_display} (tirage n°{draw_num}). Numéros gagnants : {balls_str} + chance {lucky}.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/archive/{date_str}">
@@ -457,21 +454,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats du Loto du {date_display}</h1>
-  <p class="subtitle">Archive · tirage n°{draw_num}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Résultats du Loto du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Archive · tirage n°{draw_num}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">Loto</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -496,7 +482,7 @@ def generate_archive_html(
 
     <div class="card">
       <h2>Numéros gagnants</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         5 boules + 1 numéro chance (en doré)
       </p>
       {_balls_html(balls, lucky)}
@@ -524,20 +510,14 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Tous les tirages</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="./">Tous les tirages</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">Jouer au Loto</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(LOTO_ARCHIVE / f"{date_str}.html", html)
 
@@ -574,14 +554,9 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     link_prev = f'<link rel="prev" href="{prev_year}">' if prev_year else ''
     link_next = f'<link rel="next" href="{next_year}">' if next_year else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Loto {year} — Tous les tirages et numéros gagnants</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Loto {year} — Tous les tirages et numéros gagnants</title>
   <meta name="description" content="Liste complète des {count} tirages Loto de {year} : numéros gagnants, numéro chance et statistiques de l'année.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/archive/{year}">
@@ -619,21 +594,10 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
       {{"@type": "ListItem", "position": 4, "name": "{year}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Loto {year} — Tous les tirages</h1>
-  <p class="subtitle">{count} tirage{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Loto {year} — Tous les tirages""",
+        header_extra=f"""  <p class="subtitle">{count} tirage{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Loto</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -652,13 +616,13 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
         Retrouvez les <strong>{count} tirages Loto de {year}</strong> avec leurs numéros gagnants
         et numéro chance. Boules les plus fréquentes de l'année : <strong>{top_balls_str}</strong>.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">Tirage</th>
-              <th style="text-align:left;">Numéros</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">Tirage</th>
+              <th class="ta-l">Numéros</th>
             </tr>
           </thead>
           <tbody>
@@ -675,22 +639,16 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="./">Archives</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">Jouer au Loto</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(LOTO_ARCHIVE / f"{year}.html", html)
 
@@ -729,14 +687,9 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Archives Loto — Tous les tirages et numéros gagnants depuis 2008</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Archives Loto — Tous les tirages et numéros gagnants depuis 2008</title>
   <meta name="description" content="Retrouvez tous les résultats des tirages Loto depuis 2008 : numéros gagnants et numéros chance pour chaque tirage.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/archive/">
@@ -760,28 +713,17 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Loto</h1>
-  <p class="subtitle">{count} tirage{"s" if count > 1 else ""} enregistré{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Loto""",
+        header_extra=f"""  <p class="subtitle">{count} tirage{"s" if count > 1 else ""} enregistré{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Loto</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Les {len(recent)} derniers tirages Loto (sur {count} au total)</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un tirage pour voir les détails. Format : boules (croissant) + numéro chance.
       Pour les tirages plus anciens, consultez les archives par année ci-dessous.
     </p>
@@ -791,21 +733,15 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
   </div>
 {years_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">Jouer au Loto</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(LOTO_ARCHIVE / "index.html", html)
 
@@ -851,14 +787,14 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/{draw_date.year}">Tous les tirages du Loto {draw_date.year} &#8594;</a><br>
         <a href="archive/">Voir tous les tirages &#8594;</a>
       </p>
     </div>
-    <div class="card" style="text-align:center;">
-      <h2 style="font-size:1rem;margin-bottom:.4rem;">Statistiques Loto depuis 2008</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:.75rem;">
+    <div class="card ta-c">
+      <h2 class="fs-md mb-1">Statistiques Loto depuis 2008</h2>
+      <p class="fs-sm muted mb-3">
         Numéros les plus sortis, retardataires et tendances récentes sur {n_label}.
       </p>
       <a class="reveal-btn" href="stats/">Voir les statistiques &#8594;</a>
@@ -866,24 +802,19 @@ def generate_index_html(
 
     if next_jackpot:
         nj_str = f"{next_jackpot:,.0f}".replace(",", "\u202f")
-        next_jackpot_card = f"""    <div class="card" style="text-align:center;">
-      <h2 style="font-size:1rem;margin-bottom:.4rem;">Prochain jackpot Loto</h2>
-      <p style="font-size:1.4rem;font-weight:700;color:#ca8a04;margin:.4rem 0;">
+        next_jackpot_card = f"""    <div class="card ta-c">
+      <h2 class="fs-md mb-1">Prochain jackpot Loto</h2>
+      <p class="big-figure">
         {nj_str} \u20ac
       </p>
-      <p style="font-size:.85rem;color:#6b7280;">Prochain tirage : lundi, mercredi ou samedi à 20h20</p>
+      <p class="fs-sm muted">Prochain tirage : lundi, mercredi ou samedi à 20h20</p>
     </div>"""
     else:
         next_jackpot_card = ""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
   <meta name="description" content="Résultats du tirage Loto du {date_display} (n°{draw_num}). Numéros gagnants : {balls_str} + numéro chance {lucky}. Mis à jour automatiquement après chaque tirage.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/">
@@ -959,22 +890,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "Loto", "item": "https://solution-du-jour.fr/loto/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats du Loto du {date_display}</h1>
-  <p class="subtitle">Numéros gagnants — tirage n°{draw_num}</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Résultats du Loto du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Numéros gagnants — tirage n°{draw_num}</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <span>Loto</span>
 </nav>
@@ -990,7 +910,7 @@ def generate_index_html(
 
     <div class="card">
       <h2>Vérifiez votre grille</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Sélectionnez vos 5 numéros + votre numéro chance pour savoir si vous avez gagné.
       </p>
       <script>
@@ -1055,8 +975,7 @@ def generate_index_html(
           }}
           for(let n=1;n<=10;n++){{
             const btn=document.createElement('button');
-            btn.className='sim-ball';btn.type='button';btn.textContent=n;
-            btn.style.background='#fef3c7';btn.style.borderColor='#fbbf24';
+            btn.className='sim-ball chance-type';btn.type='button';btn.textContent=n;
             btn.addEventListener('click',()=>{{
               if(userLucky===n){{userLucky=null;btn.classList.remove('selected');}}
               else{{
@@ -1076,14 +995,14 @@ def generate_index_html(
       <p class="sim-label">Votre numéro chance</p>
       <div class="sim-grid" id="loto-checker-lucky"></div>
       <div id="loto-checker-result" style="display:none;"></div>
-      <p style="margin-top:1rem;font-size:.85rem;color:#6b7280;">
+      <p class="mt-4 fs-sm muted">
         Testez vos numéros sur tout l'historique : <a href="simulateur/">Simulateur Loto depuis 2019 &#8594;</a>
       </p>
     </div>
 
     <div class="card">
       <h2>Numéros gagnants du {date_display}</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         5 boules numérotées + 1 numéro chance (en doré)
       </p>
       <div class="solution-blur" id="loto-balls-blur">
@@ -1094,7 +1013,7 @@ def generate_index_html(
 {jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
 {_codes_html(codes)}
       </div>
-      <p style="text-align:center;margin-top:.75rem;">
+      <p class="ta-c mt-3">
         <button class="reveal-btn" id="loto-reveal-btn"
           onclick="document.getElementById('loto-balls-blur').classList.add('revealed');this.parentElement.style.display='none';">
           Voir les numéros gagnants
@@ -1111,34 +1030,18 @@ def generate_index_html(
         Chaque tirage, 5 boules (de 1 à 49) et 1 numéro chance (de 1 à 10) sont tirés au sort.
         Les tirages ont lieu le <strong>lundi, mercredi et samedi</strong> à partir de 20h20.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Pour vérifier si vous avez gagné ou pour jouer, rendez-vous sur
         <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a>.
         Cette page est mise à jour automatiquement après chaque tirage.
       </p>
     </div>
 
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur de gains</a>
-        <a href="../cemantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🧠 Cémantix</a>
-        <a href="../sutom/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔤 Sutom</a>
-        <a href="../tusmo/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🟩 Tusmo</a>
-        <a href="../pedantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📖 Pédantix</a>
-        <a href="../euromillions/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">⭐ EuroMillions</a>
-      </div>
-    </div>
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>
-</footer>
-
-</body>
-</html>"""
+{other_games_html('loto', [('Simulateur de gains', 'simulateur/')])}
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>""",
+    )
 
     atomic_write(LOTO_DIR / "index.html", html)
 
@@ -1148,25 +1051,13 @@ def generate_unavailable_html(today: date) -> None:
     LOTO_DIR.mkdir(parents=True, exist_ok=True)
     date_display = date_fr(today)
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Résultats Loto — Non disponibles</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats Loto</h1>
-  <p class="subtitle">{date_display}</p>
-</header>
-
-<main>
-  <div class="card">
+    html = page_shell(
+        game='loto',
+        head="""  <title>Résultats Loto — Non disponibles</title>
+  <meta name="robots" content="noindex">""",
+        h1="""Résultats Loto""",
+        header_extra=f"""  <p class="subtitle">{date_display}</p>""",
+        body="""  <div class="card">
     <h2>Résultats non disponibles</h2>
     <p>
       Les résultats du Loto ne sont pas encore disponibles ou n'ont pas pu être récupérés.
@@ -1174,15 +1065,10 @@ def generate_unavailable_html(today: date) -> None:
       Rendez-vous directement sur
       <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a>.
     </p>
-  </div>
-</main>
-
-<footer>
-  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Loto</a></p>
-</footer>
-
-</body>
-</html>"""
+  </div>""",
+        footer_note=f"""  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Loto</a></p>""",
+        analytics=False,
+    )
 
     atomic_write(LOTO_DIR / "index.html", html)
 
@@ -1246,21 +1132,18 @@ def generate_stats_html(stats: dict) -> None:
     def ball_row(b, count):
         pct = round(count / n * 100, 1) if n else 0
         return (
-            f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-            f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+            f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
             f'<td>{count}</td><td>{pct}%</td></tr>'
         )
 
     top_rows = "\n".join(ball_row(b, c) for b, c in stats["top_balls"])
     lucky_rows = "\n".join(
-        f'<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;'
-        f'font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">'
+        f'<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">'
         f'{b}</span></td><td>{c}</td><td>{round(c/n*100,1) if n else 0}%</td></tr>'
         for b, c in stats["top_lucky"]
     )
     retard_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{d} tirage{"s" if d > 1 else ""}</td></tr>'
         for b, d in stats["retardataires"]
     )
@@ -1274,26 +1157,19 @@ def generate_stats_html(stats: dict) -> None:
     bottom_rows = "\n".join(ball_row(b, c) for b, c in stats["bottom_balls"])
 
     recent_top_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{c}</td></tr>'
         for b, c in stats["recent_top_balls"]
     )
     recent_bottom_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{c}</td></tr>'
         for b, c in stats["recent_bottom_balls"]
     )
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Statistiques Loto FDJ depuis {year_from} — Numéros les plus sortis | Solution du Jour</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Statistiques Loto FDJ depuis {year_from} — Numéros les plus sortis | Solution du Jour</title>
   <meta name="description" content="Numéros les plus sortis au Loto FDJ depuis {year_from} ({n} tirages). Retardataires, tendances récentes. Mis à jour.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/stats/">
@@ -1388,21 +1264,10 @@ def generate_stats_html(stats: dict) -> None:
       {{"@type": "ListItem", "position": 3, "name": "Statistiques"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Statistiques Loto FDJ depuis {year_from}</h1>
-  <p class="subtitle">Numéros les plus sortis sur {n} tirages — Mis à jour le {date_to}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Statistiques Loto FDJ depuis {year_from}""",
+        header_extra=f"""  <p class="subtitle">Numéros les plus sortis sur {n} tirages — Mis à jour le {date_to}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Loto</a> &rsaquo;
   <span>Statistiques</span>
@@ -1414,7 +1279,7 @@ def generate_stats_html(stats: dict) -> None:
       Ces statistiques sont calculées automatiquement à partir des <strong>{n} tirages Loto FDJ depuis {year_from}</strong>
       ({date_from} au {date_to}). Elles sont mises à jour après chaque tirage.
     </p>
-    <p style="margin-top:.6rem;font-size:.9rem;color:#6b7280;">
+    <p class="mt-2 fs-sm muted">
       ⚠️ Le Loto est un jeu de hasard : chaque boule a la même probabilité de sortir à chaque tirage.
       Ces statistiques sont descriptives, pas prédictives.
     </p>
@@ -1422,16 +1287,16 @@ def generate_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros les plus sortis depuis {year_from}</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Période : {date_from} → {date_to} ({n} tirages)
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Boule</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1443,16 +1308,16 @@ def generate_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros les moins sortis depuis {year_from}</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Les 5 boules les plus rares sur l'ensemble des {n} tirages.
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Boule</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1464,18 +1329,18 @@ def generate_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Tendances récentes — 50 derniers tirages</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Numéros chauds et froids sur les 50 derniers tirages uniquement.
     </p>
     <div class="recent-grid">
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">🔥 Numéros chauds</h3>
+        <h3 class="fs-md mb-2">🔥 Numéros chauds</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Boule</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Boule</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
@@ -1485,13 +1350,13 @@ def generate_stats_html(stats: dict) -> None:
         </div>
       </div>
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">❄️ Numéros froids</h3>
+        <h3 class="fs-md mb-2">❄️ Numéros froids</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Boule</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Boule</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
@@ -1506,12 +1371,12 @@ def generate_stats_html(stats: dict) -> None:
   <div class="card">
     <h2>Numéro Chance le plus fréquent</h2>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">N° Chance</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>N° Chance</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1523,15 +1388,15 @@ def generate_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros retardataires</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Boules absentes depuis le plus grand nombre de tirages consécutifs.
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Absent depuis</th>
+        <tr>
+          <th>Boule</th>
+          <th>Absent depuis</th>
         </tr>
       </thead>
       <tbody>
@@ -1544,52 +1409,46 @@ def generate_stats_html(stats: dict) -> None:
   <div class="card">
     <h2>Questions fréquentes</h2>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel numéro sort le plus souvent au Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel numéro sort le plus souvent au Loto ?</h3>
+    <p class="fs-sm mb-3">
       Sur les {n} tirages analysés depuis {year_from}, le numéro <strong>{top_ball}</strong> est le plus fréquemment sorti.
       Le numéro chance le plus fréquent est le <strong>{top_lucky}</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quels sont les numéros les moins sortis au Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quels sont les numéros les moins sortis au Loto ?</h3>
+    <p class="fs-sm mb-3">
       Sur {n} tirages depuis {year_from}, les numéros les moins fréquents sont : <strong>{bottom_balls_list}</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Combien de tirages Loto ont eu lieu depuis {year_from} ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Combien de tirages Loto ont eu lieu depuis {year_from} ?</h3>
+    <p class="fs-sm mb-3">
       <strong>{n} tirages</strong> ont eu lieu depuis {year_from},
       à raison de 3 tirages par semaine (lundi, mercredi, samedi).
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel est le numéro retardataire du Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel est le numéro retardataire du Loto ?</h3>
+    <p class="fs-sm mb-3">
       Le numéro <strong>{retard_ball}</strong> est absent depuis <strong>{retard_draws} tirages</strong> consécutifs.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Ces stats garantissent-elles de gagner ?</h3>
-    <p style="font-size:.9rem;">
+    <h3 class="fs-md mb-1">Ces stats garantissent-elles de gagner ?</h3>
+    <p class="fs-sm">
       Non — le Loto est un jeu d'équiprobabilité. Chaque boule a exactement 1 chance sur 49 de sortir
       à chaque tirage, indépendamment de l'historique.
     </p>
   </div>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage Loto &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note=f"""  <p>
     <a href="{SITE_URL}/">Accueil</a> ·
     <a href="../">Dernier tirage</a> ·
     <a href="../archive/">Archives</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">Jouer au Loto</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Statistiques calculées automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Statistiques calculées automatiquement</p>""",
+    )
 
     atomic_write(stats_dir / "index.html", html)
     print("[Loto] Génération de docs/loto/stats/index.html…")
@@ -1781,14 +1640,9 @@ def generate_simulator_html() -> None:
         '  </script>'
     )
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Simulateur Loto FDJ — simulation de tirage &amp; gains</title>
+    html = page_shell(
+        game='loto',
+        head=f"""  <title>Simulateur Loto FDJ — simulation de tirage &amp; gains</title>
   <meta name="description" content="Simulez un tirage aléatoire ou testez votre grille sur les 2\u202f600+ tirages depuis 2019. Gratuit, sans inscription, résultat instantané.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/simulateur/">
@@ -1822,21 +1676,10 @@ def generate_simulator_html() -> None:
 
   {faq_jsonld(faq_items)}
 
-  {breadcrumb_jsonld_block}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Simulateur Loto FDJ — Simulez un tirage et vos gains</h1>
-  <p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 2 600+ tirages depuis 2019</p>
-</header>
-
-<main>
-{breadcrumb_html(breadcrumb_items)}
+  {breadcrumb_jsonld_block}""",
+        h1="""Simulateur Loto FDJ — Simulez un tirage et vos gains""",
+        header_extra="""  <p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 2 600+ tirages depuis 2019</p>""",
+        body=f"""{breadcrumb_html(breadcrumb_items)}
   <article>
 
     <div class="card">
@@ -1846,7 +1689,7 @@ def generate_simulator_html() -> None:
         ou cliquez sur « Grille aléatoire », puis lancez la simulation. L'outil vérifie votre grille
         sur l'ensemble des tirages Loto depuis 2019 et calcule vos gains cumulés.
       </p>
-      <p style="margin-top:.5rem;font-size:.9rem;color:#6b7280;">
+      <p class="mt-2 fs-sm muted">
         Mise par tirage : <strong>2,20&nbsp;€</strong>. Les gains affichés sont approximatifs
         (hors jackpot variable).
       </p>
@@ -1862,13 +1705,13 @@ def generate_simulator_html() -> None:
       <div class="sim-grid" id="picker-lucky"></div>
 
       <button class="sim-btn" id="sim-btn" disabled>Simuler depuis 2019</button>
-      <button class="sim-btn" id="sim-random-btn" type="button" style="background:#f3f4f6;color:#374151;margin-left:.5rem;">🎲 Grille aléatoire</button>
+      <button class="sim-btn btn-secondary" id="sim-random-btn" type="button">🎲 Grille aléatoire</button>
     </div>
 
     <div class="card" id="sim-results" style="display:none;">
       <h2>Résultats de la simulation</h2>
       <div class="sim-summary" id="sim-summary"></div>
-      <p id="sim-best" style="font-size:.9rem;color:#374151;margin-bottom:.5rem;"></p>
+      <p class="fs-sm ink-2 mb-2" id="sim-best"></p>
       <table class="sim-rank-table">
         <thead><tr><th>Rang</th><th>Combinaison</th><th>Fois</th><th>Gain approx.</th></tr></thead>
         <tbody id="sim-rank-body"></tbody>
@@ -1877,23 +1720,18 @@ def generate_simulator_html() -> None:
 
 {faq_visible}
 
-    <div class="card" style="text-align:center;">
-      <p style="font-size:.9rem;">
+    <div class="card ta-c">
+      <p class="fs-sm">
         <a href="../">← Résultats du dernier tirage</a> &nbsp;|&nbsp;
         <a href="../stats/">Statistiques Loto</a> &nbsp;|&nbsp;
         <a href="../archive/">Archives</a>
       </p>
     </div>
 
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel · <a href="{SITE_URL}/">Accueil</a> · <a href="../">Loto</a> · <a href="../archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel · <a href="{SITE_URL}/">Accueil</a> · <a href="../">Loto</a> · <a href="../archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>""",
+        scripts=f"""<script>
 (function() {{
   const LOTO_GAINS = {{1:null,2:100000,3:1500,4:250,5:50,6:10,7:5,8:2,9:2}};
   const LOTO_MISE = 2.20;
@@ -1944,8 +1782,7 @@ def generate_simulator_html() -> None:
   const lg = document.getElementById('picker-lucky');
   for (let n = 1; n <= 10; n++) {{
     const btn = document.createElement('button');
-    btn.className = 'sim-ball'; btn.type = 'button'; btn.textContent = n;
-    btn.style.background = '#fef3c7'; btn.style.borderColor = '#fbbf24';
+    btn.className = 'sim-ball chance-type'; btn.type = 'button'; btn.textContent = n;
     btn.addEventListener('click', () => {{
       if (userLucky === n) {{ userLucky = null; btn.classList.remove('selected'); }}
       else {{
@@ -2021,7 +1858,7 @@ def generate_simulator_html() -> None:
           tbody.appendChild(tr);
         }}
         if (tbody.children.length === 0) {{
-          tbody.innerHTML = '<tr><td colspan="4" style="color:#6b7280;text-align:center;">Aucun rang gagné</td></tr>';
+          tbody.innerHTML = '<tr><td class="muted ta-c" colspan="4">Aucun rang gagné</td></tr>';
         }}
 
         document.getElementById('sim-results').style.display = 'block';
@@ -2030,10 +1867,8 @@ def generate_simulator_html() -> None:
       .catch(() => alert('Erreur lors du chargement des données.'));
   }});
 }})();
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(out_dir / "index.html", html)
     print("[Loto] Simulateur index.html généré")

@@ -212,7 +212,7 @@ def hint_levels_html(levels: list[tuple[str, str, str]], mode: str) -> str:
         else:
             parts.append(
                 '\n      <div class="hint-level">'
-                f'\n        <h3 style="font-size:.95rem;margin-bottom:.4rem;">{title}</h3>'
+                f'\n        <h3 class="fs-md mb-1">{title}</h3>'
                 '\n        <div class="hint-plain">'
                 f'\n          <p>{desc}</p>'
                 f'\n          <div class="hint-words">{words_html}</div>'
@@ -226,12 +226,12 @@ def solution_box_html(word: str, reveal: bool) -> str:
     """Bloc solution : en clair (archives) ou flouté avec bouton JS de révélation (page du jour)."""
     if reveal:
         return (
-            '\n      <div style="text-align:center;margin:.5rem 0 1rem;">'
+            '\n      <div class="solution-box">'
             f'\n        <span class="solution-word">{word}</span>'
             '\n      </div>'
         )
     return (
-        '\n      <div style="text-align:center;margin:.5rem 0 1rem;">'
+        '\n      <div class="solution-box">'
         '\n        <div class="solution-blur" id="solution-wrap">'
         f'\n          <span class="solution-word">{word}</span>'
         '\n        </div>'
@@ -269,6 +269,208 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
     }
 
 
+# ── Thème « Portail clair » : gabarit commun à toutes les pages ──────────────
+# Toute page passe par page_shell() : <head> commun (charset, favicon, CSS, GoatCounter)
+# + barre de navigation + en-tête de page (fil d'Ariane, H1) + pied de page.
+# Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
+# par chaque template et sont passées telles quelles dans `head`.
+
+CSS_HREF = "/css/style.css?v=2"
+
+GOATCOUNTER_TAG = (
+    '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
+    '          async src="https://gc.zgo.at/count.js"></script>'
+)
+
+# Logo = le favicon 🎯 redessiné (cible + fléchette), identique sur tous les systèmes.
+LOGO_SVG = (
+    '<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">'
+    '<circle cx="15" cy="17" r="14" fill="#e5383b"/>'
+    '<circle cx="15" cy="17" r="10.5" fill="#fff"/>'
+    '<circle cx="15" cy="17" r="7" fill="#e5383b"/>'
+    '<circle cx="15" cy="17" r="3.6" fill="#fff"/>'
+    '<circle cx="15" cy="17" r="1.6" fill="#e5383b"/>'
+    '<path d="M15.6 16.4L27 5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>'
+    '<path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/>'
+    '<path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/>'
+    '</svg>'
+)
+
+# (jeu, nom, chemin, description courte)
+NAV_WORD_GAMES = [
+    ("cemantix", "Cémantix", "/cemantix/", "Mot secret, proximité sémantique"),
+    ("sutom", "Sutom", "/sutom/", "Le Wordle français"),
+    ("tusmo", "Tusmo", "/tusmo/", "Le mot du jour"),
+    ("pedantix", "Pédantix", "/pedantix/", "Article Wikipédia secret"),
+    ("wordle", "Wordle", "/wordle/", "Réponse NYT, en anglais"),
+]
+NAV_LOTTERIES = [
+    ("loto", "Loto", "/loto/", "Lundi, mercredi et samedi"),
+    ("euromillions", "EuroMillions", "/euromillions/", "Mardi et vendredi"),
+    ("keno", "Keno", "/keno/", "Deux tirages par jour"),
+]
+NAV_TOOLS = [
+    ("loto", "Simulateur Loto", "/loto/simulateur/"),
+    ("euromillions", "Simulateur EuroMillions", "/euromillions/simulateur/"),
+    ("keno", "Calcul des gains Keno", "/keno/calcul-gains/"),
+    ("loto", "Statistiques Loto", "/loto/stats/"),
+    ("euromillions", "Statistiques EuroMillions", "/euromillions/stats/"),
+    ("keno", "Statistiques Keno", "/keno/stats/"),
+    ("cemantix", "Indices Cémantix", "/cemantix/indice/"),
+]
+FOOTER_SITE_LINKS = [
+    ("À propos et méthode", "/a-propos/"),
+    ("Flux Atom", "/feed.xml"),
+]
+
+
+def _nav_group(label: str, items: list[tuple], game: str | None, tools: bool = False) -> str:
+    lis = []
+    current = False
+    for item in items:
+        key, name, path = item[0], item[1], item[2]
+        small = f"<small>{item[3]}</small>" if len(item) > 3 else ""
+        aria = ' aria-current="page"' if (not tools and key == game) else ""
+        current = current or bool(aria)
+        lis.append(f'<li data-game="{key}"><a href="{path}"{aria}>{name}{small}</a></li>')
+    group_cls = "nav-group is-current" if current else "nav-group"
+    sub_cls = "nav-sub is-tools" if tools else "nav-sub"
+    return (
+        f'      <li class="{group_cls}"><button class="nav-group-label" type="button">{label}</button>\n'
+        f'        <ul class="{sub_cls}">{"".join(lis)}</ul></li>'
+    )
+
+
+def site_header_html(game: str | None = None) -> str:
+    """Barre du haut : logo + menus Jeux de mots / Loteries / Outils (CSS seul, sans JS)."""
+    return (
+        '<a class="skip-link" href="#contenu">Aller au contenu</a>\n'
+        '<header class="topbar">\n'
+        '  <div class="topbar-inner">\n'
+        f'    <a class="brand" href="/">{LOGO_SVG}<span>solution du jour<span class="brand-tld">.fr</span></span></a>\n'
+        '    <nav class="mainnav" aria-label="Jeux et outils">\n'
+        '      <ul>\n'
+        f'{_nav_group("Jeux de mots", NAV_WORD_GAMES, game)}\n'
+        f'{_nav_group("Loteries", NAV_LOTTERIES, game)}\n'
+        f'{_nav_group("Outils", NAV_TOOLS, game, tools=True)}\n'
+        '      </ul>\n'
+        '    </nav>\n'
+        '  </div>\n'
+        '</header>'
+    )
+
+
+def site_footer_html(note_html: str = "") -> str:
+    """Pied de page en 4 colonnes + mentions. note_html : liens/mentions propres à la page."""
+    def col(title: str, links: list[tuple[str, str]]) -> str:
+        lis = "".join(f'<li><a href="{url}">{name}</a></li>' for name, url in links)
+        return f'      <div><h2>{title}</h2><ul>{lis}</ul></div>'
+
+    note = f'\n    <div class="footer-note">\n{note_html.strip()}\n    </div>' if note_html.strip() else ""
+    return (
+        '<footer class="site-footer">\n'
+        '  <div class="footer-inner">\n'
+        '    <div class="footer-cols">\n'
+        f'{col("Jeux de mots", [(n, p) for _, n, p, _ in NAV_WORD_GAMES])}\n'
+        f'{col("Loteries", [(n, p) for _, n, p, _ in NAV_LOTTERIES])}\n'
+        f'{col("Outils", [(n, p) for _, n, p in NAV_TOOLS])}\n'
+        f'{col("Le site", FOOTER_SITE_LINKS)}\n'
+        f'    </div>{note}\n'
+        '    <div class="footer-legal">\n'
+        '      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. '
+        'Solutions et résultats publiés automatiquement.</p>\n'
+        "      <p>Les jeux d'argent sont interdits aux mineurs. Besoin d'aide : 09 74 75 13 13 "
+        '(Joueurs Info Service, appel non surtaxé).</p>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</footer>'
+    )
+
+
+def other_games_html(current: str | None = None, extra: list[tuple[str, str]] | None = None) -> str:
+    """Carte « Autres jeux du jour » : liens vers tous les autres jeux (+ liens propres à la page).
+
+    extra : [(libellé, href)] affichés en tête (ex. simulateur du jeu courant).
+    """
+    lis = [f'<li><a class="chip" href="{href}">{label}</a></li>' for label, href in (extra or [])]
+    for key, name, path, _ in NAV_WORD_GAMES + NAV_LOTTERIES:
+        if key != current:
+            lis.append(f'<li data-game="{key}"><a class="chip" href="{path}">{name}</a></li>')
+    items = "\n        ".join(lis)
+    return f"""
+    <div class="card other-games">
+      <h2>Autres jeux du jour</h2>
+      <ul class="chip-list">
+        {items}
+      </ul>
+    </div>"""
+
+
+_LEADING_BREADCRUMB = re.compile(r'^\s*(<nav class="breadcrumb".*?</nav>)\s*', re.S)
+
+
+def page_shell(
+    *,
+    head: str,
+    h1: str,
+    body: str,
+    game: str | None = None,
+    header_extra: str = "",
+    footer_note: str = "",
+    scripts: str = "",
+    main_class: str = "",
+    analytics: bool = True,
+) -> str:
+    """Page complète au thème « Portail clair ».
+
+    head         : balises propres à la page (title, description, robots, canonical, OG, JSON-LD…)
+    h1           : contenu du H1 (HTML)
+    body         : contenu principal ; un fil d'Ariane en tête est remonté au-dessus du H1
+    game         : clé du jeu (couleur d'accent + entrée active du menu), None sur les pages générales
+    header_extra : lignes sous le H1 (sous-titre, « Mis à jour le »)
+    footer_note  : liens/mentions propres à la page, affichés dans le pied de page
+    scripts      : <script> en fin de page
+    analytics    : False pour ne pas compter la page dans GoatCounter (pages « indisponible »)
+    """
+    breadcrumb = ""
+    m = _LEADING_BREADCRUMB.match(body)
+    if m:
+        breadcrumb = m.group(1) + "\n"
+        body = body[m.end():]
+    game_attr = f' data-game="{game}"' if game else ""
+    main_cls = f"page {main_class}".strip()
+    extra = f"\n{header_extra.strip()}" if header_extra.strip() else ""
+    scripts_html = f"\n{scripts.strip()}" if scripts.strip() else ""
+    analytics_tag = f"\n{GOATCOUNTER_TAG}" if analytics else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+{head.rstrip()}
+
+  <link rel="stylesheet" href="{CSS_HREF}">{analytics_tag}
+</head>
+<body{game_attr}>
+{site_header_html(game)}
+
+<main id="contenu" class="{main_cls}">
+<div class="page-head">
+{breadcrumb}  <h1>{h1.strip()}</h1>{extra}
+</div>
+<div class="content">
+{body.strip()}
+</div>
+</main>
+
+{site_footer_html(footer_note)}{scripts_html}
+
+</body>
+</html>"""
+
+
 def render_page(
     *,
     title: str,
@@ -277,7 +479,7 @@ def render_page(
     h1: str,
     body_html: str,
     breadcrumb: list[tuple[str, str]] | None = None,
-    css_rel: str = "../css/style.css",
+    css_rel: str = "",  # obsolète : la feuille de style est servie en chemin absolu (CSS_HREF)
     subtitle: str | None = None,
     og_type: str = "website",
     jsonld: list[dict] | None = None,
@@ -285,10 +487,10 @@ def render_page(
     footer_links: str = "",
     scripts: str = "",
     og_image: str = OG_IMAGE_DEFAULT,
+    game: str | None = None,
 ) -> str:
-    """Rendu HTML complet standard (head + header + main + footer) pour une page
-    qui n'a pas de template dédié (indice, evergreen, à-propos). Ne retrofit pas
-    les templates existants des 5 jeux — utilisé uniquement pour les nouvelles pages."""
+    """Page standard construite à partir de ses métadonnées (keno, evergreen, indice, à-propos) ;
+    le reste du gabarit vient de page_shell()."""
     jsonld_blocks: list[dict] = []
     if breadcrumb:
         jsonld_blocks.append(breadcrumb_jsonld(breadcrumb))
@@ -300,19 +502,7 @@ def render_page(
         '  </script>'
         for block in jsonld_blocks
     )
-    breadcrumb_nav = f"{breadcrumb_html(breadcrumb)}\n" if breadcrumb else ""
-    subtitle_html = f'\n  <p class="subtitle">{subtitle}</p>' if subtitle else ""
-    footer_html = f'\n  <p style="margin-top:.4rem;">{footer_links}</p>' if footer_links else ""
-    scripts_html = f"\n{scripts}" if scripts else ""
-
-    return f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>{title}</title>
+    head = f"""  <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{canonical}">
@@ -333,30 +523,21 @@ def render_page(
   <meta name="twitter:description" content="{description}">
   <meta name="twitter:image" content="{og_image}">
 {extra_head}
-{jsonld_html}
-
-  <link rel="stylesheet" href="{css_rel}">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>{h1}</h1>{subtitle_html}
-</header>
-
-<main>
-{breadcrumb_nav}  <article>
-{body_html}
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Généré automatiquement · <a href="{SITE_URL}/">Accueil</a></p>{footer_html}
-</footer>{scripts_html}
-
-</body>
-</html>"""
+{jsonld_html}"""
+    breadcrumb_nav = f"{breadcrumb_html(breadcrumb)}\n" if breadcrumb else ""
+    subtitle_html = f'<p class="subtitle">{subtitle}</p>' if subtitle else ""
+    note = '<p>Site non officiel — Généré automatiquement · <a href="' + SITE_URL + '/">Accueil</a></p>'
+    if footer_links:
+        note += f"\n<p>{footer_links}</p>"
+    return page_shell(
+        head=head,
+        h1=h1,
+        body=f"{breadcrumb_nav}<article>\n{body_html}\n</article>",
+        game=game,
+        header_extra=subtitle_html,
+        footer_note=note,
+        scripts=scripts,
+    )
 
 
 def atomic_write(path: Path, content: str) -> None:
@@ -388,18 +569,18 @@ def jackpot_html(jackpot_won: bool | None, jackpot_winners: int, jackpot_amount:
     if jackpot_won:
         label = "gagnant" if jackpot_winners == 1 else "gagnants"
         status = (
-            f'<span style="color:#16a34a;font-weight:600;">'
+            f'<span class="ok">'
             f'Jackpot remport\u00e9 \u2014 {jackpot_winners}\u202f{label}</span>'
         )
     else:
-        status = '<span style="color:#6b7280;">Jackpot non remport\u00e9 \u2014 report\u00e9</span>'
+        status = '<span class="muted">Jackpot non remport\u00e9 \u2014 report\u00e9</span>'
     if jackpot_amount is not None:
         amount_str = f"{jackpot_amount:,.0f}".replace(",", "\u202f") + "\u202f\u20ac"
         return (
-            f'      <p class="puzzle-meta" style="margin-top:.5rem;">'
+            f'      <p class="puzzle-meta mt-2">'
             f'Jackpot\u202f: <strong>{amount_str}</strong> \u00b7 {status}</p>'
         )
-    return f'      <p class="puzzle-meta" style="margin-top:.5rem;">{status}</p>'
+    return f'      <p class="puzzle-meta mt-2">{status}</p>'
 
 
 def draw_history_facts(entries: list[dict], extra_key: str) -> dict[str, dict]:
@@ -485,11 +666,11 @@ def draw_facts_html(f: dict | None, *, max_ball: int, extra_label: str, extra_cl
             sentence = (f'Le numéro le plus attendu de ce tirage était le <strong>{late["n"]}</strong>, '
                         f'absent depuis {plural(late["gap"], "tirage")} ; le plus souvent sorti jusque-là, '
                         f'le <strong>{freq["n"]}</strong> ({plural(freq["count"], "sortie")}).')
-        highlight = f'\n      <p style="margin-top:.75rem;">{sentence}</p>'
+        highlight = f'\n      <p class="mt-3">{sentence}</p>'
 
     return f"""    <div class="card">
       <h2>Ce tirage en chiffres</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:.75rem;">
+      <p class="fs-sm muted mb-3">
         Situation de chaque numéro <em>avant</em> ce tirage, calculée sur les {previous} tirages
         archivés depuis le {date_fr_short(date.fromisoformat(f["first_date"]))}.
         L'écart est le nombre de tirages consécutifs sans sortie.
@@ -502,7 +683,7 @@ def draw_facts_html(f: dict | None, *, max_ball: int, extra_label: str, extra_cl
         </tbody>
       </table>
       </div>
-      <ul style="margin-top:.75rem;padding-left:1.2rem;">
+      <ul class="list mt-3">
         <li>Somme des {n_balls} numéros : <strong>{f["sum"]}</strong> (moyenne théorique : {mean})</li>
         <li>{plural(f["even"], "numéro pair", "numéros pairs")} et {plural(n_balls - f["even"], "impair")} ·
             {plural(low, "numéro bas", "numéros bas")} (1-{half}) et {plural(n_balls - low, "haut")} ({half + 1}-{max_ball})</li>

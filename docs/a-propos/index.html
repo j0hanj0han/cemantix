@@ -31,10 +31,10 @@
   </script>
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Organization", "name": "Solutions du Jour", "url": "https://solution-du-jour.fr/", "logo": "https://solution-du-jour.fr/logo.png"}
+  {"@context": "https://schema.org", "@type": "Organization", "name": "Solutions du Jour", "url": "https://solution-du-jour.fr/", "logo": "https://solution-du-jour.fr/logo.png", "publishingPrinciples": "https://solution-du-jour.fr/a-propos/#methode"}
   </script>
 
-  <link rel="stylesheet" href="/css/style.css?v=2">
+  <link rel="stylesheet" href="/css/style.css?v=3">
   <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -48,7 +48,7 @@
       <li class="nav-group"><button class="nav-group-label" type="button">Jeux de mots</button>
         <ul class="nav-sub"><li data-game="cemantix"><a href="/cemantix/">Cémantix<small>Mot secret, proximité sémantique</small></a></li><li data-game="sutom"><a href="/sutom/">Sutom<small>Le Wordle français</small></a></li><li data-game="tusmo"><a href="/tusmo/">Tusmo<small>Le mot du jour</small></a></li><li data-game="pedantix"><a href="/pedantix/">Pédantix<small>Article Wikipédia secret</small></a></li><li data-game="wordle"><a href="/wordle/">Wordle<small>Réponse NYT, en anglais</small></a></li></ul></li>
       <li class="nav-group"><button class="nav-group-label" type="button">Loteries</button>
-        <ul class="nav-sub"><li data-game="loto"><a href="/loto/">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Deux tirages par jour</small></a></li></ul></li>
+        <ul class="nav-sub"><li data-game="loto"><a href="/loto/">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Un tirage chaque soir</small></a></li></ul></li>
       <li class="nav-group"><button class="nav-group-label" type="button">Outils</button>
         <ul class="nav-sub is-tools"><li data-game="loto"><a href="/loto/simulateur/">Simulateur Loto</a></li><li data-game="euromillions"><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li data-game="keno"><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li data-game="loto"><a href="/loto/stats/">Statistiques Loto</a></li><li data-game="euromillions"><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li data-game="keno"><a href="/keno/stats/">Statistiques Keno</a></li><li data-game="cemantix"><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></li>
       </ul>
@@ -67,21 +67,64 @@
 <div class="content">
 <article>
     <div class="card">
-      <h2>Qui sommes-nous ?</h2>
+      <h2>Qui publie ce site ?</h2>
       <p>
-        <strong>Solutions du Jour</strong> est un site non officiel qui publie chaque jour les
-        solutions et indices des jeux <strong>Cémantix</strong>, <strong>Sutom</strong>,
-        <strong>Tusmo</strong> et <strong>Pédantix</strong>, la réponse du <strong>Wordle</strong> (avec sa traduction
-        en français), ainsi que les <strong>résultats Loto, EuroMillions et Keno</strong>.
-        Tout le contenu est généré automatiquement, sans intervention humaine, à partir des
-        publications officielles de chaque jeu ou de la Française des Jeux.
+        <strong>Solutions du Jour</strong> est un site personnel, édité à titre non professionnel par un particulier.
+        Il publie chaque jour les solutions et indices de <strong>Cémantix</strong>, <strong>Sutom</strong>,
+        <strong>Tusmo</strong> et <strong>Pédantix</strong>, la réponse du <strong>Wordle</strong> avec sa traduction
+        en français, ainsi que les <strong>résultats Loto, EuroMillions et Keno</strong>.
       </p>
       <p class="mt-3">
-        Les solutions Cémantix, Sutom, Tusmo, Pédantix et Wordle sont publiées chaque nuit vers <strong>0h20</strong>
-        (heure de Paris). Les résultats Loto sont mis à jour après chaque tirage (lundi, mercredi, samedi) et
-        les résultats EuroMillions après chaque tirage (mardi, vendredi). Le dernier tirage Keno est ajouté
-        chaque nuit, avec un <a href="../keno/calcul-gains/">calculateur de gains Keno</a> et des statistiques.
+        Le site est gratuit, sans inscription et sans publicité. Il ne vend rien et ne reçoit aucune
+        rémunération des jeux présentés.
       </p>
+    </div>
+    <div class="card" id="methode">
+      <h2>Comment les solutions sont obtenues</h2>
+      <p>
+        Tout est produit par des programmes, sans saisie à la main : chaque jeu est interrogé directement,
+        ou ses résultats officiels sont téléchargés, puis les pages sont générées et mises en ligne.
+      </p>
+      <div class="scroll-x mt-3">
+        <table class="data-table">
+          <thead><tr><th>Jeu</th><th>Sources</th><th>Méthode</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cémantix</strong></td><td>cemantix.certitudes.org</td><td>Un programme propose des mots au jeu et suit la température renvoyée jusqu'au mot à 100&nbsp;%. Les mots proches affichés sont ceux que le jeu renvoie.</td></tr>
+            <tr><td><strong>Pédantix</strong></td><td>pedantix.certitudes.org, Wikipédia</td><td>Un programme propose des mots au jeu jusqu'à reconstituer le titre de l'article. Le résumé vient de Wikipédia.</td></tr>
+            <tr><td><strong>Sutom</strong></td><td>sutom.nocle.fr</td><td>Le mot du jour est lu dans le fichier que le jeu publie chaque jour.</td></tr>
+            <tr><td><strong>Tusmo</strong></td><td>tusmo.xyz, Wiktionnaire</td><td>Un programme joue la partie du jour jusqu'au bout, puis lit la réponse. La définition vient du Wiktionnaire.</td></tr>
+            <tr><td><strong>Wordle</strong></td><td>nytimes.com, Wiktionnaire</td><td>La réponse est lue sur le service du New York Times. La traduction vient du Wiktionnaire.</td></tr>
+            <tr><td><strong>Loto</strong></td><td>FDJ (données ouvertes sur OpenDataSoft), reducmiz.com, tirage-gagnant.com</td><td>Numéros et gains officiels de la FDJ. Le montant du jackpot et le nombre de gagnants sont complétés à partir de sites spécialisés.</td></tr>
+            <tr><td><strong>EuroMillions</strong></td><td>euro-millions.com, FDJ, tirage-gagnant.com</td><td>Résultats lus sur euro-millions.com. L'historique depuis 2004 vient des fichiers publiés par la FDJ, le prochain jackpot d'un site spécialisé.</td></tr>
+            <tr><td><strong>Keno</strong></td><td>FDJ</td><td>Numéros lus sur le service de résultats de la FDJ. Les gains sont calculés avec le barème officiel.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Heures de publication</h2>
+      <p>Heures de Paris :</p>
+      <ul class="list mt-2">
+        <li><strong>Cémantix, Sutom, Tusmo et Wordle</strong> : chaque nuit, vers 0&nbsp;h&nbsp;20.</li>
+        <li><strong>Pédantix</strong> : en début d'après-midi, car le jeu change de mot à midi.</li>
+        <li><strong>Loto</strong> : le soir du tirage (lundi, mercredi et samedi), vers 20&nbsp;h&nbsp;45.</li>
+        <li><strong>EuroMillions</strong> : le soir du tirage (mardi et vendredi), vers 21&nbsp;h&nbsp;30.</li>
+        <li><strong>Keno</strong> : le tirage du soir est ajouté au plus tard dans la nuit.</li>
+      </ul>
+      <p class="mt-3">
+        Chaque matin à 6&nbsp;h&nbsp;30, un contrôle automatique vérifie que les solutions Cémantix et Sutom
+        du jour sont en ligne, et donne l'alerte sinon.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Vérifications et corrections</h2>
+      <ul class="list">
+        <li>Une solution de jeu de mots n'est publiée qu'une fois validée par le jeu lui-même :
+            100&nbsp;% pour Cémantix, partie gagnée pour Tusmo, titre complet pour Pédantix.</li>
+        <li>Pour les loteries, seuls les résultats publiés par la FDJ font foi : vérifiez toujours votre ticket
+            auprès d'un détaillant ou sur fdj.fr.</li>
+        <li>Quand une erreur est repérée, la page est corrigée et republiée.</li>
+      </ul>
     </div>
     <div class="card">
       <h2>Ce site n'est affilié à aucun des jeux présentés</h2>
@@ -89,6 +132,11 @@
         Cémantix, Sutom, Tusmo, Pédantix, Wordle (The New York Times), le Loto, l'EuroMillions et le Keno sont des marques et jeux qui
         appartiennent à leurs éditeurs respectifs. Solutions du Jour se contente de documenter
         publiquement leurs résultats quotidiens à des fins d'information.
+      </p>
+      <p class="mt-3">
+        Les jeux d'argent sont réservés aux plus de 18 ans : probabilités réelles et numéros d'aide sur la page
+        <a href="/jeu-responsable/">Jeu responsable</a>. Éditeur, hébergeur et données personnelles :
+        <a href="/mentions-legales/">mentions légales</a>.
       </p>
     </div>
 </article>
@@ -101,7 +149,7 @@
       <div><h2>Jeux de mots</h2><ul><li><a href="/cemantix/">Cémantix</a></li><li><a href="/sutom/">Sutom</a></li><li><a href="/tusmo/">Tusmo</a></li><li><a href="/pedantix/">Pédantix</a></li><li><a href="/wordle/">Wordle</a></li></ul></div>
       <div><h2>Loteries</h2><ul><li><a href="/loto/">Loto</a></li><li><a href="/euromillions/">EuroMillions</a></li><li><a href="/keno/">Keno</a></li></ul></div>
       <div><h2>Outils</h2><ul><li><a href="/loto/simulateur/">Simulateur Loto</a></li><li><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li><a href="/loto/stats/">Statistiques Loto</a></li><li><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li><a href="/keno/stats/">Statistiques Keno</a></li><li><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></div>
-      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/jeu-responsable/">Jeu responsable</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
     </div>
     <div class="footer-note">
 <p>Site non officiel — Généré automatiquement · <a href="https://solution-du-jour.fr/">Accueil</a></p>

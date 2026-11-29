@@ -275,7 +275,7 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=3"
+CSS_HREF = "/css/style.css?v=4"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
@@ -325,6 +325,67 @@ FOOTER_SITE_LINKS = [
     ("Flux Atom", "/feed.xml"),
 ]
 LOTTERY_KEYS = frozenset(key for key, *_ in NAV_LOTTERIES)
+GAME_NAMES = {key: name for key, name, *_ in NAV_WORD_GAMES + NAV_LOTTERIES}
+# Colonne latérale : liens propres à chaque jeu (toutes ces pages existent dans docs/).
+GAME_LINKS: dict[str, list[tuple[str, str]]] = {
+    "cemantix": [("Solution du jour", "/cemantix/"), ("Indices du jour", "/cemantix/indice/"),
+                 ("Archives des solutions", "/cemantix/archive/"), ("Comment jouer", "/cemantix/comment-jouer/"),
+                 ("Astuces", "/cemantix/astuces/"), ("Statistiques des mots", "/cemantix/statistiques/")],
+    "sutom": [("Solution du jour", "/sutom/"), ("Archives des solutions", "/sutom/archive/"),
+              ("Comment jouer", "/sutom/comment-jouer/"), ("Meilleurs mots de départ", "/sutom/meilleurs-mots/")],
+    "tusmo": [("Solution du jour", "/tusmo/"), ("Archives des solutions", "/tusmo/archive/"),
+              ("Comment jouer", "/tusmo/comment-jouer/"), ("Meilleurs mots de départ", "/tusmo/meilleurs-mots/")],
+    "pedantix": [("Solution du jour", "/pedantix/"), ("Archives des solutions", "/pedantix/archive/")],
+    "wordle": [("Réponse du jour", "/wordle/"), ("Archives des réponses", "/wordle/archive/")],
+    "loto": [("Dernier tirage", "/loto/"), ("Vérifier ma grille", "/loto/#verifier"),
+             ("Simulateur de gains", "/loto/simulateur/"), ("Statistiques des numéros", "/loto/stats/"),
+             ("Archives des tirages", "/loto/archive/")],
+    "euromillions": [("Dernier tirage", "/euromillions/"), ("Vérifier ma grille", "/euromillions/#verifier"),
+                     ("Simulateur de gains", "/euromillions/simulateur/"),
+                     ("Statistiques des numéros", "/euromillions/stats/"),
+                     ("Archives des tirages", "/euromillions/archive/")],
+    "keno": [("Dernier tirage", "/keno/"), ("Calcul des gains", "/keno/calcul-gains/"),
+             ("Statistiques des numéros", "/keno/stats/")],
+}
+DRAW_SCHEDULE = {
+    "loto": "Tirage le lundi, le mercredi et le samedi soir.",
+    "euromillions": "Tirage le mardi et le vendredi soir.",
+    "keno": "Un tirage chaque soir.",
+}
+_DAYS_ABBR = ("lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim.")
+_MONTHS_ABBR = ("", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
+
+
+def date_strip_html(game: str, latest: str, past_desc: list[str], current: str | None = None,
+                    window: int = 7) -> str:
+    """Bandeau des jours (ou tirages) autour de la page, du plus ancien au plus récent.
+
+    latest    : date ISO de la page du jour (docs/<jeu>/index.html)
+    past_desc : dates ISO des archives (docs/<jeu>/archive/<date>.html), de la plus récente à la plus ancienne
+    current   : date de la page affichée ; None = page du jour. Les liens sont relatifs à cette page.
+    """
+    dates = [latest] + [d for d in past_desc if d != latest]
+    pos = 0 if current is None else dates.index(current)
+    start = max(0, min(pos - window // 2, len(dates) - window))
+    name = GAME_NAMES.get(game, "")
+    items = []
+    for k in range(min(len(dates), start + window) - 1, start - 1, -1):
+        d = date.fromisoformat(dates[k])
+        label = (f'<span class="sr-only">{name} du {date_fr(d)}</span>'
+                 f'<span class="ds-wd" aria-hidden="true">{_DAYS_ABBR[d.weekday()]}</span>'
+                 f'<span class="ds-d" aria-hidden="true">{d.day}</span>'
+                 f'<span class="ds-m" aria-hidden="true">{_MONTHS_ABBR[d.month]}</span>')
+        if k == pos:
+            items.append(f'<li><span class="ds-item is-current" aria-current="date">{label}</span></li>')
+        else:
+            if current is None:
+                href = f"archive/{dates[k]}"
+            else:
+                href = "../" if k == 0 else dates[k]
+            items.append(f'<li><a class="ds-item" href="{href}">{label}</a></li>')
+    what = "tirages" if game in LOTTERY_KEYS else "jours"
+    return (f'<nav class="date-strip" aria-label="Autres {what}">\n  <ol>\n    '
+            + "\n    ".join(items) + "\n  </ol>\n</nav>")
 # Bandeau 18+ des pages de loterie (message de prévention officiel + lien vers la page dédiée).
 RESPONSIBLE_STRIP_HTML = (
     '<p class="rg-strip"><span class="rg-age">18+</span> '
@@ -397,6 +458,19 @@ def site_footer_html(note_html: str = "") -> str:
     )
 
 
+def aside_html(game: str | None) -> str:
+    """Colonne latérale d'une page de jeu : liens du jeu (+ calendrier des tirages) et autres jeux du jour."""
+    if game not in GAME_LINKS:
+        return ""
+    lis = "".join(f'<li><a href="{url}">{label}</a></li>' for label, url in GAME_LINKS[game])
+    schedule = f'\n      <p class="fs-sm muted mt-3">{DRAW_SCHEDULE[game]}</p>' if game in DRAW_SCHEDULE else ""
+    return f"""<div class="card aside-links">
+      <h2>{GAME_NAMES[game]}</h2>
+      <ul class="link-list">{lis}</ul>{schedule}
+    </div>
+{other_games_html(game)}"""
+
+
 def other_games_html(current: str | None = None, extra: list[tuple[str, str]] | None = None) -> str:
     """Carte « Autres jeux du jour » : liens vers tous les autres jeux (+ liens propres à la page).
 
@@ -430,6 +504,8 @@ def page_shell(
     scripts: str = "",
     main_class: str = "",
     analytics: bool = True,
+    date_strip: str = "",
+    aside: str | None = None,
 ) -> str:
     """Page complète au thème « Portail clair ».
 
@@ -442,6 +518,8 @@ def page_shell(
     footer_note  : liens/mentions propres à la page, affichés dans le pied de page
     scripts      : <script> en fin de page
     analytics    : False pour ne pas compter la page dans GoatCounter (pages « indisponible »)
+    date_strip   : bandeau des jours/tirages voisins (date_strip_html), sous le H1
+    aside        : colonne latérale ; None = colonne par défaut du jeu (aside_html), "" = aucune
     """
     breadcrumb = ""
     m = _LEADING_BREADCRUMB.match(body)
@@ -451,8 +529,16 @@ def page_shell(
     game_attr = f' data-game="{game}"' if game else ""
     main_cls = f"page {main_class}".strip()
     extra = f"\n{header_extra.strip()}" if header_extra.strip() else ""
+    if date_strip.strip():
+        extra += f"\n{date_strip.strip()}"
     if game in LOTTERY_KEYS:
         extra += f"\n{RESPONSIBLE_STRIP_HTML}"
+    aside_block = aside_html(game) if aside is None else aside
+    content = f'<div class="content">\n{body.strip()}\n</div>'
+    if aside_block.strip():
+        content = (f'<div class="layout">\n{content}\n'
+                   f'<aside class="sidebar" aria-label="Pages {GAME_NAMES.get(game, "du site")}">\n'
+                   f'{aside_block.strip()}\n</aside>\n</div>')
     scripts_html = f"\n{scripts.strip()}" if scripts.strip() else ""
     analytics_tag = f"\n{GOATCOUNTER_TAG}" if analytics else ""
     return f"""<!DOCTYPE html>
@@ -473,9 +559,7 @@ def page_shell(
 <div class="page-head">
 {breadcrumb}  <h1>{h1.strip()}</h1>{extra}
 </div>
-<div class="content">
-{body.strip()}
-</div>
+{content}
 </main>
 
 {site_footer_html(footer_note)}{scripts_html}

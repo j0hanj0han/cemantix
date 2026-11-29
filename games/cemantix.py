@@ -16,7 +16,7 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
@@ -381,6 +381,7 @@ def generate_archive_html(
     definition: str = "",
     nearby_top: list | None = None,
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/cemantix/archive/YYYY-MM-DD.html — solution, indices et mots proches en clair."""
     CEMANTIX_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -430,6 +431,7 @@ def generate_archive_html(
         nav_next = '<a class="nav-link" href="../">Solution du jour &#8594;</a>'
 
     html = page_shell(
+        date_strip=date_strip,
         game='cemantix',
         head=f"""  <title>Cémantix #{puzzle_num} du {date_fr_short(d)} : solution et indices</title>
   <meta name="description" content="Solution du Cémantix #{puzzle_num} du {date_display}. Première lettre, nombre de lettres, définition et indices progressifs pour trouver le mot.">
@@ -493,11 +495,6 @@ def generate_archive_html(
   <a href="./">Archives</a> &rsaquo;
   <span>Solution du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les archives">
-    {nav_prev}
-    <a class="nav-center" href="./">Toutes les archives</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -824,6 +821,7 @@ def generate_index_html(
     definition: str = "",
     recent_archives: list | None = None,
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/cemantix/index.html."""
     date_str = today.isoformat()
@@ -868,6 +866,7 @@ def generate_index_html(
     </div>"""
 
     html = page_shell(
+        date_strip=date_strip,
         game='cemantix',
         head=f"""  <title>Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
   <meta name="description" content="Bloqué sur le Cémantix #{puzzle_num} du {date_display} ? Indices progressifs (1ère lettre, longueur, définition) puis la solution complète. Mis à jour chaque nuit vers 0h20.">
@@ -974,7 +973,6 @@ def generate_index_html(
       </p>
     </div>
 
-{other_games_html('cemantix')}
 {recent_archives_card}
   </article>""",
         footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
@@ -1187,6 +1185,7 @@ def _generate_all_html(
     all_archives = load_all_archives()
     today_str = today.isoformat()
     past_archives = [e for e in all_archives if e["date"] != today_str]
+    past_dates = [e["date"] for e in past_archives]
 
     print(f"[Cémantix] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
     for i, entry in enumerate(past_archives):
@@ -1199,6 +1198,7 @@ def _generate_all_html(
             d, entry["puzzle_num"], entry["word"], entry_hints, prev_date, next_date,
             entry_definition, entry.get("nearby_top"),
             generated_at=entry.get("generated_at"),
+            date_strip=date_strip_html("cemantix", today_str, past_dates, current=entry["date"]),
         )
 
     # Pages récapitulatives mensuelles (past_archives est trié DESC)
@@ -1217,7 +1217,7 @@ def _generate_all_html(
 
     recent_archives = [e for e in past_archives[:7] if (CEMANTIX_ARCHIVE / f"{e['date']}.html").exists()]
     print("[Cémantix] Génération de docs/cemantix/index.html…")
-    generate_index_html(today, puzzle_num, word, hints, definition, recent_archives, generated_at)
+    generate_index_html(today, puzzle_num, word, hints, definition, recent_archives, generated_at, date_strip=date_strip_html("cemantix", today_str, past_dates))
 
     print("[Cémantix] Génération de docs/cemantix/indice/index.html…")
     generate_indice_html(today, puzzle_num, word, hints, definition, generated_at)

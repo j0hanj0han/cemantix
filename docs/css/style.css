@@ -498,3 +498,52 @@ img { max-width: 100%; height: auto; }
   background: var(--ink); color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .02em;
 }
 .rg-strip a { color: var(--ink); font-weight: 600; }
+
+/* ---------- Bandeau de dates (core.date_strip_html) ---------- */
+.date-strip { margin-top: 14px; }
+.date-strip ol { display: flex; gap: 6px; list-style: none; }
+.date-strip li { flex: 1 1 0; min-width: 0; max-width: 92px; }
+.ds-item {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 6px 2px 7px; border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.15;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+a.ds-item:hover { border-color: var(--accent); }
+.ds-wd, .ds-m { font-size: .72rem; color: var(--ink-2); }
+.ds-d { font-size: 1.15rem; font-weight: 800; margin: 1px 0; }
+.ds-item.is-current { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.ds-item.is-current .ds-wd, .ds-item.is-current .ds-m { color: #fff; }
+
+/* ---------- Mise en page à deux colonnes + colonne latérale (core.aside_html) ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.sidebar { display: grid; gap: 20px; align-content: start; max-width: var(--measure); }
+.sidebar .card { padding: 20px; }
+.sidebar h2 { font-size: 1.05rem; margin-bottom: 8px; }
+.link-list { list-style: none; }
+.link-list a {
+  display: block; padding: 8px 0; border-bottom: 1px solid var(--line);
+  color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.link-list li:last-child a { border-bottom: 0; }
+.link-list a:hover { color: var(--accent-ink); text-decoration: underline; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+}
+
+/* ---------- Carte de résultat des loteries ---------- */
+.result-numbers { text-align: center; }
+
+@media (max-width: 599px) {
+  .date-strip ol { gap: 4px; }
+  .ds-item { padding: 5px 0 6px; }
+  .ds-d { font-size: 1.02rem; }
+  .ds-wd, .ds-m { font-size: .68rem; }
+}
+@media (max-width: 599px) {
+  /* précédent | suivant sur une ligne (texte replié), « Toutes les archives » dessous */
+  .nav-archive { flex-wrap: wrap; row-gap: 2px; }
+  .nav-archive .nav-link, .nav-archive .nav-disabled { white-space: normal; flex: 1 1 0; }
+  .nav-archive > :last-child { text-align: right; }
+  .nav-archive .nav-center { order: 3; flex-basis: 100%; }
+}

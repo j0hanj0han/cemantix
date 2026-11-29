@@ -24,7 +24,7 @@ from datetime import date, datetime, timedelta, timezone
 from html import escape as _html_escape, unescape as _html_unescape
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, _WIKI_UA, _page_wikitext, _clean_wikitext,
     date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
@@ -345,9 +345,6 @@ def _progressive_hints_card(data: dict) -> str:
     </div>"""
 
 
-def _other_games_card() -> str:
-    return other_games_html('wordle')
-
 
 def _translation_suffix(e: dict) -> str:
     return f" — {_html_escape(e['translation'])}" if e.get("translation") else ""
@@ -382,7 +379,7 @@ def _neighbors_card(data: dict, prev_entry: dict | None, next_entry: dict | None
     </div>"""
 
 
-def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict | None) -> None:
+def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict | None, date_strip: str = "") -> None:
     """Génère docs/wordle/archive/YYYY-MM-DD.html (réponse visible).
     prev_entry = jour précédent (plus ancien), next_entry = jour suivant, ou None."""
     WORDLE_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -422,6 +419,7 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
                    if translation else "")
 
     html = page_shell(
+        date_strip=date_strip,
         game='wordle',
         head=f"""  <title>{title}</title>
   <meta name="description" content="{_html_escape(description)}">
@@ -483,11 +481,6 @@ def generate_archive_html(data: dict, prev_entry: dict | None, next_entry: dict 
   <a href="./{date_str[:7]}">{month_fr(date_str[:7])}</a> &rsaquo;
   <span>Réponse du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les archives">
-    {nav_prev}
-    <a class="nav-center" href="./">Toutes les archives</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -751,7 +744,7 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     atomic_write(WORDLE_ARCHIVE / "index.html", html)
 
 
-def generate_index_html(data: dict, recent_archives: list | None = None) -> None:
+def generate_index_html(data: dict, recent_archives: list | None = None, date_strip: str = "") -> None:
     """Génère docs/wordle/index.html (réponse floutée, indices à ouvrir un par un)."""
     today = date.fromisoformat(data["date"])
     num, word = data["puzzle_num"], data["word"]
@@ -836,6 +829,7 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
     ] + visible_faq
 
     html = page_shell(
+        date_strip=date_strip,
         game='wordle',
         head=f"""  <title>{title}</title>
   <meta name="description" content="{_html_escape(description)}">
@@ -923,7 +917,6 @@ def generate_index_html(data: dict, recent_archives: list | None = None) -> None
       </p>
     </div>
 {faq_html(visible_faq)}
-{_other_games_card()}
 {recent_archives_card}
   </article>""",
         footer_note=f"""  <p>{_DISCLAIMER} · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
@@ -970,12 +963,13 @@ def _generate_all_html(today: date, data: dict) -> None:
     og_images.word_game("wordle", today, data["puzzle_num"])
     today_str = today.isoformat()
     past_archives = [e for e in load_all_archives() if e["date"] < today_str]
+    past_dates = [e["date"] for e in past_archives]
 
     print(f"[Wordle] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
     for i, entry in enumerate(past_archives):
         prev_entry = past_archives[i + 1] if i + 1 < len(past_archives) else None
         next_entry = past_archives[i - 1] if i > 0 else None
-        generate_archive_html(entry, prev_entry, next_entry)
+        generate_archive_html(entry, prev_entry, next_entry, date_strip=date_strip_html("wordle", today_str, past_dates, current=entry["date"]))
 
     months = group_by_month(past_archives)
     month_keys = list(months.keys())
@@ -990,7 +984,7 @@ def _generate_all_html(today: date, data: dict) -> None:
 
     recent_archives = [e for e in past_archives[:7] if (WORDLE_ARCHIVE / f"{e['date']}.html").exists()]
     print("[Wordle] Génération de docs/wordle/index.html…")
-    generate_index_html(data, recent_archives)
+    generate_index_html(data, recent_archives, date_strip=date_strip_html("wordle", today_str, past_dates))
 
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────

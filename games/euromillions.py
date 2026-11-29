@@ -28,7 +28,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
     fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html,
@@ -190,6 +190,7 @@ def generate_archive_html(
     code: str = "",
     generated_at: str | None = None,
     facts: dict | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/euromillions/archive/YYYY-MM-DD.html (facts : voir core.draw_history_facts)."""
     EM_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -211,6 +212,7 @@ def generate_archive_html(
         nav_next = '<a class="nav-link" href="../">Dernier tirage &#8594;</a>'
 
     html = page_shell(
+        date_strip=date_strip,
         game='euromillions',
         head=f"""  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
   <meta name="description" content="Résultats du tirage EuroMillions du {date_display}. Numéros : {balls_str}. Étoiles : {stars_str}.">
@@ -289,11 +291,6 @@ def generate_archive_html(
   <a href="./{date_str[:4]}">{date_str[:4]}</a> &rsaquo;
   <span>Tirage du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les tirages">
-    {nav_prev}
-    <a class="nav-center" href="./">Tous les tirages</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -596,6 +593,7 @@ def generate_index_html(
     next_jackpot: float | None = None,
     code: str = "",
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/euromillions/index.html — dernier tirage."""
     date_str = draw_date.isoformat()
@@ -644,6 +642,7 @@ def generate_index_html(
         next_jackpot_card = ""
 
     html = page_shell(
+        date_strip=date_strip,
         game='euromillions',
         head=f"""  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
   <meta name="description" content="Résultats du tirage EuroMillions du {date_display}. Numéros gagnants : {balls_str}. Étoiles : {stars_str}. Mis à jour automatiquement après chaque tirage.">
@@ -742,6 +741,22 @@ def generate_index_html(
     </div>
 
     <div class="card">
+      <h2>Numéros gagnants du {date_display}</h2>
+      <p class="fs-sm muted mb-4">
+        5 boules (1–50) + 2 étoiles &#9733; (1–12, fond doré)
+      </p>
+      <div class="result-numbers">
+        {_em_balls_html(balls, stars)}
+        <p class="puzzle-meta">
+          Boules : <strong>{balls_str}</strong> · Étoiles : <strong>{stars_str}</strong>
+        </p>
+{jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
+{_em_code_html(code)}
+      </div>
+      <p class="ta-c mt-4"><a class="btn" href="#verifier">Vérifier ma grille</a></p>
+    </div>
+
+    <div class="card" id="verifier">
       <h2>Vérifiez votre grille</h2>
       <p class="fs-sm muted mb-4">
         Sélectionnez vos 5 numéros + 2 étoiles pour savoir si vous avez gagné.
@@ -836,26 +851,6 @@ def generate_index_html(
       </p>
     </div>
 
-    <div class="card">
-      <h2>Numéros gagnants du {date_display}</h2>
-      <p class="fs-sm muted mb-4">
-        5 boules (1–50) + 2 étoiles &#9733; (1–12, fond doré)
-      </p>
-      <div class="solution-blur" id="em-balls-blur">
-        {_em_balls_html(balls, stars)}
-        <p class="puzzle-meta">
-          Boules : <strong>{balls_str}</strong> · Étoiles : <strong>{stars_str}</strong>
-        </p>
-{jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
-{_em_code_html(code)}
-      </div>
-      <p class="ta-c mt-3">
-        <button class="reveal-btn" id="em-reveal-btn"
-          onclick="document.getElementById('em-balls-blur').classList.add('revealed');this.parentElement.style.display='none';">
-          Voir les numéros gagnants
-        </button>
-      </p>
-    </div>
 
 {next_jackpot_card}
 {recent_archives_card}
@@ -881,7 +876,6 @@ def generate_index_html(
       </p>
     </div>
 
-{other_games_html('euromillions', [('Simulateur de gains', 'simulateur/')])}
   </article>""",
         footer_note=f"""  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a> · <a href="stats/">Statistiques</a></p>
   <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a></p>""",
@@ -1535,6 +1529,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
     all_archives = load_all_archives()
     draw_str = draw_date.isoformat()
     past_archives = [e for e in all_archives if e["date"] != draw_str]
+    past_dates = [e["date"] for e in past_archives]
     facts = draw_history_facts(all_archives, "stars")
 
     print(f"[EuroMillions] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
@@ -1550,6 +1545,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
             code=entry.get("code", ""),
             generated_at=entry.get("generated_at"),
             facts=facts.get(entry["date"]),
+            date_strip=date_strip_html("euromillions", draw_str, past_dates, current=entry["date"]),
         )
 
     years = group_by_year(past_archives)
@@ -1578,6 +1574,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
         next_jackpot=data.get("next_jackpot"),
         code=data.get("code", ""),
         generated_at=data.get("generated_at"),
+        date_strip=date_strip_html("euromillions", draw_str, past_dates),
     )
 
 

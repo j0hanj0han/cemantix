@@ -18,7 +18,7 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, solution_box_html,
@@ -120,6 +120,7 @@ def generate_archive_html(
     next_date,
     definition: str = "",
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/sutom/archive/YYYY-MM-DD.html."""
     SUTOM_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -184,6 +185,7 @@ def generate_archive_html(
         nav_next = '<a class="nav-link" href="../">Solution du jour &#8594;</a>'
 
     html = page_shell(
+        date_strip=date_strip,
         game='sutom',
         head=f"""  <title>Sutom #{puzzle_num} du {date_fr_short(d)} : solution en {letter_count} lettres</title>
   <meta name="description" content="Solution du Sutom #{puzzle_num} du {date_display}. Mot en {letter_count} lettres commençant par {first_letter}.">
@@ -245,11 +247,6 @@ def generate_archive_html(
   <a href="./{date_str[:7]}">{month_fr(date_str[:7])}</a> &rsaquo;
   <span>Solution du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les archives">
-    {nav_prev}
-    <a class="nav-center" href="./">Toutes les archives</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -535,6 +532,7 @@ def generate_index_html(
     recent_archives: list | None = None,
     generated_at: str | None = None,
     definition: str = "",
+    date_strip: str = "",
 ) -> None:
     """Génère docs/sutom/index.html."""
     date_str = today.isoformat()
@@ -578,6 +576,7 @@ def generate_index_html(
     </div>"""
 
     html = page_shell(
+        date_strip=date_strip,
         game='sutom',
         head=f"""  <title>Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres</title>
   <meta name="description" content="Bloqué sur le Sutom #{puzzle_num} du {date_display} ? Voici la réponse du Wordle français du jour : mot en {letter_count} lettres commençant par {first_letter}. Mis à jour chaque nuit vers 0h20.">
@@ -738,7 +737,6 @@ def generate_index_html(
       </p>
     </div>
 
-{other_games_html('sutom')}
 {recent_archives_card}
   </article>""",
         footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
@@ -791,6 +789,7 @@ def _generate_all_html(
     all_archives = load_all_archives()
     today_str = today.isoformat()
     past_archives = [e for e in all_archives if e["date"] != today_str]
+    past_dates = [e["date"] for e in past_archives]
 
     print(f"[Sutom] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
     for i, entry in enumerate(past_archives):
@@ -801,6 +800,7 @@ def _generate_all_html(
             d, entry["puzzle_num"], entry["word"], prev_date, next_date,
             entry.get("definition", ""),
             generated_at=entry.get("generated_at"),
+            date_strip=date_strip_html("sutom", today_str, past_dates, current=entry["date"]),
         )
 
     months = group_by_month(past_archives)
@@ -816,7 +816,7 @@ def _generate_all_html(
 
     recent_archives = [e for e in past_archives[:7] if (SUTOM_ARCHIVE / f"{e['date']}.html").exists()]
     print("[Sutom] Génération de docs/sutom/index.html…")
-    generate_index_html(today, puzzle_num, word, recent_archives, generated_at, definition)
+    generate_index_html(today, puzzle_num, word, recent_archives, generated_at, definition, date_strip=date_strip_html("sutom", today_str, past_dates))
 
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────

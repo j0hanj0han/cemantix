@@ -100,6 +100,48 @@ class OtherGamesTest(unittest.TestCase):
         self.assertEqual(h.count("<li"), 1 + len(core.NAV_WORD_GAMES) + len(core.NAV_LOTTERIES) - 1)
 
 
+class ResponsibleStripTest(unittest.TestCase):
+    def test_bandeau_18_sur_les_loteries_seulement(self):
+        for game in ("loto", "euromillions", "keno"):
+            h = core.page_shell(head=HEAD, h1="x", body="<p>x</p>", game=game)
+            head = h[h.index('<div class="page-head">'):h.index('<div class="content">')]
+            self.assertIn('class="rg-strip"', head, game)
+            self.assertIn('href="/jeu-responsable/"', head)
+        for game in ("sutom", None):
+            self.assertNotIn("rg-strip", core.page_shell(head=HEAD, h1="x", body="<p>x</p>", game=game))
+
+    def test_pied_de_page_pages_de_confiance(self):
+        footer = core.site_footer_html()
+        for path in ("/a-propos/", "/jeu-responsable/", "/mentions-legales/"):
+            self.assertIn(f'href="{path}"', footer)
+
+
+class TrustPagesTest(unittest.TestCase):
+    def test_probabilites(self):
+        o = evergreen.lottery_odds()
+        self.assertEqual(o["loto_jackpot"], 19_068_840)
+        self.assertEqual(o["loto_any"], 6)
+        self.assertEqual(o["em_jackpot"], 139_838_160)
+        self.assertEqual(o["em_any"], 13)
+        self.assertLess(o["keno_return_max"], 1)
+
+    def test_pages_generees(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(evergreen, "DOCS_DIR", Path(d)):
+            evergreen.generate_site_pages()
+            pages = {p: (Path(d) / p / "index.html").read_text(encoding="utf-8")
+                     for p in ("a-propos", "jeu-responsable", "mentions-legales")}
+            self.assertTrue((Path(d) / "404.html").exists())
+        for path, h in pages.items():
+            self.assertIn(f'<link rel="canonical" href="{core.SITE_URL}/{path}/">', h)
+            self.assertNotIn("noindex", h)
+            self.assertEqual(h.count("<h1"), 1)
+        self.assertIn('id="methode"', pages["a-propos"])
+        self.assertIn('"publishingPrinciples"', pages["a-propos"])
+        self.assertIn('"FAQPage"', pages["jeu-responsable"])
+        self.assertIn("19\u202f068\u202f840", pages["jeu-responsable"])
+        self.assertIn("GitHub, Inc.", pages["mentions-legales"])
+
+
 class Page404Test(unittest.TestCase):
     def test_noindex_sans_audience(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(evergreen, "DOCS_DIR", Path(d)):

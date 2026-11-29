@@ -486,3 +486,15 @@ img { max-width: 100%; height: auto; }
   .btn-secondary, .sim-btn-alt { margin-left: 0; }
   .nav-archive { font-size: .85rem; }
 }
+
+/* ---------- Bandeau 18+ des loteries (core.RESPONSIBLE_STRIP_HTML) ---------- */
+.rg-strip {
+  margin-top: 12px; padding: 8px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-s);
+  font-size: .82rem; line-height: 1.45; color: var(--ink-2);
+}
+.rg-age {
+  display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 4px; line-height: 1.5;
+  background: var(--ink); color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .02em;
+}
+.rg-strip a { color: var(--ink); font-weight: 600; }

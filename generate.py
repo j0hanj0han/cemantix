@@ -336,7 +336,8 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     "name": "Solutions du Jour",
     "url": "{SITE_URL}/",
     "description": "Solutions quotidiennes pour Cémantix, Sutom, Loto et EuroMillions.",
-    "inLanguage": "fr"
+    "inLanguage": "fr",
+    "publisher": {{"@type": "Organization", "name": "Solutions du Jour", "url": "{SITE_URL}/", "publishingPrinciples": "{SITE_URL}/a-propos/#methode"}}
   }}
   </script>
 
@@ -662,7 +663,7 @@ def _game_sitemap(
 
 
 def _pages_sitemap(today_str: str, loto_dates: list[date], em_dates: list[date]) -> list[str]:
-    """URLs hors jeux : hub, simulateurs, stats, pages evergreen, à-propos."""
+    """URLs hors jeux : hub, simulateurs, stats, pages evergreen, pages du site (à propos, jeu responsable, mentions légales)."""
     urls = [_url_entry(f"{SITE_URL}/", today_str)]
     if loto_dates:
         loto_lastmod = loto_dates[0].isoformat()
@@ -684,8 +685,9 @@ def _pages_sitemap(today_str: str, loto_dates: list[date], em_dates: list[date])
     for page in EVERGREEN_PAGES:
         if (DOCS_DIR / page.path / "index.html").exists():
             urls.append(_url_entry(f"{SITE_URL}/{page.path}/", today_str))
-    if (DOCS_DIR / "a-propos" / "index.html").exists():
-        urls.append(_url_entry(f"{SITE_URL}/a-propos/", today_str))
+    for path in ("a-propos", "jeu-responsable", "mentions-legales"):
+        if (DOCS_DIR / path / "index.html").exists():
+            urls.append(_url_entry(f"{SITE_URL}/{path}/", today_str))
     return urls
 
 
@@ -957,10 +959,9 @@ def regenerate_all(today: date | None = None) -> dict:
         "tusmo": tusmo_data, "wordle": wordle_data, "pedantix": pedantix_data,
         "loto": loto_data, "euromillions": em_data, "keno": keno_data,
     }
-    from games.evergreen import generate_evergreen, generate_about_page, generate_404_page
+    from games.evergreen import generate_evergreen, generate_site_pages
     generate_evergreen(today)
-    generate_about_page()
-    generate_404_page()
+    generate_site_pages()
     generate_hub_html(today, game_data_all)
     generate_global_sitemap(today, game_data_all)
     generate_news_sitemap(today, game_data_all)
@@ -1088,10 +1089,9 @@ def main():
 
     # 6. Pages evergreen + à-propos
     print("\n─── Evergreen ──────────────────────────────────────────")
-    from games.evergreen import generate_evergreen, generate_about_page, generate_404_page
+    from games.evergreen import generate_evergreen, generate_site_pages
     generate_evergreen(today)
-    generate_about_page()
-    generate_404_page()
+    generate_site_pages()
     print("Génération des pages evergreen + à-propos…")
 
     # 6bis. Hub page

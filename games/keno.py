@@ -72,11 +72,11 @@ MULT_EXPECTED = sum(m * p for m, p in MULT_PROBS.items())   # 2,45
 NBSP = " "
 NNBSP = " "
 
+# Le message de prévention (18+, 09 74 75 13 13) est dans le bandeau commun des loteries
+# (core.RESPONSIBLE_STRIP_HTML) ; il ne reste ici que l'avertissement propre aux résultats.
 RESPONSIBLE_HTML = (
-    '    <p class="keno-responsible">Les jeux d\'argent sont interdits aux mineurs. '
-    "Jouer comporte des risques : endettement, isolement, dépendance. Pour être aidé, "
-    "appelez le 09&nbsp;74&nbsp;75&nbsp;13&nbsp;13 (appel non surtaxé). "
-    "Site non officiel, sans lien avec la FDJ : seuls les résultats publiés par la FDJ font foi.</p>"
+    '    <p class="keno-responsible">Site non officiel, sans lien avec la FDJ : '
+    "seuls les résultats publiés par la FDJ font foi.</p>"
 )
 
 

@@ -14,12 +14,14 @@ Génère :
   docs/sutom/meilleurs-mots/index.html
   docs/tusmo/comment-jouer/index.html
   docs/tusmo/meilleurs-mots/index.html
-  docs/a-propos/index.html
+  docs/a-propos/index.html, docs/jeu-responsable/index.html, docs/mentions-legales/index.html
+  docs/404.html
 """
 
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
+from math import comb
 from html import escape as _html_escape
 from pathlib import Path
 from typing import Callable
@@ -432,24 +434,120 @@ def generate_evergreen(today: date) -> list[str]:
     return written
 
 
-# ── Page « À propos » ─────────────────────────────────────────────────────────
+# ── Pages de confiance : à propos et méthode, jeu responsable, mentions légales ──
 
-_ABOUT_BODY = """    <div class="card">
-      <h2>Qui sommes-nous ?</h2>
+_NNBSP = " "   # espace fine insécable (séparateur de milliers)
+
+
+def _fr_int(n: int) -> str:
+    return f"{n:,}".replace(",", _NNBSP)
+
+
+def _fr_dec(x: float, digits: int = 2) -> str:
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def _fr_years(years: float) -> str:
+    """Durée arrondie lisible : « 122 000 ans », « 1,3 million d'années »."""
+    if years >= 1_000_000:
+        return f"{_fr_dec(years / 1_000_000, 1)} million{'s' if years >= 2_000_000 else ''} d'années"
+    return f"{_fr_int(int(round(years, -3)))} ans"
+
+
+# Organisation éditrice, avec ses principes de publication (page « À propos », section méthode).
+PUBLISHING_PRINCIPLES_URL = f"{SITE_URL}/a-propos/#methode"
+ORGANIZATION_JSONLD = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Solutions du Jour",
+    "url": f"{SITE_URL}/",
+    "logo": f"{SITE_URL}/logo.png",
+    "publishingPrinciples": PUBLISHING_PRINCIPLES_URL,
+}
+
+# (jeu, sources, méthode) — à tenir à jour quand une source change dans games/*.py.
+_SOURCES = [
+    ("Cémantix", "cemantix.certitudes.org",
+     "Un programme propose des mots au jeu et suit la température renvoyée jusqu'au mot à 100&nbsp;%. "
+     "Les mots proches affichés sont ceux que le jeu renvoie."),
+    ("Pédantix", "pedantix.certitudes.org, Wikipédia",
+     "Un programme propose des mots au jeu jusqu'à reconstituer le titre de l'article. "
+     "Le résumé vient de Wikipédia."),
+    ("Sutom", "sutom.nocle.fr",
+     "Le mot du jour est lu dans le fichier que le jeu publie chaque jour."),
+    ("Tusmo", "tusmo.xyz, Wiktionnaire",
+     "Un programme joue la partie du jour jusqu'au bout, puis lit la réponse. "
+     "La définition vient du Wiktionnaire."),
+    ("Wordle", "nytimes.com, Wiktionnaire",
+     "La réponse est lue sur le service du New York Times. La traduction vient du Wiktionnaire."),
+    ("Loto", "FDJ (données ouvertes sur OpenDataSoft), reducmiz.com, tirage-gagnant.com",
+     "Numéros et gains officiels de la FDJ. Le montant du jackpot et le nombre de gagnants "
+     "sont complétés à partir de sites spécialisés."),
+    ("EuroMillions", "euro-millions.com, FDJ, tirage-gagnant.com",
+     "Résultats lus sur euro-millions.com. L'historique depuis 2004 vient des fichiers publiés par la FDJ, "
+     "le prochain jackpot d'un site spécialisé."),
+    ("Keno", "FDJ",
+     "Numéros lus sur le service de résultats de la FDJ. Les gains sont calculés avec le barème officiel."),
+]
+
+
+def _about_body() -> str:
+    rows = "\n".join(
+        f"            <tr><td><strong>{game}</strong></td><td>{src}</td><td>{how}</td></tr>"
+        for game, src, how in _SOURCES
+    )
+    return f"""    <div class="card">
+      <h2>Qui publie ce site ?</h2>
       <p>
-        <strong>Solutions du Jour</strong> est un site non officiel qui publie chaque jour les
-        solutions et indices des jeux <strong>Cémantix</strong>, <strong>Sutom</strong>,
-        <strong>Tusmo</strong> et <strong>Pédantix</strong>, la réponse du <strong>Wordle</strong> (avec sa traduction
-        en français), ainsi que les <strong>résultats Loto, EuroMillions et Keno</strong>.
-        Tout le contenu est généré automatiquement, sans intervention humaine, à partir des
-        publications officielles de chaque jeu ou de la Française des Jeux.
+        <strong>Solutions du Jour</strong> est un site personnel, édité à titre non professionnel par un particulier.
+        Il publie chaque jour les solutions et indices de <strong>Cémantix</strong>, <strong>Sutom</strong>,
+        <strong>Tusmo</strong> et <strong>Pédantix</strong>, la réponse du <strong>Wordle</strong> avec sa traduction
+        en français, ainsi que les <strong>résultats Loto, EuroMillions et Keno</strong>.
       </p>
       <p class="mt-3">
-        Les solutions Cémantix, Sutom, Tusmo, Pédantix et Wordle sont publiées chaque nuit vers <strong>0h20</strong>
-        (heure de Paris). Les résultats Loto sont mis à jour après chaque tirage (lundi, mercredi, samedi) et
-        les résultats EuroMillions après chaque tirage (mardi, vendredi). Le dernier tirage Keno est ajouté
-        chaque nuit, avec un <a href="../keno/calcul-gains/">calculateur de gains Keno</a> et des statistiques.
+        Le site est gratuit, sans inscription et sans publicité. Il ne vend rien et ne reçoit aucune
+        rémunération des jeux présentés.
       </p>
+    </div>
+    <div class="card" id="methode">
+      <h2>Comment les solutions sont obtenues</h2>
+      <p>
+        Tout est produit par des programmes, sans saisie à la main : chaque jeu est interrogé directement,
+        ou ses résultats officiels sont téléchargés, puis les pages sont générées et mises en ligne.
+      </p>
+      <div class="scroll-x mt-3">
+        <table class="data-table">
+          <thead><tr><th>Jeu</th><th>Sources</th><th>Méthode</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Heures de publication</h2>
+      <p>Heures de Paris :</p>
+      <ul class="list mt-2">
+        <li><strong>Cémantix, Sutom, Tusmo et Wordle</strong> : chaque nuit, vers 0&nbsp;h&nbsp;20.</li>
+        <li><strong>Pédantix</strong> : en début d'après-midi, car le jeu change de mot à midi.</li>
+        <li><strong>Loto</strong> : le soir du tirage (lundi, mercredi et samedi), vers 20&nbsp;h&nbsp;45.</li>
+        <li><strong>EuroMillions</strong> : le soir du tirage (mardi et vendredi), vers 21&nbsp;h&nbsp;30.</li>
+        <li><strong>Keno</strong> : le tirage du soir est ajouté au plus tard dans la nuit.</li>
+      </ul>
+      <p class="mt-3">
+        Chaque matin à 6&nbsp;h&nbsp;30, un contrôle automatique vérifie que les solutions Cémantix et Sutom
+        du jour sont en ligne, et donne l'alerte sinon.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Vérifications et corrections</h2>
+      <ul class="list">
+        <li>Une solution de jeu de mots n'est publiée qu'une fois validée par le jeu lui-même :
+            100&nbsp;% pour Cémantix, partie gagnée pour Tusmo, titre complet pour Pédantix.</li>
+        <li>Pour les loteries, seuls les résultats publiés par la FDJ font foi : vérifiez toujours votre ticket
+            auprès d'un détaillant ou sur fdj.fr.</li>
+        <li>Quand une erreur est repérée, la page est corrigée et republiée.</li>
+      </ul>
     </div>
     <div class="card">
       <h2>Ce site n'est affilié à aucun des jeux présentés</h2>
@@ -458,31 +556,245 @@ _ABOUT_BODY = """    <div class="card">
         appartiennent à leurs éditeurs respectifs. Solutions du Jour se contente de documenter
         publiquement leurs résultats quotidiens à des fins d'information.
       </p>
+      <p class="mt-3">
+        Les jeux d'argent sont réservés aux plus de 18 ans : probabilités réelles et numéros d'aide sur la page
+        <a href="/jeu-responsable/">Jeu responsable</a>. Éditeur, hébergeur et données personnelles :
+        <a href="/mentions-legales/">mentions légales</a>.
+      </p>
     </div>"""
 
 
 def generate_about_page() -> None:
-    """Génère docs/a-propos/index.html — page « À propos » (E-E-A-T minimal)."""
+    """Génère docs/a-propos/index.html : qui publie, méthode et sources par jeu, horaires, corrections."""
     canonical = f"{SITE_URL}/a-propos/"
-    organization_jsonld = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Solutions du Jour",
-        "url": f"{SITE_URL}/",
-        "logo": f"{SITE_URL}/logo.png",
-    }
     html = render_page(
         title="À propos de Solutions du Jour",
         description="Présentation du site Solutions du Jour : solutions Cémantix, Sutom, Tusmo, Pédantix et résultats Loto/EuroMillions/Keno générés automatiquement chaque jour.",
         canonical=canonical,
         h1="À propos de Solutions du Jour",
-        body_html=_ABOUT_BODY,
+        body_html=_about_body(),
         breadcrumb=[("Accueil", f"{SITE_URL}/"), ("À propos", canonical)],
-        jsonld=[organization_jsonld],
+        jsonld=[ORGANIZATION_JSONLD],
     )
     out_dir = DOCS_DIR / "a-propos"
     out_dir.mkdir(parents=True, exist_ok=True)
     atomic_write(out_dir / "index.html", html)
+
+
+def lottery_odds() -> dict:
+    """Probabilités exactes (dénombrement des grilles) et retour moyen, à partir des règles du site."""
+    from games.euromillions import EM_RANKS, EM_AVG_GAINS, EM_STAKE
+    from games import keno
+
+    loto_total = comb(49, 5) * 10
+    loto_winning = sum(comb(5, b) * comb(44, 5 - b) * (1 if chance else 9)
+                       for b in range(6) for chance in (0, 1) if b >= 2 or chance)
+    em_total = comb(50, 5) * comb(12, 2)
+    em_grids = [comb(5, b) * comb(45, 5 - b) * comb(2, s) * comb(10, 2 - s) for b, s in EM_RANKS]
+    keno_returns = [keno.expected_return(n) for n in keno.PAYTABLE]
+    return {
+        "loto_jackpot": loto_total,
+        "loto_any": round(loto_total / loto_winning),
+        "loto_stake": 2.2,
+        "em_jackpot": em_total,
+        "em_any": round(em_total / sum(em_grids)),
+        "em_stake": EM_STAKE,
+        "em_return": sum(EM_AVG_GAINS[r] * em_grids[r - 1] / em_total for r in EM_AVG_GAINS),
+        "keno_jackpot": round(1 / keno.hit_probability(10, 10)),
+        "keno_any_10": 1 / keno.win_probability(10),
+        "keno_return_min": min(keno_returns),
+        "keno_return_max": max(keno_returns),
+    }
+
+
+def _responsible_faq(o: dict) -> list[tuple[str, str]]:
+    return [
+        ("Quelle est la probabilité de gagner le jackpot du Loto ?",
+         f"Une grille de Loto a 1 chance sur {_fr_int(o['loto_jackpot'])} de trouver les 5 bons numéros et le numéro chance. "
+         f"Toutes combinaisons confondues, elle gagne quelque chose environ 1 fois sur {o['loto_any']}, "
+         "le plus petit gain se contentant de rembourser la mise."),
+        ("Quelle est la probabilité de gagner le jackpot de l'EuroMillions ?",
+         f"Une grille d'EuroMillions a 1 chance sur {_fr_int(o['em_jackpot'])} de trouver les 5 numéros et les 2 étoiles. "
+         f"Elle remporte un rang de gain, quel qu'il soit, environ 1 fois sur {o['em_any']}."),
+        ("Existe-t-il une méthode pour gagner plus souvent ?",
+         "Non. Chaque tirage est indépendant : les numéros « en retard », les statistiques et les simulateurs "
+         "décrivent le passé, ils ne prédisent pas le tirage suivant."),
+        ("Qui appeler en cas de problème avec le jeu ?",
+         "Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé) et sur joueurs-info-service.fr. "
+         "Le service est gratuit et anonyme."),
+    ]
+
+
+def _responsible_body(o: dict) -> str:
+    years_loto = _fr_years(o["loto_jackpot"] / (3 * 52))
+    years_em = _fr_years(o["em_jackpot"] / (2 * 52))
+    return f"""    <div class="card">
+      <h2>Les jeux d'argent sont interdits aux mineurs</h2>
+      <p>
+        La vente des jeux de la FDJ, dont le Loto, l'EuroMillions et le Keno, est interdite aux moins de 18 ans,
+        en point de vente comme en ligne. Ce site publie des résultats : il ne vend aucun ticket et ne prend aucun pari.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Vos vraies chances de gagner</h2>
+      <div class="scroll-x">
+        <table class="data-table">
+          <thead><tr><th>Jeu</th><th class="ta-r">Gros lot</th><th class="ta-r">Un gain, quel qu'il soit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Loto</strong> (grille à {_fr_dec(o['loto_stake'])}&nbsp;€)</td><td class="ta-r">1 sur {_fr_int(o['loto_jackpot'])}</td><td class="ta-r">1 sur {o['loto_any']}</td></tr>
+            <tr><td><strong>EuroMillions</strong> (grille à {_fr_dec(o['em_stake'])}&nbsp;€)</td><td class="ta-r">1 sur {_fr_int(o['em_jackpot'])}</td><td class="ta-r">1 sur {o['em_any']}</td></tr>
+            <tr><td><strong>Keno</strong> (10 numéros cochés)</td><td class="ta-r">1 sur {_fr_int(o['keno_jackpot'])}</td><td class="ta-r">1 sur {_fr_dec(o['keno_any_10'])}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3">
+        Pour se représenter ces chiffres : en jouant une grille de Loto à chaque tirage, soit 3 par semaine,
+        il faudrait en moyenne environ {years_loto} pour décrocher le jackpot une seule fois.
+        À l'EuroMillions, à raison de 2 grilles par semaine, environ {years_em}.
+      </p>
+      <p class="fs-sm muted mt-2">Probabilités calculées en dénombrant toutes les grilles possibles, selon les règles officielles de chaque jeu.</p>
+    </div>
+    <div class="card">
+      <h2>En moyenne, on perd de l'argent</h2>
+      <p>
+        Les gains redistribués sont toujours inférieurs aux mises : c'est ce qui finance les jeux.
+        Au Keno, le barème officiel rend en moyenne entre {round(o['keno_return_min'] * 100)} et
+        {round(o['keno_return_max'] * 100)} centimes pour 1&nbsp;€ misé, selon le nombre de numéros cochés
+        (sans multiplicateur). À l'EuroMillions, hors jackpot, une grille à {_fr_dec(o['em_stake'])}&nbsp;€ rapporte
+        en moyenne {_fr_dec(o['em_return'])}&nbsp;€ d'après les gains observés.
+      </p>
+      <p class="mt-3">
+        Aucune méthode ne change ces probabilités. Nos simulateurs
+        (<a href="/loto/simulateur/">Loto</a>, <a href="/euromillions/simulateur/">EuroMillions</a>,
+        <a href="/keno/calcul-gains/">Keno</a>) montrent ce qu'une grille aurait rapporté sur des années de tirages :
+        le bilan est presque toujours négatif.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Garder le jeu sous contrôle</h2>
+      <ul class="list">
+        <li>Fixez un budget à l'avance, avec de l'argent que vous pouvez perdre, et arrêtez-vous quand il est atteint.</li>
+        <li>Ne cherchez pas à vous refaire après une perte.</li>
+        <li>Ne jouez jamais pour rembourser une dette ou payer une facture.</li>
+        <li>En ligne, réglez des limites de dépôt et de mise dans votre compte de joueur.</li>
+        <li>Faites des pauses, et parlez-en à un proche si le jeu prend trop de place.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Les signes qui doivent alerter</h2>
+      <ul class="list">
+        <li>Vous jouez plus souvent, ou plus d'argent, que prévu.</li>
+        <li>Vous empruntez de l'argent ou retardez des dépenses pour jouer.</li>
+        <li>Vous cachez à vos proches le temps ou l'argent consacré au jeu.</li>
+        <li>Vous pensez au jeu en permanence, ou vous êtes irritable quand vous ne jouez pas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Où trouver de l'aide</h2>
+      <ul class="list">
+        <li><strong>Joueurs Info Service</strong> : 09&nbsp;74&nbsp;75&nbsp;13&nbsp;13 (appel non surtaxé) et
+            <a href="https://www.joueurs-info-service.fr/" rel="noopener" target="_blank">joueurs-info-service.fr</a>.
+            Le service est gratuit et anonyme.</li>
+        <li><strong>Autorité nationale des jeux (ANJ)</strong>, le régulateur des jeux d'argent en France :
+            <a href="https://anj.fr/" rel="noopener" target="_blank">anj.fr</a>. Vous pouvez y demander une interdiction
+            volontaire de jeux.</li>
+      </ul>
+    </div>"""
+
+
+def generate_responsible_page() -> None:
+    """Génère docs/jeu-responsable/index.html : 18+, probabilités réelles, conseils, aide."""
+    canonical = f"{SITE_URL}/jeu-responsable/"
+    odds = lottery_odds()
+    faq = _responsible_faq(odds)
+    html = render_page(
+        title="Jeu responsable : vraies chances au Loto, EuroMillions et Keno",
+        description=(f"Probabilités réelles de gagner au Loto (1 sur {_fr_int(odds['loto_jackpot'])}), à l'EuroMillions "
+                     f"(1 sur {_fr_int(odds['em_jackpot'])}) et au Keno, conseils pour garder le contrôle et "
+                     "numéro d'aide : 09 74 75 13 13."),
+        canonical=canonical,
+        h1="Jeu responsable",
+        subtitle="Ce que valent vraiment vos chances, et où trouver de l'aide.",
+        body_html=_responsible_body(odds) + faq_html(faq, open_first=False),
+        breadcrumb=[("Accueil", f"{SITE_URL}/"), ("Jeu responsable", canonical)],
+        extra_head=faq_jsonld(faq),
+    )
+    out_dir = DOCS_DIR / "jeu-responsable"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write(out_dir / "index.html", html)
+
+
+_LEGAL_BODY = """    <div class="card">
+      <h2>Éditeur</h2>
+      <p>
+        Le site solution-du-jour.fr est édité à titre non professionnel par un particulier.
+        Conformément à la loi n°&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique,
+        l'éditeur a choisi de ne pas rendre public son nom ; ses éléments d'identification ont été
+        communiqués à l'hébergeur. Le directeur de la publication est l'éditeur.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Hébergeur</h2>
+      <p>
+        GitHub, Inc. (service GitHub Pages)<br>
+        88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+        <a href="https://github.com/" rel="noopener" target="_blank">github.com</a>
+      </p>
+    </div>
+    <div class="card">
+      <h2>Données personnelles et cookies</h2>
+      <p>
+        Le site ne dépose aucun cookie et ne demande aucune donnée personnelle : il n'y a ni compte,
+        ni formulaire, ni lettre d'information. Les simulateurs et calculateurs fonctionnent entièrement
+        dans votre navigateur, sans rien enregistrer.
+      </p>
+      <p class="mt-3">
+        La fréquentation est mesurée avec <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>,
+        un outil de statistiques qui n'utilise pas de cookie et ne conserve ni adresse IP ni identifiant permettant
+        de vous suivre. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs à des fins de sécurité.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Marques et contenus cités</h2>
+      <p>
+        Cémantix, Sutom, Tusmo, Pédantix, Wordle, le Loto, l'EuroMillions et le Keno sont des marques ou des jeux
+        appartenant à leurs éditeurs respectifs. Leur nom sert uniquement à identifier les jeux dont les résultats
+        sont présentés. Les définitions issues du Wiktionnaire et les résumés de Wikipédia sont publiés sous
+        licence Creative Commons BY-SA.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Responsabilité</h2>
+      <p>
+        Les solutions et résultats sont publiés automatiquement et peuvent contenir des erreurs.
+        Pour les loteries, seuls les résultats officiels de la FDJ font foi.
+        La méthode de publication est décrite sur la page <a href="/a-propos/#methode">À propos</a>.
+      </p>
+    </div>"""
+
+
+def generate_legal_page() -> None:
+    """Génère docs/mentions-legales/index.html (éditeur anonyme, hébergeur, données, marques)."""
+    canonical = f"{SITE_URL}/mentions-legales/"
+    html = render_page(
+        title="Mentions légales — Solutions du Jour",
+        description="Mentions légales de solution-du-jour.fr : éditeur, hébergeur, données personnelles, cookies et mesure d'audience.",
+        canonical=canonical,
+        h1="Mentions légales",
+        body_html=_LEGAL_BODY,
+        breadcrumb=[("Accueil", f"{SITE_URL}/"), ("Mentions légales", canonical)],
+    )
+    out_dir = DOCS_DIR / "mentions-legales"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write(out_dir / "index.html", html)
+
+
+def generate_site_pages() -> None:
+    """Pages du site hors jeux : à propos, jeu responsable, mentions légales, 404."""
+    generate_about_page()
+    generate_responsible_page()
+    generate_legal_page()
+    generate_404_page()
 
 
 def generate_404_page() -> None:

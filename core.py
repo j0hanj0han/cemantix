@@ -275,7 +275,7 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=2"
+CSS_HREF = "/css/style.css?v=3"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
@@ -307,7 +307,7 @@ NAV_WORD_GAMES = [
 NAV_LOTTERIES = [
     ("loto", "Loto", "/loto/", "Lundi, mercredi et samedi"),
     ("euromillions", "EuroMillions", "/euromillions/", "Mardi et vendredi"),
-    ("keno", "Keno", "/keno/", "Deux tirages par jour"),
+    ("keno", "Keno", "/keno/", "Un tirage chaque soir"),
 ]
 NAV_TOOLS = [
     ("loto", "Simulateur Loto", "/loto/simulateur/"),
@@ -320,8 +320,18 @@ NAV_TOOLS = [
 ]
 FOOTER_SITE_LINKS = [
     ("À propos et méthode", "/a-propos/"),
+    ("Jeu responsable", "/jeu-responsable/"),
+    ("Mentions légales", "/mentions-legales/"),
     ("Flux Atom", "/feed.xml"),
 ]
+LOTTERY_KEYS = frozenset(key for key, *_ in NAV_LOTTERIES)
+# Bandeau 18+ des pages de loterie (message de prévention officiel + lien vers la page dédiée).
+RESPONSIBLE_STRIP_HTML = (
+    '<p class="rg-strip"><span class="rg-age">18+</span> '
+    "Jouer comporte des risques : endettement, isolement, dépendance. Pour être aidé, appelez le "
+    "09&nbsp;74&nbsp;75&nbsp;13&nbsp;13 (appel non surtaxé). "
+    '<a href="/jeu-responsable/">Jouer de façon responsable</a></p>'
+)
 
 
 def _nav_group(label: str, items: list[tuple], game: str | None, tools: bool = False) -> str:
@@ -426,7 +436,8 @@ def page_shell(
     head         : balises propres à la page (title, description, robots, canonical, OG, JSON-LD…)
     h1           : contenu du H1 (HTML)
     body         : contenu principal ; un fil d'Ariane en tête est remonté au-dessus du H1
-    game         : clé du jeu (couleur d'accent + entrée active du menu), None sur les pages générales
+    game         : clé du jeu (couleur d'accent + entrée active du menu), None sur les pages générales ;
+                   une loterie ajoute le bandeau 18+ sous le H1
     header_extra : lignes sous le H1 (sous-titre, « Mis à jour le »)
     footer_note  : liens/mentions propres à la page, affichés dans le pied de page
     scripts      : <script> en fin de page
@@ -440,6 +451,8 @@ def page_shell(
     game_attr = f' data-game="{game}"' if game else ""
     main_cls = f"page {main_class}".strip()
     extra = f"\n{header_extra.strip()}" if header_extra.strip() else ""
+    if game in LOTTERY_KEYS:
+        extra += f"\n{RESPONSIBLE_STRIP_HTML}"
     scripts_html = f"\n{scripts.strip()}" if scripts.strip() else ""
     analytics_tag = f"\n{GOATCOUNTER_TAG}" if analytics else ""
     return f"""<!DOCTYPE html>

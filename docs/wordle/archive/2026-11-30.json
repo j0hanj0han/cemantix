@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "puzzle_num": 1990,
+  "word": "WORTH",
+  "letter_count": 5,
+  "translation": "valant (le prix, le coût ou la peine)",
+  "senses": [
+    {
+      "pos": "préposition",
+      "text": "Valant (le prix, le coût ou la peine)."
+    },
+    {
+      "pos": "nom",
+      "text": "Valeur."
+    }
+  ],
+  "definition_en": "Adjectif : Having a value of; proper to be exchanged for.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-11-29T23:19:48.271784+00:00"
+}

@@ -1,27 +1,23 @@
 {
-  "date": "2026-11-28",
-  "puzzle_num": 1660,
-  "word": "iOS",
-  "title_slug": "IOS",
-  "title_display": "iOS",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/IOS",
+  "date": "2026-11-29",
+  "puzzle_num": 1661,
+  "word": "Zurich",
+  "title_slug": "Zurich",
+  "title_display": "Zurich",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Zurich",
   "hints": {
     "level1": [
-      "1 mot · 3 lettres",
-      "Première lettre : I"
+      "1 mot · 6 lettres",
+      "Première lettre : Z"
     ],
     "level2": [
-      "système d'exploitation mobile développé par Apple Inc.",
-      "Produit lancé en 2007"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "___ est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits."
+      "Extrait non disponible"
     ]
   },
-  "extract": "iOS est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits.",
-  "categories": [
-    "système d'exploitation mobile développé par Apple Inc.",
-    "Produit lancé en 2007"
-  ],
-  "generated_at": "2026-11-28T15:09:16.932583+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-11-29T23:21:12.958415+00:00"
 }

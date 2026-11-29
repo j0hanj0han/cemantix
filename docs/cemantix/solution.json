@@ -1,165 +1,165 @@
 {
-  "date": "2026-11-29",
-  "puzzle_num": 1733,
-  "word": "casque",
-  "first_letter": "C",
+  "date": "2026-11-30",
+  "puzzle_num": 1734,
+  "word": "frappe",
+  "first_letter": "F",
   "word_length": 6,
-  "definition": "Protection protègent et couvrant la tête, Armure défensive dans certains cas.",
+  "definition": "Action de frapper, résultat de cette action.",
   "hints": {
     "level1": [
       {
-        "word": "bouton-pression",
+        "word": "ébrasement",
         "percentile": 200,
-        "definition": "Petit dispositif de fermeture tenant lieu de bouton, et constitué de deux éléments métalliques dont l'un s'engage dans l'autre par pression."
+        "definition": "Action d’ébraser."
       },
       {
-        "word": "détachable",
+        "word": "burineur",
         "percentile": 267,
-        "definition": "Qui peut être détaché, autrement dit séparé de ce dont la chose qualifiée fait partie."
+        "definition": "Ouvrier qui burine, qui emploie le burin."
       },
       {
-        "word": "encliquetage",
+        "word": "pivot",
         "percentile": 334,
-        "definition": "Dispositif mécanique qui permet un mouvement circulaire ou linéaire dans un seul sens, ce mécanisme peut être, ou non, réversible et/ou débrayable."
+        "definition": "Support de l’axe autour duquel un corps tourne (pivote)."
       }
     ],
     "level2": [
       {
-        "word": "vespa",
+        "word": "quiller",
         "percentile": 500,
-        "definition": "Scooter de marque Vespa."
+        "definition": "Soutenir un bloc de pierre avec des quilles."
       },
       {
-        "word": "nitro",
+        "word": "rotation",
         "percentile": 567,
-        "definition": "Groupement ."
+        "definition": "Mouvement rotatif, giratoire, circulaire, d’un corps ou objet autour d’un axe traversant celui-ci."
       },
       {
-        "word": "bluetooth",
+        "word": "bomber",
         "percentile": 634,
-        "definition": "Bluetooth, prononcé en français [blu.tus], est une norme de télécommunications permettant l'échange bidirectionnel de données à courte distance en utilisant des ondes radio UHF sur une bande de fréquence comprise entre 2,402 GHz et 2,480 GHz."
+        "definition": "Rendre convexe, cintrer comme une bombe, arrondir."
       }
     ],
     "level3": [
       {
-        "word": "enficher",
+        "word": "qwerty",
         "percentile": 800,
-        "definition": "Enfoncer un équipement dans un équipement prévu pour le recevoir (partie femelle)."
+        "definition": "Disposition des touches de clavier utilisé dans la majorité des pays et surtout dans les pays anglophones."
       },
       {
-        "word": "pare-balles",
+        "word": "flan",
         "percentile": 850,
-        "definition": "Qui protège des tirs d’armes légères."
+        "definition": "Sorte de tarte faite avec de la crème, des œufs et de la farine."
       },
       {
-        "word": "chaussure",
+        "word": "passement",
         "percentile": 900,
-        "definition": "Ce que l’on met au pied pour se chausser. — Souvent au pluriel en référant à une paire de chaussures pour les deux pieds."
+        "definition": "Action de passer."
       }
     ]
   },
-  "tried_count": 269,
-  "generated_at": "2026-11-28T23:20:15.325975+00:00",
+  "tried_count": 234,
+  "generated_at": "2026-11-29T23:19:42.570164+00:00",
   "nearby_top": [
     {
-      "word": "casque",
+      "word": "frappe",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "casquer",
+      "word": "demi-volée",
       "percentile": 999,
-      "similarity": 57.56
+      "similarity": 60.03
     },
     {
-      "word": "visière",
+      "word": "corner",
       "percentile": 998,
-      "similarity": 56.28
+      "similarity": 54.7
     },
     {
-      "word": "écouteur",
+      "word": "penalty",
       "percentile": 997,
-      "similarity": 54.77
+      "similarity": 51.96
     },
     {
-      "word": "genouillère",
+      "word": "dribble",
       "percentile": 996,
-      "similarity": 49.75
+      "similarity": 51.54
     },
     {
-      "word": "coudière",
+      "word": "lob",
       "percentile": 995,
-      "similarity": 49.55
+      "similarity": 50.94
     },
     {
-      "word": "serre-tête",
+      "word": "volée",
       "percentile": 994,
-      "similarity": 47.08
+      "similarity": 49.34
     },
     {
-      "word": "kevlar",
+      "word": "égaliser",
       "percentile": 993,
-      "similarity": 46.76
+      "similarity": 45.78
     },
     {
-      "word": "casqué",
+      "word": "smasher",
       "percentile": 992,
-      "similarity": 46.73
+      "similarity": 44.96
     },
     {
-      "word": "ceinturon",
+      "word": "smash",
       "percentile": 991,
-      "similarity": 46.62
+      "similarity": 44.68
     },
     {
-      "word": "oreillette",
+      "word": "dribbler",
       "percentile": 990,
-      "similarity": 45.82
+      "similarity": 43.49
     },
     {
-      "word": "lunette",
+      "word": "ballon",
       "percentile": 989,
-      "similarity": 44.22
+      "similarity": 43.21
     },
     {
-      "word": "jugulaire",
+      "word": "hors-jeu",
       "percentile": 988,
-      "similarity": 43.97
+      "similarity": 42.86
     },
     {
-      "word": "heaume",
+      "word": "en-avant",
       "percentile": 987,
-      "similarity": 43.37
+      "similarity": 42.73
     },
     {
-      "word": "blouson",
+      "word": "portier",
       "percentile": 986,
-      "similarity": 43.06
+      "similarity": 42.45
     },
     {
-      "word": "protège-dents",
+      "word": "adverse",
       "percentile": 985,
-      "similarity": 42.68
+      "similarity": 42.15
     },
     {
-      "word": "jambière",
+      "word": "tacle",
       "percentile": 984,
-      "similarity": 42.67
+      "similarity": 42.06
     },
     {
-      "word": "ceinture",
+      "word": "offensivement",
       "percentile": 983,
-      "similarity": 42.52
+      "similarity": 41.91
     },
     {
-      "word": "cagoule",
+      "word": "talonnade",
       "percentile": 982,
-      "similarity": 41.72
+      "similarity": 41.63
     },
     {
-      "word": "gilet",
+      "word": "entrejeu",
       "percentile": 981,
-      "similarity": 41.59
+      "similarity": 41.38
     }
   ]
 }

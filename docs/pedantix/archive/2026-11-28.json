@@ -1,9 +1,9 @@
 {
   "date": "2026-11-28",
   "puzzle_num": 1660,
-  "word": "iOS",
+  "word": "IOS",
   "title_slug": "IOS",
-  "title_display": "iOS",
+  "title_display": "IOS",
   "wikipedia_url": "https://fr.wikipedia.org/wiki/IOS",
   "hints": {
     "level1": [
@@ -11,17 +11,13 @@
       "Première lettre : I"
     ],
     "level2": [
-      "système d'exploitation mobile développé par Apple Inc.",
-      "Produit lancé en 2007"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "___ est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits."
+      "Extrait non disponible"
     ]
   },
-  "extract": "iOS est un système d'exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits.",
-  "categories": [
-    "système d'exploitation mobile développé par Apple Inc.",
-    "Produit lancé en 2007"
-  ],
+  "extract": "",
+  "categories": [],
   "generated_at": "2026-11-28T15:09:16.932583+00:00"
 }

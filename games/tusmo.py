@@ -25,6 +25,8 @@ from pathlib import Path
 import requests
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, solution_box_html, hint_levels_html,
     fetch_definition, faq_html, faq_jsonld, month_fr, de_month_fr, group_by_month, _strip_accents,
@@ -233,10 +235,10 @@ def _first_letter_grid(word: str) -> str:
     return f"""
     <div class="card">
       <h2>Indice : première lettre</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Comme dans le jeu Tusmo, la première lettre est toujours révélée.
       </p>
-      <div style="text-align:center;margin:.5rem 0 1rem;">
+      <div class="solution-box">
         <div class="sutom-grid">
           <span class="sutom-cell sutom-correct">{word[0]}</span>
           {cells}
@@ -297,27 +299,14 @@ def _progressive_hints_card(word: str, definition: str) -> str:
     return f"""
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Pas envie de tout dévoiler ? Ouvrez les indices un par un avant de regarder la réponse.
       </p>{hint_levels_html(levels, "details")}
     </div>"""
 
 
 def _other_games_card() -> str:
-    links = [("../sutom/", "🔤 Sutom"), ("../wordle/", "🔠 Wordle"), ("../cemantix/", "🧠 Cémantix"), ("../pedantix/", "📖 Pédantix"),
-             ("../loto/", "🎱 Loto FDJ"), ("../euromillions/", "⭐ EuroMillions")]
-    items = "\n".join(
-        f'        <a href="{href}" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;'
-        f'text-decoration:none;color:#374151;font-weight:500;">{label}</a>'
-        for href, label in links
-    )
-    return f"""
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-{items}
-      </div>
-    </div>"""
+    return other_games_html('tusmo')
 
 
 _TUSMO_VS_SUTOM = (
@@ -372,14 +361,9 @@ def generate_archive_html(
     nav_next = (f'<a class="nav-link" href="{next_date.isoformat()}">{date_fr(next_date)} &#8594;</a>'
                 if next_date else '<a class="nav-link" href="../">Solution du jour &#8594;</a>')
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>{title}</title>
+    html = page_shell(
+        game='tusmo',
+        head=f"""  <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{TUSMO_SITE_URL}/archive/{date_str}">
@@ -429,21 +413,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Tusmo #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Archive</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Solution Tusmo #{puzzle_num} du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Tusmo</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -482,20 +455,14 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Toutes les archives</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">Jouer à Tusmo</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(TUSMO_ARCHIVE / f"{date_str}.html", html)
 
@@ -530,14 +497,9 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     link_prev = f'<link rel="prev" href="{prev_ym}">' if prev_ym else ''
     link_next = f'<link rel="next" href="{next_ym}">' if next_ym else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Tusmo — Toutes les solutions {month_de}</title>
+    html = page_shell(
+        game='tusmo',
+        head=f"""  <title>Tusmo — Toutes les solutions {month_de}</title>
   <meta name="description" content="Liste complète des réponses du Tusmo {month_de} : les {count} mots du jour avec leur date, leur numéro et leur définition.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{TUSMO_SITE_URL}/archive/{ym}">
@@ -575,21 +537,10 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
       {{"@type": "ListItem", "position": 4, "name": "{month_label}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Tusmo — Solutions {month_de}</h1>
-  <p class="subtitle">{_plural(count, "mot")} du jour</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Tusmo — Solutions {month_de}""",
+        header_extra=f"""  <p class="subtitle">{_plural(count, "mot")} du jour</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Tusmo</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -609,14 +560,14 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
         {count} mots du jour ({words_preview}…), chacun avec sa <strong>date</strong> et son
         <strong>numéro</strong>. Cliquez sur un mot pour ouvrir la page détaillée du jour.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">N°</th>
-              <th style="text-align:left;">Mot</th>
-              <th style="text-align:left;">Définition</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">N°</th>
+              <th class="ta-l">Mot</th>
+              <th class="ta-l">Définition</th>
             </tr>
           </thead>
           <tbody>
@@ -633,22 +584,16 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">Jouer à Tusmo</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(TUSMO_ARCHIVE / f"{ym}.html", html)
 
@@ -685,14 +630,9 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Archives Tusmo — Toutes les réponses des jours précédents</title>
+    html = page_shell(
+        game='tusmo',
+        head=f"""  <title>Archives Tusmo — Toutes les réponses des jours précédents</title>
   <meta name="description" content="Toutes les réponses passées du Tusmo, jour par jour : le mot d'hier, d'avant-hier et de chaque jour depuis le début, avec définitions.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{TUSMO_SITE_URL}/archive/">
@@ -716,28 +656,17 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Tusmo</h1>
-  <p class="subtitle">{_plural(count, "réponse")} enregistrée{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Tusmo""",
+        header_extra=f"""  <p class="subtitle">{_plural(count, "réponse")} enregistrée{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Tusmo</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Toutes les réponses Tusmo ({count})</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un mot pour voir la solution complète de ce jour.
     </p>
     <ul class="arch-list">
@@ -746,21 +675,15 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
   </div>
 {months_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">Jouer à Tusmo</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(TUSMO_ARCHIVE / "index.html", html)
 
@@ -816,7 +739,7 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/">Voir toutes les archives &#8594;</a>
       </p>
     </div>"""
@@ -836,14 +759,9 @@ def generate_index_html(
          f"Le mot Tusmo du {date_display} (#{puzzle_num}) contient {letter_count} lettres et commence par {first_letter}."),
     ] + visible_faq
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>{title}</title>
+    html = page_shell(
+        game='tusmo',
+        head=f"""  <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{TUSMO_SITE_URL}/">
@@ -888,22 +806,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "Tusmo", "item": "{TUSMO_SITE_URL}/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Tusmo #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Réponse et indices du mot du jour</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Solution Tusmo #{puzzle_num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Réponse et indices du mot du jour</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <span>Tusmo</span>
 </nav>
@@ -934,12 +841,12 @@ def generate_index_html(
         Chaque jour, un nouveau mot est à deviner en 6 essais ; la première lettre est toujours révélée.
         Après chaque essai, les lettres bien placées, mal placées et absentes sont colorées.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Cette page est mise à jour automatiquement chaque nuit vers 0h20 avec la
         <strong>solution Tusmo du jour</strong>. Vous jouez aussi à Sutom ?
         La <a href="../sutom/">solution Sutom du jour</a> est disponible ici.
       </p>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         Guides : <a href="comment-jouer/">règles de Tusmo</a> ·
         <a href="meilleurs-mots/">meilleurs mots de départ et lettres fréquentes</a>
       </p>
@@ -947,23 +854,16 @@ def generate_index_html(
 {faq_html(visible_faq)}
 {_other_games_card()}
 {recent_archives_card}
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">tusmo.xyz</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">tusmo.xyz</a></p>""",
+        scripts=f"""<script>
   function revealSolution() {{
     document.getElementById('solution-wrap').classList.add('revealed');
     document.getElementById('reveal-btn').style.display = 'none';
   }}
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(TUSMO_DIR / "index.html", html)
 
@@ -973,40 +873,23 @@ def generate_unavailable_html(today: date) -> None:
     TUSMO_DIR.mkdir(parents=True, exist_ok=True)
     date_display = date_fr(today)
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Tusmo {date_display} — Solution non disponible</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Tusmo — Solution du jour</h1>
-  <p class="subtitle">{date_display}</p>
-</header>
-
-<main>
-  <div class="card">
+    html = page_shell(
+        game='tusmo',
+        head=f"""  <title>Tusmo {date_display} — Solution non disponible</title>
+  <meta name="robots" content="noindex">""",
+        h1="""Tusmo — Solution du jour""",
+        header_extra=f"""  <p class="subtitle">{date_display}</p>""",
+        body=f"""  <div class="card">
     <h2>Solution non disponible</h2>
     <p>
       La solution Tusmo du {date_display} n'a pas pu être récupérée automatiquement.
       Réessayez plus tard ou rendez-vous directement sur
       <a href="https://www.tusmo.xyz" rel="noopener" target="_blank">tusmo.xyz</a>.
     </p>
-  </div>
-</main>
-
-<footer>
-  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Tusmo</a></p>
-</footer>
-
-</body>
-</html>"""
+  </div>""",
+        footer_note=f"""  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Tusmo</a></p>""",
+        analytics=False,
+    )
 
     atomic_write(TUSMO_DIR / "index.html", html)
 

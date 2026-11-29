@@ -28,6 +28,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
     fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html,
     load_all_archives as _load_archives,
@@ -151,7 +153,7 @@ def _em_balls_html(balls: list[int], stars: list[int], small: bool = False) -> s
     cls_s = f"{cls} em-star"
     wrap = "loto-balls loto-balls-sm" if small else "loto-balls"
     inner = "".join(f'<span class="{cls}">{b}</span>' for b in balls)
-    inner += "".join(f'<span class="{cls_s}">&#9733;{s}</span>' for s in stars)
+    inner += "".join(f'<span class="{cls_s}"><i class="sr-only">&#9733;</i>{s}</span>' for s in stars)
     return f'<div class="{wrap}">{inner}</div>'
 
 
@@ -208,14 +210,9 @@ def generate_archive_html(
     else:
         nav_next = '<a class="nav-link" href="../">Dernier tirage &#8594;</a>'
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
   <meta name="description" content="Résultats du tirage EuroMillions du {date_display}. Numéros : {balls_str}. Étoiles : {stars_str}.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/{date_str}">
@@ -282,21 +279,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats EuroMillions du {date_display}</h1>
-  <p class="subtitle">Archive</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Résultats EuroMillions du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">EuroMillions</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -321,7 +307,7 @@ def generate_archive_html(
 
     <div class="card">
       <h2>Numéros gagnants</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         5 boules (fond gris) + 2 étoiles &#9733; (fond doré)
       </p>
       {_em_balls_html(balls, stars)}
@@ -332,7 +318,7 @@ def generate_archive_html(
 {_em_code_html(code)}
     </div>
 
-{draw_facts_html(facts, max_ball=50, extra_label="Étoiles", extra_cls="loto-ball loto-ball-sm em-star", extra_prefix="&#9733;")}
+{draw_facts_html(facts, max_ball=50, extra_label="Étoiles", extra_cls="loto-ball loto-ball-sm em-star", extra_prefix='<i class="sr-only">&#9733;</i>')}
 
     <div class="card">
       <h2>À propos de ce tirage</h2>
@@ -351,21 +337,15 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Tous les tirages</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="./">Tous les tirages</a> ·
     <a href="../stats/">Statistiques</a> ·
     <a href="https://www.euro-millions.com/fr" rel="noopener" target="_blank">euro-millions.com</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(EM_ARCHIVE / f"{date_str}.html", html)
 
@@ -403,14 +383,9 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     link_prev = f'<link rel="prev" href="{prev_year}">' if prev_year else ''
     link_next = f'<link rel="next" href="{next_year}">' if next_year else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>EuroMillions {year} — Tous les tirages et numéros gagnants</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>EuroMillions {year} — Tous les tirages et numéros gagnants</title>
   <meta name="description" content="Liste complète des {count} tirages EuroMillions de {year} : numéros gagnants, étoiles et statistiques de l'année.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/{year}">
@@ -448,21 +423,10 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
       {{"@type": "ListItem", "position": 4, "name": "{year}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>EuroMillions {year} — Tous les tirages</h1>
-  <p class="subtitle">{count} tirage{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""EuroMillions {year} — Tous les tirages""",
+        header_extra=f"""  <p class="subtitle">{count} tirage{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">EuroMillions</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -481,13 +445,13 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
         Retrouvez les <strong>{count} tirages EuroMillions de {year}</strong> avec leurs numéros gagnants
         et étoiles. Boules les plus fréquentes de l'année : <strong>{top_balls_str}</strong>.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">Étoiles</th>
-              <th style="text-align:left;">Numéros</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">Étoiles</th>
+              <th class="ta-l">Numéros</th>
             </tr>
           </thead>
           <tbody>
@@ -504,23 +468,17 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="./">Archives</a> ·
     <a href="../stats/">Statistiques</a> ·
     <a href="https://www.euro-millions.com/fr" rel="noopener" target="_blank">euro-millions.com</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(EM_ARCHIVE / f"{year}.html", html)
 
@@ -560,14 +518,9 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Archives EuroMillions — Tous les tirages et numéros gagnants</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>Archives EuroMillions — Tous les tirages et numéros gagnants</title>
   <meta name="description" content="Retrouvez tous les résultats des tirages EuroMillions : numéros gagnants et étoiles pour chaque tirage du mardi et vendredi.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/">
@@ -597,28 +550,17 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives EuroMillions</h1>
-  <p class="subtitle">{count} tirage{"s" if count > 1 else ""} enregistré{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives EuroMillions""",
+        header_extra=f"""  <p class="subtitle">{count} tirage{"s" if count > 1 else ""} enregistré{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">EuroMillions</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Les {len(recent)} derniers tirages EuroMillions (sur {count} au total)</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un tirage pour voir les détails. Format : boules | &#9733; étoiles.
       Pour les tirages plus anciens, consultez les archives par année ci-dessous.
     </p>
@@ -628,22 +570,16 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
   </div>
 {years_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Dernier tirage</a> ·
     <a href="../stats/">Statistiques</a> ·
     <a href="https://www.euro-millions.com/fr" rel="noopener" target="_blank">euro-millions.com</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Résultats récupérés automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Résultats récupérés automatiquement</p>""",
+    )
 
     atomic_write(EM_ARCHIVE / "index.html", html)
 
@@ -689,7 +625,7 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/{draw_date.year}">Tous les tirages EuroMillions {draw_date.year} &#8594;</a><br>
         <a href="archive/">Voir tous les tirages &#8594;</a>
       </p>
@@ -697,24 +633,19 @@ def generate_index_html(
 
     if next_jackpot:
         nj_str = f"{next_jackpot:,.0f}".replace(",", "\u202f")
-        next_jackpot_card = f"""    <div class="card" style="text-align:center;">
-      <h2 style="font-size:1rem;margin-bottom:.4rem;">Prochain jackpot EuroMillions</h2>
-      <p style="font-size:1.4rem;font-weight:700;color:#7c3aed;margin:.4rem 0;">
+        next_jackpot_card = f"""    <div class="card ta-c">
+      <h2 class="fs-md mb-1">Prochain jackpot EuroMillions</h2>
+      <p class="big-figure">
         {nj_str} \u20ac
       </p>
-      <p style="font-size:.85rem;color:#6b7280;">Prochain tirage : mardi ou vendredi à 21h05</p>
+      <p class="fs-sm muted">Prochain tirage : mardi ou vendredi à 21h05</p>
     </div>"""
     else:
         next_jackpot_card = ""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
   <meta name="description" content="Résultats du tirage EuroMillions du {date_display}. Numéros gagnants : {balls_str}. Étoiles : {stars_str}. Mis à jour automatiquement après chaque tirage.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/">
@@ -792,22 +723,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "EuroMillions", "item": "https://solution-du-jour.fr/euromillions/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats EuroMillions du {date_display}</h1>
-  <p class="subtitle">Numéros gagnants du dernier tirage</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Résultats EuroMillions du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Numéros gagnants du dernier tirage</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <span>EuroMillions</span>
 </nav>
@@ -823,7 +743,7 @@ def generate_index_html(
 
     <div class="card">
       <h2>Vérifiez votre grille</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Sélectionnez vos 5 numéros + 2 étoiles pour savoir si vous avez gagné.
       </p>
       <script>
@@ -911,14 +831,14 @@ def generate_index_html(
       <p class="sim-label">Vos 2 étoiles <span id="em-cnt-stars">0</span>/2</p>
       <div class="sim-grid" id="em-checker-stars"></div>
       <div id="em-checker-result" style="display:none;"></div>
-      <p style="margin-top:1rem;font-size:.85rem;color:#6b7280;">
+      <p class="mt-4 fs-sm muted">
         Testez vos numéros sur tout l'historique : <a href="simulateur/">Simulateur EuroMillions depuis 2004 &#8594;</a>
       </p>
     </div>
 
     <div class="card">
       <h2>Numéros gagnants du {date_display}</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         5 boules (1–50) + 2 étoiles &#9733; (1–12, fond doré)
       </p>
       <div class="solution-blur" id="em-balls-blur">
@@ -929,7 +849,7 @@ def generate_index_html(
 {jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
 {_em_code_html(code)}
       </div>
-      <p style="text-align:center;margin-top:.75rem;">
+      <p class="ta-c mt-3">
         <button class="reveal-btn" id="em-reveal-btn"
           onclick="document.getElementById('em-balls-blur').classList.add('revealed');this.parentElement.style.display='none';">
           Voir les numéros gagnants
@@ -939,9 +859,9 @@ def generate_index_html(
 
 {next_jackpot_card}
 {recent_archives_card}
-    <div class="card" style="text-align:center;">
-      <h2 style="font-size:1rem;margin-bottom:.4rem;">Statistiques EuroMillions depuis 2004</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:.75rem;">
+    <div class="card ta-c">
+      <h2 class="fs-md mb-1">Statistiques EuroMillions depuis 2004</h2>
+      <p class="fs-sm muted mb-3">
         Numéros les plus sortis, étoiles fréquentes et retardataires sur {total_archives} tirages analysés.
       </p>
       <a class="reveal-btn" href="stats/">Voir les statistiques &#8594;</a>
@@ -954,34 +874,18 @@ def generate_index_html(
         Chaque tirage, 5 numéros (de 1 à 50) et 2 étoiles (de 1 à 12) sont tirés au sort.
         Les tirages ont lieu le <strong>mardi et vendredi</strong> à partir de 21h05.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Pour vérifier vos gains ou pour jouer, rendez-vous sur
         <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a>.
         Cette page est mise à jour automatiquement après chaque tirage.
       </p>
     </div>
 
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur de gains</a>
-        <a href="../cemantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🧠 Cémantix</a>
-        <a href="../sutom/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔤 Sutom</a>
-        <a href="../tusmo/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🟩 Tusmo</a>
-        <a href="../pedantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📖 Pédantix</a>
-        <a href="../loto/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎱 Loto FDJ</a>
-      </div>
-    </div>
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a> · <a href="stats/">Statistiques</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a></p>
-</footer>
-
-</body>
-</html>"""
+{other_games_html('euromillions', [('Simulateur de gains', 'simulateur/')])}
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a> · <a href="stats/">Statistiques</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a></p>""",
+    )
 
     atomic_write(EM_DIR / "index.html", html)
 
@@ -991,25 +895,13 @@ def generate_unavailable_html(today: date) -> None:
     EM_DIR.mkdir(parents=True, exist_ok=True)
     date_display = date_fr(today)
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Résultats EuroMillions — Non disponibles</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Résultats EuroMillions</h1>
-  <p class="subtitle">{date_display}</p>
-</header>
-
-<main>
-  <div class="card">
+    html = page_shell(
+        game='euromillions',
+        head="""  <title>Résultats EuroMillions — Non disponibles</title>
+  <meta name="robots" content="noindex">""",
+        h1="""Résultats EuroMillions""",
+        header_extra=f"""  <p class="subtitle">{date_display}</p>""",
+        body="""  <div class="card">
     <h2>Résultats non disponibles</h2>
     <p>
       Les résultats de l'EuroMillions ne sont pas encore disponibles ou n'ont pas pu être récupérés.
@@ -1017,15 +909,10 @@ def generate_unavailable_html(today: date) -> None:
       Rendez-vous directement sur
       <a href="https://www.euro-millions.com/fr/resultats" rel="noopener" target="_blank">euro-millions.com</a>.
     </p>
-  </div>
-</main>
-
-<footer>
-  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives EuroMillions</a></p>
-</footer>
-
-</body>
-</html>"""
+  </div>""",
+        footer_note=f"""  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives EuroMillions</a></p>""",
+        analytics=False,
+    )
 
     atomic_write(EM_DIR / "index.html", html)
 
@@ -1291,16 +1178,14 @@ def generate_em_stats_html(stats: dict) -> None:
     def ball_row(b, count):
         pct = round(count / n * 100, 1) if n else 0
         return (
-            f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-            f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+            f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
             f'<td>{count}</td><td>{pct}%</td></tr>'
         )
 
     def star_row(s, count):
         pct = round(count / n * 100, 1) if n else 0
         return (
-            f'<tr><td><span class="loto-ball em-star" style="width:2rem;height:2rem;font-size:.85rem;'
-            f'display:inline-flex;align-items:center;justify-content:center;">&#9733;{s}</span></td>'
+            f'<tr><td><span class="loto-ball em-star loto-ball-xs"><i class="sr-only">&#9733;</i>{s}</span></td>'
             f'<td>{count}</td><td>{pct}%</td></tr>'
         )
 
@@ -1308,38 +1193,29 @@ def generate_em_stats_html(stats: dict) -> None:
     bottom_rows = "\n".join(ball_row(b, c) for b, c in stats["bottom_balls"])
     star_rows   = "\n".join(star_row(s, c) for s, c in stats["top_stars"])
     retard_ball_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{d} tirage{"s" if d > 1 else ""}</td></tr>'
         for b, d in stats["retardataires_balls"]
     )
     retard_star_rows = "\n".join(
-        f'<tr><td><span class="loto-ball em-star" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">&#9733;{s}</span></td>'
+        f'<tr><td><span class="loto-ball em-star loto-ball-xs"><i class="sr-only">&#9733;</i>{s}</span></td>'
         f'<td>{d} tirage{"s" if d > 1 else ""}</td></tr>'
         for s, d in stats["retardataires_stars"]
     )
     recent_top_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{c}</td></tr>'
         for b, c in stats["recent_top_balls"]
     )
     recent_bottom_rows = "\n".join(
-        f'<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;'
-        f'display:inline-flex;align-items:center;justify-content:center;">{b}</span></td>'
+        f'<tr><td><span class="loto-ball loto-ball-xs">{b}</span></td>'
         f'<td>{c}</td></tr>'
         for b, c in stats["recent_bottom_balls"]
     )
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Statistiques EuroMillions depuis {year_from} — Numéros les plus sortis | Solution du Jour</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>Statistiques EuroMillions depuis {year_from} — Numéros les plus sortis | Solution du Jour</title>
   <meta name="description" content="Numéros et étoiles les plus sortis à l'EuroMillions depuis {year_from} ({n} tirages). Retardataires, tendances récentes. Mis à jour.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/stats/">
@@ -1440,21 +1316,10 @@ def generate_em_stats_html(stats: dict) -> None:
       {{"@type": "ListItem", "position": 3, "name": "Statistiques"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Statistiques EuroMillions depuis {year_from}</h1>
-  <p class="subtitle">Numéros les plus sortis sur {n} tirages — Mis à jour le {date_to}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Statistiques EuroMillions depuis {year_from}""",
+        header_extra=f"""  <p class="subtitle">Numéros les plus sortis sur {n} tirages — Mis à jour le {date_to}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">EuroMillions</a> &rsaquo;
   <span>Statistiques</span>
@@ -1466,7 +1331,7 @@ def generate_em_stats_html(stats: dict) -> None:
       Ces statistiques sont calculées automatiquement à partir des <strong>{n} tirages EuroMillions depuis {year_from}</strong>
       ({date_from} au {date_to}). Elles sont mises à jour après chaque tirage.
     </p>
-    <p style="margin-top:.6rem;font-size:.9rem;color:#6b7280;">
+    <p class="mt-2 fs-sm muted">
       ⚠️ L'EuroMillions est un jeu de hasard : chaque numéro a la même probabilité de sortir à chaque tirage.
       Ces statistiques sont descriptives, pas prédictives.
     </p>
@@ -1474,16 +1339,16 @@ def generate_em_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros les plus sortis depuis {year_from}</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Période : {date_from} → {date_to} ({n} tirages)
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Numéro</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Numéro</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1495,16 +1360,16 @@ def generate_em_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros les moins sortis depuis {year_from}</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Les 5 numéros les plus rares sur l'ensemble des {n} tirages.
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Numéro</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Numéro</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1516,18 +1381,18 @@ def generate_em_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Tendances récentes — 50 derniers tirages</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Numéros chauds et froids sur les 50 derniers tirages uniquement.
     </p>
     <div class="recent-grid">
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">🔥 Numéros chauds</h3>
+        <h3 class="fs-md mb-2">🔥 Numéros chauds</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Numéro</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Numéro</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
@@ -1537,13 +1402,13 @@ def generate_em_stats_html(stats: dict) -> None:
         </div>
       </div>
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">❄️ Numéros froids</h3>
+        <h3 class="fs-md mb-2">❄️ Numéros froids</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Numéro</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Numéro</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
@@ -1558,12 +1423,12 @@ def generate_em_stats_html(stats: dict) -> None:
   <div class="card">
     <h2>Étoiles les plus fréquentes</h2>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Étoile</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Étoile</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
@@ -1575,18 +1440,18 @@ def generate_em_stats_html(stats: dict) -> None:
 
   <div class="card">
     <h2>Numéros retardataires</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Numéros et étoiles absents depuis le plus grand nombre de tirages consécutifs.
     </p>
     <div class="recent-grid">
       <div>
-        <h3 style="font-size:.9rem;margin-bottom:.5rem;">Numéros</h3>
+        <h3 class="fs-sm mb-2">Numéros</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Numéro</th>
-              <th style="padding:.3rem .4rem;">Absent depuis</th>
+            <tr>
+              <th>Numéro</th>
+              <th>Absent depuis</th>
             </tr>
           </thead>
           <tbody>
@@ -1596,13 +1461,13 @@ def generate_em_stats_html(stats: dict) -> None:
         </div>
       </div>
       <div>
-        <h3 style="font-size:.9rem;margin-bottom:.5rem;">Étoiles</h3>
+        <h3 class="fs-sm mb-2">Étoiles</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Étoile</th>
-              <th style="padding:.3rem .4rem;">Absent depuis</th>
+            <tr>
+              <th>Étoile</th>
+              <th>Absent depuis</th>
             </tr>
           </thead>
           <tbody>
@@ -1617,52 +1482,46 @@ def generate_em_stats_html(stats: dict) -> None:
   <div class="card">
     <h2>Questions fréquentes</h2>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel numéro sort le plus souvent à l'EuroMillions ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel numéro sort le plus souvent à l'EuroMillions ?</h3>
+    <p class="fs-sm mb-3">
       Sur les {n} tirages analysés depuis {year_from}, le numéro <strong>{top_ball}</strong> est le plus fréquent.
       L'étoile la plus fréquente est la <strong>{top_star}</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quels sont les numéros les moins sortis ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quels sont les numéros les moins sortis ?</h3>
+    <p class="fs-sm mb-3">
       Sur {n} tirages depuis {year_from}, les numéros les plus rares sont : <strong>{bottom_balls_list}</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Combien de tirages depuis {year_from} ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Combien de tirages depuis {year_from} ?</h3>
+    <p class="fs-sm mb-3">
       <strong>{n} tirages</strong> ont eu lieu depuis {year_from},
       à raison de 2 tirages par semaine (mardi et vendredi).
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel est le numéro retardataire ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel est le numéro retardataire ?</h3>
+    <p class="fs-sm mb-3">
       Le numéro <strong>{retard_ball}</strong> est absent depuis <strong>{retard_draws} tirages</strong> consécutifs.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Ces stats garantissent-elles de gagner ?</h3>
-    <p style="font-size:.9rem;">
+    <h3 class="fs-md mb-1">Ces stats garantissent-elles de gagner ?</h3>
+    <p class="fs-sm">
       Non — l'EuroMillions est un jeu d'équiprobabilité. Chaque numéro a exactement 1 chance sur 50 de sortir
       à chaque tirage, indépendamment de l'historique.
     </p>
   </div>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage EuroMillions &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note=f"""  <p>
     <a href="{SITE_URL}/">Accueil</a> ·
     <a href="../">Dernier tirage</a> ·
     <a href="../archive/">Archives</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">Jouer à l'EuroMillions</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Statistiques calculées automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Statistiques calculées automatiquement</p>""",
+    )
 
     atomic_write(stats_dir / "index.html", html)
     print("[EuroMillions] Génération de docs/euromillions/stats/index.html…")
@@ -1872,7 +1731,7 @@ def generate_simulator_html() -> None:
           </tbody>
         </table>
       </div>
-      <p style="margin-top:.75rem;font-size:.9rem;color:#6b7280;">
+      <p class="mt-3 fs-sm muted">
         Gains moyens observés sur 467 tirages de l'historique FDJ, de février 2020 à juillet 2024, hors option Étoile+.
         Hors jackpot et code My Million, une grille à 2,50&nbsp;€ rapporte donc en moyenne
         <strong>{_fr_amount(round(average_return, 2))}&nbsp;€</strong>.
@@ -1899,7 +1758,7 @@ def generate_simulator_html() -> None:
         <strong>{example_stars[0]} et {example_stars[1]}</strong>, jouée à chacun des {_fr_amount(len(draws))}
         tirages depuis le {date_fr_short(first_draw)}. Le simulateur donne :
       </p>
-      <ul style="margin:.5rem 0 .5rem 1.25rem;">
+      <ul class="list mt-2 mb-2">
         <li><strong>{_fr_amount(example_stake)}&nbsp;€</strong> de mises, à 2,50&nbsp;€ par tirage</li>
         <li><strong>{_fr_amount(example_gains)}&nbsp;€</strong> de gains estimés, sur {sum(example_hits.values())} tirages gagnants</li>
         <li>meilleur résultat : <strong>{rank_name(best_rank)} rang ({best_b}+{best_s})</strong>, atteint {example_hits[best_rank]} fois</li>
@@ -1919,12 +1778,12 @@ def generate_simulator_html() -> None:
         pour vérifier une grille réellement jouée : vous indiquez vos numéros, vos étoiles, l'option Étoile+,
         votre code My Million et le jour du tirage, et il estime ce que vous avez gagné.
       </p>
-      <p style="margin-top:.5rem;">
+      <p class="mt-2">
         Le simulateur de cette page répond à une autre question :
         <strong>combien cette grille aurait-elle rapporté si vous l'aviez jouée à chaque tirage depuis 2004 ?</strong>
         Il rejoue vos numéros sur tout l'historique, compte les rangs obtenus et calcule le bilan entre mises et gains estimés.
       </p>
-      <p style="margin-top:.5rem;">
+      <p class="mt-2">
         Pour savoir si un ticket est gagnant, référez-vous à la FDJ : ce site n'est pas officiel.
         Chaque tirage étant indépendant, aucun historique ne permet de prédire les prochains numéros.
       </p>
@@ -1966,14 +1825,9 @@ def generate_simulator_html() -> None:
         '  </script>'
     )
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Simulateur EuroMillions — simulation de tirage &amp; gains</title>
+    html = page_shell(
+        game='euromillions',
+        head=f"""  <title>Simulateur EuroMillions — simulation de tirage &amp; gains</title>
   <meta name="description" content="Simulez un tirage aléatoire ou testez votre grille sur les 1\u202f900+ tirages depuis 2004. Gratuit, sans inscription, résultat instantané.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/simulateur/">
@@ -2007,21 +1861,10 @@ def generate_simulator_html() -> None:
 
   {faq_jsonld(faq_items)}
 
-  {breadcrumb_jsonld_block}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Simulateur EuroMillions — Simulez un tirage et vos gains</h1>
-  <p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 1 900+ tirages depuis 2004</p>
-</header>
-
-<main>
-{breadcrumb_html(breadcrumb_items)}
+  {breadcrumb_jsonld_block}""",
+        h1="""Simulateur EuroMillions — Simulez un tirage et vos gains""",
+        header_extra="""  <p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 1 900+ tirages depuis 2004</p>""",
+        body=f"""{breadcrumb_html(breadcrumb_items)}
   <article>
 
     <div class="card">
@@ -2031,7 +1874,7 @@ def generate_simulator_html() -> None:
         ou cliquez sur « Grille aléatoire », puis lancez la simulation. L'outil vérifie votre grille
         sur l'ensemble des tirages EuroMillions depuis 2004 et calcule vos gains cumulés.
       </p>
-      <p style="margin-top:.5rem;font-size:.9rem;color:#6b7280;">
+      <p class="mt-2 fs-sm muted">
         Mise par tirage : <strong>2,50&nbsp;€</strong>. Les gains affichés sont approximatifs
         (hors jackpot variable).
       </p>
@@ -2047,13 +1890,13 @@ def generate_simulator_html() -> None:
       <div class="sim-grid" id="picker-stars"></div>
 
       <button class="sim-btn" id="sim-btn" disabled>Simuler depuis 2004</button>
-      <button class="sim-btn" id="sim-random-btn" type="button" style="background:#f3f4f6;color:#374151;margin-left:.5rem;">🎲 Grille aléatoire</button>
+      <button class="sim-btn btn-secondary" id="sim-random-btn" type="button">🎲 Grille aléatoire</button>
     </div>
 
     <div class="card" id="sim-results" style="display:none;">
       <h2>Résultats de la simulation</h2>
       <div class="sim-summary" id="sim-summary"></div>
-      <p id="sim-best" style="font-size:.9rem;color:#374151;margin-bottom:.5rem;"></p>
+      <p class="fs-sm ink-2 mb-2" id="sim-best"></p>
       <table class="sim-rank-table">
         <thead><tr><th>Rang</th><th>Combinaison</th><th>Fois</th><th>Gain approx.</th></tr></thead>
         <tbody id="sim-rank-body"></tbody>
@@ -2068,23 +1911,18 @@ def generate_simulator_html() -> None:
 
 {faq_visible}
 
-    <div class="card" style="text-align:center;">
-      <p style="font-size:.9rem;">
+    <div class="card ta-c">
+      <p class="fs-sm">
         <a href="../">← Résultats du dernier tirage</a> &nbsp;|&nbsp;
         <a href="../stats/">Statistiques EuroMillions</a> &nbsp;|&nbsp;
         <a href="../archive/">Archives</a>
       </p>
     </div>
 
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel · <a href="{SITE_URL}/">Accueil</a> · <a href="../">EuroMillions</a> · <a href="../archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel · <a href="{SITE_URL}/">Accueil</a> · <a href="../">EuroMillions</a> · <a href="../archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million" rel="noopener" target="_blank">fdj.fr</a></p>""",
+        scripts=f"""<script>
 (function() {{
   const EM_GAINS = {EM_GAINS_JS};
   const EM_MISE = {EM_STAKE};
@@ -2215,7 +2053,7 @@ def generate_simulator_html() -> None:
           tbody.appendChild(tr);
         }}
         if (tbody.children.length === 0) {{
-          tbody.innerHTML = '<tr><td colspan="4" style="color:#6b7280;text-align:center;">Aucun rang gagné</td></tr>';
+          tbody.innerHTML = '<tr><td class="muted ta-c" colspan="4">Aucun rang gagné</td></tr>';
         }}
 
         document.getElementById('sim-results').style.display = 'block';
@@ -2224,10 +2062,8 @@ def generate_simulator_html() -> None:
       .catch(() => alert('Erreur lors du chargement des données.'));
   }});
 }})();
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(out_dir / "index.html", html)
     print("[EuroMillions] Simulateur index.html généré")

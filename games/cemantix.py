@@ -16,6 +16,8 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
@@ -235,7 +237,7 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
     return (
         '\n    <div class="card">'
         '\n      <h2>Indices du mot</h2>'
-        '\n      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">'
+        '\n      <p class="fs-sm muted mb-4">'
         '\n        R&#233;v&#233;lez chaque indice s&#233;par&#233;ment — du moins au plus spoiler.'
         '\n      </p>'
         '\n      <div class="word-hints">'
@@ -355,12 +357,12 @@ def _nearby_table_html(nearby_top: list | None, hints: dict) -> str:
     return f"""
     <div class="card">
       <h2>{heading}</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         {intro}
       </p>
-      <div style="overflow-x:auto;">
+      <div class="scroll-x">
         <table class="nearby-table">
-          <thead><tr><th>Rang</th><th>Mot</th><th style="text-align:right;">Température</th></tr></thead>
+          <thead><tr><th>Rang</th><th>Mot</th><th class="ta-r">Température</th></tr></thead>
           <tbody>
             {rows}
           </tbody>
@@ -412,7 +414,7 @@ def generate_archive_html(
     )
     date_breadcrumb_position = 5 if has_month_page else 4
     month_link_html = (
-        f'\n      <p style="margin-top:.75rem;font-size:.9rem;">'
+        f'\n      <p class="mt-3 fs-sm">'
         f'<a href="{ym}">Toutes les solutions {month_de} &#8594;</a></p>'
         if has_month_page else ""
     )
@@ -427,14 +429,9 @@ def generate_archive_html(
     else:
         nav_next = '<a class="nav-link" href="../">Solution du jour &#8594;</a>'
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Cémantix #{puzzle_num} du {date_fr_short(d)} : solution et indices</title>
+    html = page_shell(
+        game='cemantix',
+        head=f"""  <title>Cémantix #{puzzle_num} du {date_fr_short(d)} : solution et indices</title>
   <meta name="description" content="Solution du Cémantix #{puzzle_num} du {date_display}. Première lettre, nombre de lettres, définition et indices progressifs pour trouver le mot.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{CEMANTIX_SITE_URL}/archive/{date_str}">
@@ -487,21 +484,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Cémantix #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Archive · indices &amp; définition</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Solution Cémantix #{puzzle_num} du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive · indices &amp; définition</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">Cémantix</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -527,7 +513,7 @@ def generate_archive_html(
 {word_hints_card}
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Les indices qui accompagnaient ce puzzle, en clair.
       </p>
 {hint_levels}
@@ -547,19 +533,14 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Toutes les archives</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">Jouer à Cémantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-<script>
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+        scripts=f"""<script>
   function toggleDef(el) {{
     var wasActive = el.classList.contains('active');
     document.querySelectorAll('.hint-tag.active').forEach(function(t) {{ t.classList.remove('active'); }});
@@ -587,10 +568,8 @@ def generate_archive_html(
       document.querySelectorAll('.hint-tag.active').forEach(function(t) {{ t.classList.remove('active'); }});
     }}
   }});
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(CEMANTIX_ARCHIVE / f"{date_str}.html", html)
 
@@ -634,14 +613,9 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     link_prev = f'<link rel="prev" href="{prev_ym}">' if prev_ym else ''
     link_next = f'<link rel="next" href="{next_ym}">' if next_ym else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Cémantix — Toutes les solutions {month_de}</title>
+    html = page_shell(
+        game='cemantix',
+        head=f"""  <title>Cémantix — Toutes les solutions {month_de}</title>
   <meta name="description" content="Liste complète des solutions du Cémantix {month_de} : les {count} mots du jour avec leur date, leur numéro de puzzle et leur définition.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{CEMANTIX_SITE_URL}/archive/{ym}">
@@ -679,21 +653,10 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
       {{"@type": "ListItem", "position": 4, "name": "{month_label}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Cémantix — Solutions {month_de}</h1>
-  <p class="subtitle">{count} mot{"s" if count > 1 else ""} du jour</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Cémantix — Solutions {month_de}""",
+        header_extra=f"""  <p class="subtitle">{count} mot{"s" if count > 1 else ""} du jour</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Cémantix</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -714,14 +677,14 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
         <strong>numéro de puzzle</strong> et sa <strong>définition</strong>. Cliquez sur un mot
         pour ouvrir la page détaillée du jour avec ses indices progressifs.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">Puzzle</th>
-              <th style="text-align:left;">Mot</th>
-              <th style="text-align:left;">Définition</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">Puzzle</th>
+              <th class="ta-l">Mot</th>
+              <th class="ta-l">Définition</th>
             </tr>
           </thead>
           <tbody>
@@ -738,22 +701,16 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">Jouer à Cémantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solutions générées automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solutions générées automatiquement</p>""",
+    )
 
     atomic_write(CEMANTIX_ARCHIVE / f"{ym}.html", html)
 
@@ -792,7 +749,7 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
         months_card = f"""
   <div class="card">
     <h2>Par mois</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Parcourez toutes les solutions Cémantix regroupées par mois.
     </p>
     <ul class="arch-list month-list">
@@ -801,14 +758,9 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
   </div>
 """
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>{page_title}</title>
+    html = page_shell(
+        game='cemantix',
+        head=f"""  <title>{page_title}</title>
   <meta name="description" content="{page_description}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{CEMANTIX_SITE_URL}/archive/">
@@ -832,21 +784,10 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Cémantix</h1>
-  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Cémantix""",
+        header_extra=f"""  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Cémantix</a> &rsaquo;
   <span>Archives</span>
@@ -854,7 +795,7 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
 {months_card}
   <div class="card">
     <h2>Toutes les solutions Cémantix ({count})</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un mot pour voir la solution complète et les indices de ce jour.
     </p>
     <ul class="arch-list">
@@ -862,21 +803,15 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     </ul>
   </div>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">Jouer à Cémantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(CEMANTIX_ARCHIVE / "index.html", html)
 
@@ -927,19 +862,14 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/">Voir toutes les archives &#8594;</a>
       </p>
     </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
+    html = page_shell(
+        game='cemantix',
+        head=f"""  <title>Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
   <meta name="description" content="Bloqué sur le Cémantix #{puzzle_num} du {date_display} ? Indices progressifs (1ère lettre, longueur, définition) puis la solution complète. Mis à jour chaque nuit vers 0h20.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{CEMANTIX_SITE_URL}/">
@@ -988,22 +918,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "Cémantix", "item": "https://solution-du-jour.fr/cemantix/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Cémantix #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Réponse &amp; indices progressifs</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Solution Cémantix #{puzzle_num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Réponse &amp; indices progressifs</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <span>Cémantix</span>
 </nav>
@@ -1021,7 +940,7 @@ def generate_index_html(
 {word_hints_card}
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Déverrouillez les indices niveau par niveau. Chaque niveau est plus précis que le précédent.
       </p>
 {hint_levels}
@@ -1031,7 +950,7 @@ def generate_index_html(
       <h2>La solution du {date_display}</h2>
 {solution_box}
       <p class="puzzle-meta">Puzzle #{puzzle_num} · Généré automatiquement le {date_display}</p>
-      <p style="font-size:.85rem;margin-top:.5rem;">
+      <p class="fs-sm mt-2">
         Juste des indices, pas encore prêt pour la solution ? <a href="indice/">Voir seulement les indices &#8594;</a>
       </p>
     </div>
@@ -1046,7 +965,7 @@ def generate_index_html(
         et reçoivent un <em>score de température</em> indiquant la proximité sémantique avec la solution.
         Plus le mot est proche, plus la température est élevée.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Cette page est mise à jour automatiquement chaque nuit vers 0h20 avec la <strong>solution du jour</strong>
         et des <strong>indices cémantix</strong> pour vous aider si vous êtes bloqué.
         Revenez chaque jour pour la nouvelle <em>réponse cémantix</em> !
@@ -1055,27 +974,12 @@ def generate_index_html(
       </p>
     </div>
 
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="../sutom/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔤 Sutom</a>
-        <a href="../tusmo/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🟩 Tusmo</a>
-        <a href="../wordle/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔠 Wordle</a>
-        <a href="../pedantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📖 Pédantix</a>
-        <a href="../loto/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎱 Loto FDJ</a>
-        <a href="../euromillions/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">⭐ EuroMillions</a>
-      </div>
-    </div>
+{other_games_html('cemantix')}
 {recent_archives_card}
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">cemantix.certitudes.org</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://cemantix.certitudes.org" rel="noopener" target="_blank">cemantix.certitudes.org</a></p>""",
+        scripts=f"""<script>
   function revealSolution() {{
     document.getElementById('solution-wrap').classList.add('revealed');
     document.getElementById('reveal-btn').style.display = 'none';
@@ -1115,10 +1019,8 @@ def generate_index_html(
       document.querySelectorAll('.hint-tag.active').forEach(function(t) {{ t.classList.remove('active'); }});
     }}
   }});
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(CEMANTIX_DIR / "index.html", html)
 
@@ -1212,14 +1114,14 @@ def generate_indice_html(
     </div>
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Les 3 niveaux sont déjà ouverts ci-dessous — aucune solution n'est révélée sur cette page.
       </p>
 {hint_levels}
     </div>
 {faq_html(faq_items, open_first=False)}
-    <div class="card" style="margin-top:.5rem;text-align:center;">
-      <a href="../" style="font-weight:600;">Voir la solution complète du Cémantix #{puzzle_num} &#8594;</a>
+    <div class="card mt-2 ta-c">
+      <a class="fw-6" href="../">Voir la solution complète du Cémantix #{puzzle_num} &#8594;</a>
     </div>"""
 
     scripts = ""
@@ -1260,7 +1162,7 @@ def generate_indice_html(
         subtitle="Indices progressifs — pas de spoiler",
         body_html=body_html,
         breadcrumb=[("Accueil", f"{SITE_URL}/"), ("Cémantix", f"{CEMANTIX_SITE_URL}/"), ("Indices", canonical)],
-        css_rel="../../css/style.css",
+        game="cemantix",
         og_type="article",
         jsonld=[news_article],
         og_image=og_img,

@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from xml.sax.saxutils import escape as _xml_escape
 
-from core import SITE_URL, DOCS_DIR, date_fr, atomic_write, published_iso, FEED_LINK_TAG, ping_indexnow
+from core import SITE_URL, DOCS_DIR, page_shell, date_fr, atomic_write, published_iso, FEED_LINK_TAG, ping_indexnow
 
 MODEL_PATH_DEFAULT = "frWac_non_lem_no_postag_no_phrase_200_cbow_cut100.bin"
 
@@ -59,7 +59,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         word_c = cemantix["word"]
         puzzle_c = cemantix["puzzle_num"]
         cemantix_card = f"""
-    <a class="game-card" href="cemantix/">
+    <a class="game-card" data-game="cemantix" href="cemantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Cémantix</h2>
         <span class="game-badge game-badge-semantix">Sémantique</span>
@@ -76,7 +76,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         cemantix_card = """
-    <a class="game-card game-card-unavailable" href="cemantix/">
+    <a class="game-card game-card-unavailable" data-game="cemantix" href="cemantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Cémantix</h2>
         <span class="game-badge game-badge-semantix">Sémantique</span>
@@ -93,7 +93,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         letter_count = sutom.get("letter_count", len(word_s))
         first_letter = sutom.get("first_letter", word_s[0])
         sutom_card = f"""
-    <a class="game-card" href="sutom/">
+    <a class="game-card" data-game="sutom" href="sutom/">
       <div class="game-card-header">
         <h2 class="game-card-title">Sutom</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -110,7 +110,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         sutom_card = """
-    <a class="game-card game-card-unavailable" href="sutom/">
+    <a class="game-card game-card-unavailable" data-game="sutom" href="sutom/">
       <div class="game-card-header">
         <h2 class="game-card-title">Sutom</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -124,7 +124,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     if tusmo:
         word_t = tusmo["word"]
         tusmo_card = f"""
-    <a class="game-card" href="tusmo/">
+    <a class="game-card" data-game="tusmo" href="tusmo/">
       <div class="game-card-header">
         <h2 class="game-card-title">Tusmo</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -141,7 +141,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         tusmo_card = """
-    <a class="game-card game-card-unavailable" href="tusmo/">
+    <a class="game-card game-card-unavailable" data-game="tusmo" href="tusmo/">
       <div class="game-card-header">
         <h2 class="game-card-title">Tusmo</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -154,7 +154,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     # ── Carte Wordle ──
     if wordle:
         wordle_card = f"""
-    <a class="game-card" href="wordle/">
+    <a class="game-card" data-game="wordle" href="wordle/">
       <div class="game-card-header">
         <h2 class="game-card-title">Wordle</h2>
         <span class="game-badge game-badge-wordle">NYT · anglais</span>
@@ -171,7 +171,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         wordle_card = """
-    <a class="game-card game-card-unavailable" href="wordle/">
+    <a class="game-card game-card-unavailable" data-game="wordle" href="wordle/">
       <div class="game-card-header">
         <h2 class="game-card-title">Wordle</h2>
         <span class="game-badge game-badge-wordle">NYT · anglais</span>
@@ -189,13 +189,13 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         lucky = loto["lucky_ball"]
         balls_str = " · ".join(str(b) for b in balls)
         loto_card = f"""
-    <a class="game-card" href="loto/">
+    <a class="game-card" data-game="loto" href="loto/">
       <div class="game-card-header">
         <h2 class="game-card-title">Loto</h2>
         <span class="game-badge game-badge-loto">FDJ</span>
       </div>
       <p class="game-card-desc">Résultats du tirage n°{loto["draw_num"]} du {draw_date_display}.</p>
-      <div class="game-card-solution" style="flex-direction:column;align-items:flex-start;gap:.4rem;">
+      <div class="game-card-solution is-stacked">
         <span class="game-label">Numéros gagnants</span>
         <div class="solution-blur solution-blur-sm" id="sol-loto">
           {_loto_balls(balls, lucky, small=True)}
@@ -206,7 +206,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         loto_card = """
-    <a class="game-card game-card-unavailable" href="loto/">
+    <a class="game-card game-card-unavailable" data-game="loto" href="loto/">
       <div class="game-card-header">
         <h2 class="game-card-title">Loto</h2>
         <span class="game-badge game-badge-loto">FDJ</span>
@@ -224,13 +224,13 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         em_balls_str = " · ".join(str(b) for b in em["balls"])
         em_stars_str = " · ".join(str(s) for s in em["stars"])
         em_card = f"""
-    <a class="game-card" href="euromillions/">
+    <a class="game-card" data-game="euromillions" href="euromillions/">
       <div class="game-card-header">
         <h2 class="game-card-title">EuroMillions</h2>
         <span class="game-badge game-badge-em">&#9733; Multi-pays</span>
       </div>
       <p class="game-card-desc">Tirage du {em_date_display} — 5 boules + 2 étoiles.</p>
-      <div class="game-card-solution" style="flex-direction:column;align-items:flex-start;gap:.4rem;">
+      <div class="game-card-solution is-stacked">
         <span class="game-label">Numéros gagnants</span>
         <div class="solution-blur solution-blur-sm" id="sol-em">
           {_em_balls_html(em["balls"], em["stars"], small=True)}
@@ -241,7 +241,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         em_card = """
-    <a class="game-card game-card-unavailable" href="euromillions/">
+    <a class="game-card game-card-unavailable" data-game="euromillions" href="euromillions/">
       <div class="game-card-header">
         <h2 class="game-card-title">EuroMillions</h2>
         <span class="game-badge game-badge-em">&#9733; Multi-pays</span>
@@ -256,7 +256,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         title_p = pedantix.get("title_display") or pedantix.get("word", "?")
         puzzle_p = pedantix["puzzle_num"]
         pedantix_card = f"""
-    <a class="game-card" href="pedantix/">
+    <a class="game-card" data-game="pedantix" href="pedantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Pédantix</h2>
         <span class="game-badge game-badge-semantix">Wikipedia</span>
@@ -273,7 +273,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         pedantix_card = """
-    <a class="game-card game-card-unavailable" href="pedantix/">
+    <a class="game-card game-card-unavailable" data-game="pedantix" href="pedantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Pédantix</h2>
         <span class="game-badge game-badge-semantix">Wikipedia</span>
@@ -288,7 +288,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
         from games.keno import _balls_html as _keno_balls
         keno_date_display = date_fr(date.fromisoformat(keno["date"]))
         keno_card = f"""
-    <a class="game-card" href="keno/">
+    <a class="game-card" data-game="keno" href="keno/">
       <div class="game-card-header">
         <h2 class="game-card-title">Keno</h2>
         <span class="game-badge game-badge-keno">FDJ</span>
@@ -299,7 +299,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </a>"""
     else:
         keno_card = """
-    <a class="game-card game-card-unavailable" href="keno/">
+    <a class="game-card game-card-unavailable" data-game="keno" href="keno/">
       <div class="game-card-header">
         <h2 class="game-card-title">Keno</h2>
         <span class="game-badge game-badge-keno">FDJ</span>
@@ -309,14 +309,9 @@ def generate_hub_html(today: date, game_data: dict) -> None:
       <span class="game-link-arrow">Aller sur Keno &#8594;</span>
     </a>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>🎯 Solutions du jour : Cémantix, Sutom, Tusmo, Loto, EuroMillions</title>
+    html = page_shell(
+        game=None,
+        head=f"""  <title>🎯 Solutions du jour : Cémantix, Sutom, Tusmo, Loto, EuroMillions</title>
   <meta name="description" content="Toutes les solutions du jour au même endroit : Cémantix, Sutom, Tusmo, Wordle, résultats Loto, EuroMillions et Keno + simulateurs de gains gratuits. Mis à jour chaque nuit et après chaque tirage.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SITE_URL}/">
@@ -391,7 +386,7 @@ def generate_hub_html(today: date, game_data: dict) -> None:
       {{
         "@type": "Question",
         "name": "Quand a lieu le tirage EuroMillions ?",
-        "acceptedAnswer": {{"@type": "Answer", "text": "L'EuroMillions tire ses numéros le mardi et vendredi soir vers 21h30. Les résultats sont disponibles sur ce site dans l'heure qui suit chaque tirage."}}
+        "acceptedAnswer": {{"@type": "Answer", "text": "L'EuroMillions tire ses numéros le mardi et vendredi soir vers 21h05. Les résultats sont disponibles sur ce site dans l'heure qui suit chaque tirage."}}
       }},
       {{
         "@type": "Question",
@@ -400,21 +395,10 @@ def generate_hub_html(today: date, game_data: dict) -> None:
       }}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solutions du Jour — Cémantix, Sutom, Loto, EuroMillions</h1>
-  <p class="subtitle"><time datetime="{date_str}">{date_display}</time></p>
-</header>
-
-<main class="hub-main">
-  <p class="hub-intro">
+  </script>""",
+        h1="""Solutions du Jour — Cémantix, Sutom, Loto, EuroMillions""",
+        header_extra=f"""  <p class="subtitle"><time datetime="{date_str}">{date_display}</time></p>""",
+        body=f"""  <p class="hub-intro">
     Retrouvez chaque jour les <strong>solutions Cémantix, Sutom et Tusmo</strong>, la
     <strong>réponse du Wordle</strong> ainsi que les
     <strong>résultats Loto, EuroMillions et Keno</strong>.
@@ -432,34 +416,34 @@ def generate_hub_html(today: date, game_data: dict) -> None:
 {keno_card}
   </div>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:.75rem;">Outils</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-      <a href="loto/simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur Loto</a>
-      <a href="loto/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Loto</a>
-      <a href="euromillions/simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur EuroMillions</a>
-      <a href="euromillions/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques EuroMillions</a>
-      <a href="keno/calcul-gains/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Calcul des gains Keno</a>
-      <a href="keno/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Keno</a>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-3">Outils</h2>
+    <div class="chip-list">
+      <a href="loto/simulateur/" class="chip">Simulateur Loto</a>
+      <a href="loto/stats/" class="chip">Statistiques Loto</a>
+      <a href="euromillions/simulateur/" class="chip">Simulateur EuroMillions</a>
+      <a href="euromillions/stats/" class="chip">Statistiques EuroMillions</a>
+      <a href="keno/calcul-gains/" class="chip">Calcul des gains Keno</a>
+      <a href="keno/stats/" class="chip">Statistiques Keno</a>
     </div>
   </section>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:1rem;">Guides &amp; astuces</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-      <a href="cemantix/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Cémantix</a>
-      <a href="cemantix/astuces/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Astuces Cémantix</a>
-      <a href="cemantix/statistiques/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Cémantix</a>
-      <a href="sutom/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Sutom</a>
-      <a href="sutom/meilleurs-mots/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Meilleurs mots Sutom</a>
-      <a href="tusmo/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Tusmo</a>
-      <a href="tusmo/meilleurs-mots/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Meilleurs mots Tusmo</a>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-4">Guides &amp; astuces</h2>
+    <div class="chip-list">
+      <a href="cemantix/comment-jouer/" class="chip">Comment jouer à Cémantix</a>
+      <a href="cemantix/astuces/" class="chip">Astuces Cémantix</a>
+      <a href="cemantix/statistiques/" class="chip">Statistiques Cémantix</a>
+      <a href="sutom/comment-jouer/" class="chip">Comment jouer à Sutom</a>
+      <a href="sutom/meilleurs-mots/" class="chip">Meilleurs mots Sutom</a>
+      <a href="tusmo/comment-jouer/" class="chip">Comment jouer à Tusmo</a>
+      <a href="tusmo/meilleurs-mots/" class="chip">Meilleurs mots Tusmo</a>
     </div>
   </section>
 
-  <section style="margin-top:2rem;padding:1.25rem;background:#f9fafb;border-radius:.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:.75rem;">À propos de ce site</h2>
-    <p style="font-size:.92rem;color:#374151;line-height:1.6;">
+  <section class="panel mt-6">
+    <h2 class="fs-lg mb-3">À propos de ce site</h2>
+    <p class="fs-sm ink-2">
       <strong>Solutions du Jour</strong> est un site non officiel qui publie chaque jour les solutions
       et indices des jeux <strong>Cémantix</strong> et <strong>Sutom</strong>, ainsi que les
       <strong>résultats Loto et EuroMillions</strong>.
@@ -470,33 +454,29 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     </p>
   </section>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:1rem;">Questions fréquentes</h2>
-    <div style="display:flex;flex-direction:column;gap:.75rem;">
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">À quelle heure est publiée la solution Cémantix ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Chaque nuit vers <strong>0h20</strong>, peu après la sortie du nouveau puzzle Cémantix à minuit.</p>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-4">Questions fréquentes</h2>
+    <div class="stack">
+      <details class="panel">
+        <summary class="fw-6 fs-sm">À quelle heure est publiée la solution Cémantix ?</summary>
+        <p class="mt-2 fs-sm ink-2">Chaque nuit vers <strong>0h20</strong>, peu après la sortie du nouveau puzzle Cémantix à minuit.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Quand sont tirés les numéros du Loto FDJ ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Le Loto FDJ tire ses numéros le <strong>lundi, mercredi et samedi</strong> soir vers 20h20.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Quand sont tirés les numéros du Loto FDJ ?</summary>
+        <p class="mt-2 fs-sm ink-2">Le Loto FDJ tire ses numéros le <strong>lundi, mercredi et samedi</strong> soir vers 20h20.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Quand a lieu le tirage EuroMillions ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">L'EuroMillions tire ses numéros le <strong>mardi et vendredi</strong> soir vers 21h30.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Quand a lieu le tirage EuroMillions ?</summary>
+        <p class="mt-2 fs-sm ink-2">L'EuroMillions tire ses numéros le <strong>mardi et vendredi</strong> soir vers 21h05.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Comment simuler ses gains au Loto FDJ ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Utilisez notre <a href="loto/simulateur/">simulateur Loto gratuit</a> : entrez vos 5 numéros + numéro chance et découvrez vos résultats sur 2 600+ tirages depuis 2019.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Comment simuler ses gains au Loto FDJ ?</summary>
+        <p class="mt-2 fs-sm ink-2">Utilisez notre <a href="loto/simulateur/">simulateur Loto gratuit</a> : entrez vos 5 numéros + numéro chance et découvrez vos résultats sur 2 600+ tirages depuis 2019.</p>
       </details>
     </div>
-  </section>
-
-</main>
-
-<footer>
-  <p>Site non officiel — Solutions générées automatiquement</p>
-  <p style="margin-top:.4rem;">
+  </section>""",
+        footer_note="""  <p>Site non officiel — Solutions générées automatiquement</p>
+  <p class="mt-1">
     <a href="cemantix/">Cémantix</a> ·
     <a href="sutom/">Sutom</a> ·
     <a href="tusmo/">Tusmo</a> ·
@@ -506,10 +486,8 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     <a href="euromillions/">EuroMillions</a> ·
     <a href="keno/">Keno</a> ·
     <a href="a-propos/">À propos</a>
-  </p>
-</footer>
-
-<script>
+  </p>""",
+        scripts=f"""<script>
   function reveal(e, id) {{
     e.preventDefault();
     e.stopPropagation();
@@ -517,10 +495,9 @@ def generate_hub_html(today: date, game_data: dict) -> None:
     if (el) el.classList.add('revealed');
     e.target.style.display = 'none';
   }}
-</script>
-
-</body>
-</html>"""
+</script>""",
+        main_class='hub-main',
+    )
 
     atomic_write(DOCS_DIR / "index.html", html)
 
@@ -980,9 +957,10 @@ def regenerate_all(today: date | None = None) -> dict:
         "tusmo": tusmo_data, "wordle": wordle_data, "pedantix": pedantix_data,
         "loto": loto_data, "euromillions": em_data, "keno": keno_data,
     }
-    from games.evergreen import generate_evergreen, generate_about_page
+    from games.evergreen import generate_evergreen, generate_about_page, generate_404_page
     generate_evergreen(today)
     generate_about_page()
+    generate_404_page()
     generate_hub_html(today, game_data_all)
     generate_global_sitemap(today, game_data_all)
     generate_news_sitemap(today, game_data_all)
@@ -1110,9 +1088,10 @@ def main():
 
     # 6. Pages evergreen + à-propos
     print("\n─── Evergreen ──────────────────────────────────────────")
-    from games.evergreen import generate_evergreen, generate_about_page
+    from games.evergreen import generate_evergreen, generate_about_page, generate_404_page
     generate_evergreen(today)
     generate_about_page()
+    generate_404_page()
     print("Génération des pages evergreen + à-propos…")
 
     # 6bis. Hub page

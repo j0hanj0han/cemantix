@@ -16,6 +16,8 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, PARIS_TZ, _session, date_fr, date_fr_short, atomic_write,
     load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
@@ -317,7 +319,7 @@ def _title_hints_card_html(title_display: str, puzzle_num: int, date_display: st
     return (
         '\n    <div class="card">'
         '\n      <h2>Indices du titre</h2>'
-        '\n      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">'
+        '\n      <p class="fs-sm muted mb-4">'
         f'\n        Article Wikipedia du Pédantix #{puzzle_num} du {date_display}.'
         '\n        Révélez chaque indice selon votre besoin.'
         '\n      </p>'
@@ -415,14 +417,9 @@ def generate_archive_html(
     if categories:
         cats_html = " · ".join(_html_escape(c) for c in categories[:3])
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Pédantix #{puzzle_num} du {date_fr_short(d)} : solution et indices</title>
+    html = page_shell(
+        game='pedantix',
+        head=f"""  <title>Pédantix #{puzzle_num} du {date_fr_short(d)} : solution et indices</title>
   <meta name="description" content="Solution du Pédantix #{puzzle_num} du {date_display}. Article Wikipedia, indices progressifs et réponse complète.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{PEDANTIX_SITE_URL}/archive/{date_str}">
@@ -473,21 +470,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Pédantix #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Archive · indices &amp; article Wikipedia</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Solution Pédantix #{puzzle_num} du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive · indices &amp; article Wikipedia</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">Pédantix</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -507,13 +493,13 @@ def generate_archive_html(
       <p>
         Retrouvez la <strong>solution du Pédantix du {date_display}</strong> (puzzle #{puzzle_num}).
         Consultez les <strong>indices progressifs</strong> avant de révéler l'article Wikipedia secret.
-        {f'<span style="font-size:.9rem;color:#6b7280;">{cats_html}</span>' if cats_html else ''}
+        {f'<span class="fs-sm muted">{cats_html}</span>' if cats_html else ''}
       </p>
     </div>
 {title_card}
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Les indices qui accompagnaient ce puzzle, en clair.
       </p>
 {hint_levels}
@@ -523,9 +509,9 @@ def generate_archive_html(
       <h2>La solution du {date_display}</h2>
 {solution_box}
       <p class="puzzle-meta">Puzzle #{puzzle_num} · {date_display}</p>
-      <p style="text-align:center;margin-top:.5rem;">
-        <a href="{wiki_url}" rel="noopener" target="_blank"
-           style="font-size:.9rem;color:#6b7280;">Voir l'article Wikipedia &#8594;</a>
+      <p class="ta-c mt-2">
+        <a class="fs-sm muted" href="{wiki_url}" rel="noopener" target="_blank"
+          >Voir l'article Wikipedia &#8594;</a>
       </p>
     </div>
 {faq_visible}
@@ -536,20 +522,14 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Toutes les archives</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://pedantix.certitudes.org" rel="noopener" target="_blank">Jouer à Pédantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
     atomic_write(PEDANTIX_ARCHIVE / f"{date_str}.html", html)
 
 
@@ -585,14 +565,9 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     link_prev = f'<link rel="prev" href="{prev_ym}">' if prev_ym else ''
     link_next = f'<link rel="next" href="{next_ym}">' if next_ym else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Pédantix — Tous les articles {month_de}</title>
+    html = page_shell(
+        game='pedantix',
+        head=f"""  <title>Pédantix — Tous les articles {month_de}</title>
   <meta name="description" content="Liste complète des articles Wikipedia du Pédantix {month_de} : les {count} articles du jour avec leur date et leur numéro de puzzle.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{PEDANTIX_SITE_URL}/archive/{ym}">
@@ -630,21 +605,10 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
       {{"@type": "ListItem", "position": 4, "name": "{month_label}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Pédantix — Articles {month_de}</h1>
-  <p class="subtitle">{count} article{"s" if count > 1 else ""} du jour</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Pédantix — Articles {month_de}""",
+        header_extra=f"""  <p class="subtitle">{count} article{"s" if count > 1 else ""} du jour</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Pédantix</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -664,13 +628,13 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
         {count} articles du jour ({titles_preview}…), chacun avec sa <strong>date</strong> et son
         <strong>numéro de puzzle</strong>. Cliquez sur un titre pour ouvrir la page détaillée du jour.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">Puzzle</th>
-              <th style="text-align:left;">Article</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">Puzzle</th>
+              <th class="ta-l">Article</th>
             </tr>
           </thead>
           <tbody>
@@ -687,22 +651,16 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://pedantix.certitudes.org" rel="noopener" target="_blank">Jouer à Pédantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(PEDANTIX_ARCHIVE / f"{ym}.html", html)
 
@@ -739,14 +697,9 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Archives Pédantix — Toutes les solutions du jour</title>
+    html = page_shell(
+        game='pedantix',
+        head=f"""  <title>Archives Pédantix — Toutes les solutions du jour</title>
   <meta name="description" content="Retrouvez toutes les solutions passées de Pédantix : articles Wikipedia et indices de chaque puzzle.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{PEDANTIX_SITE_URL}/archive/">
@@ -763,28 +716,17 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Pédantix</h1>
-  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Pédantix""",
+        header_extra=f"""  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Pédantix</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Toutes les solutions Pédantix ({count})</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un titre pour voir la solution complète et les indices de ce jour.
     </p>
     <ul class="arch-list">
@@ -793,21 +735,15 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
   </div>
 {months_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="https://pedantix.certitudes.org" rel="noopener" target="_blank">Jouer à Pédantix</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
     atomic_write(PEDANTIX_ARCHIVE / "index.html", html)
 
 
@@ -859,19 +795,14 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/">Voir toutes les archives &#8594;</a>
       </p>
     </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Pédantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
+    html = page_shell(
+        game='pedantix',
+        head=f"""  <title>Pédantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
   <meta name="description" content="Solution du Pédantix #{puzzle_num} du {date_display}. Article Wikipedia secret, indices progressifs et réponse complète.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{PEDANTIX_SITE_URL}/">
@@ -917,22 +848,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "P\u00e9dantix", "item": "https://solution-du-jour.fr/pedantix/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Pédantix #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Article Wikipedia secret &amp; indices</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Solution Pédantix #{puzzle_num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Article Wikipedia secret &amp; indices</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <span>Pédantix</span>
 </nav>
@@ -949,7 +869,7 @@ def generate_index_html(
 {title_card}
     <div class="card">
       <h2>Indices progressifs</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Déverrouillez les indices niveau par niveau. Chaque niveau est plus précis que le précédent.
       </p>
 {hint_levels}
@@ -959,9 +879,9 @@ def generate_index_html(
       <h2>La solution du {date_display}</h2>
 {solution_box}
       <p class="puzzle-meta">Puzzle #{puzzle_num} · Généré automatiquement le {date_display}</p>
-      <p style="text-align:center;margin-top:.5rem;" id="wiki-link" style="display:none;">
-        <a href="{wiki_url}" rel="noopener" target="_blank"
-           style="font-size:.9rem;color:#6b7280;">Voir l'article Wikipedia &#8594;</a>
+      <p class="ta-c mt-2" id="wiki-link" style="display:none;">
+        <a class="fs-sm muted" href="{wiki_url}" rel="noopener" target="_blank"
+          >Voir l'article Wikipedia &#8594;</a>
       </p>
     </div>
 {faq_visible}
@@ -975,34 +895,19 @@ def generate_index_html(
         qui révèlent progressivement les mots de l'article selon leur proximité sémantique.
         Le but est de retrouver le titre de l'article.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Pédantix change d'article chaque jour à midi. Cette page est mise à jour automatiquement
         vers 12h05 avec la <strong>solution du jour</strong> et des <strong>indices pédantix</strong>
         pour vous aider sans trop vous spoiler.
       </p>
     </div>
 
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="../cemantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">&#129504; Cémantix</a>
-        <a href="../sutom/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">&#128292; Sutom</a>
-        <a href="../tusmo/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">&#129001; Tusmo</a>
-        <a href="../wordle/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔠 Wordle</a>
-        <a href="../loto/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">&#127921; Loto FDJ</a>
-        <a href="../euromillions/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">&#11088; EuroMillions</a>
-      </div>
-    </div>
+{other_games_html('pedantix')}
 {recent_archives_card}
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://pedantix.certitudes.org" rel="noopener" target="_blank">pedantix.certitudes.org</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://pedantix.certitudes.org" rel="noopener" target="_blank">pedantix.certitudes.org</a></p>""",
+        scripts=f"""<script>
   function revealSolution() {{
     document.getElementById('solution-wrap').classList.add('revealed');
     document.getElementById('reveal-btn').style.display = 'none';
@@ -1016,10 +921,8 @@ def generate_index_html(
     var btn = document.getElementById('wh-' + key + '-btn');
     if (btn) btn.style.display = 'none';
   }}
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
     atomic_write(PEDANTIX_DIR / "index.html", html)
 
 

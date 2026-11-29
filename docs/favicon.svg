@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🎯</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="15" cy="17" r="14" fill="#e5383b"/>
+  <circle cx="15" cy="17" r="10.5" fill="#fff"/>
+  <circle cx="15" cy="17" r="7" fill="#e5383b"/>
+  <circle cx="15" cy="17" r="3.6" fill="#fff"/>
+  <circle cx="15" cy="17" r="1.6" fill="#e5383b"/>
+  <path d="M15.6 16.4L27 5" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/>
+  <path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/>
 </svg>

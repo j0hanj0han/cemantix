@@ -18,6 +18,8 @@ from html import escape as _html_escape
 from pathlib import Path
 
 from core import (
+    other_games_html,
+    page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, solution_box_html,
     fetch_definition, faq_html, faq_jsonld, month_fr, de_month_fr, group_by_month,
@@ -181,14 +183,9 @@ def generate_archive_html(
     else:
         nav_next = '<a class="nav-link" href="../">Solution du jour &#8594;</a>'
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Sutom #{puzzle_num} du {date_fr_short(d)} : solution en {letter_count} lettres</title>
+    html = page_shell(
+        game='sutom',
+        head=f"""  <title>Sutom #{puzzle_num} du {date_fr_short(d)} : solution en {letter_count} lettres</title>
   <meta name="description" content="Solution du Sutom #{puzzle_num} du {date_display}. Mot en {letter_count} lettres commençant par {first_letter}.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SUTOM_SITE_URL}/archive/{date_str}">
@@ -238,21 +235,10 @@ def generate_archive_html(
   }}
   </script>
   {f'<link rel="prev" href="{prev_date.isoformat()}">' if prev_date else ''}
-  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Sutom #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Archive</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  {f'<link rel="next" href="{next_date.isoformat()}">' if next_date else ''}""",
+        h1=f"""Solution Sutom #{puzzle_num} du {date_display}""",
+        header_extra="""  <p class="subtitle">Archive</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">Sutom</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -278,10 +264,10 @@ def generate_archive_html(
 
     <div class="card">
       <h2>Indice : première lettre</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Comme dans le jeu Sutom, la première lettre est toujours révélée.
       </p>
-      <div style="text-align:center;margin:.5rem 0 1rem;">
+      <div class="solution-box">
         <div class="sutom-grid">
           <span class="sutom-cell sutom-correct">{first_letter}</span>
           {"".join(f'<span class="sutom-cell sutom-empty">_</span>' for _ in range(letter_count - 1))}
@@ -305,20 +291,14 @@ def generate_archive_html(
     {nav_prev}
     <a class="nav-center" href="./">Toutes les archives</a>
     {nav_next}
-  </nav>
-</main>
-
-<footer>
-  <p>
+  </nav>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">Jouer à Sutom</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(SUTOM_ARCHIVE / f"{date_str}.html", html)
 
@@ -357,14 +337,9 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     link_prev = f'<link rel="prev" href="{prev_ym}">' if prev_ym else ''
     link_next = f'<link rel="next" href="{next_ym}">' if next_ym else ''
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Sutom — Toutes les solutions {month_de}</title>
+    html = page_shell(
+        game='sutom',
+        head=f"""  <title>Sutom — Toutes les solutions {month_de}</title>
   <meta name="description" content="Liste complète des solutions du Sutom {month_de} : les {count} mots du jour avec leur date, leur numéro de puzzle et leur définition.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SUTOM_SITE_URL}/archive/{ym}">
@@ -402,21 +377,10 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
       {{"@type": "ListItem", "position": 4, "name": "{month_label}"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Sutom — Solutions {month_de}</h1>
-  <p class="subtitle">{count} mot{"s" if count > 1 else ""} du jour</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Sutom — Solutions {month_de}""",
+        header_extra=f"""  <p class="subtitle">{count} mot{"s" if count > 1 else ""} du jour</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Sutom</a> &rsaquo;
   <a href="./">Archives</a> &rsaquo;
@@ -436,14 +400,14 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
         {count} mots du jour ({words_preview}…), chacun avec sa <strong>date</strong> et son
         <strong>numéro de puzzle</strong>. Cliquez sur un mot pour ouvrir la page détaillée du jour.
       </p>
-      <div style="overflow-x:auto;">
-        <table class="month-table" style="width:100%;border-collapse:collapse;">
+      <div class="scroll-x">
+        <table class="month-table data-table">
           <thead>
             <tr>
-              <th style="text-align:left;">Date</th>
-              <th style="text-align:left;">Puzzle</th>
-              <th style="text-align:left;">Mot</th>
-              <th style="text-align:left;">Définition</th>
+              <th class="ta-l">Date</th>
+              <th class="ta-l">Puzzle</th>
+              <th class="ta-l">Mot</th>
+              <th class="ta-l">Définition</th>
             </tr>
           </thead>
           <tbody>
@@ -460,22 +424,16 @@ def generate_month_html(ym: str, entries: list[dict], prev_ym, next_ym) -> None:
     {nav_next}
   </nav>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="./">Archives</a> ·
     <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">Jouer à Sutom</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(SUTOM_ARCHIVE / f"{ym}.html", html)
 
@@ -512,14 +470,9 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
     </ul>
   </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Archives Sutom — Toutes les solutions du jour</title>
+    html = page_shell(
+        game='sutom',
+        head=f"""  <title>Archives Sutom — Toutes les solutions du jour</title>
   <meta name="description" content="Retrouvez toutes les solutions passées de Sutom : réponses de chaque puzzle depuis le début.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SUTOM_SITE_URL}/archive/">
@@ -543,28 +496,17 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
       {{"@type": "ListItem", "position": 3, "name": "Archives"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Archives Sutom</h1>
-  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1="""Archives Sutom""",
+        header_extra=f"""  <p class="subtitle">{count} solution{"s" if count > 1 else ""} enregistrée{"s" if count > 1 else ""}</p>""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">Sutom</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
     <h2>Toutes les solutions Sutom ({count})</h2>
-    <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+    <p class="fs-sm muted mb-4">
       Cliquez sur un mot pour voir la solution complète de ce jour.
     </p>
     <ul class="arch-list">
@@ -573,21 +515,15 @@ def generate_archive_index(entries: list[dict], months: dict[str, list] | None =
   </div>
 {months_card}
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Solution du jour &#8594;</a>
-  </div>
-</main>
-
-<footer>
-  <p>
+  </div>""",
+        footer_note="""  <p>
     <a href="../">Solution du jour</a> ·
     <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">Jouer à Sutom</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Solution générée automatiquement</p>
-</footer>
-
-</body>
-</html>"""
+  <p class="mt-1">Site non officiel — Solution générée automatiquement</p>""",
+    )
 
     atomic_write(SUTOM_ARCHIVE / "index.html", html)
 
@@ -614,7 +550,7 @@ def generate_index_html(
         definition_card = f"""
     <div class="card">
       <h2>Indice : définition du mot</h2>
-      <p style="filter:blur(4px);user-select:none;" onclick="this.style.filter='none'">{masked}</p>
+      <p class="is-blurred" onclick="this.style.filter='none'">{masked}</p>
       <p class="puzzle-meta">Cliquez pour révéler l'indice</p>
     </div>"""
 
@@ -636,19 +572,14 @@ def generate_index_html(
       <ul class="arch-list">
 {items}
       </ul>
-      <p style="margin-top:.75rem;font-size:.9rem;">
+      <p class="mt-3 fs-sm">
         <a href="archive/">Voir toutes les archives &#8594;</a>
       </p>
     </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-  <title>Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres</title>
+    html = page_shell(
+        game='sutom',
+        head=f"""  <title>Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres</title>
   <meta name="description" content="Bloqué sur le Sutom #{puzzle_num} du {date_display} ? Voici la réponse du Wordle français du jour : mot en {letter_count} lettres commençant par {first_letter}. Mis à jour chaque nuit vers 0h20.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SUTOM_SITE_URL}/">
@@ -724,22 +655,11 @@ def generate_index_html(
       {{"@type": "ListItem", "position": 2, "name": "Sutom", "item": "https://solution-du-jour.fr/sutom/"}}
     ]
   }}
-  </script>
-
-  <link rel="stylesheet" href="../css/style.css">
-  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Solution Sutom #{puzzle_num} du {date_display}</h1>
-  <p class="subtitle">Réponse du Wordle français</p>
-{updated_block(pub_iso)}
-</header>
-
-<main>
-<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  </script>""",
+        h1=f"""Solution Sutom #{puzzle_num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Réponse du Wordle français</p>
+{updated_block(pub_iso)}""",
+        body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <span>Sutom</span>
 </nav>
@@ -757,10 +677,10 @@ def generate_index_html(
 
     <div class="card">
       <h2>Indice : première lettre</h2>
-      <p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem;">
+      <p class="fs-sm muted mb-4">
         Comme dans le jeu Sutom, la première lettre est toujours révélée.
       </p>
-      <div style="text-align:center;margin:.5rem 0 1rem;">
+      <div class="solution-box">
         <div class="sutom-grid">
           <span class="sutom-cell sutom-correct">{first_letter}</span>
           {"".join(f'<span class="sutom-cell sutom-empty">_</span>' for _ in range(letter_count - 1))}
@@ -771,7 +691,7 @@ def generate_index_html(
 {definition_card}
     <div class="card">
       <h2>La solution du {date_display}</h2>
-      <div style="text-align:center;margin:.5rem 0 1rem;">
+      <div class="solution-box">
         <div class="solution-blur" id="solution-wrap">
           <span class="solution-word">{word}</span>
         </div>
@@ -791,7 +711,7 @@ def generate_index_html(
         La première lettre est toujours révélée. Après chaque essai, les cases se colorent :
         rouge = bonne lettre bien placée, jaune = bonne lettre mal placée.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Cette page est mise à jour automatiquement chaque nuit vers 0h20 avec la <strong>solution Sutom du jour</strong>.
         Revenez chaque jour pour la nouvelle <em>réponse Sutom</em> !
       </p>
@@ -805,12 +725,12 @@ def generate_index_html(
         sont les plus communes en français. Des mots de départ comme <em>PARTIR</em>,
         <em>SOLEIL</em> ou <em>RETOUR</em> couvrent un maximum de lettres utiles.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         La <strong>première lettre étant toujours révélée</strong>, adaptez votre stratégie
         selon la lettre initiale. Pour un R, pensez aux préfixes RE- et RA- très fréquents
         (RÉSEAU, RAPIDE, RETARD…). Pour un C, explorez CR-, CO- et CH-.
       </p>
-      <p style="margin-top:.75rem;">
+      <p class="mt-3">
         Les mots Sutom sont toujours des <strong>mots courants du français</strong> —
         pas de noms propres, pas de pluriels rares. Les thèmes récurrents incluent
         la nature, la vie quotidienne et les actions courantes.
@@ -818,35 +738,18 @@ def generate_index_html(
       </p>
     </div>
 
-    <div class="card" style="margin-top:.5rem;">
-      <h2 style="font-size:1rem;margin-bottom:.75rem;">Autres jeux du jour</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-        <a href="../tusmo/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🟩 Tusmo</a>
-        <a href="../wordle/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🔠 Wordle</a>
-        <a href="../cemantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🧠 Cémantix</a>
-        <a href="../pedantix/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📖 Pédantix</a>
-        <a href="../loto/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎱 Loto FDJ</a>
-        <a href="../euromillions/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">⭐ EuroMillions</a>
-      </div>
-    </div>
+{other_games_html('sutom')}
 {recent_archives_card}
-  </article>
-</main>
-
-<footer>
-  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">sutom.nocle.fr</a></p>
-</footer>
-
-<script>
+  </article>""",
+        footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">sutom.nocle.fr</a></p>""",
+        scripts=f"""<script>
   function revealSolution() {{
     document.getElementById('solution-wrap').classList.add('revealed');
     document.getElementById('reveal-btn').style.display = 'none';
   }}
-</script>
-
-</body>
-</html>"""
+</script>""",
+    )
 
     atomic_write(SUTOM_DIR / "index.html", html)
 
@@ -857,40 +760,23 @@ def generate_unavailable_html(today: date) -> None:
     date_display = date_fr(today)
     date_str = today.isoformat()
 
-    html = f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Sutom {date_display} — Solution non disponible</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-<header class="site-header">
-  <h1>Sutom — Solution du jour</h1>
-  <p class="subtitle">{date_display}</p>
-</header>
-
-<main>
-  <div class="card">
+    html = page_shell(
+        game='sutom',
+        head=f"""  <title>Sutom {date_display} — Solution non disponible</title>
+  <meta name="robots" content="noindex">""",
+        h1="""Sutom — Solution du jour""",
+        header_extra=f"""  <p class="subtitle">{date_display}</p>""",
+        body=f"""  <div class="card">
     <h2>Solution non disponible</h2>
     <p>
       La solution Sutom du {date_display} n'a pas pu être récupérée automatiquement.
       Réessayez plus tard ou rendez-vous directement sur
       <a href="https://sutom.nocle.fr" rel="noopener" target="_blank">sutom.nocle.fr</a>.
     </p>
-  </div>
-</main>
-
-<footer>
-  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Sutom</a></p>
-</footer>
-
-</body>
-</html>"""
+  </div>""",
+        footer_note=f"""  <p><a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives Sutom</a></p>""",
+        analytics=False,
+    )
 
     atomic_write(SUTOM_DIR / "index.html", html)
 

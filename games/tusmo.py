@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, solution_box_html, hint_levels_html,
@@ -305,9 +305,6 @@ def _progressive_hints_card(word: str, definition: str) -> str:
     </div>"""
 
 
-def _other_games_card() -> str:
-    return other_games_html('tusmo')
-
 
 _TUSMO_VS_SUTOM = (
     "Tusmo et Sutom sont deux Wordle en français au principe identique : un mot par jour, "
@@ -325,6 +322,7 @@ def generate_archive_html(
     next_date,
     definition: str = "",
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/tusmo/archive/YYYY-MM-DD.html (réponse visible)."""
     TUSMO_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -362,6 +360,7 @@ def generate_archive_html(
                 if next_date else '<a class="nav-link" href="../">Solution du jour &#8594;</a>')
 
     html = page_shell(
+        date_strip=date_strip,
         game='tusmo',
         head=f"""  <title>{title}</title>
   <meta name="description" content="{description}">
@@ -423,11 +422,6 @@ def generate_archive_html(
   <a href="./{date_str[:7]}">{month_fr(date_str[:7])}</a> &rsaquo;
   <span>Solution du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les archives">
-    {nav_prev}
-    <a class="nav-center" href="./">Toutes les archives</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -695,6 +689,7 @@ def generate_index_html(
     recent_archives: list | None = None,
     generated_at: str | None = None,
     definition: str = "",
+    date_strip: str = "",
 ) -> None:
     """Génère docs/tusmo/index.html."""
     date_str = today.isoformat()
@@ -760,6 +755,7 @@ def generate_index_html(
     ] + visible_faq
 
     html = page_shell(
+        date_strip=date_strip,
         game='tusmo',
         head=f"""  <title>{title}</title>
   <meta name="description" content="{description}">
@@ -852,7 +848,6 @@ def generate_index_html(
       </p>
     </div>
 {faq_html(visible_faq)}
-{_other_games_card()}
 {recent_archives_card}
   </article>""",
         footer_note=f"""  <p>Site non officiel — Solution générée automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
@@ -904,6 +899,7 @@ def _generate_all_html(
     all_archives = load_all_archives()
     today_str = today.isoformat()
     past_archives = [e for e in all_archives if e["date"] != today_str]
+    past_dates = [e["date"] for e in past_archives]
 
     print(f"[Tusmo] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
     for i, entry in enumerate(past_archives):
@@ -914,6 +910,7 @@ def _generate_all_html(
             d, entry["puzzle_num"], entry["word"], prev_date, next_date,
             entry.get("definition", ""),
             generated_at=entry.get("generated_at"),
+            date_strip=date_strip_html("tusmo", today_str, past_dates, current=entry["date"]),
         )
 
     months = group_by_month(past_archives)
@@ -929,7 +926,7 @@ def _generate_all_html(
 
     recent_archives = [e for e in past_archives[:7] if (TUSMO_ARCHIVE / f"{e['date']}.html").exists()]
     print("[Tusmo] Génération de docs/tusmo/index.html…")
-    generate_index_html(today, puzzle_num, word, recent_archives, generated_at, definition)
+    generate_index_html(today, puzzle_num, word, recent_archives, generated_at, definition, date_strip=date_strip_html("tusmo", today_str, past_dates))
 
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────

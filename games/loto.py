@@ -22,7 +22,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from core import (
-    other_games_html,
+    date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
     fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html,
@@ -368,6 +368,7 @@ def generate_archive_html(
     codes: list[str] | None = None,
     generated_at: str | None = None,
     facts: dict | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/loto/archive/YYYY-MM-DD.html (facts : voir core.draw_history_facts)."""
     LOTO_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -388,6 +389,7 @@ def generate_archive_html(
         nav_next = '<a class="nav-link" href="../">Dernier tirage &#8594;</a>'
 
     html = page_shell(
+        date_strip=date_strip,
         game='loto',
         head=f"""  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
   <meta name="description" content="Résultats du tirage Loto du {date_display} (tirage n°{draw_num}). Numéros gagnants : {balls_str} + chance {lucky}.">
@@ -464,11 +466,6 @@ def generate_archive_html(
   <a href="./{date_str[:4]}">{date_str[:4]}</a> &rsaquo;
   <span>Tirage du {date_display}</span>
 </nav>
-  <nav class="nav-archive" aria-label="Navigation entre les tirages">
-    {nav_prev}
-    <a class="nav-center" href="./">Tous les tirages</a>
-    {nav_next}
-  </nav>
 
   <article>
 
@@ -759,6 +756,7 @@ def generate_index_html(
     next_jackpot: float | None = None,
     codes: list[str] | None = None,
     generated_at: str | None = None,
+    date_strip: str = "",
 ) -> None:
     """Génère docs/loto/index.html — dernier tirage."""
     date_str = draw_date.isoformat()
@@ -813,6 +811,7 @@ def generate_index_html(
         next_jackpot_card = ""
 
     html = page_shell(
+        date_strip=date_strip,
         game='loto',
         head=f"""  <title>Résultats Loto du {date_fr_short(draw_date)} : tirage n°{draw_num}</title>
   <meta name="description" content="Résultats du tirage Loto du {date_display} (n°{draw_num}). Numéros gagnants : {balls_str} + numéro chance {lucky}. Mis à jour automatiquement après chaque tirage.">
@@ -909,6 +908,22 @@ def generate_index_html(
     </div>
 
     <div class="card">
+      <h2>Numéros gagnants du {date_display}</h2>
+      <p class="fs-sm muted mb-4">
+        5 boules numérotées + 1 numéro chance (en rouge)
+      </p>
+      <div class="result-numbers">
+        {_balls_html(balls, lucky)}
+        <p class="puzzle-meta">
+          Boules : <strong>{balls_str}</strong> · Numéro chance : <strong>{lucky}</strong>
+        </p>
+{jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
+{_codes_html(codes)}
+      </div>
+      <p class="ta-c mt-4"><a class="btn" href="#verifier">Vérifier ma grille</a></p>
+    </div>
+
+    <div class="card" id="verifier">
       <h2>Vérifiez votre grille</h2>
       <p class="fs-sm muted mb-4">
         Sélectionnez vos 5 numéros + votre numéro chance pour savoir si vous avez gagné.
@@ -1000,26 +1015,6 @@ def generate_index_html(
       </p>
     </div>
 
-    <div class="card">
-      <h2>Numéros gagnants du {date_display}</h2>
-      <p class="fs-sm muted mb-4">
-        5 boules numérotées + 1 numéro chance (en doré)
-      </p>
-      <div class="solution-blur" id="loto-balls-blur">
-        {_balls_html(balls, lucky)}
-        <p class="puzzle-meta">
-          Boules : <strong>{balls_str}</strong> · Numéro chance : <strong>{lucky}</strong>
-        </p>
-{jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
-{_codes_html(codes)}
-      </div>
-      <p class="ta-c mt-3">
-        <button class="reveal-btn" id="loto-reveal-btn"
-          onclick="document.getElementById('loto-balls-blur').classList.add('revealed');this.parentElement.style.display='none';">
-          Voir les numéros gagnants
-        </button>
-      </p>
-    </div>
 
 {next_jackpot_card}
 {recent_archives_card}
@@ -1037,7 +1032,6 @@ def generate_index_html(
       </p>
     </div>
 
-{other_games_html('loto', [('Simulateur de gains', 'simulateur/')])}
   </article>""",
         footer_note=f"""  <p>Site non officiel — Résultats récupérés automatiquement · <a href="{SITE_URL}/">Accueil</a> · <a href="archive/">Archives</a></p>
   <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>""",
@@ -1462,6 +1456,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
     all_archives = load_all_archives()
     draw_str = draw_date.isoformat()
     past_archives = [e for e in all_archives if e["date"] != draw_str]
+    past_dates = [e["date"] for e in past_archives]
     facts = draw_history_facts(all_archives, "lucky_ball")
 
     print(f"[Loto] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
@@ -1478,6 +1473,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
             codes=entry.get("codes"),
             generated_at=entry.get("generated_at"),
             facts=facts.get(entry["date"]),
+            date_strip=date_strip_html("loto", draw_str, past_dates, current=entry["date"]),
         )
 
     years = group_by_year(past_archives)
@@ -1503,6 +1499,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
         next_jackpot=data.get("next_jackpot"),
         codes=data.get("codes"),
         generated_at=data.get("generated_at"),
+        date_strip=date_strip_html("loto", draw_str, past_dates),
     )
 
     stats = compute_loto_stats(all_archives)

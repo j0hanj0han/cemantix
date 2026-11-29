@@ -116,6 +116,62 @@ class ResponsibleStripTest(unittest.TestCase):
             self.assertIn(f'href="{path}"', footer)
 
 
+class DateStripTest(unittest.TestCase):
+    PAST = ["2026-11-25", "2026-11-23", "2026-11-21", "2026-11-18", "2026-11-16", "2026-11-14", "2026-11-11"]
+
+    def _items(self, html):
+        return re.findall(r'<li>(<a class="ds-item" href="([^"]*)"|<span class="ds-item is-current")', html)
+
+    def test_archive_au_milieu_de_la_fenetre(self):
+        h = core.date_strip_html("loto", "2026-11-28", self.PAST, current="2026-11-21")
+        hrefs = [href for _, href in self._items(h)]
+        # du plus ancien au plus récent ; la page courante n'est pas un lien ; le dernier tirage pointe vers ../
+        self.assertEqual(hrefs, ["2026-11-14", "2026-11-16", "2026-11-18", "", "2026-11-23", "2026-11-25", "../"])
+        self.assertIn('aria-current="date"', h)
+        self.assertIn('aria-label="Autres tirages"', h)
+        self.assertIn("Loto du samedi 21 novembre 2026", h)
+
+    def test_page_du_jour_en_dernier(self):
+        h = core.date_strip_html("cemantix", "2026-11-29", ["2026-11-28", "2026-11-27"])
+        hrefs = [href for _, href in self._items(h)]
+        self.assertEqual(hrefs, ["archive/2026-11-27", "archive/2026-11-28", ""])
+        self.assertIn('aria-label="Autres jours"', h)
+
+    def test_archive_la_plus_ancienne(self):
+        h = core.date_strip_html("loto", "2026-11-28", self.PAST, current="2026-11-11")
+        self.assertEqual(len(self._items(h)), 7)
+        self.assertEqual(self._items(h)[0][1], "")   # la page courante est la première
+
+    def test_place_sous_le_h1(self):
+        strip = core.date_strip_html("sutom", "2026-11-29", ["2026-11-28"])
+        h = core.page_shell(head=HEAD, h1="x", body="<p>x</p>", game="sutom", date_strip=strip)
+        head = h[h.index('<div class="page-head">'):h.index('<div class="layout">')]
+        self.assertLess(head.index("<h1>"), head.index('class="date-strip"'))
+
+
+class AsideTest(unittest.TestCase):
+    def test_colonne_par_defaut_des_pages_de_jeu(self):
+        h = core.page_shell(head=HEAD, h1="x", body="<p>x</p>", game="loto")
+        aside = h[h.index('<aside class="sidebar"'):h.index("</aside>")]
+        for _, url in core.GAME_LINKS["loto"]:
+            self.assertIn(f'href="{url}"', aside)
+        self.assertIn(core.DRAW_SCHEDULE["loto"], aside)
+        self.assertIn("Autres jeux du jour", aside)
+        self.assertLess(h.index('<div class="content">'), h.index('<aside class="sidebar"'))
+
+    def test_sans_colonne(self):
+        for kwargs in ({"game": None}, {"game": "loto", "aside": ""}):
+            h = core.page_shell(head=HEAD, h1="x", body="<p>x</p>", **kwargs)
+            self.assertNotIn("<aside", h)
+            self.assertNotIn('class="layout"', h)
+
+    def test_liens_vers_des_pages_existantes(self):
+        docs = Path(__file__).resolve().parent.parent / "docs"
+        for links in core.GAME_LINKS.values():
+            for _, url in links:
+                self.assertTrue((docs / url.split("#")[0].strip("/") / "index.html").exists(), url)
+
+
 class TrustPagesTest(unittest.TestCase):
     def test_probabilites(self):
         o = evergreen.lottery_odds()

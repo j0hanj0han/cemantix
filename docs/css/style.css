@@ -547,3 +547,42 @@ a.ds-item:hover { border-color: var(--accent); }
   .nav-archive > :last-child { text-align: right; }
   .nav-archive .nav-center { order: 3; flex-basis: 100%; }
 }
+
+/* ---------- Ticket du jour (résultat d'un tirage) ---------- */
+.ticket {
+  --stub: 150px;
+  position: relative; display: grid; grid-template-columns: var(--stub) minmax(0, 1fr);
+  padding: 0; border: 0; border-top: 6px solid var(--accent);
+  box-shadow: 0 1px 0 var(--line), 0 14px 34px -18px rgba(15, 23, 42, .35);
+}
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; left: calc(var(--stub) - 11px);
+  width: 22px; height: 22px; border-radius: 50%; background: var(--paper);
+}
+.ticket::before { top: -14px; }
+.ticket::after { bottom: -11px; }
+.ticket-stub {
+  border-right: 2px dashed var(--line); padding: 22px 16px 22px 22px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.ticket-game { font-size: .85rem; font-weight: 700; color: var(--accent-ink); }
+.ticket-day { font-size: .95rem; color: var(--ink-2); margin-top: 6px; }
+.ticket-date { font-size: 4rem; font-weight: 850; line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ticket-month { font-size: .95rem; color: var(--ink-2); }
+.ticket-body { padding: 22px 24px 24px 28px; min-width: 0; }
+.ticket-body .result-numbers { text-align: left; }
+.ticket-body .ta-c { text-align: left; }
+.ticket-body .loto-balls { justify-content: flex-start; }
+@media (max-width: 599px) { .ticket-stub { justify-content: flex-start; } }
+@media (max-width: 599px) {
+  .ticket { grid-template-columns: 1fr; }
+  .ticket::before, .ticket::after { display: none; }
+  .ticket-stub {
+    border-right: 0; border-bottom: 2px dashed var(--line); padding: 14px 18px;
+    flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 0 6px;
+  }
+  .ticket-game { flex-basis: 100%; }
+  .ticket-day, .ticket-month { margin: 0; }
+  .ticket-date { font-size: 1.6rem; letter-spacing: -.02em; }
+  .ticket-body { padding: 18px; }
+}

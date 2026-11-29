@@ -21,7 +21,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from core import (
+from core import (ticket_open, TICKET_CLOSE,
     date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
@@ -477,16 +477,16 @@ def generate_archive_html(
       </p>
     </div>
 
-    <div class="card">
+    {ticket_open("Loto", draw_date)}
       <h2>Numéros gagnants</h2>
       <p class="fs-sm muted mb-4">
-        5 boules + 1 numéro chance (en doré)
+        5 boules numérotées + 1 numéro chance (en rouge)
       </p>
       {_balls_html(balls, lucky)}
       <p class="puzzle-meta">{balls_str} + chance <strong>{lucky}</strong></p>
 {jackpot_html(jackpot_won, jackpot_winners, jackpot_amount)}
 {_codes_html(codes)}
-    </div>
+{TICKET_CLOSE}
 
 {draw_facts_html(facts, max_ball=49, extra_label="Numéro chance", extra_cls="loto-ball loto-ball-sm loto-ball-chance")}
 
@@ -907,7 +907,7 @@ def generate_index_html(
       </p>
     </div>
 
-    <div class="card">
+    {ticket_open("Loto", draw_date)}
       <h2>Numéros gagnants du {date_display}</h2>
       <p class="fs-sm muted mb-4">
         5 boules numérotées + 1 numéro chance (en rouge)
@@ -921,7 +921,7 @@ def generate_index_html(
 {_codes_html(codes)}
       </div>
       <p class="ta-c mt-4"><a class="btn" href="#verifier">Vérifier ma grille</a></p>
-    </div>
+{TICKET_CLOSE}
 
     <div class="card" id="verifier">
       <h2>Vérifiez votre grille</h2>

@@ -275,7 +275,7 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=4"
+CSS_HREF = "/css/style.css?v=5"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
@@ -354,6 +354,24 @@ DRAW_SCHEDULE = {
 }
 _DAYS_ABBR = ("lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim.")
 _MONTHS_ABBR = ("", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
+
+
+def ticket_open(game_name: str, d: date) -> str:
+    """Ouvre la carte « ticket du jour » (résultat d'un tirage) : souche datée + corps.
+
+    La souche est décorative (aria-hidden) : la date figure déjà dans le H2 du corps.
+    Fermer avec TICKET_CLOSE.
+    """
+    return (f'<div class="card ticket">\n'
+            f'      <div class="ticket-stub" aria-hidden="true">'
+            f'<span class="ticket-game">{game_name}</span>'
+            f'<span class="ticket-day">{DAYS_FR[d.weekday()]}</span>'
+            f'<span class="ticket-date">{d.day}</span>'
+            f'<span class="ticket-month">{MONTHS_FR[d.month]} {d.year}</span></div>\n'
+            f'      <div class="ticket-body">')
+
+
+TICKET_CLOSE = "      </div>\n    </div>"
 
 
 def date_strip_html(game: str, latest: str, past_desc: list[str], current: str | None = None,

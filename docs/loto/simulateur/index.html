@@ -45,24 +45,40 @@
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://solution-du-jour.fr/"}, {"@type": "ListItem", "position": 2, "name": "Loto", "item": "https://solution-du-jour.fr/loto/"}, {"@type": "ListItem", "position": 3, "name": "Simulateur", "item": "https://solution-du-jour.fr/loto/simulateur/"}]}
   </script>
 
-  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=2">
   <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-
-<header class="site-header">
-  <h1>Simulateur Loto FDJ — Simulez un tirage et vos gains</h1>
-  <p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 2 600+ tirages depuis 2019</p>
+<body data-game="loto">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#e5383b"/><circle cx="15" cy="17" r="10.5" fill="#fff"/><circle cx="15" cy="17" r="7" fill="#e5383b"/><circle cx="15" cy="17" r="3.6" fill="#fff"/><circle cx="15" cy="17" r="1.6" fill="#e5383b"/><path d="M15.6 16.4L27 5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/><path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/></svg><span>solution du jour<span class="brand-tld">.fr</span></span></a>
+    <nav class="mainnav" aria-label="Jeux et outils">
+      <ul>
+      <li class="nav-group"><button class="nav-group-label" type="button">Jeux de mots</button>
+        <ul class="nav-sub"><li data-game="cemantix"><a href="/cemantix/">Cémantix<small>Mot secret, proximité sémantique</small></a></li><li data-game="sutom"><a href="/sutom/">Sutom<small>Le Wordle français</small></a></li><li data-game="tusmo"><a href="/tusmo/">Tusmo<small>Le mot du jour</small></a></li><li data-game="pedantix"><a href="/pedantix/">Pédantix<small>Article Wikipédia secret</small></a></li><li data-game="wordle"><a href="/wordle/">Wordle<small>Réponse NYT, en anglais</small></a></li></ul></li>
+      <li class="nav-group is-current"><button class="nav-group-label" type="button">Loteries</button>
+        <ul class="nav-sub"><li data-game="loto"><a href="/loto/" aria-current="page">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Deux tirages par jour</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Outils</button>
+        <ul class="nav-sub is-tools"><li data-game="loto"><a href="/loto/simulateur/">Simulateur Loto</a></li><li data-game="euromillions"><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li data-game="keno"><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li data-game="loto"><a href="/loto/stats/">Statistiques Loto</a></li><li data-game="euromillions"><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li data-game="keno"><a href="/keno/stats/">Statistiques Keno</a></li><li data-game="cemantix"><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="contenu" class="page">
+<div class="page-head">
 <nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="https://solution-du-jour.fr/loto/">Loto</a> &rsaquo;
   <span>Simulateur</span>
 </nav>
-  <article>
+  <h1>Simulateur Loto FDJ — Simulez un tirage et vos gains</h1>
+<p class="subtitle">Simulez un tirage aléatoire ou vérifiez vos gains sur 2 600+ tirages depuis 2019</p>
+</div>
+<div class="content">
+<article>
 
     <div class="card">
       <h2>Simulation de tirage Loto — comment ça marche ?</h2>
@@ -71,7 +87,7 @@
         ou cliquez sur « Grille aléatoire », puis lancez la simulation. L'outil vérifie votre grille
         sur l'ensemble des tirages Loto depuis 2019 et calcule vos gains cumulés.
       </p>
-      <p style="margin-top:.5rem;font-size:.9rem;color:#6b7280;">
+      <p class="mt-2 fs-sm muted">
         Mise par tirage : <strong>2,20&nbsp;€</strong>. Les gains affichés sont approximatifs
         (hors jackpot variable).
       </p>
@@ -87,13 +103,13 @@
       <div class="sim-grid" id="picker-lucky"></div>
 
       <button class="sim-btn" id="sim-btn" disabled>Simuler depuis 2019</button>
-      <button class="sim-btn" id="sim-random-btn" type="button" style="background:#f3f4f6;color:#374151;margin-left:.5rem;">🎲 Grille aléatoire</button>
+      <button class="sim-btn btn-secondary" id="sim-random-btn" type="button">🎲 Grille aléatoire</button>
     </div>
 
     <div class="card" id="sim-results" style="display:none;">
       <h2>Résultats de la simulation</h2>
       <div class="sim-summary" id="sim-summary"></div>
-      <p id="sim-best" style="font-size:.9rem;color:#374151;margin-bottom:.5rem;"></p>
+      <p class="fs-sm ink-2 mb-2" id="sim-best"></p>
       <table class="sim-rank-table">
         <thead><tr><th>Rang</th><th>Combinaison</th><th>Fois</th><th>Gain approx.</th></tr></thead>
         <tbody id="sim-rank-body"></tbody>
@@ -125,8 +141,8 @@
       </details>
     </div>
 
-    <div class="card" style="text-align:center;">
-      <p style="font-size:.9rem;">
+    <div class="card ta-c">
+      <p class="fs-sm">
         <a href="../">← Résultats du dernier tirage</a> &nbsp;|&nbsp;
         <a href="../stats/">Statistiques Loto</a> &nbsp;|&nbsp;
         <a href="../archive/">Archives</a>
@@ -134,13 +150,27 @@
     </div>
 
   </article>
+</div>
 </main>
 
-<footer>
-  <p>Site non officiel · <a href="https://solution-du-jour.fr/">Accueil</a> · <a href="../">Loto</a> · <a href="../archive/">Archives</a></p>
-  <p style="margin-top:.4rem;">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><h2>Jeux de mots</h2><ul><li><a href="/cemantix/">Cémantix</a></li><li><a href="/sutom/">Sutom</a></li><li><a href="/tusmo/">Tusmo</a></li><li><a href="/pedantix/">Pédantix</a></li><li><a href="/wordle/">Wordle</a></li></ul></div>
+      <div><h2>Loteries</h2><ul><li><a href="/loto/">Loto</a></li><li><a href="/euromillions/">EuroMillions</a></li><li><a href="/keno/">Keno</a></li></ul></div>
+      <div><h2>Outils</h2><ul><li><a href="/loto/simulateur/">Simulateur Loto</a></li><li><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li><a href="/loto/stats/">Statistiques Loto</a></li><li><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li><a href="/keno/stats/">Statistiques Keno</a></li><li><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
+    </div>
+    <div class="footer-note">
+<p>Site non officiel · <a href="https://solution-du-jour.fr/">Accueil</a> · <a href="../">Loto</a> · <a href="../archive/">Archives</a></p>
+  <p class="mt-1">Jouer sur <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">fdj.fr</a></p>
+    </div>
+    <div class="footer-legal">
+      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. Solutions et résultats publiés automatiquement.</p>
+      <p>Les jeux d'argent sont interdits aux mineurs. Besoin d'aide : 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
+    </div>
+  </div>
 </footer>
-
 <script>
 (function() {
   const LOTO_GAINS = {1:null,2:100000,3:1500,4:250,5:50,6:10,7:5,8:2,9:2};
@@ -192,8 +222,7 @@
   const lg = document.getElementById('picker-lucky');
   for (let n = 1; n <= 10; n++) {
     const btn = document.createElement('button');
-    btn.className = 'sim-ball'; btn.type = 'button'; btn.textContent = n;
-    btn.style.background = '#fef3c7'; btn.style.borderColor = '#fbbf24';
+    btn.className = 'sim-ball chance-type'; btn.type = 'button'; btn.textContent = n;
     btn.addEventListener('click', () => {
       if (userLucky === n) { userLucky = null; btn.classList.remove('selected'); }
       else {
@@ -269,7 +298,7 @@
           tbody.appendChild(tr);
         }
         if (tbody.children.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="4" style="color:#6b7280;text-align:center;">Aucun rang gagné</td></tr>';
+          tbody.innerHTML = '<tr><td class="muted ta-c" colspan="4">Aucun rang gagné</td></tr>';
         }
 
         document.getElementById('sim-results').style.display = 'block';

@@ -3,39 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
   <title>Page introuvable — Solutions du Jour</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/css/style.css">
+
+  <link rel="stylesheet" href="/css/style.css?v=2">
 </head>
 <body>
-
-<header class="site-header">
-  <h1>Page introuvable</h1>
-  <p class="subtitle">Erreur 404</p>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#e5383b"/><circle cx="15" cy="17" r="10.5" fill="#fff"/><circle cx="15" cy="17" r="7" fill="#e5383b"/><circle cx="15" cy="17" r="3.6" fill="#fff"/><circle cx="15" cy="17" r="1.6" fill="#e5383b"/><path d="M15.6 16.4L27 5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/><path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/></svg><span>solution du jour<span class="brand-tld">.fr</span></span></a>
+    <nav class="mainnav" aria-label="Jeux et outils">
+      <ul>
+      <li class="nav-group"><button class="nav-group-label" type="button">Jeux de mots</button>
+        <ul class="nav-sub"><li data-game="cemantix"><a href="/cemantix/">Cémantix<small>Mot secret, proximité sémantique</small></a></li><li data-game="sutom"><a href="/sutom/">Sutom<small>Le Wordle français</small></a></li><li data-game="tusmo"><a href="/tusmo/">Tusmo<small>Le mot du jour</small></a></li><li data-game="pedantix"><a href="/pedantix/">Pédantix<small>Article Wikipédia secret</small></a></li><li data-game="wordle"><a href="/wordle/">Wordle<small>Réponse NYT, en anglais</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Loteries</button>
+        <ul class="nav-sub"><li data-game="loto"><a href="/loto/">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Deux tirages par jour</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Outils</button>
+        <ul class="nav-sub is-tools"><li data-game="loto"><a href="/loto/simulateur/">Simulateur Loto</a></li><li data-game="euromillions"><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li data-game="keno"><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li data-game="loto"><a href="/loto/stats/">Statistiques Loto</a></li><li data-game="euromillions"><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li data-game="keno"><a href="/keno/stats/">Statistiques Keno</a></li><li data-game="cemantix"><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <div class="card" style="text-align:center;">
+<main id="contenu" class="page">
+<div class="page-head">
+  <h1>Page introuvable</h1>
+<p class="subtitle">Erreur 404</p>
+</div>
+<div class="content">
+<div class="card ta-c">
     <h2>Cette page n'existe pas</h2>
-    <p style="color:#6b7280;margin-bottom:1.25rem;">
-      La page que vous cherchez a peut-être été déplacée ou supprimée.
-    </p>
-    <a class="reveal-btn" href="/">Retour à l'accueil &#8594;</a>
+    <p class="muted mb-4">La page que vous cherchez a peut-être été déplacée ou supprimée.</p>
+    <a class="btn" href="/">Retour à l'accueil</a>
   </div>
 
-  <div class="card">
-    <h2>Retrouvez nos jeux</h2>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem;">
-      <li><a href="/cemantix/" style="color:#3b82f6;font-weight:600;">Cémantix — Solution du jour</a></li>
-      <li><a href="/sutom/" style="color:#3b82f6;font-weight:600;">Sutom — Solution du jour</a></li>
-      <li><a href="/loto/" style="color:#3b82f6;font-weight:600;">Loto — Résultats du tirage</a></li>
-      <li><a href="/euromillions/" style="color:#3b82f6;font-weight:600;">EuroMillions — Résultats du tirage</a></li>
-    </ul>
-  </div>
+    <div class="card other-games">
+      <h2>Autres jeux du jour</h2>
+      <ul class="chip-list">
+        <li data-game="cemantix"><a class="chip" href="/cemantix/">Cémantix</a></li>
+        <li data-game="sutom"><a class="chip" href="/sutom/">Sutom</a></li>
+        <li data-game="tusmo"><a class="chip" href="/tusmo/">Tusmo</a></li>
+        <li data-game="pedantix"><a class="chip" href="/pedantix/">Pédantix</a></li>
+        <li data-game="wordle"><a class="chip" href="/wordle/">Wordle</a></li>
+        <li data-game="loto"><a class="chip" href="/loto/">Loto</a></li>
+        <li data-game="euromillions"><a class="chip" href="/euromillions/">EuroMillions</a></li>
+        <li data-game="keno"><a class="chip" href="/keno/">Keno</a></li>
+      </ul>
+    </div>
+</div>
 </main>
 
-<footer>
-  <p><a href="/">Accueil</a> · Site non officiel</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><h2>Jeux de mots</h2><ul><li><a href="/cemantix/">Cémantix</a></li><li><a href="/sutom/">Sutom</a></li><li><a href="/tusmo/">Tusmo</a></li><li><a href="/pedantix/">Pédantix</a></li><li><a href="/wordle/">Wordle</a></li></ul></div>
+      <div><h2>Loteries</h2><ul><li><a href="/loto/">Loto</a></li><li><a href="/euromillions/">EuroMillions</a></li><li><a href="/keno/">Keno</a></li></ul></div>
+      <div><h2>Outils</h2><ul><li><a href="/loto/simulateur/">Simulateur Loto</a></li><li><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li><a href="/loto/stats/">Statistiques Loto</a></li><li><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li><a href="/keno/stats/">Statistiques Keno</a></li><li><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
+    </div>
+    <div class="footer-note">
+<p><a href="/">Accueil</a> · Site non officiel</p>
+    </div>
+    <div class="footer-legal">
+      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. Solutions et résultats publiés automatiquement.</p>
+      <p>Les jeux d'argent sont interdits aux mineurs. Besoin d'aide : 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
+    </div>
+  </div>
 </footer>
 
 </body>

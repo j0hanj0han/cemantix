@@ -102,31 +102,46 @@
   }
   </script>
 
-  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=2">
   <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-
-<header class="site-header">
-  <h1>Statistiques Loto FDJ depuis 2008</h1>
-  <p class="subtitle">Numéros les plus sortis sur 2842 tirages — Mis à jour le samedi 28 novembre 2026</p>
+<body data-game="loto">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#e5383b"/><circle cx="15" cy="17" r="10.5" fill="#fff"/><circle cx="15" cy="17" r="7" fill="#e5383b"/><circle cx="15" cy="17" r="3.6" fill="#fff"/><circle cx="15" cy="17" r="1.6" fill="#e5383b"/><path d="M15.6 16.4L27 5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/><path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/></svg><span>solution du jour<span class="brand-tld">.fr</span></span></a>
+    <nav class="mainnav" aria-label="Jeux et outils">
+      <ul>
+      <li class="nav-group"><button class="nav-group-label" type="button">Jeux de mots</button>
+        <ul class="nav-sub"><li data-game="cemantix"><a href="/cemantix/">Cémantix<small>Mot secret, proximité sémantique</small></a></li><li data-game="sutom"><a href="/sutom/">Sutom<small>Le Wordle français</small></a></li><li data-game="tusmo"><a href="/tusmo/">Tusmo<small>Le mot du jour</small></a></li><li data-game="pedantix"><a href="/pedantix/">Pédantix<small>Article Wikipédia secret</small></a></li><li data-game="wordle"><a href="/wordle/">Wordle<small>Réponse NYT, en anglais</small></a></li></ul></li>
+      <li class="nav-group is-current"><button class="nav-group-label" type="button">Loteries</button>
+        <ul class="nav-sub"><li data-game="loto"><a href="/loto/" aria-current="page">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Deux tirages par jour</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Outils</button>
+        <ul class="nav-sub is-tools"><li data-game="loto"><a href="/loto/simulateur/">Simulateur Loto</a></li><li data-game="euromillions"><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li data-game="keno"><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li data-game="loto"><a href="/loto/stats/">Statistiques Loto</a></li><li data-game="euromillions"><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li data-game="keno"><a href="/keno/stats/">Statistiques Keno</a></li><li data-game="cemantix"><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="contenu" class="page">
+<div class="page-head">
 <nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;
   <a href="../">Loto</a> &rsaquo;
   <span>Statistiques</span>
 </nav>
-
-  <div class="card">
+  <h1>Statistiques Loto FDJ depuis 2008</h1>
+<p class="subtitle">Numéros les plus sortis sur 2842 tirages — Mis à jour le samedi 28 novembre 2026</p>
+</div>
+<div class="content">
+<div class="card">
     <h2>À propos de ces statistiques</h2>
     <p>
       Ces statistiques sont calculées automatiquement à partir des <strong>2842 tirages Loto FDJ depuis 2008</strong>
       (lundi 6 octobre 2008 au samedi 28 novembre 2026). Elles sont mises à jour après chaque tirage.
     </p>
-    <p style="margin-top:.6rem;font-size:.9rem;color:#6b7280;">
+    <p class="mt-2 fs-sm muted">
       ⚠️ Le Loto est un jeu de hasard : chaque boule a la même probabilité de sortir à chaque tirage.
       Ces statistiques sont descriptives, pas prédictives.
     </p>
@@ -134,29 +149,29 @@
 
   <div class="card">
     <h2>Numéros les plus sortis depuis 2008</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Période : lundi 6 octobre 2008 → samedi 28 novembre 2026 (2842 tirages)
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Boule</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">41</span></td><td>331</td><td>11.6%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">13</span></td><td>328</td><td>11.5%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">22</span></td><td>319</td><td>11.2%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">15</span></td><td>317</td><td>11.2%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">38</span></td><td>310</td><td>10.9%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">31</span></td><td>309</td><td>10.9%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">3</span></td><td>305</td><td>10.7%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">16</span></td><td>303</td><td>10.7%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">29</span></td><td>302</td><td>10.6%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">26</span></td><td>299</td><td>10.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">41</span></td><td>331</td><td>11.6%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">13</span></td><td>328</td><td>11.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">22</span></td><td>319</td><td>11.2%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">15</span></td><td>317</td><td>11.2%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">38</span></td><td>310</td><td>10.9%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">31</span></td><td>309</td><td>10.9%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">3</span></td><td>305</td><td>10.7%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">16</span></td><td>303</td><td>10.7%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">29</span></td><td>302</td><td>10.6%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">26</span></td><td>299</td><td>10.5%</td></tr>
       </tbody>
     </table>
     </div>
@@ -164,24 +179,24 @@
 
   <div class="card">
     <h2>Numéros les moins sortis depuis 2008</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Les 5 boules les plus rares sur l'ensemble des 2842 tirages.
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>Boule</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">14</span></td><td>271</td><td>9.5%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">11</span></td><td>271</td><td>9.5%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">8</span></td><td>269</td><td>9.5%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">19</span></td><td>265</td><td>9.3%</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">39</span></td><td>261</td><td>9.2%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">14</span></td><td>271</td><td>9.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">11</span></td><td>271</td><td>9.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">8</span></td><td>269</td><td>9.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">19</span></td><td>265</td><td>9.3%</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">39</span></td><td>261</td><td>9.2%</td></tr>
       </tbody>
     </table>
     </div>
@@ -189,46 +204,46 @@
 
   <div class="card">
     <h2>Tendances récentes — 50 derniers tirages</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Numéros chauds et froids sur les 50 derniers tirages uniquement.
     </p>
     <div class="recent-grid">
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">🔥 Numéros chauds</h3>
+        <h3 class="fs-md mb-2">🔥 Numéros chauds</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Boule</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Boule</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">32</span></td><td>10</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">45</span></td><td>10</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">4</span></td><td>10</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">38</span></td><td>9</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">18</span></td><td>9</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">32</span></td><td>10</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">45</span></td><td>10</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">4</span></td><td>10</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">38</span></td><td>9</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">18</span></td><td>9</td></tr>
           </tbody>
         </table>
         </div>
       </div>
       <div>
-        <h3 style="font-size:.95rem;margin-bottom:.5rem;">❄️ Numéros froids</h3>
+        <h3 class="fs-md mb-2">❄️ Numéros froids</h3>
         <div class="table-scroll">
-        <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+        <table class="data-table fs-sm">
           <thead>
-            <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-              <th style="padding:.3rem .4rem;">Boule</th>
-              <th style="padding:.3rem .4rem;">Sorties</th>
+            <tr>
+              <th>Boule</th>
+              <th>Sorties</th>
             </tr>
           </thead>
           <tbody>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">28</span></td><td>3</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">34</span></td><td>3</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">27</span></td><td>2</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">43</span></td><td>1</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">11</span></td><td>1</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">28</span></td><td>3</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">34</span></td><td>3</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">27</span></td><td>2</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">43</span></td><td>1</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">11</span></td><td>1</td></tr>
           </tbody>
         </table>
         </div>
@@ -239,20 +254,20 @@
   <div class="card">
     <h2>Numéro Chance le plus fréquent</h2>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">N° Chance</th>
-          <th style="padding:.4rem .5rem;">Sorties</th>
-          <th style="padding:.4rem .5rem;">Fréquence</th>
+        <tr>
+          <th>N° Chance</th>
+          <th>Sorties</th>
+          <th>Fréquence</th>
         </tr>
       </thead>
       <tbody>
-<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">7</span></td><td>315</td><td>11.1%</td></tr>
-<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">5</span></td><td>299</td><td>10.5%</td></tr>
-<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">1</span></td><td>296</td><td>10.4%</td></tr>
-<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">9</span></td><td>290</td><td>10.2%</td></tr>
-<tr><td><span class="loto-ball loto-ball-chance" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">4</span></td><td>285</td><td>10.0%</td></tr>
+<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">7</span></td><td>315</td><td>11.1%</td></tr>
+<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">5</span></td><td>299</td><td>10.5%</td></tr>
+<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">1</span></td><td>296</td><td>10.4%</td></tr>
+<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">9</span></td><td>290</td><td>10.2%</td></tr>
+<tr><td><span class="loto-ball loto-ball-chance loto-ball-xs">4</span></td><td>285</td><td>10.0%</td></tr>
       </tbody>
     </table>
     </div>
@@ -260,23 +275,23 @@
 
   <div class="card">
     <h2>Numéros retardataires</h2>
-    <p style="font-size:.85rem;color:#6b7280;margin-bottom:.75rem;">
+    <p class="fs-sm muted mb-3">
       Boules absentes depuis le plus grand nombre de tirages consécutifs.
     </p>
     <div class="table-scroll">
-    <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+    <table class="data-table fs-sm">
       <thead>
-        <tr style="border-bottom:2px solid #e5e7eb;text-align:left;">
-          <th style="padding:.4rem .5rem;">Boule</th>
-          <th style="padding:.4rem .5rem;">Absent depuis</th>
+        <tr>
+          <th>Boule</th>
+          <th>Absent depuis</th>
         </tr>
       </thead>
       <tbody>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">11</span></td><td>31 tirages</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">43</span></td><td>30 tirages</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">48</span></td><td>27 tirages</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">34</span></td><td>23 tirages</td></tr>
-<tr><td><span class="loto-ball" style="width:2rem;height:2rem;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;">36</span></td><td>20 tirages</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">11</span></td><td>31 tirages</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">43</span></td><td>30 tirages</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">48</span></td><td>27 tirages</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">34</span></td><td>23 tirages</td></tr>
+<tr><td><span class="loto-ball loto-ball-xs">36</span></td><td>20 tirages</td></tr>
       </tbody>
     </table>
     </div>
@@ -285,48 +300,63 @@
   <div class="card">
     <h2>Questions fréquentes</h2>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel numéro sort le plus souvent au Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel numéro sort le plus souvent au Loto ?</h3>
+    <p class="fs-sm mb-3">
       Sur les 2842 tirages analysés depuis 2008, le numéro <strong>41</strong> est le plus fréquemment sorti.
       Le numéro chance le plus fréquent est le <strong>7</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quels sont les numéros les moins sortis au Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quels sont les numéros les moins sortis au Loto ?</h3>
+    <p class="fs-sm mb-3">
       Sur 2842 tirages depuis 2008, les numéros les moins fréquents sont : <strong>14, 11, 8, 19, 39</strong>.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Combien de tirages Loto ont eu lieu depuis 2008 ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Combien de tirages Loto ont eu lieu depuis 2008 ?</h3>
+    <p class="fs-sm mb-3">
       <strong>2842 tirages</strong> ont eu lieu depuis 2008,
       à raison de 3 tirages par semaine (lundi, mercredi, samedi).
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Quel est le numéro retardataire du Loto ?</h3>
-    <p style="font-size:.9rem;margin-bottom:.75rem;">
+    <h3 class="fs-md mb-1">Quel est le numéro retardataire du Loto ?</h3>
+    <p class="fs-sm mb-3">
       Le numéro <strong>11</strong> est absent depuis <strong>31 tirages</strong> consécutifs.
     </p>
 
-    <h3 style="font-size:1rem;margin-bottom:.3rem;">Ces stats garantissent-elles de gagner ?</h3>
-    <p style="font-size:.9rem;">
+    <h3 class="fs-md mb-1">Ces stats garantissent-elles de gagner ?</h3>
+    <p class="fs-sm">
       Non — le Loto est un jeu d'équiprobabilité. Chaque boule a exactement 1 chance sur 49 de sortir
       à chaque tirage, indépendamment de l'historique.
     </p>
   </div>
 
-  <div style="text-align:center;margin-top:.5rem;">
+  <div class="ta-c mt-2">
     <a class="reveal-btn" href="../">Dernier tirage Loto &#8594;</a>
   </div>
+</div>
 </main>
 
-<footer>
-  <p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><h2>Jeux de mots</h2><ul><li><a href="/cemantix/">Cémantix</a></li><li><a href="/sutom/">Sutom</a></li><li><a href="/tusmo/">Tusmo</a></li><li><a href="/pedantix/">Pédantix</a></li><li><a href="/wordle/">Wordle</a></li></ul></div>
+      <div><h2>Loteries</h2><ul><li><a href="/loto/">Loto</a></li><li><a href="/euromillions/">EuroMillions</a></li><li><a href="/keno/">Keno</a></li></ul></div>
+      <div><h2>Outils</h2><ul><li><a href="/loto/simulateur/">Simulateur Loto</a></li><li><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li><a href="/loto/stats/">Statistiques Loto</a></li><li><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li><a href="/keno/stats/">Statistiques Keno</a></li><li><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
+    </div>
+    <div class="footer-note">
+<p>
     <a href="https://solution-du-jour.fr/">Accueil</a> ·
     <a href="../">Dernier tirage</a> ·
     <a href="../archive/">Archives</a> ·
     <a href="https://www.fdj.fr/jeux-de-tirage/loto" rel="noopener" target="_blank">Jouer au Loto</a>
   </p>
-  <p style="margin-top:.4rem;">Site non officiel — Statistiques calculées automatiquement</p>
+  <p class="mt-1">Site non officiel — Statistiques calculées automatiquement</p>
+    </div>
+    <div class="footer-legal">
+      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. Solutions et résultats publiés automatiquement.</p>
+      <p>Les jeux d'argent sont interdits aux mineurs. Besoin d'aide : 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
+    </div>
+  </div>
 </footer>
 
 </body>

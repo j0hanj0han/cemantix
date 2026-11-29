@@ -80,7 +80,7 @@
       {
         "@type": "Question",
         "name": "Quand a lieu le tirage EuroMillions ?",
-        "acceptedAnswer": {"@type": "Answer", "text": "L'EuroMillions tire ses numéros le mardi et vendredi soir vers 21h30. Les résultats sont disponibles sur ce site dans l'heure qui suit chaque tirage."}
+        "acceptedAnswer": {"@type": "Answer", "text": "L'EuroMillions tire ses numéros le mardi et vendredi soir vers 21h05. Les résultats sont disponibles sur ce site dans l'heure qui suit chaque tirage."}
       },
       {
         "@type": "Question",
@@ -91,19 +91,35 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=2">
   <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-
-<header class="site-header">
-  <h1>Solutions du Jour — Cémantix, Sutom, Loto, EuroMillions</h1>
-  <p class="subtitle"><time datetime="2026-11-29">dimanche 29 novembre 2026</time></p>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="14" fill="#e5383b"/><circle cx="15" cy="17" r="10.5" fill="#fff"/><circle cx="15" cy="17" r="7" fill="#e5383b"/><circle cx="15" cy="17" r="3.6" fill="#fff"/><circle cx="15" cy="17" r="1.6" fill="#e5383b"/><path d="M15.6 16.4L27 5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><path d="M25.2 3.2l2.2 2.4 3.4-1-2.4-2.2z" fill="#2f5bea"/><path d="M27.4 5.6l1.4 3.2 1-3.4-2.4-2.2z" fill="#1d3fbf"/></svg><span>solution du jour<span class="brand-tld">.fr</span></span></a>
+    <nav class="mainnav" aria-label="Jeux et outils">
+      <ul>
+      <li class="nav-group"><button class="nav-group-label" type="button">Jeux de mots</button>
+        <ul class="nav-sub"><li data-game="cemantix"><a href="/cemantix/">Cémantix<small>Mot secret, proximité sémantique</small></a></li><li data-game="sutom"><a href="/sutom/">Sutom<small>Le Wordle français</small></a></li><li data-game="tusmo"><a href="/tusmo/">Tusmo<small>Le mot du jour</small></a></li><li data-game="pedantix"><a href="/pedantix/">Pédantix<small>Article Wikipédia secret</small></a></li><li data-game="wordle"><a href="/wordle/">Wordle<small>Réponse NYT, en anglais</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Loteries</button>
+        <ul class="nav-sub"><li data-game="loto"><a href="/loto/">Loto<small>Lundi, mercredi et samedi</small></a></li><li data-game="euromillions"><a href="/euromillions/">EuroMillions<small>Mardi et vendredi</small></a></li><li data-game="keno"><a href="/keno/">Keno<small>Deux tirages par jour</small></a></li></ul></li>
+      <li class="nav-group"><button class="nav-group-label" type="button">Outils</button>
+        <ul class="nav-sub is-tools"><li data-game="loto"><a href="/loto/simulateur/">Simulateur Loto</a></li><li data-game="euromillions"><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li data-game="keno"><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li data-game="loto"><a href="/loto/stats/">Statistiques Loto</a></li><li data-game="euromillions"><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li data-game="keno"><a href="/keno/stats/">Statistiques Keno</a></li><li data-game="cemantix"><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<main class="hub-main">
-  <p class="hub-intro">
+<main id="contenu" class="page hub-main">
+<div class="page-head">
+  <h1>Solutions du Jour — Cémantix, Sutom, Loto, EuroMillions</h1>
+<p class="subtitle"><time datetime="2026-11-29">dimanche 29 novembre 2026</time></p>
+</div>
+<div class="content">
+<p class="hub-intro">
     Retrouvez chaque jour les <strong>solutions Cémantix, Sutom et Tusmo</strong>, la
     <strong>réponse du Wordle</strong> ainsi que les
     <strong>résultats Loto, EuroMillions et Keno</strong>.
@@ -112,7 +128,7 @@
 
   <div class="games-grid">
 
-    <a class="game-card" href="cemantix/">
+    <a class="game-card" data-game="cemantix" href="cemantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Cémantix</h2>
         <span class="game-badge game-badge-semantix">Sémantique</span>
@@ -128,7 +144,7 @@
       <span class="game-link-arrow">Voir la solution &amp; indices &#8594;</span>
     </a>
 
-    <a class="game-card" href="sutom/">
+    <a class="game-card" data-game="sutom" href="sutom/">
       <div class="game-card-header">
         <h2 class="game-card-title">Sutom</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -144,7 +160,7 @@
       <span class="game-link-arrow">Voir la solution &#8594;</span>
     </a>
 
-    <a class="game-card" href="tusmo/">
+    <a class="game-card" data-game="tusmo" href="tusmo/">
       <div class="game-card-header">
         <h2 class="game-card-title">Tusmo</h2>
         <span class="game-badge game-badge-sutom">Wordle FR</span>
@@ -160,7 +176,7 @@
       <span class="game-link-arrow">Voir la solution &amp; indices &#8594;</span>
     </a>
 
-    <a class="game-card" href="wordle/">
+    <a class="game-card" data-game="wordle" href="wordle/">
       <div class="game-card-header">
         <h2 class="game-card-title">Wordle</h2>
         <span class="game-badge game-badge-wordle">NYT · anglais</span>
@@ -176,7 +192,7 @@
       <span class="game-link-arrow">Voir la réponse &amp; indices &#8594;</span>
     </a>
 
-    <a class="game-card" href="pedantix/">
+    <a class="game-card" data-game="pedantix" href="pedantix/">
       <div class="game-card-header">
         <h2 class="game-card-title">Pédantix</h2>
         <span class="game-badge game-badge-semantix">Wikipedia</span>
@@ -192,13 +208,13 @@
       <span class="game-link-arrow">Voir la solution &amp; indices &#8594;</span>
     </a>
 
-    <a class="game-card" href="loto/">
+    <a class="game-card" data-game="loto" href="loto/">
       <div class="game-card-header">
         <h2 class="game-card-title">Loto</h2>
         <span class="game-badge game-badge-loto">FDJ</span>
       </div>
       <p class="game-card-desc">Résultats du tirage n°26142 du samedi 28 novembre 2026.</p>
-      <div class="game-card-solution" style="flex-direction:column;align-items:flex-start;gap:.4rem;">
+      <div class="game-card-solution is-stacked">
         <span class="game-label">Numéros gagnants</span>
         <div class="solution-blur solution-blur-sm" id="sol-loto">
           <div class="loto-balls loto-balls-sm"><span class="loto-ball loto-ball-sm">15</span><span class="loto-ball loto-ball-sm">24</span><span class="loto-ball loto-ball-sm">32</span><span class="loto-ball loto-ball-sm">41</span><span class="loto-ball loto-ball-sm">49</span><span class="loto-ball loto-ball-sm loto-ball-chance">3</span></div>
@@ -208,23 +224,23 @@
       <span class="game-link-arrow">Voir tous les résultats &#8594;</span>
     </a>
 
-    <a class="game-card" href="euromillions/">
+    <a class="game-card" data-game="euromillions" href="euromillions/">
       <div class="game-card-header">
         <h2 class="game-card-title">EuroMillions</h2>
         <span class="game-badge game-badge-em">&#9733; Multi-pays</span>
       </div>
       <p class="game-card-desc">Tirage du vendredi 27 novembre 2026 — 5 boules + 2 étoiles.</p>
-      <div class="game-card-solution" style="flex-direction:column;align-items:flex-start;gap:.4rem;">
+      <div class="game-card-solution is-stacked">
         <span class="game-label">Numéros gagnants</span>
         <div class="solution-blur solution-blur-sm" id="sol-em">
-          <div class="loto-balls loto-balls-sm"><span class="loto-ball loto-ball-sm">12</span><span class="loto-ball loto-ball-sm">17</span><span class="loto-ball loto-ball-sm">26</span><span class="loto-ball loto-ball-sm">34</span><span class="loto-ball loto-ball-sm">38</span><span class="loto-ball loto-ball-sm em-star">&#9733;5</span><span class="loto-ball loto-ball-sm em-star">&#9733;9</span></div>
+          <div class="loto-balls loto-balls-sm"><span class="loto-ball loto-ball-sm">12</span><span class="loto-ball loto-ball-sm">17</span><span class="loto-ball loto-ball-sm">26</span><span class="loto-ball loto-ball-sm">34</span><span class="loto-ball loto-ball-sm">38</span><span class="loto-ball loto-ball-sm em-star"><i class="sr-only">&#9733;</i>5</span><span class="loto-ball loto-ball-sm em-star"><i class="sr-only">&#9733;</i>9</span></div>
         </div>
         <button class="reveal-btn-sm" onclick="reveal(event,'sol-em')">Révéler</button>
       </div>
       <span class="game-link-arrow">Voir tous les résultats &#8594;</span>
     </a>
 
-    <a class="game-card" href="keno/">
+    <a class="game-card" data-game="keno" href="keno/">
       <div class="game-card-header">
         <h2 class="game-card-title">Keno</h2>
         <span class="game-badge game-badge-keno">FDJ</span>
@@ -235,34 +251,34 @@
     </a>
   </div>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:.75rem;">Outils</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-      <a href="loto/simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur Loto</a>
-      <a href="loto/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Loto</a>
-      <a href="euromillions/simulateur/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Simulateur EuroMillions</a>
-      <a href="euromillions/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques EuroMillions</a>
-      <a href="keno/calcul-gains/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">🎯 Calcul des gains Keno</a>
-      <a href="keno/stats/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Keno</a>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-3">Outils</h2>
+    <div class="chip-list">
+      <a href="loto/simulateur/" class="chip">Simulateur Loto</a>
+      <a href="loto/stats/" class="chip">Statistiques Loto</a>
+      <a href="euromillions/simulateur/" class="chip">Simulateur EuroMillions</a>
+      <a href="euromillions/stats/" class="chip">Statistiques EuroMillions</a>
+      <a href="keno/calcul-gains/" class="chip">Calcul des gains Keno</a>
+      <a href="keno/stats/" class="chip">Statistiques Keno</a>
     </div>
   </section>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:1rem;">Guides &amp; astuces</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-      <a href="cemantix/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Cémantix</a>
-      <a href="cemantix/astuces/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Astuces Cémantix</a>
-      <a href="cemantix/statistiques/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📊 Statistiques Cémantix</a>
-      <a href="sutom/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Sutom</a>
-      <a href="sutom/meilleurs-mots/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Meilleurs mots Sutom</a>
-      <a href="tusmo/comment-jouer/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">📘 Comment jouer à Tusmo</a>
-      <a href="tusmo/meilleurs-mots/" style="padding:.4rem .85rem;background:#f3f4f6;border-radius:.375rem;text-decoration:none;color:#374151;font-weight:500;">💡 Meilleurs mots Tusmo</a>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-4">Guides &amp; astuces</h2>
+    <div class="chip-list">
+      <a href="cemantix/comment-jouer/" class="chip">Comment jouer à Cémantix</a>
+      <a href="cemantix/astuces/" class="chip">Astuces Cémantix</a>
+      <a href="cemantix/statistiques/" class="chip">Statistiques Cémantix</a>
+      <a href="sutom/comment-jouer/" class="chip">Comment jouer à Sutom</a>
+      <a href="sutom/meilleurs-mots/" class="chip">Meilleurs mots Sutom</a>
+      <a href="tusmo/comment-jouer/" class="chip">Comment jouer à Tusmo</a>
+      <a href="tusmo/meilleurs-mots/" class="chip">Meilleurs mots Tusmo</a>
     </div>
   </section>
 
-  <section style="margin-top:2rem;padding:1.25rem;background:#f9fafb;border-radius:.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:.75rem;">À propos de ce site</h2>
-    <p style="font-size:.92rem;color:#374151;line-height:1.6;">
+  <section class="panel mt-6">
+    <h2 class="fs-lg mb-3">À propos de ce site</h2>
+    <p class="fs-sm ink-2">
       <strong>Solutions du Jour</strong> est un site non officiel qui publie chaque jour les solutions
       et indices des jeux <strong>Cémantix</strong> et <strong>Sutom</strong>, ainsi que les
       <strong>résultats Loto et EuroMillions</strong>.
@@ -273,33 +289,41 @@
     </p>
   </section>
 
-  <section style="margin-top:1.5rem;">
-    <h2 style="font-size:1.05rem;margin-bottom:1rem;">Questions fréquentes</h2>
-    <div style="display:flex;flex-direction:column;gap:.75rem;">
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">À quelle heure est publiée la solution Cémantix ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Chaque nuit vers <strong>0h20</strong>, peu après la sortie du nouveau puzzle Cémantix à minuit.</p>
+  <section class="mt-5">
+    <h2 class="fs-lg mb-4">Questions fréquentes</h2>
+    <div class="stack">
+      <details class="panel">
+        <summary class="fw-6 fs-sm">À quelle heure est publiée la solution Cémantix ?</summary>
+        <p class="mt-2 fs-sm ink-2">Chaque nuit vers <strong>0h20</strong>, peu après la sortie du nouveau puzzle Cémantix à minuit.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Quand sont tirés les numéros du Loto FDJ ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Le Loto FDJ tire ses numéros le <strong>lundi, mercredi et samedi</strong> soir vers 20h20.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Quand sont tirés les numéros du Loto FDJ ?</summary>
+        <p class="mt-2 fs-sm ink-2">Le Loto FDJ tire ses numéros le <strong>lundi, mercredi et samedi</strong> soir vers 20h20.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Quand a lieu le tirage EuroMillions ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">L'EuroMillions tire ses numéros le <strong>mardi et vendredi</strong> soir vers 21h30.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Quand a lieu le tirage EuroMillions ?</summary>
+        <p class="mt-2 fs-sm ink-2">L'EuroMillions tire ses numéros le <strong>mardi et vendredi</strong> soir vers 21h05.</p>
       </details>
-      <details style="background:#f9fafb;border-radius:.5rem;padding:.85rem 1rem;">
-        <summary style="font-weight:600;cursor:pointer;font-size:.92rem;">Comment simuler ses gains au Loto FDJ ?</summary>
-        <p style="margin-top:.5rem;font-size:.9rem;color:#374151;">Utilisez notre <a href="loto/simulateur/">simulateur Loto gratuit</a> : entrez vos 5 numéros + numéro chance et découvrez vos résultats sur 2 600+ tirages depuis 2019.</p>
+      <details class="panel">
+        <summary class="fw-6 fs-sm">Comment simuler ses gains au Loto FDJ ?</summary>
+        <p class="mt-2 fs-sm ink-2">Utilisez notre <a href="loto/simulateur/">simulateur Loto gratuit</a> : entrez vos 5 numéros + numéro chance et découvrez vos résultats sur 2 600+ tirages depuis 2019.</p>
       </details>
     </div>
   </section>
-
+</div>
 </main>
 
-<footer>
-  <p>Site non officiel — Solutions générées automatiquement</p>
-  <p style="margin-top:.4rem;">
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div><h2>Jeux de mots</h2><ul><li><a href="/cemantix/">Cémantix</a></li><li><a href="/sutom/">Sutom</a></li><li><a href="/tusmo/">Tusmo</a></li><li><a href="/pedantix/">Pédantix</a></li><li><a href="/wordle/">Wordle</a></li></ul></div>
+      <div><h2>Loteries</h2><ul><li><a href="/loto/">Loto</a></li><li><a href="/euromillions/">EuroMillions</a></li><li><a href="/keno/">Keno</a></li></ul></div>
+      <div><h2>Outils</h2><ul><li><a href="/loto/simulateur/">Simulateur Loto</a></li><li><a href="/euromillions/simulateur/">Simulateur EuroMillions</a></li><li><a href="/keno/calcul-gains/">Calcul des gains Keno</a></li><li><a href="/loto/stats/">Statistiques Loto</a></li><li><a href="/euromillions/stats/">Statistiques EuroMillions</a></li><li><a href="/keno/stats/">Statistiques Keno</a></li><li><a href="/cemantix/indice/">Indices Cémantix</a></li></ul></div>
+      <div><h2>Le site</h2><ul><li><a href="/a-propos/">À propos et méthode</a></li><li><a href="/feed.xml">Flux Atom</a></li></ul></div>
+    </div>
+    <div class="footer-note">
+<p>Site non officiel — Solutions générées automatiquement</p>
+  <p class="mt-1">
     <a href="cemantix/">Cémantix</a> ·
     <a href="sutom/">Sutom</a> ·
     <a href="tusmo/">Tusmo</a> ·
@@ -310,8 +334,13 @@
     <a href="keno/">Keno</a> ·
     <a href="a-propos/">À propos</a>
   </p>
+    </div>
+    <div class="footer-legal">
+      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. Solutions et résultats publiés automatiquement.</p>
+      <p>Les jeux d'argent sont interdits aux mineurs. Besoin d'aide : 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
+    </div>
+  </div>
 </footer>
-
 <script>
   function reveal(e, id) {
     e.preventDefault();

@@ -1,165 +1,165 @@
 {
-  "date": "2026-11-30",
-  "puzzle_num": 1734,
-  "word": "frappe",
-  "first_letter": "F",
-  "word_length": 6,
-  "definition": "Action de frapper, résultat de cette action.",
+  "date": "2026-12-01",
+  "puzzle_num": 1735,
+  "word": "piège",
+  "first_letter": "P",
+  "word_length": 5,
+  "definition": "Instrument, machine dont on se sert pour prendre des animaux, comme les loups, les renards, les insectes nuisibles, etc.",
   "hints": {
     "level1": [
       {
-        "word": "ébrasement",
+        "word": "fadeur",
         "percentile": 200,
-        "definition": "Action d’ébraser."
+        "definition": "Propriété de ce qui est fade."
       },
       {
-        "word": "burineur",
+        "word": "évidemment",
         "percentile": 267,
-        "definition": "Ouvrier qui burine, qui emploie le burin."
+        "definition": "D’une manière évidente."
       },
       {
-        "word": "pivot",
+        "word": "tricher",
         "percentile": 334,
-        "definition": "Support de l’axe autour duquel un corps tourne (pivote)."
+        "definition": "Tromper au jeu par de petites manœuvres frauduleuses."
       }
     ],
     "level2": [
       {
-        "word": "quiller",
+        "word": "stupide",
         "percentile": 500,
-        "definition": "Soutenir un bloc de pierre avec des quilles."
+        "definition": "Qui est frappé de stupeur."
       },
       {
-        "word": "rotation",
+        "word": "dévier",
         "percentile": 567,
-        "definition": "Mouvement rotatif, giratoire, circulaire, d’un corps ou objet autour d’un axe traversant celui-ci."
+        "definition": "Se détourner ; être détourné de sa direction."
       },
       {
-        "word": "bomber",
+        "word": "invulnérable",
         "percentile": 634,
-        "definition": "Rendre convexe, cintrer comme une bombe, arrondir."
+        "definition": "Qui ne peut être blessé."
       }
     ],
     "level3": [
       {
-        "word": "qwerty",
+        "word": "détourner",
         "percentile": 800,
-        "definition": "Disposition des touches de clavier utilisé dans la majorité des pays et surtout dans les pays anglophones."
+        "definition": "Éloigner dans une autre direction."
       },
       {
-        "word": "flan",
+        "word": "sournoiserie",
         "percentile": 850,
-        "definition": "Sorte de tarte faite avec de la crème, des œufs et de la farine."
+        "definition": "Humeur sournoise, conduite sournoise, action sournoise."
       },
       {
-        "word": "passement",
+        "word": "essayer",
         "percentile": 900,
-        "definition": "Action de passer."
+        "definition": "Mettre à l’essai ; vérifier le bon fonctionnement."
       }
     ]
   },
-  "tried_count": 234,
-  "generated_at": "2026-11-29T23:19:42.570164+00:00",
+  "tried_count": 260,
+  "generated_at": "2026-11-30T23:18:50.733090+00:00",
   "nearby_top": [
     {
-      "word": "frappe",
+      "word": "piège",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "demi-volée",
+      "word": "déjouer",
       "percentile": 999,
-      "similarity": 60.03
+      "similarity": 53.51
     },
     {
-      "word": "corner",
+      "word": "piéger",
       "percentile": 998,
-      "similarity": 54.7
+      "similarity": 52.7
     },
     {
-      "word": "penalty",
+      "word": "chausse-trappe",
       "percentile": 997,
-      "similarity": 51.96
+      "similarity": 48.52
     },
     {
-      "word": "dribble",
+      "word": "écueil",
       "percentile": 996,
-      "similarity": 51.54
+      "similarity": 46.59
     },
     {
-      "word": "lob",
+      "word": "traquenard",
       "percentile": 995,
-      "similarity": 50.94
+      "similarity": 44.71
     },
     {
-      "word": "volée",
+      "word": "ruse",
       "percentile": 994,
-      "similarity": 49.34
+      "similarity": 43.82
     },
     {
-      "word": "égaliser",
+      "word": "éviter",
       "percentile": 993,
-      "similarity": 45.78
+      "similarity": 43.26
     },
     {
-      "word": "smasher",
+      "word": "stratagème",
       "percentile": 992,
-      "similarity": 44.96
+      "similarity": 42.91
     },
     {
-      "word": "smash",
+      "word": "tomber",
       "percentile": 991,
-      "similarity": 44.68
+      "similarity": 37.65
     },
     {
-      "word": "dribbler",
+      "word": "malin",
       "percentile": 990,
-      "similarity": 43.49
+      "similarity": 37.63
     },
     {
-      "word": "ballon",
+      "word": "tenter",
       "percentile": 989,
-      "similarity": 43.21
+      "similarity": 36.22
     },
     {
-      "word": "hors-jeu",
+      "word": "tentation",
       "percentile": 988,
-      "similarity": 42.86
+      "similarity": 35.79
     },
     {
-      "word": "en-avant",
+      "word": "échapper",
       "percentile": 987,
-      "similarity": 42.73
+      "similarity": 35.56
     },
     {
-      "word": "portier",
+      "word": "risquer",
       "percentile": 986,
-      "similarity": 42.45
+      "similarity": 35.25
     },
     {
-      "word": "adverse",
+      "word": "capturer",
       "percentile": 985,
-      "similarity": 42.15
+      "similarity": 35.07
     },
     {
-      "word": "tacle",
+      "word": "ruser",
       "percentile": 984,
-      "similarity": 42.06
+      "similarity": 34.95
     },
     {
-      "word": "offensivement",
+      "word": "chausse-trape",
       "percentile": 983,
-      "similarity": 41.91
+      "similarity": 34.78
     },
     {
-      "word": "talonnade",
+      "word": "souricière",
       "percentile": 982,
-      "similarity": 41.63
+      "similarity": 34.77
     },
     {
-      "word": "entrejeu",
+      "word": "enfermer",
       "percentile": 981,
-      "similarity": 41.38
+      "similarity": 34.55
     }
   ]
 }

@@ -1,20 +1,28 @@
 {
-  "date": "2026-11-30",
-  "puzzle_num": 1990,
-  "word": "WORTH",
+  "date": "2026-12-01",
+  "puzzle_num": 1991,
+  "word": "SAUCE",
   "letter_count": 5,
-  "translation": "valant (le prix, le coût ou la peine)",
+  "translation": "sauce, préparation liquide pour dresser un plat",
   "senses": [
     {
-      "pos": "préposition",
-      "text": "Valant (le prix, le coût ou la peine)."
+      "pos": "nom",
+      "text": "Sauce, préparation liquide pour dresser un plat."
     },
     {
       "pos": "nom",
-      "text": "Valeur."
+      "text": "Quelque chose qui ajoute du zeste, du piquant."
+    },
+    {
+      "pos": "nom",
+      "text": "Velouté de fruits accompagnant un plat ou un dessert."
+    },
+    {
+      "pos": "nom",
+      "text": "Actions ou paroles impudentes."
     }
   ],
-  "definition_en": "Adjectif : Having a value of; proper to be exchanged for.",
+  "definition_en": "Nom : A liquid (often thickened) condiment or accompaniment to food.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-11-29T23:19:48.271784+00:00"
+  "generated_at": "2026-11-30T23:18:54.757800+00:00"
 }

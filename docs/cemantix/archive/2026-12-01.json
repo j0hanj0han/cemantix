@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-01",
+  "puzzle_num": 1735,
+  "word": "piège",
+  "first_letter": "P",
+  "word_length": 5,
+  "definition": "Instrument, machine dont on se sert pour prendre des animaux, comme les loups, les renards, les insectes nuisibles, etc.",
+  "hints": {
+    "level1": [
+      {
+        "word": "fadeur",
+        "percentile": 200,
+        "definition": "Propriété de ce qui est fade."
+      },
+      {
+        "word": "évidemment",
+        "percentile": 267,
+        "definition": "D’une manière évidente."
+      },
+      {
+        "word": "tricher",
+        "percentile": 334,
+        "definition": "Tromper au jeu par de petites manœuvres frauduleuses."
+      }
+    ],
+    "level2": [
+      {
+        "word": "stupide",
+        "percentile": 500,
+        "definition": "Qui est frappé de stupeur."
+      },
+      {
+        "word": "dévier",
+        "percentile": 567,
+        "definition": "Se détourner ; être détourné de sa direction."
+      },
+      {
+        "word": "invulnérable",
+        "percentile": 634,
+        "definition": "Qui ne peut être blessé."
+      }
+    ],
+    "level3": [
+      {
+        "word": "détourner",
+        "percentile": 800,
+        "definition": "Éloigner dans une autre direction."
+      },
+      {
+        "word": "sournoiserie",
+        "percentile": 850,
+        "definition": "Humeur sournoise, conduite sournoise, action sournoise."
+      },
+      {
+        "word": "essayer",
+        "percentile": 900,
+        "definition": "Mettre à l’essai ; vérifier le bon fonctionnement."
+      }
+    ]
+  },
+  "tried_count": 260,
+  "generated_at": "2026-11-30T23:18:50.733090+00:00",
+  "nearby_top": [
+    {
+      "word": "piège",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "déjouer",
+      "percentile": 999,
+      "similarity": 53.51
+    },
+    {
+      "word": "piéger",
+      "percentile": 998,
+      "similarity": 52.7
+    },
+    {
+      "word": "chausse-trappe",
+      "percentile": 997,
+      "similarity": 48.52
+    },
+    {
+      "word": "écueil",
+      "percentile": 996,
+      "similarity": 46.59
+    },
+    {
+      "word": "traquenard",
+      "percentile": 995,
+      "similarity": 44.71
+    },
+    {
+      "word": "ruse",
+      "percentile": 994,
+      "similarity": 43.82
+    },
+    {
+      "word": "éviter",
+      "percentile": 993,
+      "similarity": 43.26
+    },
+    {
+      "word": "stratagème",
+      "percentile": 992,
+      "similarity": 42.91
+    },
+    {
+      "word": "tomber",
+      "percentile": 991,
+      "similarity": 37.65
+    },
+    {
+      "word": "malin",
+      "percentile": 990,
+      "similarity": 37.63
+    },
+    {
+      "word": "tenter",
+      "percentile": 989,
+      "similarity": 36.22
+    },
+    {
+      "word": "tentation",
+      "percentile": 988,
+      "similarity": 35.79
+    },
+    {
+      "word": "échapper",
+      "percentile": 987,
+      "similarity": 35.56
+    },
+    {
+      "word": "risquer",
+      "percentile": 986,
+      "similarity": 35.25
+    },
+    {
+      "word": "capturer",
+      "percentile": 985,
+      "similarity": 35.07
+    },
+    {
+      "word": "ruser",
+      "percentile": 984,
+      "similarity": 34.95
+    },
+    {
+      "word": "chausse-trape",
+      "percentile": 983,
+      "similarity": 34.78
+    },
+    {
+      "word": "souricière",
+      "percentile": 982,
+      "similarity": 34.77
+    },
+    {
+      "word": "enfermer",
+      "percentile": 981,
+      "similarity": 34.55
+    }
+  ]
+}

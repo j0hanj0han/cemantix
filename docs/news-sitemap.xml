@@ -100,4 +100,37 @@
       <news:title>Réponse Wordle du dimanche 29 novembre 2026</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T20:42:10+01:00</news:publication_date>
+      <news:title>Solution Pédantix du lundi 30 novembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/archive/2026-11-29</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T00:21:12+01:00</news:publication_date>
+      <news:title>Solution Pédantix du dimanche 29 novembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/loto/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30T20:40:10+01:00</news:publication_date>
+      <news:title>Résultats Loto du lundi 30 novembre 2026</news:title>
+    </news:news>
+  </url>
 </urlset>

@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "puzzle_num": 1662,
+  "word": "Véga",
+  "title_slug": "Véga",
+  "title_display": "Véga",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Véga",
+  "hints": {
+    "level1": [
+      "1 mot · 4 lettres",
+      "Première lettre : V"
+    ],
+    "level2": [
+      "étoile de la constellation de la Lyre, la cinquième la plus brillante du ciel nocturne",
+      "Constellation de la Lyre",
+      "Étoile de type spectral AV",
+      "Étoile variable de type Delta Scuti"
+    ],
+    "level3": [
+      "___, également appelée Alpha Lyrae selon la désignation de Bayer, est l'étoile la plus brillante de la constellation de la Lyre."
+    ]
+  },
+  "extract": "Véga, également appelée Alpha Lyrae selon la désignation de Bayer, est l'étoile la plus brillante de la constellation de la Lyre.",
+  "categories": [
+    "étoile de la constellation de la Lyre, la cinquième la plus brillante du ciel nocturne",
+    "Constellation de la Lyre",
+    "Étoile de type spectral AV",
+    "Étoile variable de type Delta Scuti"
+  ],
+  "generated_at": "2026-11-30T19:42:10.808091+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "puzzle_num": 1663,
+  "word": "Schizophrénie",
+  "title_slug": "Schizophrénie",
+  "title_display": "Schizophrénie",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Schizophrénie",
+  "hints": {
+    "level1": [
+      "1 mot · 13 lettres",
+      "Première lettre : S"
+    ],
+    "level2": [
+      "trouble psychiatrique"
+    ],
+    "level3": [
+      "La ___ est un spectre de troubles mentaux plus ou moins sévères, chroniques, dans le groupe des troubles psychotiques."
+    ]
+  },
+  "extract": "La schizophrénie est un spectre de troubles mentaux plus ou moins sévères, chroniques, dans le groupe des troubles psychotiques.",
+  "categories": [
+    "trouble psychiatrique"
+  ],
+  "generated_at": "2026-12-01T20:26:56.740918+00:00"
+}

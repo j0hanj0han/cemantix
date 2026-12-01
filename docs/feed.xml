@@ -4,7 +4,7 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-01T02:30:13+01:00</updated>
+  <updated>2026-12-01T21:26:56+01:00</updated>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-01</id>
     <link href="https://solution-du-jour.fr/cemantix/"/>
@@ -36,6 +36,22 @@
     <updated>2026-12-01T00:18:54+01:00</updated>
     <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
     <content type="html">Mot : &lt;strong&gt;SAUCE&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/pedantix/archive/2026-12-01</id>
+    <link href="https://solution-du-jour.fr/pedantix/"/>
+    <title>Solution Pédantix du mardi 1 décembre 2026</title>
+    <updated>2026-12-01T21:26:56+01:00</updated>
+    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
+    <content type="html">Article : &lt;strong&gt;Schizophrénie&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/euromillions/archive/2026-12-01</id>
+    <link href="https://solution-du-jour.fr/euromillions/"/>
+    <title>Résultats EuroMillions du mardi 1 décembre 2026</title>
+    <updated>2026-12-01T21:26:52+01:00</updated>
+    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
+    <content type="html">Numéros : &lt;strong&gt;10 · 14 · 15 · 17 · 23&lt;/strong&gt; — Étoiles : 8 · 12</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-11-30</id>
@@ -71,7 +87,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/pedantix/archive/2026-11-30</id>
-    <link href="https://solution-du-jour.fr/pedantix/"/>
+    <link href="https://solution-du-jour.fr/pedantix/archive/2026-11-30"/>
     <title>Solution Pédantix du lundi 30 novembre 2026</title>
     <updated>2026-11-30T20:42:10+01:00</updated>
     <summary>Solution et détails pour le lundi 30 novembre 2026.</summary>
@@ -215,7 +231,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/euromillions/archive/2026-11-27</id>
-    <link href="https://solution-du-jour.fr/euromillions/"/>
+    <link href="https://solution-du-jour.fr/euromillions/archive/2026-11-27"/>
     <title>Résultats EuroMillions du vendredi 27 novembre 2026</title>
     <updated>2026-11-27T21:26:57+01:00</updated>
     <summary>Solution et détails pour le vendredi 27 novembre 2026.</summary>

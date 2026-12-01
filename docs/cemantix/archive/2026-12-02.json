@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-02",
+  "puzzle_num": 1736,
+  "word": "répression",
+  "first_letter": "R",
+  "word_length": 10,
+  "definition": "Action de réprimer.",
+  "hints": {
+    "level1": [
+      {
+        "word": "tchékiste",
+        "percentile": 200,
+        "definition": "Relatif à la Tchéka."
+      },
+      {
+        "word": "armée",
+        "percentile": 267,
+        "definition": "Ensemble structuré de soldats, avec leur équipement et leurs infrastructures."
+      },
+      {
+        "word": "relégation",
+        "percentile": 334,
+        "definition": "Fait de reléguer."
+      }
+    ],
+    "level2": [
+      {
+        "word": "expéditif",
+        "percentile": 500,
+        "definition": "Qui expédie promptement les affaires, la besogne dont il est chargé."
+      },
+      {
+        "word": "subversion",
+        "percentile": 567,
+        "definition": "Renversement."
+      },
+      {
+        "word": "antinational",
+        "percentile": 634,
+        "definition": "Opposé à la nation."
+      }
+    ],
+    "level3": [
+      {
+        "word": "dissuasif",
+        "percentile": 800,
+        "definition": "Qui dissuade."
+      },
+      {
+        "word": "réinstaurer",
+        "percentile": 850,
+        "definition": "Instaurer à nouveau."
+      },
+      {
+        "word": "permissivité",
+        "percentile": 900,
+        "definition": "Tolérance excessive conduisant à la suppression des contraintes morales et des interdits."
+      }
+    ]
+  },
+  "tried_count": 72,
+  "generated_at": "2026-12-01T23:15:46.839848+00:00",
+  "nearby_top": [
+    {
+      "word": "répression",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "répressif",
+      "percentile": 999,
+      "similarity": 61.57
+    },
+    {
+      "word": "réprimer",
+      "percentile": 998,
+      "similarity": 57.51
+    },
+    {
+      "word": "criminalisation",
+      "percentile": 997,
+      "similarity": 53.59
+    },
+    {
+      "word": "criminaliser",
+      "percentile": 996,
+      "similarity": 47.2
+    },
+    {
+      "word": "insurrectionnel",
+      "percentile": 995,
+      "similarity": 45.58
+    },
+    {
+      "word": "fraude",
+      "percentile": 994,
+      "similarity": 45.4
+    },
+    {
+      "word": "banditisme",
+      "percentile": 993,
+      "similarity": 44.93
+    },
+    {
+      "word": "violence",
+      "percentile": 992,
+      "similarity": 43.98
+    },
+    {
+      "word": "arrestation",
+      "percentile": 991,
+      "similarity": 43.59
+    },
+    {
+      "word": "délinquance",
+      "percentile": 990,
+      "similarity": 42.97
+    },
+    {
+      "word": "exaction",
+      "percentile": 989,
+      "similarity": 42.83
+    },
+    {
+      "word": "insurrection",
+      "percentile": 988,
+      "similarity": 42.77
+    },
+    {
+      "word": "coercitif",
+      "percentile": 987,
+      "similarity": 42.05
+    },
+    {
+      "word": "fascisation",
+      "percentile": 986,
+      "similarity": 41.5
+    },
+    {
+      "word": "radicalisation",
+      "percentile": 985,
+      "similarity": 41.3
+    },
+    {
+      "word": "police",
+      "percentile": 984,
+      "similarity": 41.24
+    },
+    {
+      "word": "dénoncer",
+      "percentile": 983,
+      "similarity": 41.21
+    },
+    {
+      "word": "interpellation",
+      "percentile": 982,
+      "similarity": 41.08
+    },
+    {
+      "word": "sanction",
+      "percentile": 981,
+      "similarity": 41.07
+    }
+  ]
+}

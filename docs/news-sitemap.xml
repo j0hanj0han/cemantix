@@ -8,8 +8,8 @@
         <news:name>Solutions du Jour</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-12-01T00:18:50+01:00</news:publication_date>
-      <news:title>Solution Cémantix du mardi 1 décembre 2026</news:title>
+      <news:publication_date>2026-12-02T00:15:46+01:00</news:publication_date>
+      <news:title>Solution Cémantix du mercredi 2 décembre 2026</news:title>
     </news:news>
   </url>
   <url>
@@ -19,23 +19,34 @@
         <news:name>Solutions du Jour</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-12-01T00:18:50+01:00</news:publication_date>
-      <news:title>Indices Cémantix du mardi 1 décembre 2026</news:title>
+      <news:publication_date>2026-12-02T00:15:46+01:00</news:publication_date>
+      <news:title>Indices Cémantix du mercredi 2 décembre 2026</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://solution-du-jour.fr/cemantix/archive/2026-11-30</loc>
+    <loc>https://solution-du-jour.fr/cemantix/archive/2026-12-01</loc>
     <news:news>
       <news:publication>
         <news:name>Solutions du Jour</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-30T00:19:42+01:00</news:publication_date>
-      <news:title>Solution Cémantix du lundi 30 novembre 2026</news:title>
+      <news:publication_date>2026-12-01T00:18:50+01:00</news:publication_date>
+      <news:title>Solution Cémantix du mardi 1 décembre 2026</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/sutom/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-02T00:15:47+01:00</news:publication_date>
+      <news:title>Solution Sutom du mercredi 2 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/sutom/archive/2026-12-01</loc>
     <news:news>
       <news:publication>
         <news:name>Solutions du Jour</news:name>
@@ -46,40 +57,18 @@
     </news:news>
   </url>
   <url>
-    <loc>https://solution-du-jour.fr/sutom/archive/2026-11-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T00:19:43+01:00</news:publication_date>
-      <news:title>Solution Sutom du lundi 30 novembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/tusmo/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T02:30:13+01:00</news:publication_date>
-      <news:title>Solution Tusmo du mardi 1 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/tusmo/archive/2026-11-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T02:30:13+01:00</news:publication_date>
-      <news:title>Solution Tusmo du lundi 30 novembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://solution-du-jour.fr/wordle/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-02T00:15:48+01:00</news:publication_date>
+      <news:title>Réponse Wordle du mercredi 2 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/wordle/archive/2026-12-01</loc>
     <news:news>
       <news:publication>
         <news:name>Solutions du Jour</news:name>
@@ -87,50 +76,6 @@
       </news:publication>
       <news:publication_date>2026-12-01T00:18:54+01:00</news:publication_date>
       <news:title>Réponse Wordle du mardi 1 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/wordle/archive/2026-11-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T00:19:48+01:00</news:publication_date>
-      <news:title>Réponse Wordle du lundi 30 novembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/pedantix/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T21:26:56+01:00</news:publication_date>
-      <news:title>Solution Pédantix du mardi 1 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/pedantix/archive/2026-11-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-30T20:42:10+01:00</news:publication_date>
-      <news:title>Solution Pédantix du lundi 30 novembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/euromillions/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T21:26:52+01:00</news:publication_date>
-      <news:title>Résultats EuroMillions du mardi 1 décembre 2026</news:title>
     </news:news>
   </url>
 </urlset>

@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-01",
-  "puzzle_num": 1735,
-  "word": "piège",
-  "first_letter": "P",
-  "word_length": 5,
-  "definition": "Instrument, machine dont on se sert pour prendre des animaux, comme les loups, les renards, les insectes nuisibles, etc.",
+  "date": "2026-12-02",
+  "puzzle_num": 1736,
+  "word": "répression",
+  "first_letter": "R",
+  "word_length": 10,
+  "definition": "Action de réprimer.",
   "hints": {
     "level1": [
       {
-        "word": "fadeur",
+        "word": "tchékiste",
         "percentile": 200,
-        "definition": "Propriété de ce qui est fade."
+        "definition": "Relatif à la Tchéka."
       },
       {
-        "word": "évidemment",
+        "word": "armée",
         "percentile": 267,
-        "definition": "D’une manière évidente."
+        "definition": "Ensemble structuré de soldats, avec leur équipement et leurs infrastructures."
       },
       {
-        "word": "tricher",
+        "word": "relégation",
         "percentile": 334,
-        "definition": "Tromper au jeu par de petites manœuvres frauduleuses."
+        "definition": "Fait de reléguer."
       }
     ],
     "level2": [
       {
-        "word": "stupide",
+        "word": "expéditif",
         "percentile": 500,
-        "definition": "Qui est frappé de stupeur."
+        "definition": "Qui expédie promptement les affaires, la besogne dont il est chargé."
       },
       {
-        "word": "dévier",
+        "word": "subversion",
         "percentile": 567,
-        "definition": "Se détourner ; être détourné de sa direction."
+        "definition": "Renversement."
       },
       {
-        "word": "invulnérable",
+        "word": "antinational",
         "percentile": 634,
-        "definition": "Qui ne peut être blessé."
+        "definition": "Opposé à la nation."
       }
     ],
     "level3": [
       {
-        "word": "détourner",
+        "word": "dissuasif",
         "percentile": 800,
-        "definition": "Éloigner dans une autre direction."
+        "definition": "Qui dissuade."
       },
       {
-        "word": "sournoiserie",
+        "word": "réinstaurer",
         "percentile": 850,
-        "definition": "Humeur sournoise, conduite sournoise, action sournoise."
+        "definition": "Instaurer à nouveau."
       },
       {
-        "word": "essayer",
+        "word": "permissivité",
         "percentile": 900,
-        "definition": "Mettre à l’essai ; vérifier le bon fonctionnement."
+        "definition": "Tolérance excessive conduisant à la suppression des contraintes morales et des interdits."
       }
     ]
   },
-  "tried_count": 260,
-  "generated_at": "2026-11-30T23:18:50.733090+00:00",
+  "tried_count": 72,
+  "generated_at": "2026-12-01T23:15:46.839848+00:00",
   "nearby_top": [
     {
-      "word": "piège",
+      "word": "répression",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "déjouer",
+      "word": "répressif",
       "percentile": 999,
-      "similarity": 53.51
+      "similarity": 61.57
     },
     {
-      "word": "piéger",
+      "word": "réprimer",
       "percentile": 998,
-      "similarity": 52.7
+      "similarity": 57.51
     },
     {
-      "word": "chausse-trappe",
+      "word": "criminalisation",
       "percentile": 997,
-      "similarity": 48.52
+      "similarity": 53.59
     },
     {
-      "word": "écueil",
+      "word": "criminaliser",
       "percentile": 996,
-      "similarity": 46.59
+      "similarity": 47.2
     },
     {
-      "word": "traquenard",
+      "word": "insurrectionnel",
       "percentile": 995,
-      "similarity": 44.71
+      "similarity": 45.58
     },
     {
-      "word": "ruse",
+      "word": "fraude",
       "percentile": 994,
-      "similarity": 43.82
+      "similarity": 45.4
     },
     {
-      "word": "éviter",
+      "word": "banditisme",
       "percentile": 993,
-      "similarity": 43.26
+      "similarity": 44.93
     },
     {
-      "word": "stratagème",
+      "word": "violence",
       "percentile": 992,
-      "similarity": 42.91
+      "similarity": 43.98
     },
     {
-      "word": "tomber",
+      "word": "arrestation",
       "percentile": 991,
-      "similarity": 37.65
+      "similarity": 43.59
     },
     {
-      "word": "malin",
+      "word": "délinquance",
       "percentile": 990,
-      "similarity": 37.63
+      "similarity": 42.97
     },
     {
-      "word": "tenter",
+      "word": "exaction",
       "percentile": 989,
-      "similarity": 36.22
+      "similarity": 42.83
     },
     {
-      "word": "tentation",
+      "word": "insurrection",
       "percentile": 988,
-      "similarity": 35.79
+      "similarity": 42.77
     },
     {
-      "word": "échapper",
+      "word": "coercitif",
       "percentile": 987,
-      "similarity": 35.56
+      "similarity": 42.05
     },
     {
-      "word": "risquer",
+      "word": "fascisation",
       "percentile": 986,
-      "similarity": 35.25
+      "similarity": 41.5
     },
     {
-      "word": "capturer",
+      "word": "radicalisation",
       "percentile": 985,
-      "similarity": 35.07
+      "similarity": 41.3
     },
     {
-      "word": "ruser",
+      "word": "police",
       "percentile": 984,
-      "similarity": 34.95
+      "similarity": 41.24
     },
     {
-      "word": "chausse-trape",
+      "word": "dénoncer",
       "percentile": 983,
-      "similarity": 34.78
+      "similarity": 41.21
     },
     {
-      "word": "souricière",
+      "word": "interpellation",
       "percentile": 982,
-      "similarity": 34.77
+      "similarity": 41.08
     },
     {
-      "word": "enfermer",
+      "word": "sanction",
       "percentile": 981,
-      "similarity": 34.55
+      "similarity": 41.07
     }
   ]
 }

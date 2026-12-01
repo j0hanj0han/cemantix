@@ -1,28 +1,11 @@
 {
-  "date": "2026-12-01",
-  "puzzle_num": 1991,
-  "word": "SAUCE",
+  "date": "2026-12-02",
+  "puzzle_num": 1992,
+  "word": "DORKY",
   "letter_count": 5,
-  "translation": "sauce, préparation liquide pour dresser un plat",
-  "senses": [
-    {
-      "pos": "nom",
-      "text": "Sauce, préparation liquide pour dresser un plat."
-    },
-    {
-      "pos": "nom",
-      "text": "Quelque chose qui ajoute du zeste, du piquant."
-    },
-    {
-      "pos": "nom",
-      "text": "Velouté de fruits accompagnant un plat ou un dessert."
-    },
-    {
-      "pos": "nom",
-      "text": "Actions ou paroles impudentes."
-    }
-  ],
-  "definition_en": "Nom : A liquid (often thickened) condiment or accompaniment to food.",
+  "translation": "",
+  "senses": [],
+  "definition_en": "Adjectif : Like a dork.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-11-30T23:18:54.757800+00:00"
+  "generated_at": "2026-12-01T23:15:48.781966+00:00"
 }

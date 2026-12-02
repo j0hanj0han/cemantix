@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-02",
-  "puzzle_num": 1736,
-  "word": "répression",
-  "first_letter": "R",
-  "word_length": 10,
-  "definition": "Action de réprimer.",
+  "date": "2026-12-03",
+  "puzzle_num": 1737,
+  "word": "apte",
+  "first_letter": "A",
+  "word_length": 4,
+  "definition": "Qui est propre à quelque chose.",
   "hints": {
     "level1": [
       {
-        "word": "tchékiste",
+        "word": "praticien",
         "percentile": 200,
-        "definition": "Relatif à la Tchéka."
+        "definition": "Celui qui a la connaissance et l’usage des moyens pratiques."
       },
       {
-        "word": "armée",
+        "word": "innover",
         "percentile": 267,
-        "definition": "Ensemble structuré de soldats, avec leur équipement et leurs infrastructures."
+        "definition": "(Avec comme sujet, une personne ou une organisation) (Sens courant) Apporter un changement dans un système, dans une collectivité, dans une façon de procéder."
       },
       {
-        "word": "relégation",
+        "word": "novateur",
         "percentile": 334,
-        "definition": "Fait de reléguer."
+        "definition": "Personne qui introduit ou essaie d’introduire des idées nouvelles. Employé seulement en matière de religion jusqu’au début du XVII siècle."
       }
     ],
     "level2": [
       {
-        "word": "expéditif",
+        "word": "imparfaitement",
         "percentile": 500,
-        "definition": "Qui expédie promptement les affaires, la besogne dont il est chargé."
+        "definition": "D’une manière imparfaite."
       },
       {
-        "word": "subversion",
+        "word": "psychologiquement",
         "percentile": 567,
-        "definition": "Renversement."
+        "definition": "D'une manière psychologique."
       },
       {
-        "word": "antinational",
+        "word": "différent",
         "percentile": 634,
-        "definition": "Opposé à la nation."
+        "definition": "Qui n’est pas pareil ; qui est autre ou distinct."
       }
     ],
     "level3": [
       {
-        "word": "dissuasif",
+        "word": "son",
         "percentile": 800,
-        "definition": "Qui dissuade."
+        "definition": "Quelque chose que l’on peut écouter ou entendre."
       },
       {
-        "word": "réinstaurer",
+        "word": "incapacité",
         "percentile": 850,
-        "definition": "Instaurer à nouveau."
+        "definition": "État de celui qui est incapable de quelque chose."
       },
       {
-        "word": "permissivité",
+        "word": "véritablement",
         "percentile": 900,
-        "definition": "Tolérance excessive conduisant à la suppression des contraintes morales et des interdits."
+        "definition": "Conformément à la vérité."
       }
     ]
   },
-  "tried_count": 72,
-  "generated_at": "2026-12-01T23:15:46.839848+00:00",
+  "tried_count": 54,
+  "generated_at": "2026-12-02T23:15:38.556210+00:00",
   "nearby_top": [
     {
-      "word": "répression",
+      "word": "apte",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "répressif",
+      "word": "capable",
       "percentile": 999,
-      "similarity": 61.57
+      "similarity": 68.0
     },
     {
-      "word": "réprimer",
+      "word": "capacité",
       "percentile": 998,
-      "similarity": 57.51
+      "similarity": 53.47
     },
     {
-      "word": "criminalisation",
+      "word": "nécessaire",
       "percentile": 997,
-      "similarity": 53.59
+      "similarity": 52.08
     },
     {
-      "word": "criminaliser",
+      "word": "aptitude",
       "percentile": 996,
-      "similarity": 47.2
+      "similarity": 50.73
     },
     {
-      "word": "insurrectionnel",
+      "word": "compétent",
       "percentile": 995,
-      "similarity": 45.58
+      "similarity": 50.52
     },
     {
-      "word": "fraude",
+      "word": "adéquat",
       "percentile": 994,
-      "similarity": 45.4
+      "similarity": 50.22
     },
     {
-      "word": "banditisme",
+      "word": "approprier",
       "percentile": 993,
-      "similarity": 44.93
+      "similarity": 49.68
     },
     {
-      "word": "violence",
+      "word": "besoin",
       "percentile": 992,
-      "similarity": 43.98
+      "similarity": 47.53
     },
     {
-      "word": "arrestation",
+      "word": "inapte",
       "percentile": 991,
-      "similarity": 43.59
+      "similarity": 46.78
     },
     {
-      "word": "délinquance",
+      "word": "devoir",
       "percentile": 990,
-      "similarity": 42.97
+      "similarity": 46.29
     },
     {
-      "word": "exaction",
+      "word": "indispensable",
       "percentile": 989,
-      "similarity": 42.83
+      "similarity": 45.77
     },
     {
-      "word": "insurrection",
+      "word": "suffisant",
       "percentile": 988,
-      "similarity": 42.77
+      "similarity": 45.51
     },
     {
-      "word": "coercitif",
+      "word": "efficacement",
       "percentile": 987,
-      "similarity": 42.05
+      "similarity": 45.23
     },
     {
-      "word": "fascisation",
+      "word": "former",
       "percentile": 986,
-      "similarity": 41.5
+      "similarity": 45.01
     },
     {
-      "word": "radicalisation",
+      "word": "adapter",
       "percentile": 985,
-      "similarity": 41.3
+      "similarity": 44.8
     },
     {
-      "word": "police",
+      "word": "suffisamment",
       "percentile": 984,
-      "similarity": 41.24
+      "similarity": 44.58
     },
     {
-      "word": "dénoncer",
+      "word": "compétence",
       "percentile": 983,
-      "similarity": 41.21
+      "similarity": 43.79
     },
     {
-      "word": "interpellation",
+      "word": "susceptible",
       "percentile": 982,
-      "similarity": 41.08
+      "similarity": 43.46
     },
     {
-      "word": "sanction",
+      "word": "incapable",
       "percentile": 981,
-      "similarity": 41.07
+      "similarity": 43.13
     }
   ]
 }

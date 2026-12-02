@@ -970,6 +970,7 @@ def generate_stats_html(draws: list[dict], stats: dict | None = None) -> None:
             "dateModified": s["date_to"],
             "inLanguage": "fr-FR",
             "isAccessibleForFree": True,
+            "license": "https://creativecommons.org/publicdomain/zero/1.0/",
             "distribution": {
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-04",
+  "puzzle_num": 1738,
+  "word": "accueil",
+  "first_letter": "A",
+  "word_length": 7,
+  "definition": "Cérémonie ou prestation réservée à un nouvel arrivant, consistant généralement à lui souhaiter la bienvenue et à l’aider dans son intégration ou ses démarches.",
+  "hints": {
+    "level1": [
+      {
+        "word": "volcanologie",
+        "percentile": 200,
+        "definition": "Branche des géosciences qui étudie la formation, l’activité et les produits des volcans, ainsi que les processus physiques, chimiques et géophysiques associés aux éruptions volcaniques."
+      },
+      {
+        "word": "manifestation",
+        "percentile": 267,
+        "definition": "Action de rendre perceptible, de faire connaître ce qui est caché."
+      },
+      {
+        "word": "ligne",
+        "percentile": 334,
+        "definition": "Trait simple, considéré comme n’ayant ni largeur ni profondeur. — Il s’emploie surtout dans les sciences mathématiques."
+      }
+    ],
+    "level2": [
+      {
+        "word": "nouvel",
+        "percentile": 500,
+        "definition": "Masculin singulier de nouveau employée devant une voyelle ou un h muet."
+      },
+      {
+        "word": "occasionnel",
+        "percentile": 567,
+        "definition": "Qui sert d’occasion, qui se produit par occasion."
+      },
+      {
+        "word": "paramédical",
+        "percentile": 634,
+        "definition": "Se dit des actes médicaux ne relevant pas des médecins, et se dit aussi des professions médicales autres que les médecins, vétérinaires et dentistes, comme par exemple les masseurs-kinésithérapeutes, les orthophonistes…."
+      }
+    ],
+    "level3": [
+      {
+        "word": "partenariat",
+        "percentile": 800,
+        "definition": "Association de différents intervenants qui, tout en maintenant leur autonomie, acceptent de mettre en commun leurs efforts en vue de réaliser un objectif commun."
+      },
+      {
+        "word": "thématique",
+        "percentile": 850,
+        "definition": "Qui est en rapport avec un ou des thèmes."
+      },
+      {
+        "word": "demi-journée",
+        "percentile": 900,
+        "definition": "Matin ou après-midi."
+      }
+    ]
+  },
+  "tried_count": 75,
+  "generated_at": "2026-12-03T23:16:38.568626+00:00",
+  "nearby_top": [
+    {
+      "word": "accueil",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "hébergement",
+      "percentile": 999,
+      "similarity": 50.88
+    },
+    {
+      "word": "accueillir",
+      "percentile": 998,
+      "similarity": 49.64
+    },
+    {
+      "word": "accompagnement",
+      "percentile": 997,
+      "similarity": 44.59
+    },
+    {
+      "word": "suivre",
+      "percentile": 996,
+      "similarity": 40.78
+    },
+    {
+      "word": "présentation",
+      "percentile": 995,
+      "similarity": 40.76
+    },
+    {
+      "word": "accompagnant",
+      "percentile": 994,
+      "similarity": 40.75
+    },
+    {
+      "word": "rubrique",
+      "percentile": 993,
+      "similarity": 40.06
+    },
+    {
+      "word": "animation",
+      "percentile": 992,
+      "similarity": 40.0
+    },
+    {
+      "word": "tél",
+      "percentile": 991,
+      "similarity": 39.67
+    },
+    {
+      "word": "agenda",
+      "percentile": 990,
+      "similarity": 39.14
+    },
+    {
+      "word": "rendez-vous",
+      "percentile": 989,
+      "similarity": 38.84
+    },
+    {
+      "word": "halte-garderie",
+      "percentile": 988,
+      "similarity": 38.66
+    },
+    {
+      "word": "consulter",
+      "percentile": 987,
+      "similarity": 38.61
+    },
+    {
+      "word": "contact",
+      "percentile": 986,
+      "similarity": 38.36
+    },
+    {
+      "word": "service",
+      "percentile": 985,
+      "similarity": 38.13
+    },
+    {
+      "word": "contacter",
+      "percentile": 984,
+      "similarity": 37.47
+    },
+    {
+      "word": "visite",
+      "percentile": 983,
+      "similarity": 37.22
+    },
+    {
+      "word": "réservation",
+      "percentile": 982,
+      "similarity": 37.18
+    },
+    {
+      "word": "retour",
+      "percentile": 981,
+      "similarity": 36.93
+    }
+  ]
+}

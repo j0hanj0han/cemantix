@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "puzzle_num": 1665,
+  "word": "Empire maurya",
+  "title_slug": "Empire_maurya",
+  "title_display": "Empire maurya",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Empire_maurya",
+  "hints": {
+    "level1": [
+      "2 mots · 12 lettres",
+      "Premières lettres : E · M"
+    ],
+    "level2": [
+      "ancien État"
+    ],
+    "level3": [
+      "Les ___ sont une dynastie qui a régné sur une grande partie du sous-continent indien d'environ 321 à 185 av."
+    ]
+  },
+  "extract": "Les Maurya sont une dynastie qui a régné sur une grande partie du sous-continent indien d'environ 321 à 185 av.",
+  "categories": [
+    "ancien État"
+  ],
+  "generated_at": "2026-12-03T23:18:21.194509+00:00"
+}

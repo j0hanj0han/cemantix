@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "puzzle_num": 1994,
+  "word": "FIGHT",
+  "letter_count": 5,
+  "translation": "bagarre, lutte",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Bagarre, lutte."
+    },
+    {
+      "pos": "nom",
+      "text": "Dispute, querelle."
+    },
+    {
+      "pos": "verbe",
+      "text": "Se battre, se bagarrer."
+    },
+    {
+      "pos": "verbe",
+      "text": "Combattre, batailler, lutter."
+    }
+  ],
+  "definition_en": "Verbe : Senses relating to physical conflict: To engage in combat with; to oppose physically, to contest with.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-03T23:16:43.433063+00:00"
+}

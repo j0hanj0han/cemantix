@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-04",
-  "puzzle_num": 1738,
-  "word": "accueil",
-  "first_letter": "A",
-  "word_length": 7,
-  "definition": "Cérémonie ou prestation réservée à un nouvel arrivant, consistant généralement à lui souhaiter la bienvenue et à l’aider dans son intégration ou ses démarches.",
+  "date": "2026-12-05",
+  "puzzle_num": 1739,
+  "word": "blessure",
+  "first_letter": "B",
+  "word_length": 8,
+  "definition": "Plaie ou fracture produite par un coup ou un choc. — On le dit plus communément des coups qui entament la chair.",
   "hints": {
     "level1": [
       {
-        "word": "volcanologie",
+        "word": "fragile",
         "percentile": 200,
-        "definition": "Branche des géosciences qui étudie la formation, l’activité et les produits des volcans, ainsi que les processus physiques, chimiques et géophysiques associés aux éruptions volcaniques."
+        "definition": "Qui se rompt ou se brise facilement."
       },
       {
-        "word": "manifestation",
+        "word": "obus",
         "percentile": 267,
-        "definition": "Action de rendre perceptible, de faire connaître ce qui est caché."
+        "definition": "Projectile creux, en forme de cylindre terminé par un cône, rempli de matière explosive."
       },
       {
-        "word": "ligne",
+        "word": "claudiquer",
         "percentile": 334,
-        "definition": "Trait simple, considéré comme n’ayant ni largeur ni profondeur. — Il s’emploie surtout dans les sciences mathématiques."
+        "definition": "Boiter."
       }
     ],
     "level2": [
       {
-        "word": "nouvel",
+        "word": "épine",
         "percentile": 500,
-        "definition": "Masculin singulier de nouveau employée devant une voyelle ou un h muet."
+        "definition": "Branche, feuille, stipule ou partie de feuille transformée en un organe allongé et piquant ; par opposition à l’aiguillon."
       },
       {
-        "word": "occasionnel",
+        "word": "fièvre",
         "percentile": 567,
-        "definition": "Qui sert d’occasion, qui se produit par occasion."
+        "definition": "État d'un animal (y compris un être humain) dont la température corporelle dépasse sa valeur normale."
       },
       {
-        "word": "paramédical",
+        "word": "bourreau",
         "percentile": 634,
-        "definition": "Se dit des actes médicaux ne relevant pas des médecins, et se dit aussi des professions médicales autres que les médecins, vétérinaires et dentistes, comme par exemple les masseurs-kinésithérapeutes, les orthophonistes…."
+        "definition": "Qui est une cause de tourment physique."
       }
     ],
     "level3": [
       {
-        "word": "partenariat",
+        "word": "hémorragie",
         "percentile": 800,
-        "definition": "Association de différents intervenants qui, tout en maintenant leur autonomie, acceptent de mettre en commun leurs efforts en vue de réaliser un objectif commun."
+        "definition": "Écoulement de sang hors des vaisseaux sanguins."
       },
       {
-        "word": "thématique",
+        "word": "briser",
         "percentile": 850,
-        "definition": "Qui est en rapport avec un ou des thèmes."
+        "definition": "Rompre ; casser en plusieurs morceaux."
       },
       {
-        "word": "demi-journée",
+        "word": "grave",
         "percentile": 900,
-        "definition": "Matin ou après-midi."
+        "definition": "Qui peut avoir des conséquences fâcheuses, profondes."
       }
     ]
   },
-  "tried_count": 75,
-  "generated_at": "2026-12-03T23:16:38.568626+00:00",
+  "tried_count": 175,
+  "generated_at": "2026-12-04T23:17:14.100236+00:00",
   "nearby_top": [
     {
-      "word": "accueil",
+      "word": "blessure",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "hébergement",
+      "word": "blesser",
       "percentile": 999,
-      "similarity": 50.88
+      "similarity": 70.32
     },
     {
-      "word": "accueillir",
+      "word": "plaie",
       "percentile": 998,
-      "similarity": 49.64
+      "similarity": 58.36
     },
     {
-      "word": "accompagnement",
+      "word": "cicatrice",
       "percentile": 997,
-      "similarity": 44.59
+      "similarity": 56.41
     },
     {
-      "word": "suivre",
+      "word": "cicatriser",
       "percentile": 996,
-      "similarity": 40.78
+      "similarity": 54.35
     },
     {
-      "word": "présentation",
+      "word": "contusion",
       "percentile": 995,
-      "similarity": 40.76
+      "similarity": 54.16
     },
     {
-      "word": "accompagnant",
+      "word": "panser",
       "percentile": 994,
-      "similarity": 40.75
+      "similarity": 53.49
     },
     {
-      "word": "rubrique",
+      "word": "égratignure",
       "percentile": 993,
-      "similarity": 40.06
+      "similarity": 51.8
     },
     {
-      "word": "animation",
+      "word": "écorchure",
       "percentile": 992,
-      "similarity": 40.0
+      "similarity": 51.07
     },
     {
-      "word": "tél",
+      "word": "douleur",
       "percentile": 991,
-      "similarity": 39.67
+      "similarity": 50.44
     },
     {
-      "word": "agenda",
+      "word": "douloureux",
       "percentile": 990,
-      "similarity": 39.14
+      "similarity": 50.02
     },
     {
-      "word": "rendez-vous",
+      "word": "déchirure",
       "percentile": 989,
-      "similarity": 38.84
+      "similarity": 49.8
     },
     {
-      "word": "halte-garderie",
+      "word": "ecchymose",
       "percentile": 988,
-      "similarity": 38.66
+      "similarity": 49.11
     },
     {
-      "word": "consulter",
+      "word": "traumatisme",
       "percentile": 987,
-      "similarity": 38.61
+      "similarity": 48.87
     },
     {
-      "word": "contact",
+      "word": "adducteur",
       "percentile": 986,
-      "similarity": 38.36
+      "similarity": 48.63
     },
     {
-      "word": "service",
+      "word": "pubalgie",
       "percentile": 985,
-      "similarity": 38.13
+      "similarity": 48.6
     },
     {
-      "word": "contacter",
+      "word": "meurtrissure",
       "percentile": 984,
-      "similarity": 37.47
+      "similarity": 48.4
     },
     {
-      "word": "visite",
+      "word": "genou",
       "percentile": 983,
-      "similarity": 37.22
+      "similarity": 47.76
     },
     {
-      "word": "réservation",
+      "word": "séquelle",
       "percentile": 982,
-      "similarity": 37.18
+      "similarity": 47.51
     },
     {
-      "word": "retour",
+      "word": "brûlure",
       "percentile": 981,
-      "similarity": 36.93
+      "similarity": 46.8
     }
   ]
 }

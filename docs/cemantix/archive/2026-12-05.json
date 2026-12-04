@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-05",
+  "puzzle_num": 1739,
+  "word": "blessure",
+  "first_letter": "B",
+  "word_length": 8,
+  "definition": "Plaie ou fracture produite par un coup ou un choc. — On le dit plus communément des coups qui entament la chair.",
+  "hints": {
+    "level1": [
+      {
+        "word": "fragile",
+        "percentile": 200,
+        "definition": "Qui se rompt ou se brise facilement."
+      },
+      {
+        "word": "obus",
+        "percentile": 267,
+        "definition": "Projectile creux, en forme de cylindre terminé par un cône, rempli de matière explosive."
+      },
+      {
+        "word": "claudiquer",
+        "percentile": 334,
+        "definition": "Boiter."
+      }
+    ],
+    "level2": [
+      {
+        "word": "épine",
+        "percentile": 500,
+        "definition": "Branche, feuille, stipule ou partie de feuille transformée en un organe allongé et piquant ; par opposition à l’aiguillon."
+      },
+      {
+        "word": "fièvre",
+        "percentile": 567,
+        "definition": "État d'un animal (y compris un être humain) dont la température corporelle dépasse sa valeur normale."
+      },
+      {
+        "word": "bourreau",
+        "percentile": 634,
+        "definition": "Qui est une cause de tourment physique."
+      }
+    ],
+    "level3": [
+      {
+        "word": "hémorragie",
+        "percentile": 800,
+        "definition": "Écoulement de sang hors des vaisseaux sanguins."
+      },
+      {
+        "word": "briser",
+        "percentile": 850,
+        "definition": "Rompre ; casser en plusieurs morceaux."
+      },
+      {
+        "word": "grave",
+        "percentile": 900,
+        "definition": "Qui peut avoir des conséquences fâcheuses, profondes."
+      }
+    ]
+  },
+  "tried_count": 175,
+  "generated_at": "2026-12-04T23:17:14.100236+00:00",
+  "nearby_top": [
+    {
+      "word": "blessure",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "blesser",
+      "percentile": 999,
+      "similarity": 70.32
+    },
+    {
+      "word": "plaie",
+      "percentile": 998,
+      "similarity": 58.36
+    },
+    {
+      "word": "cicatrice",
+      "percentile": 997,
+      "similarity": 56.41
+    },
+    {
+      "word": "cicatriser",
+      "percentile": 996,
+      "similarity": 54.35
+    },
+    {
+      "word": "contusion",
+      "percentile": 995,
+      "similarity": 54.16
+    },
+    {
+      "word": "panser",
+      "percentile": 994,
+      "similarity": 53.49
+    },
+    {
+      "word": "égratignure",
+      "percentile": 993,
+      "similarity": 51.8
+    },
+    {
+      "word": "écorchure",
+      "percentile": 992,
+      "similarity": 51.07
+    },
+    {
+      "word": "douleur",
+      "percentile": 991,
+      "similarity": 50.44
+    },
+    {
+      "word": "douloureux",
+      "percentile": 990,
+      "similarity": 50.02
+    },
+    {
+      "word": "déchirure",
+      "percentile": 989,
+      "similarity": 49.8
+    },
+    {
+      "word": "ecchymose",
+      "percentile": 988,
+      "similarity": 49.11
+    },
+    {
+      "word": "traumatisme",
+      "percentile": 987,
+      "similarity": 48.87
+    },
+    {
+      "word": "adducteur",
+      "percentile": 986,
+      "similarity": 48.63
+    },
+    {
+      "word": "pubalgie",
+      "percentile": 985,
+      "similarity": 48.6
+    },
+    {
+      "word": "meurtrissure",
+      "percentile": 984,
+      "similarity": 48.4
+    },
+    {
+      "word": "genou",
+      "percentile": 983,
+      "similarity": 47.76
+    },
+    {
+      "word": "séquelle",
+      "percentile": 982,
+      "similarity": 47.51
+    },
+    {
+      "word": "brûlure",
+      "percentile": 981,
+      "similarity": 46.8
+    }
+  ]
+}

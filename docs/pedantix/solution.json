@@ -1,25 +1,23 @@
 {
-  "date": "2026-12-03",
-  "puzzle_num": 1665,
-  "word": "Empire maurya",
-  "title_slug": "Empire_maurya",
-  "title_display": "Empire maurya",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Empire_maurya",
+  "date": "2026-12-04",
+  "puzzle_num": 1666,
+  "word": "Psychothérapie",
+  "title_slug": "Psychothérapie",
+  "title_display": "Psychothérapie",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Psychothérapie",
   "hints": {
     "level1": [
-      "2 mots · 12 lettres",
-      "Premières lettres : E · M"
+      "1 mot · 14 lettres",
+      "Première lettre : P"
     ],
     "level2": [
-      "ancien État"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "Les ___ sont une dynastie qui a régné sur une grande partie du sous-continent indien d'environ 321 à 185 av."
+      "Extrait non disponible"
     ]
   },
-  "extract": "Les Maurya sont une dynastie qui a régné sur une grande partie du sous-continent indien d'environ 321 à 185 av.",
-  "categories": [
-    "ancien État"
-  ],
-  "generated_at": "2026-12-03T23:18:21.194509+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-12-04T23:18:56.829190+00:00"
 }

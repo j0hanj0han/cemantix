@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "puzzle_num": 1667,
+  "word": "Castor (genre)",
+  "title_slug": "Castor_(genre)",
+  "title_display": "Castor (genre)",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Castor_(genre)",
+  "hints": {
+    "level1": [
+      "2 mots · 13 lettres",
+      "Premières lettres : C · ("
+    ],
+    "level2": [
+      "genre de mammifères de la famille des Castoridae"
+    ],
+    "level3": [
+      "___ est un genre de rongeurs semi-aquatiques et le seul genre actuel de la famille des ___idae."
+    ]
+  },
+  "extract": "Castor est un genre de rongeurs semi-aquatiques et le seul genre actuel de la famille des Castoridae.",
+  "categories": [
+    "genre de mammifères de la famille des Castoridae"
+  ],
+  "generated_at": "2026-12-05T19:41:17.267774+00:00"
+}

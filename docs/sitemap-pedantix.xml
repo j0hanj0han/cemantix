@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://solution-du-jour.fr/pedantix/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/pedantix/archive/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/pedantix/archive/2026-12</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/pedantix/archive/2026-11</loc>
@@ -55,6 +55,10 @@
   <url>
     <loc>https://solution-du-jour.fr/pedantix/archive/2026-01</loc>
     <lastmod>2026-01-31</lastmod>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/archive/2026-12-04</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/pedantix/archive/2026-12-03</loc>

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-06",
+  "puzzle_num": 1996,
+  "word": "RALLY",
+  "letter_count": 5,
+  "translation": "rallier, rejoindre, réunir",
+  "senses": [
+    {
+      "pos": "verbe",
+      "text": "Rallier, rejoindre, réunir."
+    },
+    {
+      "pos": "verbe",
+      "text": "Enrôler, gagner, recruter, s'adjoindre des aides."
+    },
+    {
+      "pos": "verbe",
+      "text": "Rassembler ses forces, récupérer."
+    },
+    {
+      "pos": "verbe",
+      "text": "Récupérer après une baisse, en parlant de la bourse, du marché."
+    }
+  ],
+  "definition_en": "Nom : A public gathering or mass meeting that is not mainly a protest and is organized to inspire enthusiasm for a cause.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-05T23:15:44.578643+00:00"
+}

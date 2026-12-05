@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-05",
-  "puzzle_num": 1739,
-  "word": "blessure",
-  "first_letter": "B",
-  "word_length": 8,
-  "definition": "Plaie ou fracture produite par un coup ou un choc. — On le dit plus communément des coups qui entament la chair.",
+  "date": "2026-12-06",
+  "puzzle_num": 1740,
+  "word": "indication",
+  "first_letter": "I",
+  "word_length": 10,
+  "definition": "Action d’indiquer ; le renseignement fourni.",
   "hints": {
     "level1": [
       {
-        "word": "fragile",
+        "word": "séméiologique",
         "percentile": 200,
-        "definition": "Qui se rompt ou se brise facilement."
+        "definition": "."
       },
       {
-        "word": "obus",
+        "word": "hypoxémie",
         "percentile": 267,
-        "definition": "Projectile creux, en forme de cylindre terminé par un cône, rempli de matière explosive."
+        "definition": "Défaut d’oxygénation du sang, diminution de la teneur en oxygène dans le sang."
       },
       {
-        "word": "claudiquer",
+        "word": "consentement",
         "percentile": 334,
-        "definition": "Boiter."
+        "definition": "Action de consentir ou résultat de cette action."
       }
     ],
     "level2": [
       {
-        "word": "épine",
+        "word": "recoupement",
         "percentile": 500,
-        "definition": "Branche, feuille, stipule ou partie de feuille transformée en un organe allongé et piquant ; par opposition à l’aiguillon."
+        "definition": "Retraites faites à chaque assise de pierre pour donner plus d’empattement et de solidité à un bâtiment."
       },
       {
-        "word": "fièvre",
+        "word": "bilirubinémie",
         "percentile": 567,
-        "definition": "État d'un animal (y compris un être humain) dont la température corporelle dépasse sa valeur normale."
+        "definition": "Quantité de bilirubine totale présente dans le sang."
       },
       {
-        "word": "bourreau",
+        "word": "abréviation",
         "percentile": 634,
-        "definition": "Qui est une cause de tourment physique."
+        "definition": "Action d’abréger ; résultat de cette action."
       }
     ],
     "level3": [
       {
-        "word": "hémorragie",
+        "word": "stéréotaxique",
         "percentile": 800,
-        "definition": "Écoulement de sang hors des vaisseaux sanguins."
+        "definition": "En lien avec ou qui utilise la stéréotaxie, une technique de localisation très précise dans le corps humain."
       },
       {
-        "word": "briser",
+        "word": "usuel",
         "percentile": 850,
-        "definition": "Rompre ; casser en plusieurs morceaux."
+        "definition": "Dont on se sert ordinairement ; qui est d’usage ordinaire."
       },
       {
-        "word": "grave",
+        "word": "toutefois",
         "percentile": 900,
-        "definition": "Qui peut avoir des conséquences fâcheuses, profondes."
+        "definition": "Néanmoins ; cependant ; mais ; pourtant."
       }
     ]
   },
-  "tried_count": 175,
-  "generated_at": "2026-12-04T23:17:14.100236+00:00",
+  "tried_count": 48,
+  "generated_at": "2026-12-05T23:15:41.067018+00:00",
   "nearby_top": [
     {
-      "word": "blessure",
+      "word": "indication",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "blesser",
+      "word": "indiquer",
       "percentile": 999,
-      "similarity": 70.32
+      "similarity": 65.38
     },
     {
-      "word": "plaie",
+      "word": "comporter",
       "percentile": 998,
-      "similarity": 58.36
+      "similarity": 57.69
     },
     {
-      "word": "cicatrice",
+      "word": "fournir",
       "percentile": 997,
-      "similarity": 56.41
+      "similarity": 55.26
     },
     {
-      "word": "cicatriser",
+      "word": "précis",
       "percentile": 996,
-      "similarity": 54.35
+      "similarity": 54.9
     },
     {
-      "word": "contusion",
+      "word": "mentionner",
       "percentile": 995,
-      "similarity": 54.16
+      "similarity": 54.75
     },
     {
-      "word": "panser",
+      "word": "éventuellement",
       "percentile": 994,
-      "similarity": 53.49
+      "similarity": 54.64
     },
     {
-      "word": "égratignure",
+      "word": "préciser",
       "percentile": 993,
-      "similarity": 51.8
+      "similarity": 53.81
     },
     {
-      "word": "écorchure",
+      "word": "figurer",
       "percentile": 992,
-      "similarity": 51.07
+      "similarity": 51.38
     },
     {
-      "word": "douleur",
+      "word": "mention",
       "percentile": 991,
-      "similarity": 50.44
+      "similarity": 50.81
     },
     {
-      "word": "douloureux",
+      "word": "exact",
       "percentile": 990,
-      "similarity": 50.02
+      "similarity": 49.65
     },
     {
-      "word": "déchirure",
+      "word": "contenir",
       "percentile": 989,
-      "similarity": 49.8
+      "similarity": 49.44
     },
     {
-      "word": "ecchymose",
+      "word": "élément",
       "percentile": 988,
-      "similarity": 49.11
+      "similarity": 48.13
     },
     {
-      "word": "traumatisme",
+      "word": "correspondre",
       "percentile": 987,
-      "similarity": 48.87
+      "similarity": 48.02
     },
     {
-      "word": "adducteur",
+      "word": "détailler",
       "percentile": 986,
-      "similarity": 48.63
+      "similarity": 47.59
     },
     {
-      "word": "pubalgie",
+      "word": "précision",
       "percentile": 985,
-      "similarity": 48.6
+      "similarity": 46.85
     },
     {
-      "word": "meurtrissure",
+      "word": "suivant",
       "percentile": 984,
-      "similarity": 48.4
+      "similarity": 46.63
     },
     {
-      "word": "genou",
+      "word": "ci-dessus",
       "percentile": 983,
-      "similarity": 47.76
+      "similarity": 46.6
     },
     {
-      "word": "séquelle",
+      "word": "contre-indication",
       "percentile": 982,
-      "similarity": 47.51
+      "similarity": 46.25
     },
     {
-      "word": "brûlure",
+      "word": "document",
       "percentile": 981,
-      "similarity": 46.8
+      "similarity": 45.93
     }
   ]
 }

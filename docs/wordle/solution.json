@@ -1,16 +1,28 @@
 {
-  "date": "2026-12-05",
-  "puzzle_num": 1995,
-  "word": "CRESS",
+  "date": "2026-12-06",
+  "puzzle_num": 1996,
+  "word": "RALLY",
   "letter_count": 5,
-  "translation": "cresson alénois",
+  "translation": "rallier, rejoindre, réunir",
   "senses": [
     {
-      "pos": "nom",
-      "text": "Cresson alénois."
+      "pos": "verbe",
+      "text": "Rallier, rejoindre, réunir."
+    },
+    {
+      "pos": "verbe",
+      "text": "Enrôler, gagner, recruter, s'adjoindre des aides."
+    },
+    {
+      "pos": "verbe",
+      "text": "Rassembler ses forces, récupérer."
+    },
+    {
+      "pos": "verbe",
+      "text": "Récupérer après une baisse, en parlant de la bourse, du marché."
     }
   ],
-  "definition_en": "Nom : A plant of various species, chiefly cruciferous. The leaves have a moderately pungent taste, and are used as a salad and antiscorbutic.",
+  "definition_en": "Nom : A public gathering or mass meeting that is not mainly a protest and is organized to inspire enthusiasm for a cause.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-04T23:17:16.714967+00:00"
+  "generated_at": "2026-12-05T23:15:44.578643+00:00"
 }

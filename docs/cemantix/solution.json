@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-06",
-  "puzzle_num": 1740,
-  "word": "indication",
-  "first_letter": "I",
-  "word_length": 10,
-  "definition": "Action d’indiquer ; le renseignement fourni.",
+  "date": "2026-12-07",
+  "puzzle_num": 1741,
+  "word": "aliment",
+  "first_letter": "A",
+  "word_length": 7,
+  "definition": "Ce qui se mange et sert à entretenir la vie.",
   "hints": {
     "level1": [
       {
-        "word": "séméiologique",
+        "word": "néomycine",
         "percentile": 200,
-        "definition": "."
+        "definition": "Antibiotique, de la famille des aminoglycosides (ou aminosides), utilisé, de nos jour, essentiellement dans des topiques. C'est une substance naturelle produite par Streptomyces fradiae."
       },
       {
-        "word": "hypoxémie",
+        "word": "calcitonine",
         "percentile": 267,
-        "definition": "Défaut d’oxygénation du sang, diminution de la teneur en oxygène dans le sang."
+        "definition": "Hormone polypeptidique hypocalcémiante sécrétée par les cellules para-folliculaires de la glande thyroïde."
       },
       {
-        "word": "consentement",
+        "word": "conservation",
         "percentile": 334,
-        "definition": "Action de consentir ou résultat de cette action."
+        "definition": "Action de conserver ou résultat de cette action."
       }
     ],
     "level2": [
       {
-        "word": "recoupement",
+        "word": "litière",
         "percentile": 500,
-        "definition": "Retraites faites à chaque assise de pierre pour donner plus d’empattement et de solidité à un bâtiment."
+        "definition": "Lit de paille ou autre espèce de fourrage que l’on répand dans les écuries, dans les étables pour que les bêtes puissent s’y coucher."
       },
       {
-        "word": "bilirubinémie",
+        "word": "emmenthal",
         "percentile": 567,
-        "definition": "Quantité de bilirubine totale présente dans le sang."
+        "definition": "Fromage de Suisse et de France au lait de vache, à pâte pressée cuite."
       },
       {
-        "word": "abréviation",
+        "word": "nourrissage",
         "percentile": 634,
-        "definition": "Action d’abréger ; résultat de cette action."
+        "definition": "Soin et manière de nourrir et d’élever les bestiaux."
       }
     ],
     "level3": [
       {
-        "word": "stéréotaxique",
+        "word": "thermostable",
         "percentile": 800,
-        "definition": "En lien avec ou qui utilise la stéréotaxie, une technique de localisation très précise dans le corps humain."
+        "definition": "Qui est stable à haute température, qui ne perd pas ses propriétés en passant d'une température moyenne à une température élevée."
       },
       {
-        "word": "usuel",
+        "word": "thermogenèse",
         "percentile": 850,
-        "definition": "Dont on se sert ordinairement ; qui est d’usage ordinaire."
+        "definition": "Production d’une ou de plusieurs liaisons covalentes, consécutive à l’exposition d’un composé à une élévation de température, ou tout processus dans lequel une telle production joue un rôle essentiel."
       },
       {
-        "word": "toutefois",
+        "word": "dextrose",
         "percentile": 900,
-        "definition": "Néanmoins ; cependant ; mais ; pourtant."
+        "definition": "Forme de glucose dextrogyre qui se forme naturellement dans le corps des êtres vivants."
       }
     ]
   },
-  "tried_count": 48,
-  "generated_at": "2026-12-05T23:15:41.067018+00:00",
+  "tried_count": 267,
+  "generated_at": "2026-12-06T23:19:31.664902+00:00",
   "nearby_top": [
     {
-      "word": "indication",
+      "word": "aliment",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "indiquer",
+      "word": "alimentation",
       "percentile": 999,
-      "similarity": 65.38
+      "similarity": 58.79
     },
     {
-      "word": "comporter",
+      "word": "alimentaire",
       "percentile": 998,
-      "similarity": 57.69
+      "similarity": 58.71
     },
     {
-      "word": "fournir",
+      "word": "hypercalorique",
       "percentile": 997,
-      "similarity": 55.26
+      "similarity": 53.72
     },
     {
-      "word": "précis",
+      "word": "viande",
       "percentile": 996,
-      "similarity": 54.9
+      "similarity": 53.44
     },
     {
-      "word": "mentionner",
+      "word": "micronutriment",
       "percentile": 995,
-      "similarity": 54.75
+      "similarity": 53.14
     },
     {
-      "word": "éventuellement",
+      "word": "nutritionnel",
       "percentile": 994,
-      "similarity": 54.64
+      "similarity": 52.45
     },
     {
-      "word": "préciser",
+      "word": "digestible",
       "percentile": 993,
-      "similarity": 53.81
+      "similarity": 51.22
     },
     {
-      "word": "figurer",
+      "word": "denrée",
       "percentile": 992,
-      "similarity": 51.38
+      "similarity": 50.37
     },
     {
-      "word": "mention",
+      "word": "nutriment",
       "percentile": 991,
-      "similarity": 50.81
+      "similarity": 50.23
     },
     {
-      "word": "exact",
+      "word": "nourriture",
       "percentile": 990,
-      "similarity": 49.65
+      "similarity": 50.1
     },
     {
-      "word": "contenir",
+      "word": "hypocalorique",
       "percentile": 989,
-      "similarity": 49.44
+      "similarity": 48.5
     },
     {
-      "word": "élément",
+      "word": "yogourt",
       "percentile": 988,
-      "similarity": 48.13
+      "similarity": 48.1
     },
     {
-      "word": "correspondre",
+      "word": "vitaminique",
       "percentile": 987,
-      "similarity": 48.02
+      "similarity": 47.49
     },
     {
-      "word": "détailler",
+      "word": "digestibilité",
       "percentile": 986,
-      "similarity": 47.59
+      "similarity": 47.46
     },
     {
-      "word": "précision",
+      "word": "exhausteur",
       "percentile": 985,
-      "similarity": 46.85
+      "similarity": 47.42
     },
     {
-      "word": "suivant",
+      "word": "alicament",
       "percentile": 984,
-      "similarity": 46.63
+      "similarity": 47.14
     },
     {
-      "word": "ci-dessus",
+      "word": "nutritif",
       "percentile": 983,
-      "similarity": 46.6
+      "similarity": 47.11
     },
     {
-      "word": "contre-indication",
+      "word": "laitage",
       "percentile": 982,
-      "similarity": 46.25
+      "similarity": 47.07
     },
     {
-      "word": "document",
+      "word": "nutrition",
       "percentile": 981,
-      "similarity": 45.93
+      "similarity": 47.01
     }
   ]
 }

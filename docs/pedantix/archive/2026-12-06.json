@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "puzzle_num": 1668,
+  "word": "Sugar Ray Robinson",
+  "title_slug": "Sugar_Ray_Robinson",
+  "title_display": "Sugar Ray Robinson",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Sugar_Ray_Robinson",
+  "hints": {
+    "level1": [
+      "3 mots · 16 lettres",
+      "Premières lettres : S · R · R"
+    ],
+    "level2": [
+      "boxeur américain"
+    ],
+    "level3": [
+      "Walker Smith Jr."
+    ]
+  },
+  "extract": "Walker Smith Jr.",
+  "categories": [
+    "boxeur américain"
+  ],
+  "generated_at": "2026-12-06T23:21:01.443990+00:00"
+}

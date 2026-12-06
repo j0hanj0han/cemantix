@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-05",
-  "puzzle_num": 1667,
-  "word": "Castor (genre)",
-  "title_slug": "Castor_(genre)",
-  "title_display": "Castor (genre)",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Castor_(genre)",
+  "date": "2026-12-06",
+  "puzzle_num": 1668,
+  "word": "Sugar Ray Robinson",
+  "title_slug": "Sugar_Ray_Robinson",
+  "title_display": "Sugar Ray Robinson",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Sugar_Ray_Robinson",
   "hints": {
     "level1": [
-      "2 mots · 13 lettres",
-      "Premières lettres : C · ("
+      "3 mots · 16 lettres",
+      "Premières lettres : S · R · R"
     ],
     "level2": [
-      "genre de mammifères de la famille des Castoridae"
+      "boxeur américain"
     ],
     "level3": [
-      "___ est un genre de rongeurs semi-aquatiques et le seul genre actuel de la famille des ___idae."
+      "Walker Smith Jr."
     ]
   },
-  "extract": "Castor est un genre de rongeurs semi-aquatiques et le seul genre actuel de la famille des Castoridae.",
+  "extract": "Walker Smith Jr.",
   "categories": [
-    "genre de mammifères de la famille des Castoridae"
+    "boxeur américain"
   ],
-  "generated_at": "2026-12-05T19:41:17.267774+00:00"
+  "generated_at": "2026-12-06T23:21:01.443990+00:00"
 }

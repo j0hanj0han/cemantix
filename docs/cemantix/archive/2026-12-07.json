@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-07",
+  "puzzle_num": 1741,
+  "word": "aliment",
+  "first_letter": "A",
+  "word_length": 7,
+  "definition": "Ce qui se mange et sert à entretenir la vie.",
+  "hints": {
+    "level1": [
+      {
+        "word": "néomycine",
+        "percentile": 200,
+        "definition": "Antibiotique, de la famille des aminoglycosides (ou aminosides), utilisé, de nos jour, essentiellement dans des topiques. C'est une substance naturelle produite par Streptomyces fradiae."
+      },
+      {
+        "word": "calcitonine",
+        "percentile": 267,
+        "definition": "Hormone polypeptidique hypocalcémiante sécrétée par les cellules para-folliculaires de la glande thyroïde."
+      },
+      {
+        "word": "conservation",
+        "percentile": 334,
+        "definition": "Action de conserver ou résultat de cette action."
+      }
+    ],
+    "level2": [
+      {
+        "word": "litière",
+        "percentile": 500,
+        "definition": "Lit de paille ou autre espèce de fourrage que l’on répand dans les écuries, dans les étables pour que les bêtes puissent s’y coucher."
+      },
+      {
+        "word": "emmenthal",
+        "percentile": 567,
+        "definition": "Fromage de Suisse et de France au lait de vache, à pâte pressée cuite."
+      },
+      {
+        "word": "nourrissage",
+        "percentile": 634,
+        "definition": "Soin et manière de nourrir et d’élever les bestiaux."
+      }
+    ],
+    "level3": [
+      {
+        "word": "thermostable",
+        "percentile": 800,
+        "definition": "Qui est stable à haute température, qui ne perd pas ses propriétés en passant d'une température moyenne à une température élevée."
+      },
+      {
+        "word": "thermogenèse",
+        "percentile": 850,
+        "definition": "Production d’une ou de plusieurs liaisons covalentes, consécutive à l’exposition d’un composé à une élévation de température, ou tout processus dans lequel une telle production joue un rôle essentiel."
+      },
+      {
+        "word": "dextrose",
+        "percentile": 900,
+        "definition": "Forme de glucose dextrogyre qui se forme naturellement dans le corps des êtres vivants."
+      }
+    ]
+  },
+  "tried_count": 267,
+  "generated_at": "2026-12-06T23:19:31.664902+00:00",
+  "nearby_top": [
+    {
+      "word": "aliment",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "alimentation",
+      "percentile": 999,
+      "similarity": 58.79
+    },
+    {
+      "word": "alimentaire",
+      "percentile": 998,
+      "similarity": 58.71
+    },
+    {
+      "word": "hypercalorique",
+      "percentile": 997,
+      "similarity": 53.72
+    },
+    {
+      "word": "viande",
+      "percentile": 996,
+      "similarity": 53.44
+    },
+    {
+      "word": "micronutriment",
+      "percentile": 995,
+      "similarity": 53.14
+    },
+    {
+      "word": "nutritionnel",
+      "percentile": 994,
+      "similarity": 52.45
+    },
+    {
+      "word": "digestible",
+      "percentile": 993,
+      "similarity": 51.22
+    },
+    {
+      "word": "denrée",
+      "percentile": 992,
+      "similarity": 50.37
+    },
+    {
+      "word": "nutriment",
+      "percentile": 991,
+      "similarity": 50.23
+    },
+    {
+      "word": "nourriture",
+      "percentile": 990,
+      "similarity": 50.1
+    },
+    {
+      "word": "hypocalorique",
+      "percentile": 989,
+      "similarity": 48.5
+    },
+    {
+      "word": "yogourt",
+      "percentile": 988,
+      "similarity": 48.1
+    },
+    {
+      "word": "vitaminique",
+      "percentile": 987,
+      "similarity": 47.49
+    },
+    {
+      "word": "digestibilité",
+      "percentile": 986,
+      "similarity": 47.46
+    },
+    {
+      "word": "exhausteur",
+      "percentile": 985,
+      "similarity": 47.42
+    },
+    {
+      "word": "alicament",
+      "percentile": 984,
+      "similarity": 47.14
+    },
+    {
+      "word": "nutritif",
+      "percentile": 983,
+      "similarity": 47.11
+    },
+    {
+      "word": "laitage",
+      "percentile": 982,
+      "similarity": 47.07
+    },
+    {
+      "word": "nutrition",
+      "percentile": 981,
+      "similarity": 47.01
+    }
+  ]
+}

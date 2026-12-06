@@ -1,28 +1,16 @@
 {
-  "date": "2026-12-06",
-  "puzzle_num": 1996,
-  "word": "RALLY",
+  "date": "2026-12-07",
+  "puzzle_num": 1997,
+  "word": "DIODE",
   "letter_count": 5,
-  "translation": "rallier, rejoindre, réunir",
+  "translation": "diode",
   "senses": [
     {
-      "pos": "verbe",
-      "text": "Rallier, rejoindre, réunir."
-    },
-    {
-      "pos": "verbe",
-      "text": "Enrôler, gagner, recruter, s'adjoindre des aides."
-    },
-    {
-      "pos": "verbe",
-      "text": "Rassembler ses forces, récupérer."
-    },
-    {
-      "pos": "verbe",
-      "text": "Récupérer après une baisse, en parlant de la bourse, du marché."
+      "pos": "nom",
+      "text": "Diode."
     }
   ],
-  "definition_en": "Nom : A public gathering or mass meeting that is not mainly a protest and is organized to inspire enthusiasm for a cause.",
+  "definition_en": "Nom : An electronic device that allows current to flow in one direction only; used chiefly as a rectifier.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-05T23:15:44.578643+00:00"
+  "generated_at": "2026-12-06T23:19:35.737277+00:00"
 }

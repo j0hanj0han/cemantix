@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07",
+  "puzzle_num": 1669,
+  "word": "Ligues majeures de baseball",
+  "title_slug": "Ligues_majeures_de_baseball",
+  "title_display": "Ligues majeures de baseball",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Ligues_majeures_de_baseball",
+  "hints": {
+    "level1": [
+      "4 mots · 24 lettres",
+      "Premières lettres : L · M · D · B"
+    ],
+    "level2": [
+      "ligue de baseball en Amérique du Nord"
+    ],
+    "level3": [
+      "Les ___ est une organisation sportive nord-américaine regroupant deux ___ : la Ligue nationale et la Ligue américaine."
+    ]
+  },
+  "extract": "Les Ligues majeures de baseball est une organisation sportive nord-américaine regroupant deux ligues : la Ligue nationale et la Ligue américaine.",
+  "categories": [
+    "ligue de baseball en Amérique du Nord"
+  ],
+  "generated_at": "2026-12-07T19:41:40.975150+00:00"
+}

@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-06",
-  "puzzle_num": 1668,
-  "word": "Sugar Ray Robinson",
-  "title_slug": "Sugar_Ray_Robinson",
-  "title_display": "Sugar Ray Robinson",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Sugar_Ray_Robinson",
+  "date": "2026-12-07",
+  "puzzle_num": 1669,
+  "word": "Ligues majeures de baseball",
+  "title_slug": "Ligues_majeures_de_baseball",
+  "title_display": "Ligues majeures de baseball",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Ligues_majeures_de_baseball",
   "hints": {
     "level1": [
-      "3 mots · 16 lettres",
-      "Premières lettres : S · R · R"
+      "4 mots · 24 lettres",
+      "Premières lettres : L · M · D · B"
     ],
     "level2": [
-      "boxeur américain"
+      "ligue de baseball en Amérique du Nord"
     ],
     "level3": [
-      "Walker Smith Jr."
+      "Les ___ est une organisation sportive nord-américaine regroupant deux ___ : la Ligue nationale et la Ligue américaine."
     ]
   },
-  "extract": "Walker Smith Jr.",
+  "extract": "Les Ligues majeures de baseball est une organisation sportive nord-américaine regroupant deux ligues : la Ligue nationale et la Ligue américaine.",
   "categories": [
-    "boxeur américain"
+    "ligue de baseball en Amérique du Nord"
   ],
-  "generated_at": "2026-12-06T23:21:01.443990+00:00"
+  "generated_at": "2026-12-07T19:41:40.975150+00:00"
 }

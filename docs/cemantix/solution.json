@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-07",
-  "puzzle_num": 1741,
-  "word": "aliment",
-  "first_letter": "A",
-  "word_length": 7,
-  "definition": "Ce qui se mange et sert à entretenir la vie.",
+  "date": "2026-12-08",
+  "puzzle_num": 1742,
+  "word": "enregistrement",
+  "first_letter": "E",
+  "word_length": 14,
+  "definition": "Action d’enregistrer ; transcription d’un acte dans un registre.",
   "hints": {
     "level1": [
       {
-        "word": "néomycine",
+        "word": "inventaire",
         "percentile": 200,
-        "definition": "Antibiotique, de la famille des aminoglycosides (ou aminosides), utilisé, de nos jour, essentiellement dans des topiques. C'est une substance naturelle produite par Streptomyces fradiae."
+        "definition": "Mémoire, état dans lequel sont énumérés et décrits, article par article, les biens, meubles, titres, papiers d’une personne."
       },
       {
-        "word": "calcitonine",
+        "word": "filtrable",
         "percentile": 267,
-        "definition": "Hormone polypeptidique hypocalcémiante sécrétée par les cellules para-folliculaires de la glande thyroïde."
+        "definition": "Que l’on peut filtrer pour séparer les gros éléments."
       },
       {
-        "word": "conservation",
+        "word": "intégralement",
         "percentile": 334,
-        "definition": "Action de conserver ou résultat de cette action."
+        "definition": "D’une manière intégrale."
       }
     ],
     "level2": [
       {
-        "word": "litière",
+        "word": "reproduction",
         "percentile": 500,
-        "definition": "Lit de paille ou autre espèce de fourrage que l’on répand dans les écuries, dans les étables pour que les bêtes puissent s’y coucher."
+        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
       },
       {
-        "word": "emmenthal",
+        "word": "radiométrique",
         "percentile": 567,
-        "definition": "Fromage de Suisse et de France au lait de vache, à pâte pressée cuite."
+        "definition": "Qui a un rapport avec la radiométrie."
       },
       {
-        "word": "nourrissage",
+        "word": "duplicateur",
         "percentile": 634,
-        "definition": "Soin et manière de nourrir et d’élever les bestiaux."
+        "definition": "Objet qui duplique."
       }
     ],
     "level3": [
       {
-        "word": "thermostable",
+        "word": "mappage",
         "percentile": 800,
-        "definition": "Qui est stable à haute température, qui ne perd pas ses propriétés en passant d'une température moyenne à une température élevée."
+        "definition": "Association des données appartenant à un ensemble (modèle logique de données, base de données de production, champ source) avec les données appartenant à un autre ensemble (modèle physique de données, entrepôt de données, champ cible), de manière que les données du premier ensemble puissent se subst"
       },
       {
-        "word": "thermogenèse",
+        "word": "phono",
         "percentile": 850,
-        "definition": "Production d’une ou de plusieurs liaisons covalentes, consécutive à l’exposition d’un composé à une élévation de température, ou tout processus dans lequel une telle production joue un rôle essentiel."
+        "definition": "Phonographe."
       },
       {
-        "word": "dextrose",
+        "word": "haute-fidélité",
         "percentile": 900,
-        "definition": "Forme de glucose dextrogyre qui se forme naturellement dans le corps des êtres vivants."
+        "definition": "Système électronique qui permet la reproduction de son en relativement bonne qualité."
       }
     ]
   },
-  "tried_count": 267,
-  "generated_at": "2026-12-06T23:19:31.664902+00:00",
+  "tried_count": 237,
+  "generated_at": "2026-12-07T23:19:28.707287+00:00",
   "nearby_top": [
     {
-      "word": "aliment",
+      "word": "enregistrement",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "alimentation",
+      "word": "enregistrer",
       "percentile": 999,
-      "similarity": 58.79
+      "similarity": 60.68
     },
     {
-      "word": "alimentaire",
+      "word": "horodatage",
       "percentile": 998,
-      "similarity": 58.71
+      "similarity": 45.29
     },
     {
-      "word": "hypercalorique",
+      "word": "mixage",
       "percentile": 997,
-      "similarity": 53.72
+      "similarity": 45.09
     },
     {
-      "word": "viande",
+      "word": "enregistrable",
       "percentile": 996,
-      "similarity": 53.44
+      "similarity": 45.06
     },
     {
-      "word": "micronutriment",
+      "word": "préenregistrer",
       "percentile": 995,
-      "similarity": 53.14
+      "similarity": 44.97
     },
     {
-      "word": "nutritionnel",
+      "word": "réenregistrer",
       "percentile": 994,
-      "similarity": 52.45
+      "similarity": 44.6
     },
     {
-      "word": "digestible",
+      "word": "magnétophone",
       "percentile": 993,
-      "similarity": 51.22
+      "similarity": 44.22
     },
     {
-      "word": "denrée",
+      "word": "enregistreur",
       "percentile": 992,
-      "similarity": 50.37
+      "similarity": 44.04
     },
     {
-      "word": "nutriment",
+      "word": "fichier",
       "percentile": 991,
-      "similarity": 50.23
+      "similarity": 43.94
     },
     {
-      "word": "nourriture",
+      "word": "binaural",
       "percentile": 990,
-      "similarity": 50.1
+      "similarity": 43.04
     },
     {
-      "word": "hypocalorique",
+      "word": "stéréophonie",
       "percentile": 989,
-      "similarity": 48.5
+      "similarity": 42.42
     },
     {
-      "word": "yogourt",
+      "word": "monophonique",
       "percentile": 988,
-      "similarity": 48.1
+      "similarity": 41.44
     },
     {
-      "word": "vitaminique",
+      "word": "audionumérique",
       "percentile": 987,
-      "similarity": 47.49
+      "similarity": 41.39
     },
     {
-      "word": "digestibilité",
+      "word": "recorder",
       "percentile": 986,
-      "similarity": 47.46
+      "similarity": 41.37
     },
     {
-      "word": "exhausteur",
+      "word": "monophonie",
       "percentile": 985,
-      "similarity": 47.42
+      "similarity": 41.29
     },
     {
-      "word": "alicament",
+      "word": "transcription",
       "percentile": 984,
-      "similarity": 47.14
+      "similarity": 41.26
     },
     {
-      "word": "nutritif",
+      "word": "donnée",
       "percentile": 983,
-      "similarity": 47.11
+      "similarity": 41.23
     },
     {
-      "word": "laitage",
+      "word": "stéréophonique",
       "percentile": 982,
-      "similarity": 47.07
+      "similarity": 40.7
     },
     {
-      "word": "nutrition",
+      "word": "audio",
       "percentile": 981,
-      "similarity": 47.01
+      "similarity": 40.63
     }
   ]
 }

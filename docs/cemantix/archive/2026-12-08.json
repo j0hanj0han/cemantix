@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-08",
+  "puzzle_num": 1742,
+  "word": "enregistrement",
+  "first_letter": "E",
+  "word_length": 14,
+  "definition": "Action d’enregistrer ; transcription d’un acte dans un registre.",
+  "hints": {
+    "level1": [
+      {
+        "word": "inventaire",
+        "percentile": 200,
+        "definition": "Mémoire, état dans lequel sont énumérés et décrits, article par article, les biens, meubles, titres, papiers d’une personne."
+      },
+      {
+        "word": "filtrable",
+        "percentile": 267,
+        "definition": "Que l’on peut filtrer pour séparer les gros éléments."
+      },
+      {
+        "word": "intégralement",
+        "percentile": 334,
+        "definition": "D’une manière intégrale."
+      }
+    ],
+    "level2": [
+      {
+        "word": "reproduction",
+        "percentile": 500,
+        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
+      },
+      {
+        "word": "radiométrique",
+        "percentile": 567,
+        "definition": "Qui a un rapport avec la radiométrie."
+      },
+      {
+        "word": "duplicateur",
+        "percentile": 634,
+        "definition": "Objet qui duplique."
+      }
+    ],
+    "level3": [
+      {
+        "word": "mappage",
+        "percentile": 800,
+        "definition": "Association des données appartenant à un ensemble (modèle logique de données, base de données de production, champ source) avec les données appartenant à un autre ensemble (modèle physique de données, entrepôt de données, champ cible), de manière que les données du premier ensemble puissent se subst"
+      },
+      {
+        "word": "phono",
+        "percentile": 850,
+        "definition": "Phonographe."
+      },
+      {
+        "word": "haute-fidélité",
+        "percentile": 900,
+        "definition": "Système électronique qui permet la reproduction de son en relativement bonne qualité."
+      }
+    ]
+  },
+  "tried_count": 237,
+  "generated_at": "2026-12-07T23:19:28.707287+00:00",
+  "nearby_top": [
+    {
+      "word": "enregistrement",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "enregistrer",
+      "percentile": 999,
+      "similarity": 60.68
+    },
+    {
+      "word": "horodatage",
+      "percentile": 998,
+      "similarity": 45.29
+    },
+    {
+      "word": "mixage",
+      "percentile": 997,
+      "similarity": 45.09
+    },
+    {
+      "word": "enregistrable",
+      "percentile": 996,
+      "similarity": 45.06
+    },
+    {
+      "word": "préenregistrer",
+      "percentile": 995,
+      "similarity": 44.97
+    },
+    {
+      "word": "réenregistrer",
+      "percentile": 994,
+      "similarity": 44.6
+    },
+    {
+      "word": "magnétophone",
+      "percentile": 993,
+      "similarity": 44.22
+    },
+    {
+      "word": "enregistreur",
+      "percentile": 992,
+      "similarity": 44.04
+    },
+    {
+      "word": "fichier",
+      "percentile": 991,
+      "similarity": 43.94
+    },
+    {
+      "word": "binaural",
+      "percentile": 990,
+      "similarity": 43.04
+    },
+    {
+      "word": "stéréophonie",
+      "percentile": 989,
+      "similarity": 42.42
+    },
+    {
+      "word": "monophonique",
+      "percentile": 988,
+      "similarity": 41.44
+    },
+    {
+      "word": "audionumérique",
+      "percentile": 987,
+      "similarity": 41.39
+    },
+    {
+      "word": "recorder",
+      "percentile": 986,
+      "similarity": 41.37
+    },
+    {
+      "word": "monophonie",
+      "percentile": 985,
+      "similarity": 41.29
+    },
+    {
+      "word": "transcription",
+      "percentile": 984,
+      "similarity": 41.26
+    },
+    {
+      "word": "donnée",
+      "percentile": 983,
+      "similarity": 41.23
+    },
+    {
+      "word": "stéréophonique",
+      "percentile": 982,
+      "similarity": 40.7
+    },
+    {
+      "word": "audio",
+      "percentile": 981,
+      "similarity": 40.63
+    }
+  ]
+}

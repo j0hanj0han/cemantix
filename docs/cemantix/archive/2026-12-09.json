@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-09",
+  "puzzle_num": 1743,
+  "word": "déroulement",
+  "first_letter": "D",
+  "word_length": 11,
+  "definition": "Action de dérouler.",
+  "hints": {
+    "level1": [
+      {
+        "word": "soumettre",
+        "percentile": 200,
+        "definition": "Réduire, ranger sous la puissance, sous l’autorité, mettre dans un état de dépendance."
+      },
+      {
+        "word": "section",
+        "percentile": 267,
+        "definition": "Action de couper, de diviser ou résultat de cette action."
+      },
+      {
+        "word": "resituer",
+        "percentile": 334,
+        "definition": "Situer à nouveau."
+      }
+    ],
+    "level2": [
+      {
+        "word": "manipulation",
+        "percentile": 500,
+        "definition": "Action de manipuler."
+      },
+      {
+        "word": "mener",
+        "percentile": 567,
+        "definition": "Conduire quelqu’un vers un être ou une chose."
+      },
+      {
+        "word": "discussion",
+        "percentile": 634,
+        "definition": "Action de discuter."
+      }
+    ],
+    "level3": [
+      {
+        "word": "évènement",
+        "percentile": 800,
+        "definition": "Fait qui survient à un moment donné."
+      },
+      {
+        "word": "processus",
+        "percentile": 850,
+        "definition": "Suite d’actions conduisant à un but défini."
+      },
+      {
+        "word": "module",
+        "percentile": 900,
+        "definition": "Mesure arbitraire servant à établir les rapports de proportion entre toutes les parties d’un ouvrage d’architecture."
+      }
+    ]
+  },
+  "tried_count": 36,
+  "generated_at": "2026-12-08T23:15:27.057903+00:00",
+  "nearby_top": [
+    {
+      "word": "déroulement",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "préparation",
+      "percentile": 999,
+      "similarity": 55.15
+    },
+    {
+      "word": "modalité",
+      "percentile": 998,
+      "similarity": 52.75
+    },
+    {
+      "word": "participant",
+      "percentile": 997,
+      "similarity": 49.97
+    },
+    {
+      "word": "consigne",
+      "percentile": 996,
+      "similarity": 49.24
+    },
+    {
+      "word": "préalable",
+      "percentile": 995,
+      "similarity": 48.95
+    },
+    {
+      "word": "séance",
+      "percentile": 994,
+      "similarity": 47.84
+    },
+    {
+      "word": "séquence",
+      "percentile": 993,
+      "similarity": 47.65
+    },
+    {
+      "word": "éventuellement",
+      "percentile": 992,
+      "similarity": 47.39
+    },
+    {
+      "word": "intersession",
+      "percentile": 991,
+      "similarity": 46.91
+    },
+    {
+      "word": "phase",
+      "percentile": 990,
+      "similarity": 46.8
+    },
+    {
+      "word": "étape",
+      "percentile": 989,
+      "similarity": 46.2
+    },
+    {
+      "word": "différent",
+      "percentile": 988,
+      "similarity": 46.17
+    },
+    {
+      "word": "suivant",
+      "percentile": 987,
+      "similarity": 46.09
+    },
+    {
+      "word": "prérentrée",
+      "percentile": 986,
+      "similarity": 45.72
+    },
+    {
+      "word": "présentation",
+      "percentile": 985,
+      "similarity": 45.71
+    },
+    {
+      "word": "élève",
+      "percentile": 984,
+      "similarity": 45.6
+    },
+    {
+      "word": "organisation",
+      "percentile": 983,
+      "similarity": 45.17
+    },
+    {
+      "word": "exercice",
+      "percentile": 982,
+      "similarity": 44.49
+    },
+    {
+      "word": "binôme",
+      "percentile": 981,
+      "similarity": 44.18
+    }
+  ]
+}

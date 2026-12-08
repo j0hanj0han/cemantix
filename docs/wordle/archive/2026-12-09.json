@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "puzzle_num": 1999,
+  "word": "QUIET",
+  "letter_count": 5,
+  "translation": "silencieux",
+  "senses": [
+    {
+      "pos": "adjectif",
+      "text": "Silencieux."
+    },
+    {
+      "pos": "adjectif",
+      "text": "Calme."
+    },
+    {
+      "pos": "verbe",
+      "text": "Faire taire, calmer, tranquilliser, apaiser."
+    }
+  ],
+  "definition_en": "Adjectif : With little or no sound; free of disturbing noise.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-08T23:15:29.234551+00:00"
+}

@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-08",
-  "puzzle_num": 1742,
-  "word": "enregistrement",
-  "first_letter": "E",
-  "word_length": 14,
-  "definition": "Action d’enregistrer ; transcription d’un acte dans un registre.",
+  "date": "2026-12-09",
+  "puzzle_num": 1743,
+  "word": "déroulement",
+  "first_letter": "D",
+  "word_length": 11,
+  "definition": "Action de dérouler.",
   "hints": {
     "level1": [
       {
-        "word": "inventaire",
+        "word": "soumettre",
         "percentile": 200,
-        "definition": "Mémoire, état dans lequel sont énumérés et décrits, article par article, les biens, meubles, titres, papiers d’une personne."
+        "definition": "Réduire, ranger sous la puissance, sous l’autorité, mettre dans un état de dépendance."
       },
       {
-        "word": "filtrable",
+        "word": "section",
         "percentile": 267,
-        "definition": "Que l’on peut filtrer pour séparer les gros éléments."
+        "definition": "Action de couper, de diviser ou résultat de cette action."
       },
       {
-        "word": "intégralement",
+        "word": "resituer",
         "percentile": 334,
-        "definition": "D’une manière intégrale."
+        "definition": "Situer à nouveau."
       }
     ],
     "level2": [
       {
-        "word": "reproduction",
+        "word": "manipulation",
         "percentile": 500,
-        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
+        "definition": "Action de manipuler."
       },
       {
-        "word": "radiométrique",
+        "word": "mener",
         "percentile": 567,
-        "definition": "Qui a un rapport avec la radiométrie."
+        "definition": "Conduire quelqu’un vers un être ou une chose."
       },
       {
-        "word": "duplicateur",
+        "word": "discussion",
         "percentile": 634,
-        "definition": "Objet qui duplique."
+        "definition": "Action de discuter."
       }
     ],
     "level3": [
       {
-        "word": "mappage",
+        "word": "évènement",
         "percentile": 800,
-        "definition": "Association des données appartenant à un ensemble (modèle logique de données, base de données de production, champ source) avec les données appartenant à un autre ensemble (modèle physique de données, entrepôt de données, champ cible), de manière que les données du premier ensemble puissent se subst"
+        "definition": "Fait qui survient à un moment donné."
       },
       {
-        "word": "phono",
+        "word": "processus",
         "percentile": 850,
-        "definition": "Phonographe."
+        "definition": "Suite d’actions conduisant à un but défini."
       },
       {
-        "word": "haute-fidélité",
+        "word": "module",
         "percentile": 900,
-        "definition": "Système électronique qui permet la reproduction de son en relativement bonne qualité."
+        "definition": "Mesure arbitraire servant à établir les rapports de proportion entre toutes les parties d’un ouvrage d’architecture."
       }
     ]
   },
-  "tried_count": 237,
-  "generated_at": "2026-12-07T23:19:28.707287+00:00",
+  "tried_count": 36,
+  "generated_at": "2026-12-08T23:15:27.057903+00:00",
   "nearby_top": [
     {
-      "word": "enregistrement",
+      "word": "déroulement",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "enregistrer",
+      "word": "préparation",
       "percentile": 999,
-      "similarity": 60.68
+      "similarity": 55.15
     },
     {
-      "word": "horodatage",
+      "word": "modalité",
       "percentile": 998,
-      "similarity": 45.29
+      "similarity": 52.75
     },
     {
-      "word": "mixage",
+      "word": "participant",
       "percentile": 997,
-      "similarity": 45.09
+      "similarity": 49.97
     },
     {
-      "word": "enregistrable",
+      "word": "consigne",
       "percentile": 996,
-      "similarity": 45.06
+      "similarity": 49.24
     },
     {
-      "word": "préenregistrer",
+      "word": "préalable",
       "percentile": 995,
-      "similarity": 44.97
+      "similarity": 48.95
     },
     {
-      "word": "réenregistrer",
+      "word": "séance",
       "percentile": 994,
-      "similarity": 44.6
+      "similarity": 47.84
     },
     {
-      "word": "magnétophone",
+      "word": "séquence",
       "percentile": 993,
-      "similarity": 44.22
+      "similarity": 47.65
     },
     {
-      "word": "enregistreur",
+      "word": "éventuellement",
       "percentile": 992,
-      "similarity": 44.04
+      "similarity": 47.39
     },
     {
-      "word": "fichier",
+      "word": "intersession",
       "percentile": 991,
-      "similarity": 43.94
+      "similarity": 46.91
     },
     {
-      "word": "binaural",
+      "word": "phase",
       "percentile": 990,
-      "similarity": 43.04
+      "similarity": 46.8
     },
     {
-      "word": "stéréophonie",
+      "word": "étape",
       "percentile": 989,
-      "similarity": 42.42
+      "similarity": 46.2
     },
     {
-      "word": "monophonique",
+      "word": "différent",
       "percentile": 988,
-      "similarity": 41.44
+      "similarity": 46.17
     },
     {
-      "word": "audionumérique",
+      "word": "suivant",
       "percentile": 987,
-      "similarity": 41.39
+      "similarity": 46.09
     },
     {
-      "word": "recorder",
+      "word": "prérentrée",
       "percentile": 986,
-      "similarity": 41.37
+      "similarity": 45.72
     },
     {
-      "word": "monophonie",
+      "word": "présentation",
       "percentile": 985,
-      "similarity": 41.29
+      "similarity": 45.71
     },
     {
-      "word": "transcription",
+      "word": "élève",
       "percentile": 984,
-      "similarity": 41.26
+      "similarity": 45.6
     },
     {
-      "word": "donnée",
+      "word": "organisation",
       "percentile": 983,
-      "similarity": 41.23
+      "similarity": 45.17
     },
     {
-      "word": "stéréophonique",
+      "word": "exercice",
       "percentile": 982,
-      "similarity": 40.7
+      "similarity": 44.49
     },
     {
-      "word": "audio",
+      "word": "binôme",
       "percentile": 981,
-      "similarity": 40.63
+      "similarity": 44.18
     }
   ]
 }

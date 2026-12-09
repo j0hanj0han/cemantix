@@ -1,24 +1,20 @@
 {
-  "date": "2026-12-09",
-  "puzzle_num": 1999,
-  "word": "QUIET",
+  "date": "2026-12-10",
+  "puzzle_num": 2000,
+  "word": "SAPPY",
   "letter_count": 5,
-  "translation": "silencieux",
+  "translation": "cucul, mielleux",
   "senses": [
     {
-      "pos": "adjectif",
-      "text": "Silencieux."
+      "pos": "nom",
+      "text": "Cucul, mielleux."
     },
     {
-      "pos": "adjectif",
-      "text": "Calme."
-    },
-    {
-      "pos": "verbe",
-      "text": "Faire taire, calmer, tranquilliser, apaiser."
+      "pos": "nom",
+      "text": "Juteux."
     }
   ],
-  "definition_en": "Adjectif : With little or no sound; free of disturbing noise.",
+  "definition_en": "Adjectif : Excessively sweet, emotional, nostalgic; cheesy; mushy. (British equivalent: soppy)",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-08T23:15:29.234551+00:00"
+  "generated_at": "2026-12-09T23:15:33.680593+00:00"
 }

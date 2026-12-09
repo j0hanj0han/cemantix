@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-10",
+  "puzzle_num": 1744,
+  "word": "urbain",
+  "first_letter": "U",
+  "word_length": 6,
+  "definition": "Relatif à la ville.",
+  "hints": {
+    "level1": [
+      {
+        "word": "humanisation",
+        "percentile": 200,
+        "definition": "Désir d’humanité, qui fait de nous des humains, élaboré de génération en génération dont la transmission ne sera jamais complète (\"On est jamais trop humain…\")."
+      },
+      {
+        "word": "réaménager",
+        "percentile": 267,
+        "definition": "Changer l’aménagement de."
+      },
+      {
+        "word": "gigantisme",
+        "percentile": 334,
+        "definition": "Exagération du développement de certaines parties du corps humain ou du corps en général, dans le sens de la hauteur."
+      }
+    ],
+    "level2": [
+      {
+        "word": "médiation",
+        "percentile": 500,
+        "definition": "Moyen indirect par lequel on fait connaître un message ou une intention."
+      },
+      {
+        "word": "paysannerie",
+        "percentile": 567,
+        "definition": "Ensemble des paysans."
+      },
+      {
+        "word": "multipolarité",
+        "percentile": 634,
+        "definition": "État du monde géopolitique dans lequel cohabitent plusieurs puissances et non seulement une ou deux."
+      }
+    ],
+    "level3": [
+      {
+        "word": "hinterland",
+        "percentile": 800,
+        "definition": "Arrière-pays."
+      },
+      {
+        "word": "urbanisable",
+        "percentile": 850,
+        "definition": "Qui peut être urbanisé."
+      },
+      {
+        "word": "foncier",
+        "percentile": 900,
+        "definition": "Relatif à une propriété immobilière."
+      }
+    ]
+  },
+  "tried_count": 37,
+  "generated_at": "2026-12-09T23:15:30.323894+00:00",
+  "nearby_top": [
+    {
+      "word": "urbain",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "urbanité",
+      "percentile": 999,
+      "similarity": 67.83
+    },
+    {
+      "word": "périurbain",
+      "percentile": 998,
+      "similarity": 65.61
+    },
+    {
+      "word": "urbanistique",
+      "percentile": 997,
+      "similarity": 63.87
+    },
+    {
+      "word": "suburbain",
+      "percentile": 996,
+      "similarity": 62.73
+    },
+    {
+      "word": "ville",
+      "percentile": 995,
+      "similarity": 59.77
+    },
+    {
+      "word": "polycentrique",
+      "percentile": 994,
+      "similarity": 59.48
+    },
+    {
+      "word": "gentrification",
+      "percentile": 993,
+      "similarity": 58.92
+    },
+    {
+      "word": "urbanisation",
+      "percentile": 992,
+      "similarity": 58.92
+    },
+    {
+      "word": "métropolisation",
+      "percentile": 991,
+      "similarity": 58.33
+    },
+    {
+      "word": "rural",
+      "percentile": 990,
+      "similarity": 58.3
+    },
+    {
+      "word": "centralité",
+      "percentile": 989,
+      "similarity": 58.18
+    },
+    {
+      "word": "conurbation",
+      "percentile": 988,
+      "similarity": 57.56
+    },
+    {
+      "word": "périphérie",
+      "percentile": 987,
+      "similarity": 57.33
+    },
+    {
+      "word": "polycentrisme",
+      "percentile": 986,
+      "similarity": 57.0
+    },
+    {
+      "word": "architectural",
+      "percentile": 985,
+      "similarity": 56.24
+    },
+    {
+      "word": "mégapole",
+      "percentile": 984,
+      "similarity": 55.93
+    },
+    {
+      "word": "citadin",
+      "percentile": 983,
+      "similarity": 54.6
+    },
+    {
+      "word": "urbaniste",
+      "percentile": 982,
+      "similarity": 54.06
+    },
+    {
+      "word": "pavillonnaire",
+      "percentile": 981,
+      "similarity": 53.62
+    }
+  ]
+}

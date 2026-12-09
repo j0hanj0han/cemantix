@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-09",
-  "puzzle_num": 1743,
-  "word": "déroulement",
-  "first_letter": "D",
-  "word_length": 11,
-  "definition": "Action de dérouler.",
+  "date": "2026-12-10",
+  "puzzle_num": 1744,
+  "word": "urbain",
+  "first_letter": "U",
+  "word_length": 6,
+  "definition": "Relatif à la ville.",
   "hints": {
     "level1": [
       {
-        "word": "soumettre",
+        "word": "humanisation",
         "percentile": 200,
-        "definition": "Réduire, ranger sous la puissance, sous l’autorité, mettre dans un état de dépendance."
+        "definition": "Désir d’humanité, qui fait de nous des humains, élaboré de génération en génération dont la transmission ne sera jamais complète (\"On est jamais trop humain…\")."
       },
       {
-        "word": "section",
+        "word": "réaménager",
         "percentile": 267,
-        "definition": "Action de couper, de diviser ou résultat de cette action."
+        "definition": "Changer l’aménagement de."
       },
       {
-        "word": "resituer",
+        "word": "gigantisme",
         "percentile": 334,
-        "definition": "Situer à nouveau."
+        "definition": "Exagération du développement de certaines parties du corps humain ou du corps en général, dans le sens de la hauteur."
       }
     ],
     "level2": [
       {
-        "word": "manipulation",
+        "word": "médiation",
         "percentile": 500,
-        "definition": "Action de manipuler."
+        "definition": "Moyen indirect par lequel on fait connaître un message ou une intention."
       },
       {
-        "word": "mener",
+        "word": "paysannerie",
         "percentile": 567,
-        "definition": "Conduire quelqu’un vers un être ou une chose."
+        "definition": "Ensemble des paysans."
       },
       {
-        "word": "discussion",
+        "word": "multipolarité",
         "percentile": 634,
-        "definition": "Action de discuter."
+        "definition": "État du monde géopolitique dans lequel cohabitent plusieurs puissances et non seulement une ou deux."
       }
     ],
     "level3": [
       {
-        "word": "évènement",
+        "word": "hinterland",
         "percentile": 800,
-        "definition": "Fait qui survient à un moment donné."
+        "definition": "Arrière-pays."
       },
       {
-        "word": "processus",
+        "word": "urbanisable",
         "percentile": 850,
-        "definition": "Suite d’actions conduisant à un but défini."
+        "definition": "Qui peut être urbanisé."
       },
       {
-        "word": "module",
+        "word": "foncier",
         "percentile": 900,
-        "definition": "Mesure arbitraire servant à établir les rapports de proportion entre toutes les parties d’un ouvrage d’architecture."
+        "definition": "Relatif à une propriété immobilière."
       }
     ]
   },
-  "tried_count": 36,
-  "generated_at": "2026-12-08T23:15:27.057903+00:00",
+  "tried_count": 37,
+  "generated_at": "2026-12-09T23:15:30.323894+00:00",
   "nearby_top": [
     {
-      "word": "déroulement",
+      "word": "urbain",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "préparation",
+      "word": "urbanité",
       "percentile": 999,
-      "similarity": 55.15
+      "similarity": 67.83
     },
     {
-      "word": "modalité",
+      "word": "périurbain",
       "percentile": 998,
-      "similarity": 52.75
+      "similarity": 65.61
     },
     {
-      "word": "participant",
+      "word": "urbanistique",
       "percentile": 997,
-      "similarity": 49.97
+      "similarity": 63.87
     },
     {
-      "word": "consigne",
+      "word": "suburbain",
       "percentile": 996,
-      "similarity": 49.24
+      "similarity": 62.73
     },
     {
-      "word": "préalable",
+      "word": "ville",
       "percentile": 995,
-      "similarity": 48.95
+      "similarity": 59.77
     },
     {
-      "word": "séance",
+      "word": "polycentrique",
       "percentile": 994,
-      "similarity": 47.84
+      "similarity": 59.48
     },
     {
-      "word": "séquence",
+      "word": "gentrification",
       "percentile": 993,
-      "similarity": 47.65
+      "similarity": 58.92
     },
     {
-      "word": "éventuellement",
+      "word": "urbanisation",
       "percentile": 992,
-      "similarity": 47.39
+      "similarity": 58.92
     },
     {
-      "word": "intersession",
+      "word": "métropolisation",
       "percentile": 991,
-      "similarity": 46.91
+      "similarity": 58.33
     },
     {
-      "word": "phase",
+      "word": "rural",
       "percentile": 990,
-      "similarity": 46.8
+      "similarity": 58.3
     },
     {
-      "word": "étape",
+      "word": "centralité",
       "percentile": 989,
-      "similarity": 46.2
+      "similarity": 58.18
     },
     {
-      "word": "différent",
+      "word": "conurbation",
       "percentile": 988,
-      "similarity": 46.17
+      "similarity": 57.56
     },
     {
-      "word": "suivant",
+      "word": "périphérie",
       "percentile": 987,
-      "similarity": 46.09
+      "similarity": 57.33
     },
     {
-      "word": "prérentrée",
+      "word": "polycentrisme",
       "percentile": 986,
-      "similarity": 45.72
+      "similarity": 57.0
     },
     {
-      "word": "présentation",
+      "word": "architectural",
       "percentile": 985,
-      "similarity": 45.71
+      "similarity": 56.24
     },
     {
-      "word": "élève",
+      "word": "mégapole",
       "percentile": 984,
-      "similarity": 45.6
+      "similarity": 55.93
     },
     {
-      "word": "organisation",
+      "word": "citadin",
       "percentile": 983,
-      "similarity": 45.17
+      "similarity": 54.6
     },
     {
-      "word": "exercice",
+      "word": "urbaniste",
       "percentile": 982,
-      "similarity": 44.49
+      "similarity": 54.06
     },
     {
-      "word": "binôme",
+      "word": "pavillonnaire",
       "percentile": 981,
-      "similarity": 44.18
+      "similarity": 53.62
     }
   ]
 }

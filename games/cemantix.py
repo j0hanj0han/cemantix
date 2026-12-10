@@ -868,14 +868,14 @@ def generate_index_html(
     html = page_shell(
         date_strip=date_strip,
         game='cemantix',
-        head=f"""  <title>Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
+        head=f"""  <title>Indice Cémantix du jour : aide progressive et solution</title>
   <meta name="description" content="Bloqué sur le Cémantix #{puzzle_num} du {date_display} ? Indices progressifs (1ère lettre, longueur, définition) puis la solution complète. Mis à jour chaque nuit vers 0h20.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{CEMANTIX_SITE_URL}/">
 {FEED_LINK_TAG}
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
-  <meta property="og:title" content="Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices">
+  <meta property="og:title" content="Indice Cémantix du jour : aide progressive et solution">
   <meta property="og:description" content="Bloqué sur le Cémantix #{puzzle_num} du {date_display} ? Indices progressifs puis la solution complète, mis à jour chaque nuit vers 0h20.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{CEMANTIX_SITE_URL}/">
@@ -885,7 +885,7 @@ def generate_index_html(
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Solutions du Jour">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cémantix #{puzzle_num} du {date_fr_short(today)} : solution et indices">
+  <meta name="twitter:title" content="Indice Cémantix du jour : aide progressive et solution">
   <meta name="twitter:description" content="Bloqué sur le Cémantix #{puzzle_num} du {date_display} ? Indices progressifs puis la solution complète.">
   <meta name="twitter:image" content="{og_img}">
   <meta property="article:published_time" content="{pub_iso}">
@@ -894,7 +894,7 @@ def generate_index_html(
   {{
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    "headline": "Solution Cémantix #{puzzle_num} du {date_display}",
+    "headline": "Indices et solution du Cémantix #{puzzle_num} du {date_display}",
     "datePublished": "{pub_iso}",
     "dateModified": "{pub_iso}",
     "description": "Solution et indices progressifs du jeu Cémantix #{puzzle_num} pour le {date_display}.",
@@ -918,8 +918,8 @@ def generate_index_html(
     ]
   }}
   </script>""",
-        h1=f"""Solution Cémantix #{puzzle_num} du {date_display}""",
-        header_extra=f"""  <p class="subtitle">Réponse &amp; indices progressifs</p>
+        h1=f"""Indices et solution du Cémantix #{puzzle_num} du {date_display}""",
+        header_extra=f"""  <p class="subtitle">Indices progressifs &amp; réponse</p>
 {updated_block(pub_iso)}""",
         body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="https://solution-du-jour.fr/">Accueil</a> &rsaquo;

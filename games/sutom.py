@@ -578,14 +578,14 @@ def generate_index_html(
     html = page_shell(
         date_strip=date_strip,
         game='sutom',
-        head=f"""  <title>Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres</title>
+        head=f"""  <title>Sutom du jour : indice et solution du mot</title>
   <meta name="description" content="Bloqué sur le Sutom #{puzzle_num} du {date_display} ? Voici la réponse du Wordle français du jour : mot en {letter_count} lettres commençant par {first_letter}. Mis à jour chaque nuit vers 0h20.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{SUTOM_SITE_URL}/">
 {FEED_LINK_TAG}
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
-  <meta property="og:title" content="Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres">
+  <meta property="og:title" content="Sutom du jour : indice et solution du mot">
   <meta property="og:description" content="Réponse du Sutom du {date_display} : mot en {letter_count} lettres commençant par {first_letter}.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{SUTOM_SITE_URL}/">
@@ -593,7 +593,7 @@ def generate_index_html(
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sutom #{puzzle_num} du {date_fr_short(today)} : solution en {letter_count} lettres">
+  <meta name="twitter:title" content="Sutom du jour : indice et solution du mot">
   <meta name="twitter:description" content="Réponse du Sutom du {date_display} : mot en {letter_count} lettres commençant par {first_letter}.">
   <meta property="article:published_time" content="{pub_iso}">
 
@@ -601,7 +601,7 @@ def generate_index_html(
   {{
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    "headline": "Solution Sutom #{puzzle_num} du {date_display}",
+    "headline": "Indices et solution du Sutom #{puzzle_num} du {date_display}",
     "datePublished": "{pub_iso}",
     "dateModified": "{pub_iso}",
     "description": "Solution et réponse du jeu Sutom #{puzzle_num} pour le {date_display}.",
@@ -655,7 +655,7 @@ def generate_index_html(
     ]
   }}
   </script>""",
-        h1=f"""Solution Sutom #{puzzle_num} du {date_display}""",
+        h1=f"""Indices et solution du Sutom #{puzzle_num} du {date_display}""",
         header_extra=f"""  <p class="subtitle">Réponse du Wordle français</p>
 {updated_block(pub_iso)}""",
         body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">

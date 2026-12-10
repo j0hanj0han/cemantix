@@ -801,14 +801,14 @@ def generate_index_html(
     html = page_shell(
         date_strip=date_strip,
         game='pedantix',
-        head=f"""  <title>Pédantix #{puzzle_num} du {date_fr_short(today)} : solution et indices</title>
+        head=f"""  <title>Indice Pédantix du jour : aide progressive et solution</title>
   <meta name="description" content="Solution du Pédantix #{puzzle_num} du {date_display}. Article Wikipedia secret, indices progressifs et réponse complète.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{PEDANTIX_SITE_URL}/">
 {FEED_LINK_TAG}
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
-  <meta property="og:title" content="Pédantix #{puzzle_num} du {date_fr_short(today)} : solution et indices">
+  <meta property="og:title" content="Indice Pédantix du jour : aide progressive et solution">
   <meta property="og:description" content="Article Wikipedia secret et indices progressifs du Pédantix du {date_display}.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="{PEDANTIX_SITE_URL}/">
@@ -824,7 +824,7 @@ def generate_index_html(
   {{
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    "headline": "Solution P\u00e9dantix #{puzzle_num} du {date_display}",
+    "headline": "Indices et solution du P\u00e9dantix #{puzzle_num} du {date_display}",
     "datePublished": "{pub_iso}",
     "dateModified": "{pub_iso}",
     "description": "Solution et indices du P\u00e9dantix #{puzzle_num} pour le {date_display}.",
@@ -848,7 +848,7 @@ def generate_index_html(
     ]
   }}
   </script>""",
-        h1=f"""Solution Pédantix #{puzzle_num} du {date_display}""",
+        h1=f"""Indices et solution du Pédantix #{puzzle_num} du {date_display}""",
         header_extra=f"""  <p class="subtitle">Article Wikipedia secret &amp; indices</p>
 {updated_block(pub_iso)}""",
         body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">

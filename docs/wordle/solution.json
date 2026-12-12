@@ -1,20 +1,16 @@
 {
-  "date": "2026-12-10",
-  "puzzle_num": 2000,
-  "word": "SAPPY",
+  "date": "2026-12-12",
+  "puzzle_num": 2002,
+  "word": "AGAVE",
   "letter_count": 5,
-  "translation": "cucul, mielleux",
+  "translation": "agave",
   "senses": [
     {
       "pos": "nom",
-      "text": "Cucul, mielleux."
-    },
-    {
-      "pos": "nom",
-      "text": "Juteux."
+      "text": "Agave."
     }
   ],
-  "definition_en": "Adjectif : Excessively sweet, emotional, nostalgic; cheesy; mushy. (British equivalent: soppy)",
+  "definition_en": "Nom : Any plant in the large, variable genus Agave of succulent plants, commonly armed with formidable prickles, flowering at maturity after several years, and generally dying thereafter; large species, such as the maguey or century plant, (Agave americana), produce gigantic inflorescences. Several ",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-09T23:15:33.680593+00:00"
+  "generated_at": "2026-12-12T01:38:14.395935+00:00"
 }

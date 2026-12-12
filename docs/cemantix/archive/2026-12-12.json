@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-12",
+  "puzzle_num": 1746,
+  "word": "humeur",
+  "first_letter": "H",
+  "word_length": 6,
+  "definition": "Toute substance liquide qui se trouve dans un organisme.",
+  "hints": {
+    "level1": [
+      {
+        "word": "dring",
+        "percentile": 200,
+        "definition": ""
+      },
+      {
+        "word": "décontracté",
+        "percentile": 267,
+        "definition": "Qui fait preuve d’aisance, d’apaisement, qui est détendu."
+      },
+      {
+        "word": "verve",
+        "percentile": 334,
+        "definition": "Caprice, bizarrerie, fantaisie."
+      }
+    ],
+    "level2": [
+      {
+        "word": "indécision",
+        "percentile": 500,
+        "definition": "Caractère d’un homme indécis, d'une femme indécise."
+      },
+      {
+        "word": "emmerder",
+        "percentile": 567,
+        "definition": "Souiller d’excréments."
+      },
+      {
+        "word": "gnangnan",
+        "percentile": 634,
+        "definition": "Qui est mou et lent ; qui se plaint au moindre effort."
+      }
+    ],
+    "level3": [
+      {
+        "word": "schizophrénique",
+        "percentile": 800,
+        "definition": "Qui appartient, qui a rapport à la schizophrénie."
+      },
+      {
+        "word": "changeant",
+        "percentile": 850,
+        "definition": "Qui change facilement."
+      },
+      {
+        "word": "chose",
+        "percentile": 900,
+        "definition": "Objet, idée ou abstraction quelconque, sans pouvoir, vouloir, ou devoir l’identifier ou la nommer. La signification du mot chose se déduit par la manière dont on l’emploie dans la phrase, où il remplace ce qu’il n’est pas possible (ou pas souhaitable) de nommer. Peut aussi remplacer un ensemble d’ob"
+      }
+    ]
+  },
+  "tried_count": 299,
+  "generated_at": "2026-12-12T01:38:05.228650+00:00",
+  "nearby_top": [
+    {
+      "word": "humeur",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "saute",
+      "percentile": 999,
+      "similarity": 43.56
+    },
+    {
+      "word": "cyclothymique",
+      "percentile": 998,
+      "similarity": 38.87
+    },
+    {
+      "word": "thymie",
+      "percentile": 997,
+      "similarity": 38.65
+    },
+    {
+      "word": "irritable",
+      "percentile": 996,
+      "similarity": 38.26
+    },
+    {
+      "word": "manie",
+      "percentile": 995,
+      "similarity": 38.15
+    },
+    {
+      "word": "sarcastique",
+      "percentile": 994,
+      "similarity": 36.28
+    },
+    {
+      "word": "lunatique",
+      "percentile": 993,
+      "similarity": 35.54
+    },
+    {
+      "word": "humour",
+      "percentile": 992,
+      "similarity": 35.48
+    },
+    {
+      "word": "boudeur",
+      "percentile": 991,
+      "similarity": 35.42
+    },
+    {
+      "word": "grognon",
+      "percentile": 990,
+      "similarity": 35.4
+    },
+    {
+      "word": "billet",
+      "percentile": 989,
+      "similarity": 35.08
+    },
+    {
+      "word": "tristesse",
+      "percentile": 988,
+      "similarity": 35.06
+    },
+    {
+      "word": "primesautier",
+      "percentile": 987,
+      "similarity": 34.95
+    },
+    {
+      "word": "colère",
+      "percentile": 986,
+      "similarity": 34.71
+    },
+    {
+      "word": "inconstance",
+      "percentile": 985,
+      "similarity": 34.7
+    },
+    {
+      "word": "commentaire",
+      "percentile": 984,
+      "similarity": 34.64
+    },
+    {
+      "word": "blog",
+      "percentile": 983,
+      "similarity": 34.62
+    },
+    {
+      "word": "mélancolie",
+      "percentile": 982,
+      "similarity": 34.62
+    },
+    {
+      "word": "cyclothymie",
+      "percentile": 981,
+      "similarity": 34.03
+    }
+  ]
+}

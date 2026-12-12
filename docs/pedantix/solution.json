@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-09",
-  "puzzle_num": 1671,
-  "word": "Ligue des champions de l'UEFA",
-  "title_slug": "Ligue_des_champions_de_l'UEFA",
-  "title_display": "Ligue des champions de l'UEFA",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Ligue_des_champions_de_l'UEFA",
+  "date": "2026-12-11",
+  "puzzle_num": 1673,
+  "word": "Grand cachalot",
+  "title_slug": "Grand_cachalot",
+  "title_display": "Grand cachalot",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Grand_cachalot",
   "hints": {
     "level1": [
-      "5 mots · 25 lettres",
-      "Premières lettres : L · D · C · D · L"
+      "2 mots · 13 lettres",
+      "Premières lettres : G · C"
     ],
     "level2": [
       "Catégories non disponibles"
@@ -19,5 +19,5 @@
   },
   "extract": "",
   "categories": [],
-  "generated_at": "2026-12-09T19:41:27.223350+00:00"
+  "generated_at": "2026-12-12T01:39:17.241100+00:00"
 }

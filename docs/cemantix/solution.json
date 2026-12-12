@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-10",
-  "puzzle_num": 1744,
-  "word": "urbain",
-  "first_letter": "U",
+  "date": "2026-12-12",
+  "puzzle_num": 1746,
+  "word": "humeur",
+  "first_letter": "H",
   "word_length": 6,
-  "definition": "Relatif à la ville.",
+  "definition": "Toute substance liquide qui se trouve dans un organisme.",
   "hints": {
     "level1": [
       {
-        "word": "humanisation",
+        "word": "dring",
         "percentile": 200,
-        "definition": "Désir d’humanité, qui fait de nous des humains, élaboré de génération en génération dont la transmission ne sera jamais complète (\"On est jamais trop humain…\")."
+        "definition": ""
       },
       {
-        "word": "réaménager",
+        "word": "décontracté",
         "percentile": 267,
-        "definition": "Changer l’aménagement de."
+        "definition": "Qui fait preuve d’aisance, d’apaisement, qui est détendu."
       },
       {
-        "word": "gigantisme",
+        "word": "verve",
         "percentile": 334,
-        "definition": "Exagération du développement de certaines parties du corps humain ou du corps en général, dans le sens de la hauteur."
+        "definition": "Caprice, bizarrerie, fantaisie."
       }
     ],
     "level2": [
       {
-        "word": "médiation",
+        "word": "indécision",
         "percentile": 500,
-        "definition": "Moyen indirect par lequel on fait connaître un message ou une intention."
+        "definition": "Caractère d’un homme indécis, d'une femme indécise."
       },
       {
-        "word": "paysannerie",
+        "word": "emmerder",
         "percentile": 567,
-        "definition": "Ensemble des paysans."
+        "definition": "Souiller d’excréments."
       },
       {
-        "word": "multipolarité",
+        "word": "gnangnan",
         "percentile": 634,
-        "definition": "État du monde géopolitique dans lequel cohabitent plusieurs puissances et non seulement une ou deux."
+        "definition": "Qui est mou et lent ; qui se plaint au moindre effort."
       }
     ],
     "level3": [
       {
-        "word": "hinterland",
+        "word": "schizophrénique",
         "percentile": 800,
-        "definition": "Arrière-pays."
+        "definition": "Qui appartient, qui a rapport à la schizophrénie."
       },
       {
-        "word": "urbanisable",
+        "word": "changeant",
         "percentile": 850,
-        "definition": "Qui peut être urbanisé."
+        "definition": "Qui change facilement."
       },
       {
-        "word": "foncier",
+        "word": "chose",
         "percentile": 900,
-        "definition": "Relatif à une propriété immobilière."
+        "definition": "Objet, idée ou abstraction quelconque, sans pouvoir, vouloir, ou devoir l’identifier ou la nommer. La signification du mot chose se déduit par la manière dont on l’emploie dans la phrase, où il remplace ce qu’il n’est pas possible (ou pas souhaitable) de nommer. Peut aussi remplacer un ensemble d’ob"
       }
     ]
   },
-  "tried_count": 37,
-  "generated_at": "2026-12-09T23:15:30.323894+00:00",
+  "tried_count": 299,
+  "generated_at": "2026-12-12T01:38:05.228650+00:00",
   "nearby_top": [
     {
-      "word": "urbain",
+      "word": "humeur",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "urbanité",
+      "word": "saute",
       "percentile": 999,
-      "similarity": 67.83
+      "similarity": 43.56
     },
     {
-      "word": "périurbain",
+      "word": "cyclothymique",
       "percentile": 998,
-      "similarity": 65.61
+      "similarity": 38.87
     },
     {
-      "word": "urbanistique",
+      "word": "thymie",
       "percentile": 997,
-      "similarity": 63.87
+      "similarity": 38.65
     },
     {
-      "word": "suburbain",
+      "word": "irritable",
       "percentile": 996,
-      "similarity": 62.73
+      "similarity": 38.26
     },
     {
-      "word": "ville",
+      "word": "manie",
       "percentile": 995,
-      "similarity": 59.77
+      "similarity": 38.15
     },
     {
-      "word": "polycentrique",
+      "word": "sarcastique",
       "percentile": 994,
-      "similarity": 59.48
+      "similarity": 36.28
     },
     {
-      "word": "gentrification",
+      "word": "lunatique",
       "percentile": 993,
-      "similarity": 58.92
+      "similarity": 35.54
     },
     {
-      "word": "urbanisation",
+      "word": "humour",
       "percentile": 992,
-      "similarity": 58.92
+      "similarity": 35.48
     },
     {
-      "word": "métropolisation",
+      "word": "boudeur",
       "percentile": 991,
-      "similarity": 58.33
+      "similarity": 35.42
     },
     {
-      "word": "rural",
+      "word": "grognon",
       "percentile": 990,
-      "similarity": 58.3
+      "similarity": 35.4
     },
     {
-      "word": "centralité",
+      "word": "billet",
       "percentile": 989,
-      "similarity": 58.18
+      "similarity": 35.08
     },
     {
-      "word": "conurbation",
+      "word": "tristesse",
       "percentile": 988,
-      "similarity": 57.56
+      "similarity": 35.06
     },
     {
-      "word": "périphérie",
+      "word": "primesautier",
       "percentile": 987,
-      "similarity": 57.33
+      "similarity": 34.95
     },
     {
-      "word": "polycentrisme",
+      "word": "colère",
       "percentile": 986,
-      "similarity": 57.0
+      "similarity": 34.71
     },
     {
-      "word": "architectural",
+      "word": "inconstance",
       "percentile": 985,
-      "similarity": 56.24
+      "similarity": 34.7
     },
     {
-      "word": "mégapole",
+      "word": "commentaire",
       "percentile": 984,
-      "similarity": 55.93
+      "similarity": 34.64
     },
     {
-      "word": "citadin",
+      "word": "blog",
       "percentile": 983,
-      "similarity": 54.6
+      "similarity": 34.62
     },
     {
-      "word": "urbaniste",
+      "word": "mélancolie",
       "percentile": 982,
-      "similarity": 54.06
+      "similarity": 34.62
     },
     {
-      "word": "pavillonnaire",
+      "word": "cyclothymie",
       "percentile": 981,
-      "similarity": 53.62
+      "similarity": 34.03
     }
   ]
 }

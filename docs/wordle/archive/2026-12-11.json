@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "puzzle_num": 2001,
+  "word": "ZILCH",
+  "letter_count": 5,
+  "translation": "zéro",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Zéro."
+    },
+    {
+      "pos": "nom",
+      "text": "Rien."
+    },
+    {
+      "pos": "nom",
+      "text": "Échec (personne qui échoue)."
+    }
+  ],
+  "definition_en": "Nom : A nobody: a person who is worthless in importance or character.",
+  "editor": "Tracy Bennett"
+}

@@ -46,7 +46,7 @@
 - [Archives Wordle](https://solution-du-jour.fr/wordle/archive/): Toutes les réponses passées du Wordle avec leur traduction, jour par jour et par mois (ex. /wordle/archive/2026-11).
 - [Archives Pédantix](https://solution-du-jour.fr/pedantix/archive/): Toutes les solutions passées du Pédantix.
 - [Archives Loto](https://solution-du-jour.fr/loto/archive/): Tous les tirages Loto depuis 2024.
-- [Archives EuroMillions](https://solution-du-jour.fr/euromillions/archive/): Tous les tirages EuroMillions depuis 2021.
+- [Les 50 derniers tirages EuroMillions](https://solution-du-jour.fr/euromillions/archive/): Les 50 derniers tirages en tableau (numéros, étoiles, numéros les plus sortis) et tous les tirages EuroMillions depuis 2004, par année.
 
 ## Fréquence de mise à jour
 

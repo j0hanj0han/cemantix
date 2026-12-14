@@ -480,25 +480,70 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     atomic_write(EM_ARCHIVE / f"{year}.html", html)
 
 
-def generate_archive_index(entries: list[dict], years: dict[str, list] | None = None, recent_limit: int = 50) -> None:
-    """Génère docs/euromillions/archive/index.html — les `recent_limit` tirages les plus récents + une card "Par année"."""
+def _short_date_fr_html(d: date) -> str:
+    """'mar. 08/12/26' ; le jour de la semaine (`.wd`) est masqué sur mobile."""
+    return f'<span class="wd">{date_fr(d).split()[0][:3]}.</span> {d:%d/%m/%y}'
+
+
+def generate_archive_index(
+    entries: list[dict],
+    years: dict[str, list] | None = None,
+    recent_limit: int = 50,
+    latest_date: str | None = None,
+) -> None:
+    """Génère docs/euromillions/archive/index.html, la page « derniers tirages ».
+
+    `entries` : tous les tirages, du plus récent au plus ancien, dernier tirage compris.
+    Le dernier tirage (`latest_date`) n'a pas encore de page d'archive : sa ligne renvoie
+    vers la page du dernier tirage (`../`).
+    """
     EM_ARCHIVE.mkdir(parents=True, exist_ok=True)
 
-    def item_html(e: dict) -> str:
+    recent = entries[:recent_limit]
+    count = len(entries)
+    n = len(recent)
+
+    def row_html(i: int, e: dict) -> str:
         d = date.fromisoformat(e["date"])
-        balls_str = " · ".join(str(b) for b in e["balls"])
-        stars_str = " · ".join(str(s) for s in e["stars"])
+        href = "../" if e["date"] == latest_date else e["date"]
+        # Espace demi-cadratin plutôt que « · » : la ligne tient sur 375 px sans défilement.
+        balls_str = "&ensp;".join(str(b) for b in e["balls"])
+        stars_str = "&ensp;".join(str(s) for s in e["stars"])
         return (
-            f'      <li class="arch-item">'
-            f'<span class="arch-date">{date_fr(d)}</span>'
-            f'<span class="arch-num">&#9733; {stars_str}</span>'
-            f'<a class="arch-link" href="{e["date"]}">{balls_str}</a>'
-            f'</li>'
+            '        <tr>'
+            f'<td class="ta-r muted">{i}</td>'
+            f'<td class="arch-date"><a href="{href}">{_short_date_fr_html(d)}</a></td>'
+            f'<td class="arch-link">{balls_str}</td>'
+            f'<td class="arch-link">&#9733; {stars_str}</td>'
+            '</tr>'
         )
 
-    recent = entries[:recent_limit]
-    items_html = "\n".join(item_html(e) for e in recent)
-    count = len(entries)
+    rows_html = "\n".join(row_html(i, e) for i, e in enumerate(recent, start=1))
+
+    first_year = entries[-1]["date"][:4] if entries else ""
+    since = f" depuis {first_year}" if first_year else ""
+    if recent:
+        newest, oldest = date.fromisoformat(recent[0]["date"]), date.fromisoformat(recent[-1]["date"])
+        span = f"du {date_fr_short(oldest)} au {date_fr_short(newest)}"
+        until = f" jusqu'au {date_fr(newest)}"
+        stats = compute_em_stats(recent)
+        top_balls = ", ".join(f"{b} ({c} fois)" for b, c in stats["top_balls"][:5])
+        top_stars = ", ".join(f"{s} ({c} fois)" for s, c in stats["top_stars"][:3])
+        stats_html = f"""
+    <p>
+      Sur ces {n} tirages, les numéros les plus sortis sont <strong>{top_balls}</strong>,
+      et les étoiles <strong>{top_stars}</strong>. Retards, fréquences depuis le début
+      et numéros froids : voir les <a href="../stats/">statistiques EuroMillions</a>.
+    </p>"""
+    else:
+        span = until = stats_html = ""
+
+    date_modified_ld = f'\n    "dateModified": "{recent[0]["date"]}",' if recent else ""
+    title = f"{n} derniers tirages EuroMillions et historique{since}"
+    description = (
+        f"Les {n} derniers tirages EuroMillions{until} : numéros, étoiles et les plus sortis. "
+        f"Tous les tirages{since}, par année."
+    )
 
     years_card = ""
     if years:
@@ -509,7 +554,7 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
         )
         years_card = f"""
   <div class="card">
-    <h2>Par année</h2>
+    <h2>Tous les tirages EuroMillions par année</h2>
     <ul class="arch-list">
 {year_links}
     </ul>
@@ -517,15 +562,15 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
 
     html = page_shell(
         game='euromillions',
-        head=f"""  <title>Archives EuroMillions — Tous les tirages et numéros gagnants</title>
-  <meta name="description" content="Retrouvez tous les résultats des tirages EuroMillions : numéros gagnants et étoiles pour chaque tirage du mardi et vendredi.">
+        head=f"""  <title>{title}</title>
+  <meta name="description" content="{description}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/">
 {FEED_LINK_TAG}
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
-  <meta property="og:title" content="Archives EuroMillions — Tous les numéros gagnants">
-  <meta property="og:description" content="Tous les résultats des tirages EuroMillions avec numéros et étoiles.">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{EM_SITE_URL}/archive/">
   <meta property="og:locale" content="fr_FR">
@@ -534,8 +579,19 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Archives EuroMillions — Tous les numéros gagnants">
-  <meta name="twitter:description" content="Tous les résultats des tirages EuroMillions avec numéros et étoiles depuis 2004.">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{description}">
+
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{title}",
+    "description": "{description}",
+    "url": "{EM_SITE_URL}/archive/",{date_modified_ld}
+    "isPartOf": {{"@type": "WebSite", "name": "Solutions du Jour", "url": "{SITE_URL}/"}}
+  }}
+  </script>
 
   <script type="application/ld+json">
   {{
@@ -548,22 +604,34 @@ def generate_archive_index(entries: list[dict], years: dict[str, list] | None = 
     ]
   }}
   </script>""",
-        h1="""Archives EuroMillions""",
-        header_extra=f"""  <p class="subtitle">{count} tirage{"s" if count > 1 else ""} enregistré{"s" if count > 1 else ""}</p>""",
+        h1=f"""Les {n} derniers tirages EuroMillions""",
+        header_extra=f"""  <p class="subtitle">{span.capitalize()}{" · " if span else ""}{count} tirage{"s" if count > 1 else ""}{since}</p>""",
         body=f"""<nav class="breadcrumb" aria-label="Fil d'Ariane">
   <a href="{SITE_URL}/">Accueil</a> &rsaquo;
   <a href="../">EuroMillions</a> &rsaquo;
   <span>Archives</span>
 </nav>
   <div class="card">
-    <h2>Les {len(recent)} derniers tirages EuroMillions (sur {count} au total)</h2>
+    <h2>Les {n} derniers résultats, du plus récent au plus ancien</h2>
     <p class="fs-sm muted mb-4">
-      Cliquez sur un tirage pour voir les détails. Format : boules | &#9733; étoiles.
-      Pour les tirages plus anciens, consultez les archives par année ci-dessous.
+      Le n°&nbsp;1 est le dernier tirage : les 10, 20 ou 30 derniers tirages sont les premières lignes
+      du tableau. Cliquez sur une date pour voir les gains et le détail du tirage.
     </p>
-    <ul class="arch-list">
-{items_html}
-    </ul>
+    <div class="scroll-x">
+      <table class="data-table draws-table">
+        <thead>
+          <tr>
+            <th class="ta-r">N°</th>
+            <th class="ta-l">Date</th>
+            <th class="ta-l">Numéros</th>
+            <th class="ta-l">Étoiles</th>
+          </tr>
+        </thead>
+        <tbody>
+{rows_html}
+        </tbody>
+      </table>
+    </div>{stats_html}
   </div>
 {years_card}
 
@@ -1557,7 +1625,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
         generate_year_html(y, years[y], prev_y, next_y)
 
     print("[EuroMillions] Génération de docs/euromillions/archive/index.html…")
-    generate_archive_index(past_archives, years, recent_limit=50)
+    generate_archive_index(all_archives, years, recent_limit=50, latest_date=draw_str)
 
     print("[EuroMillions] Calcul des statistiques…")
     em_stats = compute_em_stats(all_archives)

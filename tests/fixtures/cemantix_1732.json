@@ -1,0 +1,6858 @@
+{
+"puzzle_num": 1732,
+"answer": "flagrant",
+"source": "cemantix.certitudes.org, relevé le 2026-11-28 (/nearby + /score)",
+"nearby": [
+{
+"word": "clair",
+"percentile": 1,
+"similarity": 23.94
+},
+{
+"word": "virulent",
+"percentile": 2,
+"similarity": 23.94
+},
+{
+"word": "louable",
+"percentile": 3,
+"similarity": 23.95
+},
+{
+"word": "incongruité",
+"percentile": 4,
+"similarity": 23.95
+},
+{
+"word": "décevoir",
+"percentile": 5,
+"similarity": 23.95
+},
+{
+"word": "maladroitement",
+"percentile": 6,
+"similarity": 23.96
+},
+{
+"word": "négation",
+"percentile": 7,
+"similarity": 23.96
+},
+{
+"word": "irresponsable",
+"percentile": 8,
+"similarity": 23.97
+},
+{
+"word": "lénifier",
+"percentile": 9,
+"similarity": 23.97
+},
+{
+"word": "relever",
+"percentile": 10,
+"similarity": 23.97
+},
+{
+"word": "infériorisation",
+"percentile": 11,
+"similarity": 23.98
+},
+{
+"word": "misogynie",
+"percentile": 12,
+"similarity": 23.98
+},
+{
+"word": "dissimulation",
+"percentile": 13,
+"similarity": 23.99
+},
+{
+"word": "acharnement",
+"percentile": 14,
+"similarity": 23.99
+},
+{
+"word": "inadaptation",
+"percentile": 15,
+"similarity": 23.99
+},
+{
+"word": "redite",
+"percentile": 16,
+"similarity": 24.0
+},
+{
+"word": "corollaire",
+"percentile": 17,
+"similarity": 24.02
+},
+{
+"word": "connivence",
+"percentile": 18,
+"similarity": 24.03
+},
+{
+"word": "linéarité",
+"percentile": 19,
+"similarity": 24.03
+},
+{
+"word": "nantir",
+"percentile": 20,
+"similarity": 24.04
+},
+{
+"word": "corruption",
+"percentile": 21,
+"similarity": 24.04
+},
+{
+"word": "déréalisation",
+"percentile": 22,
+"similarity": 24.04
+},
+{
+"word": "inavoué",
+"percentile": 23,
+"similarity": 24.05
+},
+{
+"word": "lénifiant",
+"percentile": 24,
+"similarity": 24.05
+},
+{
+"word": "immodéré",
+"percentile": 25,
+"similarity": 24.05
+},
+{
+"word": "dénigrement",
+"percentile": 26,
+"similarity": 24.05
+},
+{
+"word": "sévère",
+"percentile": 27,
+"similarity": 24.06
+},
+{
+"word": "visuellement",
+"percentile": 28,
+"similarity": 24.06
+},
+{
+"word": "magouille",
+"percentile": 29,
+"similarity": 24.07
+},
+{
+"word": "trivialité",
+"percentile": 30,
+"similarity": 24.07
+},
+{
+"word": "insatisfaisant",
+"percentile": 31,
+"similarity": 24.07
+},
+{
+"word": "violent",
+"percentile": 32,
+"similarity": 24.08
+},
+{
+"word": "sophisme",
+"percentile": 33,
+"similarity": 24.08
+},
+{
+"word": "amoralité",
+"percentile": 34,
+"similarity": 24.08
+},
+{
+"word": "discordant",
+"percentile": 35,
+"similarity": 24.09
+},
+{
+"word": "fautif",
+"percentile": 36,
+"similarity": 24.09
+},
+{
+"word": "désaxer",
+"percentile": 37,
+"similarity": 24.09
+},
+{
+"word": "tautologique",
+"percentile": 38,
+"similarity": 24.1
+},
+{
+"word": "tartufferie",
+"percentile": 39,
+"similarity": 24.11
+},
+{
+"word": "matraquage",
+"percentile": 40,
+"similarity": 24.11
+},
+{
+"word": "abominable",
+"percentile": 41,
+"similarity": 24.12
+},
+{
+"word": "stigmatisant",
+"percentile": 42,
+"similarity": 24.12
+},
+{
+"word": "imbu",
+"percentile": 43,
+"similarity": 24.13
+},
+{
+"word": "bestialité",
+"percentile": 44,
+"similarity": 24.13
+},
+{
+"word": "gnangnan",
+"percentile": 45,
+"similarity": 24.13
+},
+{
+"word": "rare",
+"percentile": 46,
+"similarity": 24.14
+},
+{
+"word": "déplaire",
+"percentile": 47,
+"similarity": 24.14
+},
+{
+"word": "échec",
+"percentile": 48,
+"similarity": 24.15
+},
+{
+"word": "anomalie",
+"percentile": 49,
+"similarity": 24.16
+},
+{
+"word": "acceptable",
+"percentile": 50,
+"similarity": 24.16
+},
+{
+"word": "inconvenant",
+"percentile": 51,
+"similarity": 24.17
+},
+{
+"word": "désinvolture",
+"percentile": 52,
+"similarity": 24.17
+},
+{
+"word": "répétitif",
+"percentile": 53,
+"similarity": 24.18
+},
+{
+"word": "redire",
+"percentile": 54,
+"similarity": 24.18
+},
+{
+"word": "néfaste",
+"percentile": 55,
+"similarity": 24.18
+},
+{
+"word": "divergent",
+"percentile": 56,
+"similarity": 24.18
+},
+{
+"word": "élitisme",
+"percentile": 57,
+"similarity": 24.19
+},
+{
+"word": "autocensure",
+"percentile": 58,
+"similarity": 24.19
+},
+{
+"word": "asséner",
+"percentile": 59,
+"similarity": 24.19
+},
+{
+"word": "occidentalisation",
+"percentile": 60,
+"similarity": 24.19
+},
+{
+"word": "impuissant",
+"percentile": 61,
+"similarity": 24.19
+},
+{
+"word": "totalement",
+"percentile": 62,
+"similarity": 24.19
+},
+{
+"word": "vacuité",
+"percentile": 63,
+"similarity": 24.2
+},
+{
+"word": "mea-culpa",
+"percentile": 64,
+"similarity": 24.21
+},
+{
+"word": "factice",
+"percentile": 65,
+"similarity": 24.21
+},
+{
+"word": "bouche-trou",
+"percentile": 66,
+"similarity": 24.23
+},
+{
+"word": "verbalisme",
+"percentile": 67,
+"similarity": 24.24
+},
+{
+"word": "surestimer",
+"percentile": 68,
+"similarity": 24.24
+},
+{
+"word": "palpable",
+"percentile": 69,
+"similarity": 24.25
+},
+{
+"word": "ouvertement",
+"percentile": 70,
+"similarity": 24.25
+},
+{
+"word": "latent",
+"percentile": 71,
+"similarity": 24.25
+},
+{
+"word": "simplificateur",
+"percentile": 72,
+"similarity": 24.25
+},
+{
+"word": "vicier",
+"percentile": 73,
+"similarity": 24.26
+},
+{
+"word": "abâtardissement",
+"percentile": 74,
+"similarity": 24.26
+},
+{
+"word": "ridiculiser",
+"percentile": 75,
+"similarity": 24.26
+},
+{
+"word": "malhonnêtement",
+"percentile": 76,
+"similarity": 24.26
+},
+{
+"word": "mesquinerie",
+"percentile": 77,
+"similarity": 24.26
+},
+{
+"word": "exactement",
+"percentile": 78,
+"similarity": 24.26
+},
+{
+"word": "fatuité",
+"percentile": 79,
+"similarity": 24.26
+},
+{
+"word": "infliger",
+"percentile": 80,
+"similarity": 24.27
+},
+{
+"word": "statistiquement",
+"percentile": 81,
+"similarity": 24.28
+},
+{
+"word": "légitime",
+"percentile": 82,
+"similarity": 24.29
+},
+{
+"word": "fauter",
+"percentile": 83,
+"similarity": 24.29
+},
+{
+"word": "déconsidérer",
+"percentile": 84,
+"similarity": 24.29
+},
+{
+"word": "exagérément",
+"percentile": 85,
+"similarity": 24.29
+},
+{
+"word": "manifester",
+"percentile": 86,
+"similarity": 24.29
+},
+{
+"word": "subreptice",
+"percentile": 87,
+"similarity": 24.3
+},
+{
+"word": "déconsidération",
+"percentile": 88,
+"similarity": 24.3
+},
+{
+"word": "surjouer",
+"percentile": 89,
+"similarity": 24.3
+},
+{
+"word": "phénoménal",
+"percentile": 90,
+"similarity": 24.3
+},
+{
+"word": "davantage",
+"percentile": 91,
+"similarity": 24.31
+},
+{
+"word": "pervertir",
+"percentile": 92,
+"similarity": 24.31
+},
+{
+"word": "éviter",
+"percentile": 93,
+"similarity": 24.32
+},
+{
+"word": "puéril",
+"percentile": 94,
+"similarity": 24.33
+},
+{
+"word": "raté",
+"percentile": 95,
+"similarity": 24.33
+},
+{
+"word": "contraster",
+"percentile": 96,
+"similarity": 24.33
+},
+{
+"word": "pur",
+"percentile": 97,
+"similarity": 24.33
+},
+{
+"word": "méprise",
+"percentile": 98,
+"similarity": 24.35
+},
+{
+"word": "oser",
+"percentile": 99,
+"similarity": 24.35
+},
+{
+"word": "laisser",
+"percentile": 100,
+"similarity": 24.37
+},
+{
+"word": "trivial",
+"percentile": 101,
+"similarity": 24.37
+},
+{
+"word": "pachydermique",
+"percentile": 102,
+"similarity": 24.37
+},
+{
+"word": "inapproprié",
+"percentile": 103,
+"similarity": 24.38
+},
+{
+"word": "épiloguer",
+"percentile": 104,
+"similarity": 24.38
+},
+{
+"word": "pléthore",
+"percentile": 105,
+"similarity": 24.38
+},
+{
+"word": "oublier",
+"percentile": 106,
+"similarity": 24.39
+},
+{
+"word": "incongru",
+"percentile": 107,
+"similarity": 24.4
+},
+{
+"word": "dévalorisant",
+"percentile": 108,
+"similarity": 24.4
+},
+{
+"word": "pauvre",
+"percentile": 109,
+"similarity": 24.4
+},
+{
+"word": "gauchir",
+"percentile": 110,
+"similarity": 24.41
+},
+{
+"word": "irrationalité",
+"percentile": 111,
+"similarity": 24.41
+},
+{
+"word": "affliger",
+"percentile": 112,
+"similarity": 24.41
+},
+{
+"word": "déstabiliser",
+"percentile": 113,
+"similarity": 24.41
+},
+{
+"word": "condescendance",
+"percentile": 114,
+"similarity": 24.42
+},
+{
+"word": "illégitimité",
+"percentile": 115,
+"similarity": 24.43
+},
+{
+"word": "caricaturer",
+"percentile": 116,
+"similarity": 24.43
+},
+{
+"word": "très",
+"percentile": 117,
+"similarity": 24.43
+},
+{
+"word": "lassitude",
+"percentile": 118,
+"similarity": 24.44
+},
+{
+"word": "repoussant",
+"percentile": 119,
+"similarity": 24.45
+},
+{
+"word": "duperie",
+"percentile": 120,
+"similarity": 24.45
+},
+{
+"word": "prévaloir",
+"percentile": 121,
+"similarity": 24.45
+},
+{
+"word": "rabâchage",
+"percentile": 122,
+"similarity": 24.46
+},
+{
+"word": "démagogie",
+"percentile": 123,
+"similarity": 24.46
+},
+{
+"word": "fébrilité",
+"percentile": 124,
+"similarity": 24.48
+},
+{
+"word": "apercevoir",
+"percentile": 125,
+"similarity": 24.48
+},
+{
+"word": "disconvenir",
+"percentile": 126,
+"similarity": 24.49
+},
+{
+"word": "demi-mesure",
+"percentile": 127,
+"similarity": 24.5
+},
+{
+"word": "abject",
+"percentile": 128,
+"similarity": 24.5
+},
+{
+"word": "améliorable",
+"percentile": 129,
+"similarity": 24.51
+},
+{
+"word": "arrogant",
+"percentile": 130,
+"similarity": 24.52
+},
+{
+"word": "victimaire",
+"percentile": 131,
+"similarity": 24.52
+},
+{
+"word": "combler",
+"percentile": 132,
+"similarity": 24.54
+},
+{
+"word": "handicapant",
+"percentile": 133,
+"similarity": 24.54
+},
+{
+"word": "sectarisme",
+"percentile": 134,
+"similarity": 24.55
+},
+{
+"word": "passable",
+"percentile": 135,
+"similarity": 24.56
+},
+{
+"word": "démagogique",
+"percentile": 136,
+"similarity": 24.56
+},
+{
+"word": "écoeurer",
+"percentile": 137,
+"similarity": 24.56
+},
+{
+"word": "bourde",
+"percentile": 138,
+"similarity": 24.56
+},
+{
+"word": "parfait",
+"percentile": 139,
+"similarity": 24.58
+},
+{
+"word": "palinodie",
+"percentile": 140,
+"similarity": 24.58
+},
+{
+"word": "désaveu",
+"percentile": 141,
+"similarity": 24.58
+},
+{
+"word": "refléter",
+"percentile": 142,
+"similarity": 24.58
+},
+{
+"word": "immoral",
+"percentile": 143,
+"similarity": 24.59
+},
+{
+"word": "refus",
+"percentile": 144,
+"similarity": 24.6
+},
+{
+"word": "disproportionner",
+"percentile": 145,
+"similarity": 24.61
+},
+{
+"word": "admettre",
+"percentile": 146,
+"similarity": 24.62
+},
+{
+"word": "arranger",
+"percentile": 147,
+"similarity": 24.62
+},
+{
+"word": "prédominance",
+"percentile": 148,
+"similarity": 24.62
+},
+{
+"word": "perversement",
+"percentile": 149,
+"similarity": 24.63
+},
+{
+"word": "frustrant",
+"percentile": 150,
+"similarity": 24.66
+},
+{
+"word": "honteusement",
+"percentile": 151,
+"similarity": 24.66
+},
+{
+"word": "ratage",
+"percentile": 152,
+"similarity": 24.67
+},
+{
+"word": "causer",
+"percentile": 153,
+"similarity": 24.68
+},
+{
+"word": "bidonnage",
+"percentile": 154,
+"similarity": 24.69
+},
+{
+"word": "malfaisance",
+"percentile": 155,
+"similarity": 24.7
+},
+{
+"word": "normal",
+"percentile": 156,
+"similarity": 24.7
+},
+{
+"word": "dérapage",
+"percentile": 157,
+"similarity": 24.7
+},
+{
+"word": "empêtrer",
+"percentile": 158,
+"similarity": 24.71
+},
+{
+"word": "difficile",
+"percentile": 159,
+"similarity": 24.71
+},
+{
+"word": "exorbitant",
+"percentile": 160,
+"similarity": 24.72
+},
+{
+"word": "pouvoir",
+"percentile": 161,
+"similarity": 24.73
+},
+{
+"word": "fréquent",
+"percentile": 162,
+"similarity": 24.74
+},
+{
+"word": "vantardise",
+"percentile": 163,
+"similarity": 24.75
+},
+{
+"word": "américanisation",
+"percentile": 164,
+"similarity": 24.75
+},
+{
+"word": "bêtement",
+"percentile": 165,
+"similarity": 24.75
+},
+{
+"word": "rattraper",
+"percentile": 166,
+"similarity": 24.76
+},
+{
+"word": "ressemblant",
+"percentile": 167,
+"similarity": 24.76
+},
+{
+"word": "désarmant",
+"percentile": 168,
+"similarity": 24.77
+},
+{
+"word": "significatif",
+"percentile": 169,
+"similarity": 24.78
+},
+{
+"word": "gentillet",
+"percentile": 170,
+"similarity": 24.78
+},
+{
+"word": "semblant",
+"percentile": 171,
+"similarity": 24.78
+},
+{
+"word": "déliquescence",
+"percentile": 172,
+"similarity": 24.79
+},
+{
+"word": "surclasser",
+"percentile": 173,
+"similarity": 24.79
+},
+{
+"word": "déséquilibrer",
+"percentile": 174,
+"similarity": 24.79
+},
+{
+"word": "pénalisant",
+"percentile": 175,
+"similarity": 24.8
+},
+{
+"word": "mièvrerie",
+"percentile": 176,
+"similarity": 24.8
+},
+{
+"word": "offensant",
+"percentile": 177,
+"similarity": 24.82
+},
+{
+"word": "colonialiste",
+"percentile": 178,
+"similarity": 24.82
+},
+{
+"word": "automaticité",
+"percentile": 179,
+"similarity": 24.82
+},
+{
+"word": "dérisoire",
+"percentile": 180,
+"similarity": 24.82
+},
+{
+"word": "sentimentalisme",
+"percentile": 181,
+"similarity": 24.83
+},
+{
+"word": "laxiste",
+"percentile": 182,
+"similarity": 24.84
+},
+{
+"word": "attarder",
+"percentile": 183,
+"similarity": 24.87
+},
+{
+"word": "sensationnalisme",
+"percentile": 184,
+"similarity": 24.87
+},
+{
+"word": "fortuit",
+"percentile": 185,
+"similarity": 24.87
+},
+{
+"word": "sournoiserie",
+"percentile": 186,
+"similarity": 24.88
+},
+{
+"word": "autosatisfaction",
+"percentile": 187,
+"similarity": 24.88
+},
+{
+"word": "exécrable",
+"percentile": 188,
+"similarity": 24.88
+},
+{
+"word": "logomachie",
+"percentile": 189,
+"similarity": 24.89
+},
+{
+"word": "incartade",
+"percentile": 190,
+"similarity": 24.89
+},
+{
+"word": "inapplicable",
+"percentile": 191,
+"similarity": 24.89
+},
+{
+"word": "minorité",
+"percentile": 192,
+"similarity": 24.9
+},
+{
+"word": "majorité",
+"percentile": 193,
+"similarity": 24.91
+},
+{
+"word": "impossibilité",
+"percentile": 194,
+"similarity": 24.91
+},
+{
+"word": "cinglant",
+"percentile": 195,
+"similarity": 24.92
+},
+{
+"word": "mièvre",
+"percentile": 196,
+"similarity": 24.97
+},
+{
+"word": "starification",
+"percentile": 197,
+"similarity": 24.98
+},
+{
+"word": "petitesse",
+"percentile": 198,
+"similarity": 24.98
+},
+{
+"word": "débile",
+"percentile": 199,
+"similarity": 24.98
+},
+{
+"word": "abusif",
+"percentile": 200,
+"similarity": 24.99
+},
+{
+"word": "opposition",
+"percentile": 201,
+"similarity": 24.99
+},
+{
+"word": "manichéisme",
+"percentile": 202,
+"similarity": 24.99
+},
+{
+"word": "contenter",
+"percentile": 203,
+"similarity": 24.99
+},
+{
+"word": "inopérant",
+"percentile": 204,
+"similarity": 25.0
+},
+{
+"word": "foireux",
+"percentile": 205,
+"similarity": 25.01
+},
+{
+"word": "confondre",
+"percentile": 206,
+"similarity": 25.01
+},
+{
+"word": "empiètement",
+"percentile": 207,
+"similarity": 25.02
+},
+{
+"word": "excuse",
+"percentile": 208,
+"similarity": 25.02
+},
+{
+"word": "pourquoi",
+"percentile": 209,
+"similarity": 25.02
+},
+{
+"word": "ressasser",
+"percentile": 210,
+"similarity": 25.03
+},
+{
+"word": "lacune",
+"percentile": 211,
+"similarity": 25.03
+},
+{
+"word": "nullement",
+"percentile": 212,
+"similarity": 25.03
+},
+{
+"word": "rigorisme",
+"percentile": 213,
+"similarity": 25.03
+},
+{
+"word": "mégalomanie",
+"percentile": 214,
+"similarity": 25.04
+},
+{
+"word": "mimétisme",
+"percentile": 215,
+"similarity": 25.04
+},
+{
+"word": "déséquilibre",
+"percentile": 216,
+"similarity": 25.04
+},
+{
+"word": "scabreux",
+"percentile": 217,
+"similarity": 25.06
+},
+{
+"word": "dramatiquement",
+"percentile": 218,
+"similarity": 25.1
+},
+{
+"word": "dissonant",
+"percentile": 219,
+"similarity": 25.1
+},
+{
+"word": "disfonctionnement",
+"percentile": 220,
+"similarity": 25.1
+},
+{
+"word": "quelque",
+"percentile": 221,
+"similarity": 25.1
+},
+{
+"word": "lâcheté",
+"percentile": 222,
+"similarity": 25.11
+},
+{
+"word": "répétitivité",
+"percentile": 223,
+"similarity": 25.11
+},
+{
+"word": "tolérable",
+"percentile": 224,
+"similarity": 25.11
+},
+{
+"word": "inversement",
+"percentile": 225,
+"similarity": 25.15
+},
+{
+"word": "sévèrement",
+"percentile": 226,
+"similarity": 25.16
+},
+{
+"word": "statisme",
+"percentile": 227,
+"similarity": 25.17
+},
+{
+"word": "aveu",
+"percentile": 228,
+"similarity": 25.17
+},
+{
+"word": "interversion",
+"percentile": 229,
+"similarity": 25.17
+},
+{
+"word": "opportuniste",
+"percentile": 230,
+"similarity": 25.18
+},
+{
+"word": "sérieusement",
+"percentile": 231,
+"similarity": 25.18
+},
+{
+"word": "relativement",
+"percentile": 232,
+"similarity": 25.19
+},
+{
+"word": "disqualification",
+"percentile": 233,
+"similarity": 25.19
+},
+{
+"word": "indu",
+"percentile": 234,
+"similarity": 25.19
+},
+{
+"word": "étroitesse",
+"percentile": 235,
+"similarity": 25.19
+},
+{
+"word": "schizophrénique",
+"percentile": 236,
+"similarity": 25.2
+},
+{
+"word": "brider",
+"percentile": 237,
+"similarity": 25.22
+},
+{
+"word": "fustiger",
+"percentile": 238,
+"similarity": 25.23
+},
+{
+"word": "prétendu",
+"percentile": 239,
+"similarity": 25.23
+},
+{
+"word": "négliger",
+"percentile": 240,
+"similarity": 25.23
+},
+{
+"word": "conséquence",
+"percentile": 241,
+"similarity": 25.24
+},
+{
+"word": "unilatéral",
+"percentile": 242,
+"similarity": 25.24
+},
+{
+"word": "franchouillard",
+"percentile": 243,
+"similarity": 25.24
+},
+{
+"word": "mirobolant",
+"percentile": 244,
+"similarity": 25.25
+},
+{
+"word": "ethnocentrique",
+"percentile": 245,
+"similarity": 25.25
+},
+{
+"word": "ridiculement",
+"percentile": 246,
+"similarity": 25.26
+},
+{
+"word": "parfaitement",
+"percentile": 247,
+"similarity": 25.28
+},
+{
+"word": "surévaluation",
+"percentile": 248,
+"similarity": 25.3
+},
+{
+"word": "étonnamment",
+"percentile": 249,
+"similarity": 25.3
+},
+{
+"word": "victimisation",
+"percentile": 250,
+"similarity": 25.31
+},
+{
+"word": "ersatz",
+"percentile": 251,
+"similarity": 25.32
+},
+{
+"word": "singulièrement",
+"percentile": 252,
+"similarity": 25.34
+},
+{
+"word": "protagoniste",
+"percentile": 253,
+"similarity": 25.35
+},
+{
+"word": "si",
+"percentile": 254,
+"similarity": 25.35
+},
+{
+"word": "déconnection",
+"percentile": 255,
+"similarity": 25.36
+},
+{
+"word": "fascisant",
+"percentile": 256,
+"similarity": 25.36
+},
+{
+"word": "hargne",
+"percentile": 257,
+"similarity": 25.36
+},
+{
+"word": "découler",
+"percentile": 258,
+"similarity": 25.38
+},
+{
+"word": "ennuyeux",
+"percentile": 259,
+"similarity": 25.38
+},
+{
+"word": "fadasse",
+"percentile": 260,
+"similarity": 25.38
+},
+{
+"word": "incontestablement",
+"percentile": 261,
+"similarity": 25.39
+},
+{
+"word": "décidément",
+"percentile": 262,
+"similarity": 25.39
+},
+{
+"word": "clinquant",
+"percentile": 263,
+"similarity": 25.4
+},
+{
+"word": "gesticulation",
+"percentile": 264,
+"similarity": 25.41
+},
+{
+"word": "égratigner",
+"percentile": 265,
+"similarity": 25.41
+},
+{
+"word": "évoquer",
+"percentile": 266,
+"similarity": 25.42
+},
+{
+"word": "demeuré",
+"percentile": 267,
+"similarity": 25.42
+},
+{
+"word": "vieillot",
+"percentile": 268,
+"similarity": 25.42
+},
+{
+"word": "blâmer",
+"percentile": 269,
+"similarity": 25.43
+},
+{
+"word": "accuser",
+"percentile": 270,
+"similarity": 25.43
+},
+{
+"word": "agressivité",
+"percentile": 271,
+"similarity": 25.45
+},
+{
+"word": "repoussoir",
+"percentile": 272,
+"similarity": 25.45
+},
+{
+"word": "méprendre",
+"percentile": 273,
+"similarity": 25.46
+},
+{
+"word": "cyniquement",
+"percentile": 274,
+"similarity": 25.46
+},
+{
+"word": "absent",
+"percentile": 275,
+"similarity": 25.48
+},
+{
+"word": "désaffection",
+"percentile": 276,
+"similarity": 25.48
+},
+{
+"word": "recul",
+"percentile": 277,
+"similarity": 25.49
+},
+{
+"word": "non",
+"percentile": 278,
+"similarity": 25.49
+},
+{
+"word": "immixtion",
+"percentile": 279,
+"similarity": 25.5
+},
+{
+"word": "galopant",
+"percentile": 280,
+"similarity": 25.5
+},
+{
+"word": "bévue",
+"percentile": 281,
+"similarity": 25.52
+},
+{
+"word": "vexant",
+"percentile": 282,
+"similarity": 25.52
+},
+{
+"word": "haïssable",
+"percentile": 283,
+"similarity": 25.54
+},
+{
+"word": "méprisant",
+"percentile": 284,
+"similarity": 25.54
+},
+{
+"word": "craindre",
+"percentile": 285,
+"similarity": 25.55
+},
+{
+"word": "contradictoire",
+"percentile": 286,
+"similarity": 25.55
+},
+{
+"word": "feinter",
+"percentile": 287,
+"similarity": 25.55
+},
+{
+"word": "mentalité",
+"percentile": 288,
+"similarity": 25.56
+},
+{
+"word": "côté",
+"percentile": 289,
+"similarity": 25.56
+},
+{
+"word": "trucage",
+"percentile": 290,
+"similarity": 25.57
+},
+{
+"word": "comparer",
+"percentile": 291,
+"similarity": 25.58
+},
+{
+"word": "notable",
+"percentile": 292,
+"similarity": 25.59
+},
+{
+"word": "foncièrement",
+"percentile": 293,
+"similarity": 25.63
+},
+{
+"word": "négligeable",
+"percentile": 294,
+"similarity": 25.63
+},
+{
+"word": "agressif",
+"percentile": 295,
+"similarity": 25.63
+},
+{
+"word": "uniformité",
+"percentile": 296,
+"similarity": 25.63
+},
+{
+"word": "spectaculaire",
+"percentile": 297,
+"similarity": 25.64
+},
+{
+"word": "insipide",
+"percentile": 298,
+"similarity": 25.66
+},
+{
+"word": "répréhensible",
+"percentile": 299,
+"similarity": 25.66
+},
+{
+"word": "flou",
+"percentile": 300,
+"similarity": 25.66
+},
+{
+"word": "déjà",
+"percentile": 301,
+"similarity": 25.68
+},
+{
+"word": "sentiment",
+"percentile": 302,
+"similarity": 25.69
+},
+{
+"word": "sûrement",
+"percentile": 303,
+"similarity": 25.69
+},
+{
+"word": "systématiquement",
+"percentile": 304,
+"similarity": 25.7
+},
+{
+"word": "indubitablement",
+"percentile": 305,
+"similarity": 25.7
+},
+{
+"word": "ingérable",
+"percentile": 306,
+"similarity": 25.72
+},
+{
+"word": "vexatoire",
+"percentile": 307,
+"similarity": 25.72
+},
+{
+"word": "passe-droit",
+"percentile": 308,
+"similarity": 25.73
+},
+{
+"word": "apathie",
+"percentile": 309,
+"similarity": 25.73
+},
+{
+"word": "dissymétrie",
+"percentile": 310,
+"similarity": 25.75
+},
+{
+"word": "lenteur",
+"percentile": 311,
+"similarity": 25.75
+},
+{
+"word": "indifférenciation",
+"percentile": 312,
+"similarity": 25.76
+},
+{
+"word": "dérive",
+"percentile": 313,
+"similarity": 25.77
+},
+{
+"word": "outrageux",
+"percentile": 314,
+"similarity": 25.78
+},
+{
+"word": "contrit",
+"percentile": 315,
+"similarity": 25.79
+},
+{
+"word": "complaisant",
+"percentile": 316,
+"similarity": 25.79
+},
+{
+"word": "homogénéité",
+"percentile": 317,
+"similarity": 25.79
+},
+{
+"word": "inintelligence",
+"percentile": 318,
+"similarity": 25.79
+},
+{
+"word": "démotivation",
+"percentile": 319,
+"similarity": 25.79
+},
+{
+"word": "inquiéter",
+"percentile": 320,
+"similarity": 25.8
+},
+{
+"word": "bâclage",
+"percentile": 321,
+"similarity": 25.8
+},
+{
+"word": "discernable",
+"percentile": 322,
+"similarity": 25.82
+},
+{
+"word": "vilipender",
+"percentile": 323,
+"similarity": 25.83
+},
+{
+"word": "divergence",
+"percentile": 324,
+"similarity": 25.83
+},
+{
+"word": "clientélisme",
+"percentile": 325,
+"similarity": 25.84
+},
+{
+"word": "considérer",
+"percentile": 326,
+"similarity": 25.84
+},
+{
+"word": "camoufler",
+"percentile": 327,
+"similarity": 25.85
+},
+{
+"word": "monstrueux",
+"percentile": 328,
+"similarity": 25.86
+},
+{
+"word": "pinailler",
+"percentile": 329,
+"similarity": 25.89
+},
+{
+"word": "atténuer",
+"percentile": 330,
+"similarity": 25.9
+},
+{
+"word": "heurter",
+"percentile": 331,
+"similarity": 25.91
+},
+{
+"word": "délitescence",
+"percentile": 332,
+"similarity": 25.92
+},
+{
+"word": "inéquitable",
+"percentile": 333,
+"similarity": 25.93
+},
+{
+"word": "déni",
+"percentile": 334,
+"similarity": 25.93
+},
+{
+"word": "gêner",
+"percentile": 335,
+"similarity": 25.95
+},
+{
+"word": "insurmontable",
+"percentile": 336,
+"similarity": 25.95
+},
+{
+"word": "collusion",
+"percentile": 337,
+"similarity": 25.96
+},
+{
+"word": "hypocrite",
+"percentile": 338,
+"similarity": 25.97
+},
+{
+"word": "irraisonné",
+"percentile": 339,
+"similarity": 25.98
+},
+{
+"word": "abstentionnisme",
+"percentile": 340,
+"similarity": 25.98
+},
+{
+"word": "triomphaliste",
+"percentile": 341,
+"similarity": 25.98
+},
+{
+"word": "spécieux",
+"percentile": 342,
+"similarity": 26.01
+},
+{
+"word": "inégalitaire",
+"percentile": 343,
+"similarity": 26.01
+},
+{
+"word": "fade",
+"percentile": 344,
+"similarity": 26.02
+},
+{
+"word": "absolu",
+"percentile": 345,
+"similarity": 26.02
+},
+{
+"word": "agacement",
+"percentile": 346,
+"similarity": 26.02
+},
+{
+"word": "éloquent",
+"percentile": 347,
+"similarity": 26.02
+},
+{
+"word": "pontifier",
+"percentile": 348,
+"similarity": 26.03
+},
+{
+"word": "insistance",
+"percentile": 349,
+"similarity": 26.07
+},
+{
+"word": "incorrect",
+"percentile": 350,
+"similarity": 26.07
+},
+{
+"word": "indéfendable",
+"percentile": 351,
+"similarity": 26.07
+},
+{
+"word": "décrier",
+"percentile": 352,
+"similarity": 26.08
+},
+{
+"word": "surestimation",
+"percentile": 353,
+"similarity": 26.08
+},
+{
+"word": "mesquin",
+"percentile": 354,
+"similarity": 26.09
+},
+{
+"word": "atterrant",
+"percentile": 355,
+"similarity": 26.09
+},
+{
+"word": "ironiquement",
+"percentile": 356,
+"similarity": 26.09
+},
+{
+"word": "engendrer",
+"percentile": 357,
+"similarity": 26.12
+},
+{
+"word": "obliger",
+"percentile": 358,
+"similarity": 26.13
+},
+{
+"word": "éluder",
+"percentile": 359,
+"similarity": 26.13
+},
+{
+"word": "faiblard",
+"percentile": 360,
+"similarity": 26.13
+},
+{
+"word": "inutile",
+"percentile": 361,
+"similarity": 26.15
+},
+{
+"word": "servilité",
+"percentile": 362,
+"similarity": 26.16
+},
+{
+"word": "pincette",
+"percentile": 363,
+"similarity": 26.18
+},
+{
+"word": "escamoter",
+"percentile": 364,
+"similarity": 26.18
+},
+{
+"word": "prédominer",
+"percentile": 365,
+"similarity": 26.21
+},
+{
+"word": "complètement",
+"percentile": 366,
+"similarity": 26.22
+},
+{
+"word": "antiphrase",
+"percentile": 367,
+"similarity": 26.23
+},
+{
+"word": "gros",
+"percentile": 368,
+"similarity": 26.23
+},
+{
+"word": "imposer",
+"percentile": 369,
+"similarity": 26.24
+},
+{
+"word": "bavure",
+"percentile": 370,
+"similarity": 26.24
+},
+{
+"word": "injouable",
+"percentile": 371,
+"similarity": 26.25
+},
+{
+"word": "imprévoyance",
+"percentile": 372,
+"similarity": 26.27
+},
+{
+"word": "dépourvoir",
+"percentile": 373,
+"similarity": 26.28
+},
+{
+"word": "tendancieux",
+"percentile": 374,
+"similarity": 26.29
+},
+{
+"word": "imputable",
+"percentile": 375,
+"similarity": 26.29
+},
+{
+"word": "arriération",
+"percentile": 376,
+"similarity": 26.29
+},
+{
+"word": "ressentir",
+"percentile": 377,
+"similarity": 26.29
+},
+{
+"word": "invoquer",
+"percentile": 378,
+"similarity": 26.3
+},
+{
+"word": "à-peu-près",
+"percentile": 379,
+"similarity": 26.31
+},
+{
+"word": "constatation",
+"percentile": 380,
+"similarity": 26.33
+},
+{
+"word": "bellicisme",
+"percentile": 381,
+"similarity": 26.33
+},
+{
+"word": "monstrueusement",
+"percentile": 382,
+"similarity": 26.34
+},
+{
+"word": "tolérer",
+"percentile": 383,
+"similarity": 26.34
+},
+{
+"word": "panurgisme",
+"percentile": 384,
+"similarity": 26.34
+},
+{
+"word": "contre-vérité",
+"percentile": 385,
+"similarity": 26.35
+},
+{
+"word": "scandaleusement",
+"percentile": 386,
+"similarity": 26.37
+},
+{
+"word": "comparaison",
+"percentile": 387,
+"similarity": 26.38
+},
+{
+"word": "abuser",
+"percentile": 388,
+"similarity": 26.38
+},
+{
+"word": "problème",
+"percentile": 389,
+"similarity": 26.39
+},
+{
+"word": "autoritaire",
+"percentile": 390,
+"similarity": 26.4
+},
+{
+"word": "mensonge",
+"percentile": 391,
+"similarity": 26.4
+},
+{
+"word": "quand",
+"percentile": 392,
+"similarity": 26.4
+},
+{
+"word": "étayer",
+"percentile": 393,
+"similarity": 26.42
+},
+{
+"word": "propos",
+"percentile": 394,
+"similarity": 26.43
+},
+{
+"word": "toutefois",
+"percentile": 395,
+"similarity": 26.47
+},
+{
+"word": "pis-aller",
+"percentile": 396,
+"similarity": 26.48
+},
+{
+"word": "paupérisation",
+"percentile": 397,
+"similarity": 26.49
+},
+{
+"word": "fondamentalement",
+"percentile": 398,
+"similarity": 26.5
+},
+{
+"word": "démarquage",
+"percentile": 399,
+"similarity": 26.51
+},
+{
+"word": "disqualifier",
+"percentile": 400,
+"similarity": 26.51
+},
+{
+"word": "couardise",
+"percentile": 401,
+"similarity": 26.52
+},
+{
+"word": "machiste",
+"percentile": 402,
+"similarity": 26.55
+},
+{
+"word": "ostensible",
+"percentile": 403,
+"similarity": 26.56
+},
+{
+"word": "crétinisme",
+"percentile": 404,
+"similarity": 26.56
+},
+{
+"word": "pathétique",
+"percentile": 405,
+"similarity": 26.57
+},
+{
+"word": "pardonnable",
+"percentile": 406,
+"similarity": 26.57
+},
+{
+"word": "idéologie",
+"percentile": 407,
+"similarity": 26.58
+},
+{
+"word": "infime",
+"percentile": 408,
+"similarity": 26.59
+},
+{
+"word": "irrémédiable",
+"percentile": 409,
+"similarity": 26.6
+},
+{
+"word": "enclin",
+"percentile": 410,
+"similarity": 26.61
+},
+{
+"word": "partial",
+"percentile": 411,
+"similarity": 26.63
+},
+{
+"word": "inévitablement",
+"percentile": 412,
+"similarity": 26.64
+},
+{
+"word": "crédibilité",
+"percentile": 413,
+"similarity": 26.65
+},
+{
+"word": "anodin",
+"percentile": 414,
+"similarity": 26.66
+},
+{
+"word": "sempiternel",
+"percentile": 415,
+"similarity": 26.66
+},
+{
+"word": "cabotiner",
+"percentile": 416,
+"similarity": 26.66
+},
+{
+"word": "réalisme",
+"percentile": 417,
+"similarity": 26.67
+},
+{
+"word": "opposer",
+"percentile": 418,
+"similarity": 26.68
+},
+{
+"word": "passivité",
+"percentile": 419,
+"similarity": 26.69
+},
+{
+"word": "inexpressif",
+"percentile": 420,
+"similarity": 26.7
+},
+{
+"word": "suivisme",
+"percentile": 421,
+"similarity": 26.72
+},
+{
+"word": "dispensable",
+"percentile": 422,
+"similarity": 26.73
+},
+{
+"word": "pantalonnade",
+"percentile": 423,
+"similarity": 26.73
+},
+{
+"word": "attitude",
+"percentile": 424,
+"similarity": 26.74
+},
+{
+"word": "perversité",
+"percentile": 425,
+"similarity": 26.75
+},
+{
+"word": "fort",
+"percentile": 426,
+"similarity": 26.76
+},
+{
+"word": "prévarication",
+"percentile": 427,
+"similarity": 26.77
+},
+{
+"word": "persistance",
+"percentile": 428,
+"similarity": 26.77
+},
+{
+"word": "gauchisant",
+"percentile": 429,
+"similarity": 26.78
+},
+{
+"word": "outrageusement",
+"percentile": 430,
+"similarity": 26.78
+},
+{
+"word": "stupide",
+"percentile": 431,
+"similarity": 26.78
+},
+{
+"word": "insanité",
+"percentile": 432,
+"similarity": 26.79
+},
+{
+"word": "hasardeux",
+"percentile": 433,
+"similarity": 26.8
+},
+{
+"word": "défaillant",
+"percentile": 434,
+"similarity": 26.82
+},
+{
+"word": "inconsidéré",
+"percentile": 435,
+"similarity": 26.82
+},
+{
+"word": "inefficace",
+"percentile": 436,
+"similarity": 26.83
+},
+{
+"word": "pingrerie",
+"percentile": 437,
+"similarity": 26.85
+},
+{
+"word": "exemple",
+"percentile": 438,
+"similarity": 26.85
+},
+{
+"word": "aucunement",
+"percentile": 439,
+"similarity": 26.86
+},
+{
+"word": "ostensiblement",
+"percentile": 440,
+"similarity": 26.86
+},
+{
+"word": "négativisme",
+"percentile": 441,
+"similarity": 26.89
+},
+{
+"word": "avoir",
+"percentile": 442,
+"similarity": 26.89
+},
+{
+"word": "ridiculisation",
+"percentile": 443,
+"similarity": 26.89
+},
+{
+"word": "tort",
+"percentile": 444,
+"similarity": 26.9
+},
+{
+"word": "dérangeant",
+"percentile": 445,
+"similarity": 26.9
+},
+{
+"word": "ineptie",
+"percentile": 446,
+"similarity": 26.91
+},
+{
+"word": "coupable",
+"percentile": 447,
+"similarity": 26.92
+},
+{
+"word": "fainéantise",
+"percentile": 448,
+"similarity": 26.94
+},
+{
+"word": "corroborer",
+"percentile": 449,
+"similarity": 26.96
+},
+{
+"word": "piètre",
+"percentile": 450,
+"similarity": 26.96
+},
+{
+"word": "grandiloquence",
+"percentile": 451,
+"similarity": 26.96
+},
+{
+"word": "sinon",
+"percentile": 452,
+"similarity": 26.97
+},
+{
+"word": "impudence",
+"percentile": 453,
+"similarity": 26.99
+},
+{
+"word": "pratiquement",
+"percentile": 454,
+"similarity": 27.0
+},
+{
+"word": "sérieux",
+"percentile": 455,
+"similarity": 27.0
+},
+{
+"word": "autoritarisme",
+"percentile": 456,
+"similarity": 27.0
+},
+{
+"word": "nombrilisme",
+"percentile": 457,
+"similarity": 27.03
+},
+{
+"word": "gaucherie",
+"percentile": 458,
+"similarity": 27.03
+},
+{
+"word": "honnêtement",
+"percentile": 459,
+"similarity": 27.03
+},
+{
+"word": "superficiellement",
+"percentile": 460,
+"similarity": 27.04
+},
+{
+"word": "hallucinant",
+"percentile": 461,
+"similarity": 27.04
+},
+{
+"word": "lourdeur",
+"percentile": 462,
+"similarity": 27.06
+},
+{
+"word": "égocentrisme",
+"percentile": 463,
+"similarity": 27.07
+},
+{
+"word": "éculer",
+"percentile": 464,
+"similarity": 27.07
+},
+{
+"word": "sidérer",
+"percentile": 465,
+"similarity": 27.07
+},
+{
+"word": "louvoiement",
+"percentile": 466,
+"similarity": 27.08
+},
+{
+"word": "anachronique",
+"percentile": 467,
+"similarity": 27.09
+},
+{
+"word": "dramatique",
+"percentile": 468,
+"similarity": 27.09
+},
+{
+"word": "imparfait",
+"percentile": 469,
+"similarity": 27.09
+},
+{
+"word": "gâchis",
+"percentile": 470,
+"similarity": 27.1
+},
+{
+"word": "idéologique",
+"percentile": 471,
+"similarity": 27.1
+},
+{
+"word": "effrayant",
+"percentile": 472,
+"similarity": 27.13
+},
+{
+"word": "minable",
+"percentile": 473,
+"similarity": 27.14
+},
+{
+"word": "survalorisation",
+"percentile": 474,
+"similarity": 27.15
+},
+{
+"word": "manichéen",
+"percentile": 475,
+"similarity": 27.15
+},
+{
+"word": "inacceptable",
+"percentile": 476,
+"similarity": 27.16
+},
+{
+"word": "réalité",
+"percentile": 477,
+"similarity": 27.18
+},
+{
+"word": "infériorité",
+"percentile": 478,
+"similarity": 27.18
+},
+{
+"word": "extrême",
+"percentile": 479,
+"similarity": 27.19
+},
+{
+"word": "rester",
+"percentile": 480,
+"similarity": 27.2
+},
+{
+"word": "défendable",
+"percentile": 481,
+"similarity": 27.22
+},
+{
+"word": "détestable",
+"percentile": 482,
+"similarity": 27.22
+},
+{
+"word": "surprendre",
+"percentile": 483,
+"similarity": 27.22
+},
+{
+"word": "subir",
+"percentile": 484,
+"similarity": 27.24
+},
+{
+"word": "bassesse",
+"percentile": 485,
+"similarity": 27.25
+},
+{
+"word": "impolitesse",
+"percentile": 486,
+"similarity": 27.25
+},
+{
+"word": "gravissime",
+"percentile": 487,
+"similarity": 27.26
+},
+{
+"word": "avantager",
+"percentile": 488,
+"similarity": 27.27
+},
+{
+"word": "infantilisant",
+"percentile": 489,
+"similarity": 27.27
+},
+{
+"word": "immobilisme",
+"percentile": 490,
+"similarity": 27.29
+},
+{
+"word": "envers",
+"percentile": 491,
+"similarity": 27.31
+},
+{
+"word": "agacer",
+"percentile": 492,
+"similarity": 27.32
+},
+{
+"word": "artificialité",
+"percentile": 493,
+"similarity": 27.33
+},
+{
+"word": "apparence",
+"percentile": 494,
+"similarity": 27.36
+},
+{
+"word": "grossièreté",
+"percentile": 495,
+"similarity": 27.37
+},
+{
+"word": "gâcher",
+"percentile": 496,
+"similarity": 27.37
+},
+{
+"word": "inorganisation",
+"percentile": 497,
+"similarity": 27.38
+},
+{
+"word": "injustice",
+"percentile": 498,
+"similarity": 27.4
+},
+{
+"word": "frustrer",
+"percentile": 499,
+"similarity": 27.41
+},
+{
+"word": "étriquer",
+"percentile": 500,
+"similarity": 27.42
+},
+{
+"word": "aussi",
+"percentile": 501,
+"similarity": 27.42
+},
+{
+"word": "copinage",
+"percentile": 502,
+"similarity": 27.43
+},
+{
+"word": "antidémocratique",
+"percentile": 503,
+"similarity": 27.44
+},
+{
+"word": "cruellement",
+"percentile": 504,
+"similarity": 27.45
+},
+{
+"word": "politicien",
+"percentile": 505,
+"similarity": 27.45
+},
+{
+"word": "distordre",
+"percentile": 506,
+"similarity": 27.45
+},
+{
+"word": "jouabilité",
+"percentile": 507,
+"similarity": 27.46
+},
+{
+"word": "simplisme",
+"percentile": 508,
+"similarity": 27.46
+},
+{
+"word": "aveuglement",
+"percentile": 509,
+"similarity": 27.46
+},
+{
+"word": "démonstratif",
+"percentile": 510,
+"similarity": 27.46
+},
+{
+"word": "cautionner",
+"percentile": 511,
+"similarity": 27.47
+},
+{
+"word": "cas",
+"percentile": 512,
+"similarity": 27.47
+},
+{
+"word": "voir",
+"percentile": 513,
+"similarity": 27.48
+},
+{
+"word": "incompétent",
+"percentile": 514,
+"similarity": 27.49
+},
+{
+"word": "forcer",
+"percentile": 515,
+"similarity": 27.49
+},
+{
+"word": "platement",
+"percentile": 516,
+"similarity": 27.51
+},
+{
+"word": "inégal",
+"percentile": 517,
+"similarity": 27.53
+},
+{
+"word": "régresser",
+"percentile": 518,
+"similarity": 27.54
+},
+{
+"word": "banalité",
+"percentile": 519,
+"similarity": 27.54
+},
+{
+"word": "subsister",
+"percentile": 520,
+"similarity": 27.56
+},
+{
+"word": "indécent",
+"percentile": 521,
+"similarity": 27.56
+},
+{
+"word": "dissemblance",
+"percentile": 522,
+"similarity": 27.57
+},
+{
+"word": "parler",
+"percentile": 523,
+"similarity": 27.57
+},
+{
+"word": "exaspérant",
+"percentile": 524,
+"similarity": 27.57
+},
+{
+"word": "objecter",
+"percentile": 525,
+"similarity": 27.6
+},
+{
+"word": "plus",
+"percentile": 526,
+"similarity": 27.61
+},
+{
+"word": "omettre",
+"percentile": 527,
+"similarity": 27.61
+},
+{
+"word": "faux",
+"percentile": 528,
+"similarity": 27.62
+},
+{
+"word": "consterner",
+"percentile": 529,
+"similarity": 27.63
+},
+{
+"word": "impossible",
+"percentile": 530,
+"similarity": 27.66
+},
+{
+"word": "jouissif",
+"percentile": 531,
+"similarity": 27.66
+},
+{
+"word": "contester",
+"percentile": 532,
+"similarity": 27.68
+},
+{
+"word": "déceler",
+"percentile": 533,
+"similarity": 27.68
+},
+{
+"word": "censé",
+"percentile": 534,
+"similarity": 27.69
+},
+{
+"word": "noter",
+"percentile": 535,
+"similarity": 27.69
+},
+{
+"word": "égard",
+"percentile": 536,
+"similarity": 27.71
+},
+{
+"word": "supposer",
+"percentile": 537,
+"similarity": 27.72
+},
+{
+"word": "exaspérer",
+"percentile": 538,
+"similarity": 27.73
+},
+{
+"word": "délégitimer",
+"percentile": 539,
+"similarity": 27.75
+},
+{
+"word": "anormal",
+"percentile": 540,
+"similarity": 27.77
+},
+{
+"word": "inconstance",
+"percentile": 541,
+"similarity": 27.77
+},
+{
+"word": "juger",
+"percentile": 542,
+"similarity": 27.78
+},
+{
+"word": "inconcevable",
+"percentile": 543,
+"similarity": 27.81
+},
+{
+"word": "tellement",
+"percentile": 544,
+"similarity": 27.84
+},
+{
+"word": "crédible",
+"percentile": 545,
+"similarity": 27.85
+},
+{
+"word": "incivisme",
+"percentile": 546,
+"similarity": 27.86
+},
+{
+"word": "perdurer",
+"percentile": 547,
+"similarity": 27.86
+},
+{
+"word": "faire",
+"percentile": 548,
+"similarity": 27.86
+},
+{
+"word": "dictatorial",
+"percentile": 549,
+"similarity": 27.87
+},
+{
+"word": "irrespectueux",
+"percentile": 550,
+"similarity": 27.89
+},
+{
+"word": "juste",
+"percentile": 551,
+"similarity": 27.89
+},
+{
+"word": "logiquement",
+"percentile": 552,
+"similarity": 27.9
+},
+{
+"word": "tare",
+"percentile": 553,
+"similarity": 27.94
+},
+{
+"word": "déconcertant",
+"percentile": 554,
+"similarity": 28.0
+},
+{
+"word": "occidental",
+"percentile": 555,
+"similarity": 28.0
+},
+{
+"word": "seul",
+"percentile": 556,
+"similarity": 28.01
+},
+{
+"word": "répéter",
+"percentile": 557,
+"similarity": 28.01
+},
+{
+"word": "contrairement",
+"percentile": 558,
+"similarity": 28.01
+},
+{
+"word": "risquer",
+"percentile": 559,
+"similarity": 28.01
+},
+{
+"word": "amoral",
+"percentile": 560,
+"similarity": 28.03
+},
+{
+"word": "bémol",
+"percentile": 561,
+"similarity": 28.03
+},
+{
+"word": "ressortir",
+"percentile": 562,
+"similarity": 28.05
+},
+{
+"word": "excessif",
+"percentile": 563,
+"similarity": 28.06
+},
+{
+"word": "nuancer",
+"percentile": 564,
+"similarity": 28.06
+},
+{
+"word": "désavantager",
+"percentile": 565,
+"similarity": 28.07
+},
+{
+"word": "être",
+"percentile": 566,
+"similarity": 28.12
+},
+{
+"word": "désespérant",
+"percentile": 567,
+"similarity": 28.12
+},
+{
+"word": "sanctionner",
+"percentile": 568,
+"similarity": 28.13
+},
+{
+"word": "inexact",
+"percentile": 569,
+"similarity": 28.14
+},
+{
+"word": "grandiloquent",
+"percentile": 570,
+"similarity": 28.16
+},
+{
+"word": "remédier",
+"percentile": 571,
+"similarity": 28.18
+},
+{
+"word": "timoré",
+"percentile": 572,
+"similarity": 28.18
+},
+{
+"word": "horripilant",
+"percentile": 573,
+"similarity": 28.18
+},
+{
+"word": "paradoxal",
+"percentile": 574,
+"similarity": 28.19
+},
+{
+"word": "ostentatoire",
+"percentile": 575,
+"similarity": 28.22
+},
+{
+"word": "contre-exemple",
+"percentile": 576,
+"similarity": 28.22
+},
+{
+"word": "irrégularité",
+"percentile": 577,
+"similarity": 28.23
+},
+{
+"word": "ressembler",
+"percentile": 578,
+"similarity": 28.24
+},
+{
+"word": "observer",
+"percentile": 579,
+"similarity": 28.25
+},
+{
+"word": "inadapté",
+"percentile": 580,
+"similarity": 28.26
+},
+{
+"word": "fadeur",
+"percentile": 581,
+"similarity": 28.29
+},
+{
+"word": "chipoter",
+"percentile": 582,
+"similarity": 28.32
+},
+{
+"word": "grotesque",
+"percentile": 583,
+"similarity": 28.32
+},
+{
+"word": "amoindrir",
+"percentile": 584,
+"similarity": 28.34
+},
+{
+"word": "impuissance",
+"percentile": 585,
+"similarity": 28.34
+},
+{
+"word": "explicable",
+"percentile": 586,
+"similarity": 28.35
+},
+{
+"word": "excès",
+"percentile": 587,
+"similarity": 28.35
+},
+{
+"word": "marquer",
+"percentile": 588,
+"similarity": 28.35
+},
+{
+"word": "insuffisamment",
+"percentile": 589,
+"similarity": 28.36
+},
+{
+"word": "carriérisme",
+"percentile": 590,
+"similarity": 28.38
+},
+{
+"word": "sous-entendre",
+"percentile": 591,
+"similarity": 28.39
+},
+{
+"word": "reluisant",
+"percentile": 592,
+"similarity": 28.45
+},
+{
+"word": "prétexte",
+"percentile": 593,
+"similarity": 28.46
+},
+{
+"word": "euphémisme",
+"percentile": 594,
+"similarity": 28.47
+},
+{
+"word": "incapacité",
+"percentile": 595,
+"similarity": 28.48
+},
+{
+"word": "arguer",
+"percentile": 596,
+"similarity": 28.48
+},
+{
+"word": "emphase",
+"percentile": 597,
+"similarity": 28.51
+},
+{
+"word": "arbitraire",
+"percentile": 598,
+"similarity": 28.51
+},
+{
+"word": "machisme",
+"percentile": 599,
+"similarity": 28.52
+},
+{
+"word": "déshonorant",
+"percentile": 600,
+"similarity": 28.54
+},
+{
+"word": "heureusement",
+"percentile": 601,
+"similarity": 28.55
+},
+{
+"word": "cause",
+"percentile": 602,
+"similarity": 28.57
+},
+{
+"word": "objectivement",
+"percentile": 603,
+"similarity": 28.58
+},
+{
+"word": "souligner",
+"percentile": 604,
+"similarity": 28.59
+},
+{
+"word": "américaniser",
+"percentile": 605,
+"similarity": 28.6
+},
+{
+"word": "diabolisation",
+"percentile": 606,
+"similarity": 28.61
+},
+{
+"word": "imbécillité",
+"percentile": 607,
+"similarity": 28.64
+},
+{
+"word": "maladroit",
+"percentile": 608,
+"similarity": 28.64
+},
+{
+"word": "abyssal",
+"percentile": 609,
+"similarity": 28.64
+},
+{
+"word": "inéquité",
+"percentile": 610,
+"similarity": 28.65
+},
+{
+"word": "commettre",
+"percentile": 611,
+"similarity": 28.65
+},
+{
+"word": "erroné",
+"percentile": 612,
+"similarity": 28.7
+},
+{
+"word": "dire",
+"percentile": 613,
+"similarity": 28.72
+},
+{
+"word": "bancal",
+"percentile": 614,
+"similarity": 28.73
+},
+{
+"word": "détracteur",
+"percentile": 615,
+"similarity": 28.73
+},
+{
+"word": "relativiser",
+"percentile": 616,
+"similarity": 28.74
+},
+{
+"word": "cafouillage",
+"percentile": 617,
+"similarity": 28.75
+},
+{
+"word": "douteur",
+"percentile": 618,
+"similarity": 28.76
+},
+{
+"word": "distorsion",
+"percentile": 619,
+"similarity": 28.77
+},
+{
+"word": "troublant",
+"percentile": 620,
+"similarity": 28.78
+},
+{
+"word": "pénaliser",
+"percentile": 621,
+"similarity": 28.78
+},
+{
+"word": "préoccupant",
+"percentile": 622,
+"similarity": 28.79
+},
+{
+"word": "imparable",
+"percentile": 623,
+"similarity": 28.79
+},
+{
+"word": "injuste",
+"percentile": 624,
+"similarity": 28.79
+},
+{
+"word": "inutilité",
+"percentile": 625,
+"similarity": 28.81
+},
+{
+"word": "stigmatiser",
+"percentile": 626,
+"similarity": 28.82
+},
+{
+"word": "permissivité",
+"percentile": 627,
+"similarity": 28.82
+},
+{
+"word": "accentuation",
+"percentile": 628,
+"similarity": 28.83
+},
+{
+"word": "entraîner",
+"percentile": 629,
+"similarity": 28.83
+},
+{
+"word": "récurrent",
+"percentile": 630,
+"similarity": 28.84
+},
+{
+"word": "copiage",
+"percentile": 631,
+"similarity": 28.86
+},
+{
+"word": "inélégance",
+"percentile": 632,
+"similarity": 28.87
+},
+{
+"word": "persistant",
+"percentile": 633,
+"similarity": 28.89
+},
+{
+"word": "absolument",
+"percentile": 634,
+"similarity": 28.92
+},
+{
+"word": "chose",
+"percentile": 635,
+"similarity": 28.92
+},
+{
+"word": "affirmer",
+"percentile": 636,
+"similarity": 28.93
+},
+{
+"word": "indéniablement",
+"percentile": 637,
+"similarity": 28.95
+},
+{
+"word": "dénué",
+"percentile": 638,
+"similarity": 28.96
+},
+{
+"word": "évidement",
+"percentile": 639,
+"similarity": 29.05
+},
+{
+"word": "défaveur",
+"percentile": 640,
+"similarity": 29.06
+},
+{
+"word": "difficilement",
+"percentile": 641,
+"similarity": 29.06
+},
+{
+"word": "étrangement",
+"percentile": 642,
+"similarity": 29.08
+},
+{
+"word": "attristant",
+"percentile": 643,
+"similarity": 29.13
+},
+{
+"word": "hypocrisie",
+"percentile": 644,
+"similarity": 29.13
+},
+{
+"word": "inintéressant",
+"percentile": 645,
+"similarity": 29.15
+},
+{
+"word": "omniprésence",
+"percentile": 646,
+"similarity": 29.16
+},
+{
+"word": "veulerie",
+"percentile": 647,
+"similarity": 29.16
+},
+{
+"word": "compenser",
+"percentile": 648,
+"similarity": 29.16
+},
+{
+"word": "occulter",
+"percentile": 649,
+"similarity": 29.17
+},
+{
+"word": "cela",
+"percentile": 650,
+"similarity": 29.17
+},
+{
+"word": "honteux",
+"percentile": 651,
+"similarity": 29.18
+},
+{
+"word": "contre-productif",
+"percentile": 652,
+"similarity": 29.21
+},
+{
+"word": "autre",
+"percentile": 653,
+"similarity": 29.23
+},
+{
+"word": "genre",
+"percentile": 654,
+"similarity": 29.23
+},
+{
+"word": "constatable",
+"percentile": 655,
+"similarity": 29.27
+},
+{
+"word": "illogique",
+"percentile": 656,
+"similarity": 29.27
+},
+{
+"word": "déloyauté",
+"percentile": 657,
+"similarity": 29.28
+},
+{
+"word": "immoralité",
+"percentile": 658,
+"similarity": 29.32
+},
+{
+"word": "irresponsabilité",
+"percentile": 659,
+"similarity": 29.33
+},
+{
+"word": "contrevérité",
+"percentile": 660,
+"similarity": 29.34
+},
+{
+"word": "disparité",
+"percentile": 661,
+"similarity": 29.34
+},
+{
+"word": "propension",
+"percentile": 662,
+"similarity": 29.37
+},
+{
+"word": "croire",
+"percentile": 663,
+"similarity": 29.38
+},
+{
+"word": "confusion",
+"percentile": 664,
+"similarity": 29.38
+},
+{
+"word": "accablant",
+"percentile": 665,
+"similarity": 29.38
+},
+{
+"word": "criard",
+"percentile": 666,
+"similarity": 29.39
+},
+{
+"word": "notoirement",
+"percentile": 667,
+"similarity": 29.4
+},
+{
+"word": "véritablement",
+"percentile": 668,
+"similarity": 29.41
+},
+{
+"word": "penser",
+"percentile": 669,
+"similarity": 29.43
+},
+{
+"word": "involontaire",
+"percentile": 670,
+"similarity": 29.44
+},
+{
+"word": "offusquer",
+"percentile": 671,
+"similarity": 29.45
+},
+{
+"word": "suffisance",
+"percentile": 672,
+"similarity": 29.47
+},
+{
+"word": "correct",
+"percentile": 673,
+"similarity": 29.47
+},
+{
+"word": "douter",
+"percentile": 674,
+"similarity": 29.52
+},
+{
+"word": "véniel",
+"percentile": 675,
+"similarity": 29.52
+},
+{
+"word": "gloser",
+"percentile": 676,
+"similarity": 29.53
+},
+{
+"word": "lassant",
+"percentile": 677,
+"similarity": 29.54
+},
+{
+"word": "outrance",
+"percentile": 678,
+"similarity": 29.56
+},
+{
+"word": "provoquer",
+"percentile": 679,
+"similarity": 29.57
+},
+{
+"word": "énervant",
+"percentile": 680,
+"similarity": 29.59
+},
+{
+"word": "mollesse",
+"percentile": 681,
+"similarity": 29.59
+},
+{
+"word": "pernicieux",
+"percentile": 682,
+"similarity": 29.59
+},
+{
+"word": "malhonnête",
+"percentile": 683,
+"similarity": 29.6
+},
+{
+"word": "tant",
+"percentile": 684,
+"similarity": 29.61
+},
+{
+"word": "tronquer",
+"percentile": 685,
+"similarity": 29.62
+},
+{
+"word": "quasi",
+"percentile": 686,
+"similarity": 29.64
+},
+{
+"word": "tromper",
+"percentile": 687,
+"similarity": 29.65
+},
+{
+"word": "inexpérience",
+"percentile": 688,
+"similarity": 29.65
+},
+{
+"word": "autant",
+"percentile": 689,
+"similarity": 29.69
+},
+{
+"word": "incroyable",
+"percentile": 690,
+"similarity": 29.7
+},
+{
+"word": "tricherie",
+"percentile": 691,
+"similarity": 29.71
+},
+{
+"word": "condamnable",
+"percentile": 692,
+"similarity": 29.72
+},
+{
+"word": "inconsistant",
+"percentile": 693,
+"similarity": 29.74
+},
+{
+"word": "irrespect",
+"percentile": 694,
+"similarity": 29.77
+},
+{
+"word": "puérilité",
+"percentile": 695,
+"similarity": 29.78
+},
+{
+"word": "opportunisme",
+"percentile": 696,
+"similarity": 29.78
+},
+{
+"word": "simpliste",
+"percentile": 697,
+"similarity": 29.88
+},
+{
+"word": "incriminer",
+"percentile": 698,
+"similarity": 29.9
+},
+{
+"word": "pusillanimité",
+"percentile": 699,
+"similarity": 29.9
+},
+{
+"word": "discréditer",
+"percentile": 700,
+"similarity": 29.9
+},
+{
+"word": "malsain",
+"percentile": 701,
+"similarity": 29.91
+},
+{
+"word": "réellement",
+"percentile": 702,
+"similarity": 29.91
+},
+{
+"word": "absurde",
+"percentile": 703,
+"similarity": 29.91
+},
+{
+"word": "avouer",
+"percentile": 704,
+"similarity": 29.96
+},
+{
+"word": "saisissant",
+"percentile": 705,
+"similarity": 29.98
+},
+{
+"word": "cynisme",
+"percentile": 706,
+"similarity": 30.01
+},
+{
+"word": "simplement",
+"percentile": 707,
+"similarity": 30.03
+},
+{
+"word": "inconséquence",
+"percentile": 708,
+"similarity": 30.03
+},
+{
+"word": "jamais",
+"percentile": 709,
+"similarity": 30.05
+},
+{
+"word": "affirmation",
+"percentile": 710,
+"similarity": 30.06
+},
+{
+"word": "exacerber",
+"percentile": 711,
+"similarity": 30.08
+},
+{
+"word": "révoltant",
+"percentile": 712,
+"similarity": 30.08
+},
+{
+"word": "carrément",
+"percentile": 713,
+"similarity": 30.1
+},
+{
+"word": "déficient",
+"percentile": 714,
+"similarity": 30.1
+},
+{
+"word": "discordance",
+"percentile": 715,
+"similarity": 30.13
+},
+{
+"word": "roublardise",
+"percentile": 716,
+"similarity": 30.14
+},
+{
+"word": "finalement",
+"percentile": 717,
+"similarity": 30.15
+},
+{
+"word": "népotisme",
+"percentile": 718,
+"similarity": 30.16
+},
+{
+"word": "insupportable",
+"percentile": 719,
+"similarity": 30.17
+},
+{
+"word": "incompréhensible",
+"percentile": 720,
+"similarity": 30.19
+},
+{
+"word": "incorrection",
+"percentile": 721,
+"similarity": 30.19
+},
+{
+"word": "trop",
+"percentile": 722,
+"similarity": 30.21
+},
+{
+"word": "imperfection",
+"percentile": 723,
+"similarity": 30.24
+},
+{
+"word": "globalement",
+"percentile": 724,
+"similarity": 30.29
+},
+{
+"word": "moins",
+"percentile": 725,
+"similarity": 30.31
+},
+{
+"word": "décelable",
+"percentile": 726,
+"similarity": 30.33
+},
+{
+"word": "pointer",
+"percentile": 727,
+"similarity": 30.34
+},
+{
+"word": "épiphénomène",
+"percentile": 728,
+"similarity": 30.37
+},
+{
+"word": "inattention",
+"percentile": 729,
+"similarity": 30.4
+},
+{
+"word": "carence",
+"percentile": 730,
+"similarity": 30.4
+},
+{
+"word": "immaturité",
+"percentile": 731,
+"similarity": 30.45
+},
+{
+"word": "expliquer",
+"percentile": 732,
+"similarity": 30.46
+},
+{
+"word": "laxisme",
+"percentile": 733,
+"similarity": 30.51
+},
+{
+"word": "pitoyable",
+"percentile": 734,
+"similarity": 30.52
+},
+{
+"word": "crétinerie",
+"percentile": 735,
+"similarity": 30.55
+},
+{
+"word": "agaçant",
+"percentile": 736,
+"similarity": 30.58
+},
+{
+"word": "frapper",
+"percentile": 737,
+"similarity": 30.58
+},
+{
+"word": "indifférence",
+"percentile": 738,
+"similarity": 30.59
+},
+{
+"word": "intolérable",
+"percentile": 739,
+"similarity": 30.6
+},
+{
+"word": "car",
+"percentile": 740,
+"similarity": 30.61
+},
+{
+"word": "raison",
+"percentile": 741,
+"similarity": 30.62
+},
+{
+"word": "crûment",
+"percentile": 742,
+"similarity": 30.67
+},
+{
+"word": "bien",
+"percentile": 743,
+"similarity": 30.68
+},
+{
+"word": "sensé",
+"percentile": 744,
+"similarity": 30.68
+},
+{
+"word": "infondé",
+"percentile": 745,
+"similarity": 30.68
+},
+{
+"word": "déplaisant",
+"percentile": 746,
+"similarity": 30.7
+},
+{
+"word": "insuffisant",
+"percentile": 747,
+"similarity": 30.71
+},
+{
+"word": "énormité",
+"percentile": 748,
+"similarity": 30.72
+},
+{
+"word": "dénigrer",
+"percentile": 749,
+"similarity": 30.72
+},
+{
+"word": "duplicité",
+"percentile": 750,
+"similarity": 30.74
+},
+{
+"word": "supériorité",
+"percentile": 751,
+"similarity": 30.74
+},
+{
+"word": "pâtisser",
+"percentile": 752,
+"similarity": 30.75
+},
+{
+"word": "inadéquat",
+"percentile": 753,
+"similarity": 30.77
+},
+{
+"word": "goujaterie",
+"percentile": 754,
+"similarity": 30.79
+},
+{
+"word": "inepte",
+"percentile": 755,
+"similarity": 30.81
+},
+{
+"word": "bizarrement",
+"percentile": 756,
+"similarity": 30.85
+},
+{
+"word": "contraire",
+"percentile": 757,
+"similarity": 30.9
+},
+{
+"word": "naïveté",
+"percentile": 758,
+"similarity": 30.97
+},
+{
+"word": "écoeurant",
+"percentile": 759,
+"similarity": 30.97
+},
+{
+"word": "anachronisme",
+"percentile": 760,
+"similarity": 31.02
+},
+{
+"word": "erreur",
+"percentile": 761,
+"similarity": 31.05
+},
+{
+"word": "fallacieux",
+"percentile": 762,
+"similarity": 31.07
+},
+{
+"word": "brutalité",
+"percentile": 763,
+"similarity": 31.09
+},
+{
+"word": "effet",
+"percentile": 764,
+"similarity": 31.09
+},
+{
+"word": "truisme",
+"percentile": 765,
+"similarity": 31.1
+},
+{
+"word": "larvé",
+"percentile": 766,
+"similarity": 31.12
+},
+{
+"word": "probablement",
+"percentile": 767,
+"similarity": 31.13
+},
+{
+"word": "impréparation",
+"percentile": 768,
+"similarity": 31.15
+},
+{
+"word": "pareil",
+"percentile": 769,
+"similarity": 31.16
+},
+{
+"word": "révéler",
+"percentile": 770,
+"similarity": 31.19
+},
+{
+"word": "insidieux",
+"percentile": 771,
+"similarity": 31.26
+},
+{
+"word": "écrasant",
+"percentile": 772,
+"similarity": 31.31
+},
+{
+"word": "rien",
+"percentile": 773,
+"similarity": 31.32
+},
+{
+"word": "curieusement",
+"percentile": 774,
+"similarity": 31.36
+},
+{
+"word": "guère",
+"percentile": 775,
+"similarity": 31.36
+},
+{
+"word": "choquer",
+"percentile": 776,
+"similarity": 31.37
+},
+{
+"word": "justifier",
+"percentile": 777,
+"similarity": 31.38
+},
+{
+"word": "dénuer",
+"percentile": 778,
+"similarity": 31.38
+},
+{
+"word": "inadmissible",
+"percentile": 779,
+"similarity": 31.42
+},
+{
+"word": "impardonnable",
+"percentile": 780,
+"similarity": 31.44
+},
+{
+"word": "pallier",
+"percentile": 781,
+"similarity": 31.45
+},
+{
+"word": "médiocrité",
+"percentile": 782,
+"similarity": 31.5
+},
+{
+"word": "écart",
+"percentile": 783,
+"similarity": 31.52
+},
+{
+"word": "décevant",
+"percentile": 784,
+"similarity": 31.53
+},
+{
+"word": "incapable",
+"percentile": 785,
+"similarity": 31.54
+},
+{
+"word": "éhonté",
+"percentile": 786,
+"similarity": 31.56
+},
+{
+"word": "quoique",
+"percentile": 787,
+"similarity": 31.56
+},
+{
+"word": "pâtir",
+"percentile": 788,
+"similarity": 31.56
+},
+{
+"word": "vraiment",
+"percentile": 789,
+"similarity": 31.57
+},
+{
+"word": "justifiable",
+"percentile": 790,
+"similarity": 31.59
+},
+{
+"word": "calamiteux",
+"percentile": 791,
+"similarity": 31.63
+},
+{
+"word": "argument",
+"percentile": 792,
+"similarity": 31.64
+},
+{
+"word": "probant",
+"percentile": 793,
+"similarity": 31.66
+},
+{
+"word": "ignorer",
+"percentile": 794,
+"similarity": 31.68
+},
+{
+"word": "invraisemblable",
+"percentile": 795,
+"similarity": 31.68
+},
+{
+"word": "scandaleux",
+"percentile": 796,
+"similarity": 31.7
+},
+{
+"word": "ridicule",
+"percentile": 797,
+"similarity": 31.71
+},
+{
+"word": "frilosité",
+"percentile": 798,
+"similarity": 31.74
+},
+{
+"word": "anecdotique",
+"percentile": 799,
+"similarity": 31.78
+},
+{
+"word": "superficialité",
+"percentile": 800,
+"similarity": 31.8
+},
+{
+"word": "avérer",
+"percentile": 801,
+"similarity": 31.84
+},
+{
+"word": "hélas",
+"percentile": 802,
+"similarity": 31.85
+},
+{
+"word": "lamentable",
+"percentile": 803,
+"similarity": 31.87
+},
+{
+"word": "débilité",
+"percentile": 804,
+"similarity": 31.89
+},
+{
+"word": "inévitable",
+"percentile": 805,
+"similarity": 31.91
+},
+{
+"word": "convaincant",
+"percentile": 806,
+"similarity": 31.94
+},
+{
+"word": "exagération",
+"percentile": 807,
+"similarity": 31.94
+},
+{
+"word": "platitude",
+"percentile": 808,
+"similarity": 31.96
+},
+{
+"word": "aggraver",
+"percentile": 809,
+"similarity": 32.05
+},
+{
+"word": "prétendre",
+"percentile": 810,
+"similarity": 32.06
+},
+{
+"word": "absurdité",
+"percentile": 811,
+"similarity": 32.09
+},
+{
+"word": "douteux",
+"percentile": 812,
+"similarity": 32.1
+},
+{
+"word": "réel",
+"percentile": 813,
+"similarity": 32.15
+},
+{
+"word": "indiscutable",
+"percentile": 814,
+"similarity": 32.18
+},
+{
+"word": "négligence",
+"percentile": 815,
+"similarity": 32.21
+},
+{
+"word": "insignifiant",
+"percentile": 816,
+"similarity": 32.22
+},
+{
+"word": "peut-être",
+"percentile": 817,
+"similarity": 32.22
+},
+{
+"word": "inanité",
+"percentile": 818,
+"similarity": 32.23
+},
+{
+"word": "faute",
+"percentile": 819,
+"similarity": 32.28
+},
+{
+"word": "critiquer",
+"percentile": 820,
+"similarity": 32.3
+},
+{
+"word": "aberration",
+"percentile": 821,
+"similarity": 32.41
+},
+{
+"word": "imprécision",
+"percentile": 822,
+"similarity": 32.46
+},
+{
+"word": "sidérant",
+"percentile": 823,
+"similarity": 32.53
+},
+{
+"word": "faible",
+"percentile": 824,
+"similarity": 32.61
+},
+{
+"word": "beaucoup",
+"percentile": 825,
+"similarity": 32.63
+},
+{
+"word": "arrivisme",
+"percentile": 826,
+"similarity": 32.65
+},
+{
+"word": "contredire",
+"percentile": 827,
+"similarity": 32.67
+},
+{
+"word": "brutal",
+"percentile": 828,
+"similarity": 32.67
+},
+{
+"word": "symptomatique",
+"percentile": 829,
+"similarity": 32.72
+},
+{
+"word": "comme",
+"percentile": 830,
+"similarity": 32.76
+},
+{
+"word": "partialité",
+"percentile": 831,
+"similarity": 32.8
+},
+{
+"word": "stupidité",
+"percentile": 832,
+"similarity": 32.82
+},
+{
+"word": "bâcler",
+"percentile": 833,
+"similarity": 32.82
+},
+{
+"word": "néanmoins",
+"percentile": 834,
+"similarity": 32.85
+},
+{
+"word": "cependant",
+"percentile": 835,
+"similarity": 32.85
+},
+{
+"word": "visiblement",
+"percentile": 836,
+"similarity": 32.9
+},
+{
+"word": "entacher",
+"percentile": 837,
+"similarity": 32.9
+},
+{
+"word": "plaindre",
+"percentile": 838,
+"similarity": 32.95
+},
+{
+"word": "franchement",
+"percentile": 839,
+"similarity": 33.0
+},
+{
+"word": "inverse",
+"percentile": 840,
+"similarity": 33.02
+},
+{
+"word": "apparaître",
+"percentile": 841,
+"similarity": 33.07
+},
+{
+"word": "inculture",
+"percentile": 842,
+"similarity": 33.09
+},
+{
+"word": "indigence",
+"percentile": 843,
+"similarity": 33.11
+},
+{
+"word": "seulement",
+"percentile": 844,
+"similarity": 33.16
+},
+{
+"word": "incompréhension",
+"percentile": 845,
+"similarity": 33.18
+},
+{
+"word": "apparemment",
+"percentile": 846,
+"similarity": 33.25
+},
+{
+"word": "contraste",
+"percentile": 847,
+"similarity": 33.29
+},
+{
+"word": "préjudiciable",
+"percentile": 848,
+"similarity": 33.33
+},
+{
+"word": "parfois",
+"percentile": 849,
+"similarity": 33.34
+},
+{
+"word": "assez",
+"percentile": 850,
+"similarity": 33.4
+},
+{
+"word": "malvenu",
+"percentile": 851,
+"similarity": 33.41
+},
+{
+"word": "désastreux",
+"percentile": 852,
+"similarity": 33.42
+},
+{
+"word": "incontestable",
+"percentile": 853,
+"similarity": 33.45
+},
+{
+"word": "vrai",
+"percentile": 854,
+"similarity": 33.46
+},
+{
+"word": "forcément",
+"percentile": 855,
+"similarity": 33.49
+},
+{
+"word": "contrebalancer",
+"percentile": 856,
+"similarity": 33.52
+},
+{
+"word": "constat",
+"percentile": 857,
+"similarity": 33.53
+},
+{
+"word": "catastrophique",
+"percentile": 858,
+"similarity": 33.56
+},
+{
+"word": "nier",
+"percentile": 859,
+"similarity": 33.75
+},
+{
+"word": "irréalisme",
+"percentile": 860,
+"similarity": 33.75
+},
+{
+"word": "masquer",
+"percentile": 861,
+"similarity": 33.76
+},
+{
+"word": "arrogance",
+"percentile": 862,
+"similarity": 33.77
+},
+{
+"word": "défaut",
+"percentile": 863,
+"similarity": 33.78
+},
+{
+"word": "toujours",
+"percentile": 864,
+"similarity": 33.81
+},
+{
+"word": "désolant",
+"percentile": 865,
+"similarity": 33.85
+},
+{
+"word": "souffrir",
+"percentile": 866,
+"similarity": 33.86
+},
+{
+"word": "stéréotyper",
+"percentile": 867,
+"similarity": 33.95
+},
+{
+"word": "étonnant",
+"percentile": 868,
+"similarity": 33.95
+},
+{
+"word": "décrédibiliser",
+"percentile": 869,
+"similarity": 34.01
+},
+{
+"word": "presque",
+"percentile": 870,
+"similarity": 34.04
+},
+{
+"word": "transparaître",
+"percentile": 871,
+"similarity": 34.08
+},
+{
+"word": "reste",
+"percentile": 872,
+"similarity": 34.08
+},
+{
+"word": "puisque",
+"percentile": 873,
+"similarity": 34.13
+},
+{
+"word": "quasiment",
+"percentile": 874,
+"similarity": 34.15
+},
+{
+"word": "mépris",
+"percentile": 875,
+"similarity": 34.18
+},
+{
+"word": "grossier",
+"percentile": 876,
+"similarity": 34.18
+},
+{
+"word": "injustifié",
+"percentile": 877,
+"similarity": 34.19
+},
+{
+"word": "contestable",
+"percentile": 878,
+"similarity": 34.21
+},
+{
+"word": "plutôt",
+"percentile": 879,
+"similarity": 34.21
+},
+{
+"word": "contrario",
+"percentile": 880,
+"similarity": 34.21
+},
+{
+"word": "incohérent",
+"percentile": 881,
+"similarity": 34.26
+},
+{
+"word": "gommer",
+"percentile": 882,
+"similarity": 34.27
+},
+{
+"word": "amateurisme",
+"percentile": 883,
+"similarity": 34.28
+},
+{
+"word": "biaiser",
+"percentile": 884,
+"similarity": 34.28
+},
+{
+"word": "nettement",
+"percentile": 885,
+"similarity": 34.33
+},
+{
+"word": "inquiétant",
+"percentile": 886,
+"similarity": 34.34
+},
+{
+"word": "encore",
+"percentile": 887,
+"similarity": 34.4
+},
+{
+"word": "laisser-aller",
+"percentile": 888,
+"similarity": 34.4
+},
+{
+"word": "ignorance",
+"percentile": 889,
+"similarity": 34.43
+},
+{
+"word": "regretter",
+"percentile": 890,
+"similarity": 34.43
+},
+{
+"word": "exister",
+"percentile": 891,
+"similarity": 34.49
+},
+{
+"word": "là",
+"percentile": 892,
+"similarity": 34.59
+},
+{
+"word": "malhonnêteté",
+"percentile": 893,
+"similarity": 34.62
+},
+{
+"word": "ressemblance",
+"percentile": 894,
+"similarity": 34.69
+},
+{
+"word": "preuve",
+"percentile": 895,
+"similarity": 34.72
+},
+{
+"word": "excusable",
+"percentile": 896,
+"similarity": 34.76
+},
+{
+"word": "dommageable",
+"percentile": 897,
+"similarity": 34.79
+},
+{
+"word": "scénaristique",
+"percentile": 898,
+"similarity": 34.83
+},
+{
+"word": "effectivement",
+"percentile": 899,
+"similarity": 34.84
+},
+{
+"word": "fausser",
+"percentile": 900,
+"similarity": 34.88
+},
+{
+"word": "clairement",
+"percentile": 901,
+"similarity": 34.95
+},
+{
+"word": "pire",
+"percentile": 902,
+"similarity": 34.99
+},
+{
+"word": "médiocre",
+"percentile": 903,
+"similarity": 35.01
+},
+{
+"word": "rarement",
+"percentile": 904,
+"similarity": 35.01
+},
+{
+"word": "maladresse",
+"percentile": 905,
+"similarity": 35.03
+},
+{
+"word": "perceptible",
+"percentile": 906,
+"similarity": 35.11
+},
+{
+"word": "insuffisance",
+"percentile": 907,
+"similarity": 35.13
+},
+{
+"word": "impéritie",
+"percentile": 908,
+"similarity": 35.16
+},
+{
+"word": "mal",
+"percentile": 909,
+"similarity": 35.19
+},
+{
+"word": "invraisemblance",
+"percentile": 910,
+"similarity": 35.24
+},
+{
+"word": "inconsistance",
+"percentile": 911,
+"similarity": 35.24
+},
+{
+"word": "on",
+"percentile": 912,
+"similarity": 35.27
+},
+{
+"word": "évidence",
+"percentile": 913,
+"similarity": 35.31
+},
+{
+"word": "rédhibitoire",
+"percentile": 914,
+"similarity": 35.61
+},
+{
+"word": "reproche",
+"percentile": 915,
+"similarity": 35.78
+},
+{
+"word": "injustifiable",
+"percentile": 916,
+"similarity": 35.78
+},
+{
+"word": "sous-estimation",
+"percentile": 917,
+"similarity": 35.79
+},
+{
+"word": "incurie",
+"percentile": 918,
+"similarity": 35.79
+},
+{
+"word": "étonner",
+"percentile": 919,
+"similarity": 35.8
+},
+{
+"word": "contradiction",
+"percentile": 920,
+"similarity": 35.8
+},
+{
+"word": "surprenant",
+"percentile": 921,
+"similarity": 35.87
+},
+{
+"word": "inexistence",
+"percentile": 922,
+"similarity": 35.88
+},
+{
+"word": "énorme",
+"percentile": 923,
+"similarity": 35.91
+},
+{
+"word": "voire",
+"percentile": 924,
+"similarity": 35.97
+},
+{
+"word": "soi-disant",
+"percentile": 925,
+"similarity": 36.07
+},
+{
+"word": "grave",
+"percentile": 926,
+"similarity": 36.09
+},
+{
+"word": "empêcher",
+"percentile": 927,
+"similarity": 36.2
+},
+{
+"word": "disproportion",
+"percentile": 928,
+"similarity": 36.23
+},
+{
+"word": "évidemment",
+"percentile": 929,
+"similarity": 36.26
+},
+{
+"word": "déplorable",
+"percentile": 930,
+"similarity": 36.36
+},
+{
+"word": "justement",
+"percentile": 931,
+"similarity": 36.46
+},
+{
+"word": "risible",
+"percentile": 932,
+"similarity": 36.54
+},
+{
+"word": "faiblesse",
+"percentile": 933,
+"similarity": 36.54
+},
+{
+"word": "prouver",
+"percentile": 934,
+"similarity": 36.6
+},
+{
+"word": "inexcusable",
+"percentile": 935,
+"similarity": 36.62
+},
+{
+"word": "outrancier",
+"percentile": 936,
+"similarity": 36.63
+},
+{
+"word": "similitude",
+"percentile": 937,
+"similarity": 36.65
+},
+{
+"word": "discutable",
+"percentile": 938,
+"similarity": 36.67
+},
+{
+"word": "dénoncer",
+"percentile": 939,
+"similarity": 36.69
+},
+{
+"word": "confondant",
+"percentile": 940,
+"similarity": 36.81
+},
+{
+"word": "paradoxalement",
+"percentile": 941,
+"similarity": 36.85
+},
+{
+"word": "certainement",
+"percentile": 942,
+"similarity": 36.89
+},
+{
+"word": "pas",
+"percentile": 943,
+"similarity": 36.92
+},
+{
+"word": "décalage",
+"percentile": 944,
+"similarity": 37.0
+},
+{
+"word": "méconnaissance",
+"percentile": 945,
+"similarity": 37.07
+},
+{
+"word": "mais",
+"percentile": 946,
+"similarity": 37.21
+},
+{
+"word": "manquer",
+"percentile": 947,
+"similarity": 37.25
+},
+{
+"word": "effarant",
+"percentile": 948,
+"similarity": 37.45
+},
+{
+"word": "manifestement",
+"percentile": 949,
+"similarity": 37.49
+},
+{
+"word": "peu",
+"percentile": 950,
+"similarity": 37.54
+},
+{
+"word": "souvent",
+"percentile": 951,
+"similarity": 37.66
+},
+{
+"word": "démontrer",
+"percentile": 952,
+"similarity": 37.78
+},
+{
+"word": "navrant",
+"percentile": 953,
+"similarity": 37.86
+},
+{
+"word": "consternant",
+"percentile": 954,
+"similarity": 37.92
+},
+{
+"word": "caricatural",
+"percentile": 955,
+"similarity": 37.92
+},
+{
+"word": "affligeant",
+"percentile": 956,
+"similarity": 37.92
+},
+{
+"word": "gênant",
+"percentile": 957,
+"similarity": 37.92
+},
+{
+"word": "apparent",
+"percentile": 958,
+"similarity": 37.94
+},
+{
+"word": "notoire",
+"percentile": 959,
+"similarity": 37.99
+},
+{
+"word": "mauvais",
+"percentile": 960,
+"similarity": 38.15
+},
+{
+"word": "déplorer",
+"percentile": 961,
+"similarity": 38.25
+},
+{
+"word": "même",
+"percentile": 962,
+"similarity": 38.33
+},
+{
+"word": "critiquable",
+"percentile": 963,
+"similarity": 38.5
+},
+{
+"word": "aberrant",
+"percentile": 964,
+"similarity": 38.83
+},
+{
+"word": "ahurissant",
+"percentile": 965,
+"similarity": 38.86
+},
+{
+"word": "certain",
+"percentile": 966,
+"similarity": 39.08
+},
+{
+"word": "incompétence",
+"percentile": 967,
+"similarity": 39.22
+},
+{
+"word": "inadéquation",
+"percentile": 968,
+"similarity": 39.34
+},
+{
+"word": "persister",
+"percentile": 969,
+"similarity": 39.42
+},
+{
+"word": "surtout",
+"percentile": 970,
+"similarity": 39.55
+},
+{
+"word": "sembler",
+"percentile": 971,
+"similarity": 39.64
+},
+{
+"word": "accentuer",
+"percentile": 972,
+"similarity": 39.75
+},
+{
+"word": "absence",
+"percentile": 973,
+"similarity": 39.81
+},
+{
+"word": "ailleurs",
+"percentile": 974,
+"similarity": 39.85
+},
+{
+"word": "exagérer",
+"percentile": 975,
+"similarity": 39.91
+},
+{
+"word": "révélateur",
+"percentile": 976,
+"similarity": 39.93
+},
+{
+"word": "choquant",
+"percentile": 977,
+"similarity": 40.26
+},
+{
+"word": "malheureusement",
+"percentile": 978,
+"similarity": 40.6
+},
+{
+"word": "moindre",
+"percentile": 979,
+"similarity": 41.11
+},
+{
+"word": "fait",
+"percentile": 980,
+"similarity": 41.18
+},
+{
+"word": "indéniable",
+"percentile": 981,
+"similarity": 41.69
+},
+{
+"word": "montrer",
+"percentile": 982,
+"similarity": 41.99
+},
+{
+"word": "désintérêt",
+"percentile": 983,
+"similarity": 42.19
+},
+{
+"word": "inefficacité",
+"percentile": 984,
+"similarity": 42.19
+},
+{
+"word": "reprocher",
+"percentile": 985,
+"similarity": 42.2
+},
+{
+"word": "remarquer",
+"percentile": 986,
+"similarity": 42.21
+},
+{
+"word": "dénoter",
+"percentile": 987,
+"similarity": 42.34
+},
+{
+"word": "différence",
+"percentile": 988,
+"similarity": 42.44
+},
+{
+"word": "pourtant",
+"percentile": 989,
+"similarity": 42.72
+},
+{
+"word": "certes",
+"percentile": 990,
+"similarity": 42.99
+},
+{
+"word": "inexistant",
+"percentile": 991,
+"similarity": 44.48
+},
+{
+"word": "patent",
+"percentile": 992,
+"similarity": 44.84
+},
+{
+"word": "regrettable",
+"percentile": 993,
+"similarity": 45.21
+},
+{
+"word": "incohérence",
+"percentile": 994,
+"similarity": 47.04
+},
+{
+"word": "manque",
+"percentile": 995,
+"similarity": 47.61
+},
+{
+"word": "frappant",
+"percentile": 996,
+"similarity": 48.42
+},
+{
+"word": "constater",
+"percentile": 997,
+"similarity": 49.16
+},
+{
+"word": "criant",
+"percentile": 998,
+"similarity": 49.39
+},
+{
+"word": "évident",
+"percentile": 999,
+"similarity": 53.25
+},
+{
+"word": "flagrant",
+"percentile": 1000,
+"similarity": 100.0
+}
+],
+"scores": {
+"@promt": null,
+"abbas": null,
+"abbâs": null,
+"ablette": {
+"s": 0.0154,
+"p": null
+},
+"absolument": {
+"s": 0.2892,
+"p": 634
+},
+"absurdité": {
+"s": 0.3209,
+"p": 811
+},
+"abuse": null,
+"abî": null,
+"abû": null,
+"accablants": null,
+"accel": null,
+"accio": null,
+"accommodation": {
+"s": 0.1528,
+"p": null
+},
+"accru": {
+"s": 0.0081,
+"p": null
+},
+"acquit-patent": null,
+"adh": null,
+"admette": null,
+"administrations": null,
+"affirmer": {
+"s": 0.2893,
+"p": 636
+},
+"affligeant": {
+"s": 0.3792,
+"p": 956
+},
+"agacé": null,
+"ahmadinejad": null,
+"ajoutons": null,
+"alambiquée": null,
+"albrecht": null,
+"alourdie": null,
+"ambigüité": null,
+"amour": {
+"s": 0.0262,
+"p": null
+},
+"ampleur": {
+"s": 0.1961,
+"p": null
+},
+"anachronique": {
+"s": 0.2709,
+"p": 467
+},
+"anecdotique": {
+"s": 0.3178,
+"p": 799
+},
+"anicroche": {
+"s": 0.161,
+"p": null
+},
+"anodin": {
+"s": 0.2666,
+"p": 414
+},
+"antiaméricanisme": {
+"s": 0.2297,
+"p": null
+},
+"apparemment": {
+"s": 0.3325,
+"p": 846
+},
+"apparente": null,
+"arbre": {
+"s": -0.0442,
+"p": null
+},
+"archaïsme": {
+"s": 0.2206,
+"p": null
+},
+"argent": {
+"s": 0.104,
+"p": null
+},
+"armadas": null,
+"armani": null,
+"arrange": null,
+"arrangées": null,
+"arrogant": {
+"s": 0.2452,
+"p": 130
+},
+"art": {
+"s": -0.0692,
+"p": null
+},
+"artisans": null,
+"artisants": null,
+"assez": {
+"s": 0.334,
+"p": 850
+},
+"assigned": null,
+"assumé": null,
+"at-tirmidhî": null,
+"atavisme": {
+"s": 0.1257,
+"p": null
+},
+"atlantisme": {
+"s": 0.1643,
+"p": null
+},
+"attarde": null,
+"attardons": null,
+"attendait": null,
+"attestent": null,
+"aubaines": null,
+"aucunement": {
+"s": 0.2686,
+"p": 439
+},
+"audimat": {
+"s": 0.1701,
+"p": null
+},
+"aujourd'_hui": null,
+"aujourd'hui": null,
+"aussi": {
+"s": 0.2742,
+"p": 501
+},
+"autant": {
+"s": 0.2969,
+"p": 689
+},
+"autocrate": {
+"s": 0.1445,
+"p": null
+},
+"autre": {
+"s": 0.2923,
+"p": 653
+},
+"baclée": null,
+"baguette": {
+"s": 0.0272,
+"p": null
+},
+"banalisé": null,
+"beaucoup": {
+"s": 0.3263,
+"p": 825
+},
+"bellick": null,
+"bellmer": null,
+"benoîtement": {
+"s": 0.1934,
+"p": null
+},
+"berlinoises": null,
+"bien": {
+"s": 0.3068,
+"p": 743
+},
+"bise": {
+"s": -0.0572,
+"p": null
+},
+"bizarrement": {
+"s": 0.3085,
+"p": 756
+},
+"blasé": {
+"s": -0.0007,
+"p": null
+},
+"blogpascalpraud": null,
+"bonnement": {
+"s": 0.1025,
+"p": null
+},
+"bougre": {
+"s": 0.1127,
+"p": null
+},
+"boulangeries": null,
+"bouleversement": {
+"s": 0.0187,
+"p": null
+},
+"bourdu": null,
+"bourrin": {
+"s": 0.2313,
+"p": null
+},
+"brasseries": null,
+"bread": null,
+"breaker": {
+"s": 0.0864,
+"p": null
+},
+"bref": {
+"s": 0.2317,
+"p": null
+},
+"bremen": null,
+"bspspopuponmouseover": null,
+"bucher": null,
+"bund": null,
+"bushiste": null,
+"bécassiers": null,
+"c'": null,
+"calibre": {
+"s": 0.0366,
+"p": null
+},
+"cantonné": null,
+"capitonné": null,
+"capl": null,
+"car": {
+"s": 0.3061,
+"p": 740
+},
+"caricatural": {
+"s": 0.3792,
+"p": 955
+},
+"caricaturé": null,
+"carola": null,
+"carriériste": {
+"s": 0.1634,
+"p": null
+},
+"carro": null,
+"carrément": {
+"s": 0.301,
+"p": 713
+},
+"cationique": {
+"s": 0.0497,
+"p": null
+},
+"ce": null,
+"ceci": null,
+"cela": {
+"s": 0.2917,
+"p": 650
+},
+"celtic": null,
+"celui": null,
+"celui-là": null,
+"celà": null,
+"cependant": {
+"s": 0.3285,
+"p": 835
+},
+"cert": null,
+"certain": {
+"s": 0.3908,
+"p": 966
+},
+"certaine": null,
+"certainement": {
+"s": 0.3689,
+"p": 942
+},
+"certains": null,
+"certe": null,
+"certeau": null,
+"certes": {
+"s": 0.4299,
+"p": 990
+},
+"certeurope": null,
+"chassis": null,
+"chauvinisme": {
+"s": 0.216,
+"p": null
+},
+"cheres": null,
+"chien": {
+"s": 0.0049,
+"p": null
+},
+"chimbonda": null,
+"chiraquisme": null,
+"choquant": {
+"s": 0.4026,
+"p": 977
+},
+"choquants": null,
+"chose": {
+"s": 0.2892,
+"p": 635
+},
+"chou-fleurs": null,
+"citerai": null,
+"cités-jardins": null,
+"clair": {
+"s": 0.2394,
+"p": 1
+},
+"classifie": null,
+"cloisonnées": null,
+"colbertisme": {
+"s": 0.0791,
+"p": null
+},
+"comme": {
+"s": 0.3276,
+"p": 830
+},
+"compris": {
+"s": -0.0426,
+"p": null
+},
+"concession": {
+"s": 0.0726,
+"p": null
+},
+"condescendant": {
+"s": 0.1969,
+"p": null
+},
+"connaissent": null,
+"consacrent": null,
+"consensuel": {
+"s": 0.1442,
+"p": null
+},
+"conservatisme": {
+"s": 0.2275,
+"p": null
+},
+"conservons": null,
+"constatant": null,
+"constater": {
+"s": 0.4916,
+"p": 997
+},
+"consternant": {
+"s": 0.3792,
+"p": 954
+},
+"constitutions": null,
+"contradicteurs": null,
+"contradiction": {
+"s": 0.358,
+"p": 920
+},
+"contre-pouvoir": {
+"s": 0.1941,
+"p": null
+},
+"contrôleurs": null,
+"convaincante": null,
+"copies": null,
+"corps": {
+"s": 0.0093,
+"p": null
+},
+"cossiga": null,
+"courageux": {
+"s": 0.105,
+"p": null
+},
+"coutume": {
+"s": 0.1018,
+"p": null
+},
+"crispé": null,
+"croire": {
+"s": 0.2938,
+"p": 663
+},
+"croit": null,
+"croulent": null,
+"câ est": null,
+"cémoi": null,
+"d'_ailleurs": null,
+"d'_autant": null,
+"d'_autres": null,
+"d'antan": null,
+"d'argent": null,
+"d'associations": null,
+"d'attention": null,
+"d'aujourd'hui": null,
+"d'emplois": null,
+"d'encourager": null,
+"d'entreprises": null,
+"d'exercer": null,
+"d'exploitations": null,
+"d'hlm": null,
+"d'homme": null,
+"d'importance": null,
+"d'individus": null,
+"d'opérer": null,
+"d'une": {
+"s": -0.0207,
+"p": null
+},
+"d'usagers": null,
+"d'échec": null,
+"d'élimination": null,
+"d'établissements": null,
+"danish": null,
+"darwich": null,
+"deficit": null,
+"demanderaient": null,
+"deutsches": null,
+"devenu": null,
+"diariste": {
+"s": 0.033,
+"p": null
+},
+"dieter": null,
+"dieu": {
+"s": 0.0628,
+"p": null
+},
+"dire": {
+"s": 0.2872,
+"p": 613
+},
+"directions": null,
+"disqueuse": {
+"s": 0.0057,
+"p": null
+},
+"divorces": null,
+"donc": null,
+"donne": {
+"s": 0.0242,
+"p": null
+},
+"donnent": null,
+"dont": null,
+"doute": {
+"s": 0.2166,
+"p": null
+},
+"dragees": null,
+"droiteâ ¦": null,
+"droitisation": {
+"s": 0.1972,
+"p": null
+},
+"dropper": {
+"s": 0.0327,
+"p": null
+},
+"dubitatif": {
+"s": 0.1461,
+"p": null
+},
+"dupe": {
+"s": 0.2277,
+"p": null
+},
+"débrouillent": null,
+"décevoir": {
+"s": 0.2395,
+"p": 5
+},
+"décidément": {
+"s": 0.2539,
+"p": 262
+},
+"déclarait": null,
+"décomplexé": null,
+"décomplexée": null,
+"déconcentrer": {
+"s": 0.0349,
+"p": null
+},
+"découle": null,
+"décrié": {
+"s": -0.0416,
+"p": null
+},
+"décrédibilisé": null,
+"défende": null,
+"démago": {
+"s": 0.2215,
+"p": null
+},
+"démagogie": {
+"s": 0.2446,
+"p": 123
+},
+"démagogique": {
+"s": 0.2456,
+"p": 136
+},
+"démesuré": {
+"s": 0.2353,
+"p": null
+},
+"dénigré": null,
+"départementales": null,
+"dépasse": null,
+"dépassé": {
+"s": 0.1208,
+"p": null
+},
+"déplaire": {
+"s": 0.2414,
+"p": 47
+},
+"déplaisante": null,
+"déplaise": null,
+"désarçonné": null,
+"désavantage": {
+"s": 0.224,
+"p": null
+},
+"désespérant": {
+"s": 0.2812,
+"p": 567
+},
+"désolant": {
+"s": 0.3385,
+"p": 865
+},
+"désormais": {
+"s": 0.101,
+"p": null
+},
+"détestable": {
+"s": 0.2722,
+"p": 482
+},
+"dévoyé": {
+"s": 0.1198,
+"p": null
+},
+"déçus": null,
+"dûe": null,
+"easton": null,
+"effarant": {
+"s": 0.3745,
+"p": 948
+},
+"effaré": {
+"s": 0.0011,
+"p": null
+},
+"emmental": {
+"s": 0.0325,
+"p": null
+},
+"encastrement": {
+"s": 0.0084,
+"p": null
+},
+"encore": {
+"s": 0.344,
+"p": 887
+},
+"enfant": {
+"s": 0.0104,
+"p": null
+},
+"enfin": {
+"s": 0.2115,
+"p": null
+},
+"engrangée": null,
+"enjeu": {
+"s": -0.0131,
+"p": null
+},
+"enlève": null,
+"entendu": {
+"s": -0.0227,
+"p": null
+},
+"ero": null,
+"escamoté": null,
+"escrit": null,
+"est": {
+"s": 0.109,
+"p": null
+},
+"establishment": {
+"s": 0.1883,
+"p": null
+},
+"eugen": null,
+"evidemment": null,
+"exagéré": null,
+"excité": {
+"s": 0.1425,
+"p": null
+},
+"existe": null,
+"existent": null,
+"exister": {
+"s": 0.3449,
+"p": 891
+},
+"faire-part": {
+"s": -0.069,
+"p": null
+},
+"faire-parts": null,
+"fait": {
+"s": 0.4118,
+"p": 980
+},
+"fameux": {
+"s": 0.2281,
+"p": null
+},
+"fanfaronnades": null,
+"feint": null,
+"femme": {
+"s": 0.0987,
+"p": null
+},
+"ferait": null,
+"files": null,
+"finalement": {
+"s": 0.3015,
+"p": 717
+},
+"fini": {
+"s": 0.028,
+"p": null
+},
+"flagrant": {
+"s": 1.0,
+"p": 1000
+},
+"flagrante": null,
+"flutes": null,
+"fonctionnent": null,
+"fondamentalement": {
+"s": 0.265,
+"p": 398
+},
+"forcèment": null,
+"forcément": {
+"s": 0.3349,
+"p": 855
+},
+"forman": null,
+"formidable": {
+"s": 0.1672,
+"p": null
+},
+"fort": {
+"s": 0.2676,
+"p": 426
+},
+"frustrant": {
+"s": 0.2466,
+"p": 150
+},
+"fréquentable": {
+"s": 0.1541,
+"p": null
+},
+"fsb": null,
+"gainsbourgscope": null,
+"galvaudé": null,
+"gerd": null,
+"gerrard": null,
+"gimp": null,
+"gouvernants": null,
+"gouverner": {
+"s": 0.1779,
+"p": null
+},
+"gouverné": {
+"s": 0.0842,
+"p": null
+},
+"grand": {
+"s": 0.1838,
+"p": null
+},
+"grand-chose": null,
+"grenat-interdit": null,
+"grimé": null,
+"gti": null,
+"guerre": {
+"s": 0.0858,
+"p": null
+},
+"guère": {
+"s": 0.3136,
+"p": 775
+},
+"guérissable": {
+"s": 0.1348,
+"p": null
+},
+"haa": null,
+"habitable": {
+"s": -0.0431,
+"p": null
+},
+"hadiths": null,
+"hadîth": null,
+"harms": null,
+"herge": null,
+"hexagonal": {
+"s": 0.1731,
+"p": null
+},
+"histoire": {
+"s": 0.0177,
+"p": null
+},
+"homme": {
+"s": 0.1531,
+"p": null
+},
+"honni": {
+"s": 0.0551,
+"p": null
+},
+"hormis": null,
+"horraire": null,
+"hurluberlu": {
+"s": 0.1301,
+"p": null
+},
+"hyper-président": null,
+"hélas": {
+"s": 0.3185,
+"p": 802
+},
+"idh": null,
+"idéologique": {
+"s": 0.271,
+"p": 471
+},
+"idéologue": {
+"s": 0.1264,
+"p": null
+},
+"ignoré": {
+"s": 0.0109,
+"p": null
+},
+"il": {
+"s": 0.2383,
+"p": null
+},
+"immobilisme": {
+"s": 0.2729,
+"p": 490
+},
+"impensable": {
+"s": 0.2075,
+"p": null
+},
+"importante": null,
+"importe": null,
+"importent": null,
+"imposteurs": null,
+"impressionnant": {
+"s": 0.2357,
+"p": null
+},
+"impuni": {
+"s": 0.2356,
+"p": null
+},
+"imâm": null,
+"inaperçu": {
+"s": 0.1819,
+"p": null
+},
+"incarnerait": null,
+"incohérence": {
+"s": 0.4704,
+"p": 994
+},
+"inconcevable": {
+"s": 0.2781,
+"p": 543
+},
+"inconsistant": {
+"s": 0.2974,
+"p": 693
+},
+"incontestable": {
+"s": 0.3345,
+"p": 853
+},
+"incroyable": {
+"s": 0.297,
+"p": 690
+},
+"indignes": null,
+"indiquer": {
+"s": 0.0601,
+"p": null
+},
+"indiscutable": {
+"s": 0.3218,
+"p": 814
+},
+"indéboulonnable": {
+"s": 0.1302,
+"p": null
+},
+"indécent": {
+"s": 0.2756,
+"p": 521
+},
+"indéniable": {
+"s": 0.4169,
+"p": 981
+},
+"indéniablement": {
+"s": 0.2895,
+"p": 637
+},
+"inexactes": null,
+"inexistante": null,
+"ingo": null,
+"inimaginable": {
+"s": 0.2283,
+"p": null
+},
+"inquiétant": {
+"s": 0.3434,
+"p": 886
+},
+"inserer": null,
+"insignifiant": {
+"s": 0.3222,
+"p": 816
+},
+"institutionnalisées": null,
+"instrumentalisé": null,
+"interdépartementales": null,
+"interdépartementaux": null,
+"interessants": null,
+"interservices": {
+"s": -0.1555,
+"p": null
+},
+"intouchable": {
+"s": 0.169,
+"p": null
+},
+"intransigeant": {
+"s": 0.14,
+"p": null
+},
+"invoquent": null,
+"irriguent": null,
+"irréconciliable": {
+"s": 0.2007,
+"p": null
+},
+"irrémédiable": {
+"s": 0.266,
+"p": 409
+},
+"jacques-alain": null,
+"jamais": {
+"s": 0.3005,
+"p": 709
+},
+"joie": {
+"s": -0.0014,
+"p": null
+},
+"jouisseur": {
+"s": 0.1112,
+"p": null
+},
+"journaleux": {
+"s": 0.232,
+"p": null
+},
+"justement": {
+"s": 0.3646,
+"p": 931
+},
+"juve": null,
+"kazuhiro": null,
+"keane": null,
+"kreuzberg": null,
+"kurapika": null,
+"l'accomplissement": null,
+"l'administration": null,
+"l'affectation": null,
+"l'aval": null,
+"l'essentiel": null,
+"l'etat": null,
+"l'excès": null,
+"l'extrême": null,
+"l'exécutif": null,
+"l'impression": null,
+"l'inverse": null,
+"l'on": null,
+"l'une": {
+"s": -0.0207,
+"p": null
+},
+"l'élément": null,
+"l'équipement": null,
+"laconisme": {
+"s": 0.1999,
+"p": null
+},
+"lavette": {
+"s": -0.001,
+"p": null
+},
+"laï": null,
+"le": null,
+"lepéniste": null,
+"lesquels": null,
+"liberté": {
+"s": 0.0926,
+"p": null
+},
+"libéralisme": {
+"s": 0.1921,
+"p": null
+},
+"linuxiens": null,
+"list-style": null,
+"liêm": null,
+"londoniennes": null,
+"luron": {
+"s": 0.0449,
+"p": null
+},
+"là": {
+"s": 0.3459,
+"p": 892
+},
+"là-dedans": {
+"s": 0.1971,
+"p": null
+},
+"lâcherai": null,
+"länder": null,
+"légaliser": {
+"s": 0.1097,
+"p": null
+},
+"macgyver": null,
+"macos": null,
+"mais": {
+"s": 0.3721,
+"p": 946
+},
+"malheureusement": {
+"s": 0.406,
+"p": 978
+},
+"manifeste": {
+"s": 0.2308,
+"p": null
+},
+"manifesto": null,
+"manque": {
+"s": 0.4761,
+"p": 995
+},
+"manquent": null,
+"mantisse": {
+"s": 0.067,
+"p": null
+},
+"marcadet": null,
+"marginalisé": null,
+"matraquage": {
+"s": 0.2411,
+"p": 40
+},
+"mckenna": null,
+"mentionnent": null,
+"mentir": {
+"s": 0.2263,
+"p": null
+},
+"mer": {
+"s": -0.0987,
+"p": null
+},
+"micky": null,
+"ministères": null,
+"misé": null,
+"mitterrandien": null,
+"mkg": null,
+"mohms": null,
+"moins": {
+"s": 0.3031,
+"p": 725
+},
+"monde": {
+"s": 0.1668,
+"p": null
+},
+"mondialisme": {
+"s": 0.1378,
+"p": null
+},
+"montagne": {
+"s": -0.0388,
+"p": null
+},
+"moqué": null,
+"mort": {
+"s": 0.0787,
+"p": null
+},
+"mortimer": null,
+"motorisation": {
+"s": 0.0785,
+"p": null
+},
+"mouslim": null,
+"mru": null,
+"mussidan": null,
+"médiatique": {
+"s": 0.2222,
+"p": null
+},
+"médiatiquement": {
+"s": 0.2077,
+"p": null
+},
+"médiatisé": null,
+"mériteraient": null,
+"même": {
+"s": 0.3833,
+"p": 962
+},
+"mûr": {
+"s": 0.1059,
+"p": null
+},
+"n'": null,
+"n'avoir": null,
+"n'existe": null,
+"nappa": null,
+"nature": {
+"s": 0.0502,
+"p": null
+},
+"naturellement": {
+"s": 0.1432,
+"p": null
+},
+"naïf": {
+"s": 0.2223,
+"p": null
+},
+"ne": null,
+"ness": null,
+"niveau-là": null,
+"nombreux": {
+"s": 0.1345,
+"p": null
+},
+"nostalgia": null,
+"notariale": null,
+"notons": null,
+"nourries": null,
+"nuancer": {
+"s": 0.2806,
+"p": 564
+},
+"néanmoins": {
+"s": 0.3285,
+"p": 834
+},
+"obvie": {
+"s": 0.0328,
+"p": null
+},
+"octroyées": null,
+"offensants": null,
+"offices": null,
+"offusque": null,
+"ofélia": null,
+"omniprésence": {
+"s": 0.2916,
+"p": 646
+},
+"omniscient": {
+"s": 0.1412,
+"p": null
+},
+"on": {
+"s": 0.3527,
+"p": 912
+},
+"opportuniste": {
+"s": 0.2518,
+"p": 230
+},
+"opposable": {
+"s": 0.0758,
+"p": null
+},
+"ose": {
+"s": 0.003,
+"p": null
+},
+"ostensible": {
+"s": 0.2656,
+"p": 403
+},
+"ostensiblement": {
+"s": 0.2686,
+"p": 440
+},
+"osé": {
+"s": 0.067,
+"p": null
+},
+"oublierait": null,
+"oublions": null,
+"outrancier": {
+"s": 0.3663,
+"p": 936
+},
+"outre": {
+"s": 0.1398,
+"p": null
+},
+"overlib": null,
+"paix": {
+"s": -0.0198,
+"p": null
+},
+"palice": null,
+"parader": {
+"s": 0.127,
+"p": null
+},
+"paradoxalement": {
+"s": 0.3685,
+"p": 941
+},
+"paraissent": null,
+"parfois": {
+"s": 0.3334,
+"p": 849
+},
+"parier": {
+"s": 0.1444,
+"p": null
+},
+"parler": {
+"s": 0.2757,
+"p": 523
+},
+"partisan": {
+"s": 0.2313,
+"p": null
+},
+"partout": {
+"s": 0.1846,
+"p": null
+},
+"pas": {
+"s": 0.3692,
+"p": 943
+},
+"pataud": {
+"s": 0.185,
+"p": null
+},
+"patemment": null,
+"patent": {
+"s": 0.4484,
+"p": 992
+},
+"patente": {
+"s": 0.0249,
+"p": null
+},
+"patenter": {
+"s": 0.0732,
+"p": null
+},
+"patentes": null,
+"patents": null,
+"patenté": {
+"s": 0.065,
+"p": null
+},
+"payeurs": null,
+"paysâ ¦": null,
+"pegasusseiya": null,
+"pen": null,
+"penitenza": null,
+"pense": null,
+"peopolisation": {
+"s": 0.2268,
+"p": null
+},
+"perpétuée": null,
+"persuadé": {
+"s": 0.1496,
+"p": null
+},
+"pertinemment": {
+"s": 0.1946,
+"p": null
+},
+"peu": {
+"s": 0.3754,
+"p": 950
+},
+"peur": {
+"s": 0.1836,
+"p": null
+},
+"peut-être": {
+"s": 0.3222,
+"p": 817
+},
+"phalange": {
+"s": 0.0447,
+"p": null
+},
+"pick-up": {
+"s": 0.0815,
+"p": null
+},
+"pire": {
+"s": 0.3499,
+"p": 902
+},
+"pjd": null,
+"plaindrait": null,
+"plus": {
+"s": 0.2761,
+"p": 526
+},
+"plutôt": {
+"s": 0.3421,
+"p": 879
+},
+"plénum": {
+"s": 0.0135,
+"p": null
+},
+"politicien": {
+"s": 0.2745,
+"p": 505
+},
+"politico-": null,
+"politique": {
+"s": 0.1913,
+"p": null
+},
+"politiqueâ ¦": null,
+"politisé": null,
+"populisme": {
+"s": 0.2195,
+"p": null
+},
+"pourtant": {
+"s": 0.4272,
+"p": 989
+},
+"pourvoyeuses": null,
+"ppda": null,
+"pratiquement": {
+"s": 0.27,
+"p": 454
+},
+"presque": {
+"s": 0.3404,
+"p": 870
+},
+"preuve": {
+"s": 0.3472,
+"p": 895
+},
+"problème": {
+"s": 0.2639,
+"p": 389
+},
+"profondemment": null,
+"prolifère": {
+"s": 0.1202,
+"p": null
+},
+"promulguer": {
+"s": -0.0001,
+"p": null
+},
+"pronto": null,
+"prouve": null,
+"providentiel": {
+"s": 0.0858,
+"p": null
+},
+"provocateur": {
+"s": 0.1725,
+"p": null
+},
+"précampagne": {
+"s": 0.0651,
+"p": null
+},
+"précisons": null,
+"préfectures": null,
+"préfets": null,
+"présidentiable": {
+"s": 0.1572,
+"p": null
+},
+"prétendra": null,
+"prétentieux": {
+"s": 0.211,
+"p": null
+},
+"puisqu'": null,
+"puisque": {
+"s": 0.3413,
+"p": 873
+},
+"puke": null,
+"puéril": {
+"s": 0.2433,
+"p": 94
+},
+"px": null,
+"pécou": null,
+"qor": null,
+"qu'": null,
+"quand": {
+"s": 0.264,
+"p": 392
+},
+"quasi-absence": null,
+"quasiment": {
+"s": 0.3415,
+"p": 874
+},
+"que": null,
+"questions-là": null,
+"qui": null,
+"quignon": {
+"s": -0.09,
+"p": null
+},
+"quincke": null,
+"quinolones": null,
+"quoiqu'": null,
+"rabaissée": null,
+"rabâché": null,
+"rackable": null,
+"racoleurs": null,
+"rajouter": {
+"s": 0.1905,
+"p": null
+},
+"rarement": {
+"s": 0.3501,
+"p": 904
+},
+"rassembleur": {
+"s": 0.0559,
+"p": null
+},
+"rassurant": {
+"s": 0.1751,
+"p": null
+},
+"rassuré": null,
+"recapitaliser": {
+"s": 0.0282,
+"p": null
+},
+"reconnaisse": null,
+"reconnues": null,
+"reds": null,
+"regrettable": {
+"s": 0.4521,
+"p": 993
+},
+"regretter": {
+"s": 0.3443,
+"p": 890
+},
+"relookés": null,
+"remarquer": {
+"s": 0.4221,
+"p": 986
+},
+"remarquera": null,
+"replâtrage": {
+"s": 0.1776,
+"p": null
+},
+"reprocher": {
+"s": 0.422,
+"p": 985
+},
+"resolu": null,
+"respectabilité": {
+"s": 0.1471,
+"p": null
+},
+"respectable": {
+"s": 0.2367,
+"p": null
+},
+"ressassé": null,
+"reste": {
+"s": 0.3408,
+"p": 872
+},
+"resté": null,
+"ricaine": null,
+"ridicule": {
+"s": 0.3171,
+"p": 797
+},
+"rien": {
+"s": 0.3132,
+"p": 773
+},
+"ringard": {
+"s": 0.1768,
+"p": null
+},
+"riquiqui": {
+"s": 0.1521,
+"p": null
+},
+"risible": {
+"s": 0.3654,
+"p": 932
+},
+"rital": {
+"s": 0.0273,
+"p": null
+},
+"roi": {
+"s": 0.0201,
+"p": null
+},
+"rouge": {
+"s": 0.0678,
+"p": null
+},
+"rurales": null,
+"réac": {
+"s": 0.1647,
+"p": null
+},
+"rédigés": null,
+"réellement": {
+"s": 0.2991,
+"p": 702
+},
+"réforment": null,
+"régionales": null,
+"régresse": null,
+"réprouvé": {
+"s": 0.1051,
+"p": null
+},
+"résigné": {
+"s": 0.1133,
+"p": null
+},
+"rétorquer": {
+"s": 0.2209,
+"p": null
+},
+"révolu": {
+"s": 0.1484,
+"p": null
+},
+"rêve": {
+"s": 0.0376,
+"p": null
+},
+"s'accompagne": null,
+"s'accroît": null,
+"s'attendre": null,
+"s'enrichir": null,
+"s'entendre": null,
+"s'expliquer": null,
+"s'exprime": null,
+"s'impose": null,
+"s'établir": null,
+"s'établit": null,
+"s'étendre": null,
+"sachant": null,
+"sache": null,
+"sahih": null,
+"sahîh": null,
+"saintsaens": null,
+"sait": null,
+"salon-séjour": null,
+"sandres": null,
+"sans": null,
+"sarkosy": null,
+"sarkozien": null,
+"sarkoziste": null,
+"sarkozysme": null,
+"sarkozyste": null,
+"satisferont": null,
+"schleswig-holstein": null,
+"science": {
+"s": -0.0556,
+"p": null
+},
+"scroll": null,
+"semblant": {
+"s": 0.2478,
+"p": 171
+},
+"semble": null,
+"sembler": {
+"s": 0.3964,
+"p": 971
+},
+"sempiternel": {
+"s": 0.2666,
+"p": 415
+},
+"sensationnel": {
+"s": 0.2351,
+"p": null
+},
+"sensé": {
+"s": 0.3068,
+"p": 744
+},
+"seul": {
+"s": 0.2801,
+"p": 556
+},
+"seule": null,
+"seulement": {
+"s": 0.3316,
+"p": 844
+},
+"shadow": null,
+"shaykh": null,
+"sheikh": {
+"s": -0.0511,
+"p": null
+},
+"shure": null,
+"si": {
+"s": 0.2535,
+"p": 254
+},
+"sien": null,
+"signet": {
+"s": -0.0952,
+"p": null
+},
+"silence": {
+"s": 0.1339,
+"p": null
+},
+"simplifient": null,
+"smg": null,
+"société": {
+"s": 0.0033,
+"p": null
+},
+"soleil": {
+"s": -0.0144,
+"p": null
+},
+"sortent": null,
+"soudais": null,
+"souhaites": null,
+"sounnah": null,
+"souri": null,
+"sous-estime": null,
+"sous-préfets": null,
+"souvent": {
+"s": 0.3766,
+"p": 951
+},
+"stabilo": null,
+"sticky": null,
+"stupidement": {
+"s": 0.2328,
+"p": null
+},
+"subversif": {
+"s": 0.1346,
+"p": null
+},
+"succinctes": null,
+"suivisme": {
+"s": 0.2672,
+"p": 421
+},
+"superficiellement": {
+"s": 0.2704,
+"p": 460
+},
+"supposé": {
+"s": -0.0239,
+"p": null
+},
+"surmédiatisation": null,
+"surprenant": {
+"s": 0.3587,
+"p": 921
+},
+"surtout": {
+"s": 0.3955,
+"p": 970
+},
+"survécut": null,
+"sutout": null,
+"syr": null,
+"sérré": null,
+"sûr": {
+"s": 0.1953,
+"p": null
+},
+"sûrement": {
+"s": 0.2569,
+"p": 303
+},
+"tant": {
+"s": 0.2961,
+"p": 684
+},
+"techage": null,
+"technocrates": null,
+"technocratique": {
+"s": 0.2303,
+"p": null
+},
+"tellement": {
+"s": 0.2784,
+"p": 544
+},
+"temps": {
+"s": 0.1506,
+"p": null
+},
+"tempère": null,
+"tenable": {
+"s": 0.1514,
+"p": null
+},
+"tien": {
+"s": 0.106,
+"p": null
+},
+"timing": {
+"s": 0.1493,
+"p": null
+},
+"timings": null,
+"tirette": {
+"s": 0.0125,
+"p": null
+},
+"tiroir": {
+"s": -0.0296,
+"p": null
+},
+"totti": null,
+"toujours": {
+"s": 0.3381,
+"p": 864
+},
+"tout": {
+"s": 0.1918,
+"p": null
+},
+"tpg": null,
+"travail": {
+"s": -0.0369,
+"p": null
+},
+"travaillistes": null,
+"tribunaux": null,
+"triez": null,
+"tringlerie": null,
+"trompons": null,
+"têtre": null,
+"ultimement": {
+"s": 0.1099,
+"p": null
+},
+"ultralibéralisme": null,
+"un": null,
+"unions": null,
+"ventilos": null,
+"verrait": null,
+"veuille": null,
+"veut": null,
+"vie": {
+"s": -0.0016,
+"p": null
+},
+"vieillie": null,
+"vieillot": {
+"s": 0.2542,
+"p": 268
+},
+"vieux": {
+"s": 0.1005,
+"p": null
+},
+"ville": {
+"s": -0.0308,
+"p": null
+},
+"visiblement": {
+"s": 0.329,
+"p": 836
+},
+"voit": null,
+"volontarisme": {
+"s": 0.1946,
+"p": null
+},
+"voyons": null,
+"vrai": {
+"s": 0.3346,
+"p": 854
+},
+"vraiment": {
+"s": 0.3157,
+"p": 789
+},
+"véritablement": {
+"s": 0.2941,
+"p": 668
+},
+"walden": null,
+"warschawski": null,
+"whitehall": null,
+"wieland": null,
+"wipe": null,
+"wk": null,
+"x-tad-smaller": null,
+"xmen": null,
+"y": null,
+"y'a": {
+"s": 0.1783,
+"p": null
+},
+"yazid": null,
+"zahar": null,
+"zazou": {
+"s": -0.0421,
+"p": null
+},
+"zernod": null,
+"zidan": null,
+"zizou": null,
+"â oece": null,
+"â ¦mais": null,
+"â ³et": null,
+"â¹£": null,
+"échappé": {
+"s": 0.0338,
+"p": null
+},
+"échec": {
+"s": 0.2415,
+"p": 48
+},
+"écoutera": null,
+"édifices": null,
+"électoralement": {
+"s": 0.1459,
+"p": null
+},
+"élogieuses": null,
+"éloquemment": {
+"s": 0.1011,
+"p": null
+},
+"élyséen": {
+"s": 0.1645,
+"p": null
+},
+"élécteurs": null,
+"énorme": {
+"s": 0.3591,
+"p": 923
+},
+"énormément": {
+"s": 0.2179,
+"p": null
+},
+"étayer": {
+"s": 0.2642,
+"p": 393
+},
+"étonnament": null,
+"étonnant": {
+"s": 0.3395,
+"p": 868
+},
+"étonne": null,
+"étonnent": null,
+"étonner": {
+"s": 0.358,
+"p": 919
+},
+"étonnera": null,
+"étriqué": null,
+"évidement": {
+"s": 0.2905,
+"p": 639
+},
+"évidemment": {
+"s": 0.3626,
+"p": 929
+},
+"évident": {
+"s": 0.5325,
+"p": 999
+},
+"évidente": null,
+"évider": {
+"s": 0.0587,
+"p": null
+},
+"êt": null
+}
+}

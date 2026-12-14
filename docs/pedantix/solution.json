@@ -1,25 +1,31 @@
 {
-  "date": "2026-12-13",
-  "puzzle_num": 1675,
-  "word": "Histoire de l'astronomie",
-  "title_slug": "Histoire_de_l'astronomie",
-  "title_display": "Histoire de l'astronomie",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Histoire_de_l'astronomie",
+  "date": "2026-12-14",
+  "puzzle_num": 1676,
+  "word": "Pittsburgh",
+  "title_slug": "Pittsburgh",
+  "title_display": "Pittsburgh",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Pittsburgh",
   "hints": {
     "level1": [
-      "3 mots · 22 lettres",
-      "Premières lettres : H · D · L"
+      "1 mot · 10 lettres",
+      "Première lettre : P"
     ],
     "level2": [
-      "chronologie de la discipline de l'observation des corps célestes"
+      "deuxième ville la plus peuplée de Pennsylvanie, aux États-Unis",
+      "Population de 2022 en infobox",
+      "Division administrative fondée en 1758",
+      "Éponyme d'un objet céleste"
     ],
     "level3": [
-      "Vieille de plusieurs milliers d'années, l’astronomie est probablement une des plus anciennes des sciences naturelles, ses origines remontant au-delà de l'Antiquité, dans les pratiques religieuses préhistoriques."
+      "___, ou plus rarement en français Pittsbourg est une ville américaine, deuxième plus grande ville du Commonwealth de Pennsylvanie après Philadelphie."
     ]
   },
-  "extract": "Vieille de plusieurs milliers d'années, l’astronomie est probablement une des plus anciennes des sciences naturelles, ses origines remontant au-delà de l'Antiquité, dans les pratiques religieuses préhistoriques.",
+  "extract": "Pittsburgh, ou plus rarement en français Pittsbourg est une ville américaine, deuxième plus grande ville du Commonwealth de Pennsylvanie après Philadelphie.",
   "categories": [
-    "chronologie de la discipline de l'observation des corps célestes"
+    "deuxième ville la plus peuplée de Pennsylvanie, aux États-Unis",
+    "Population de 2022 en infobox",
+    "Division administrative fondée en 1758",
+    "Éponyme d'un objet céleste"
   ],
-  "generated_at": "2026-12-14T08:02:57.870340+00:00"
+  "generated_at": "2026-12-14T16:00:06.431015+00:00"
 }

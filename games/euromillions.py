@@ -1580,6 +1580,40 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────
 
+def _previous_archive(before: str) -> dict | None:
+    """Archive JSON du dernier tirage antérieur à `before` (AAAA-MM-JJ), ou None."""
+    older = [p for p in EM_ARCHIVE.glob("????-??-??.json") if p.stem < before]
+    return json.loads(max(older).read_text(encoding="utf-8")) if older else None
+
+
+def _is_stale_repeat(draw: dict, previous: dict | None) -> bool:
+    """Vrai si la source annonce un nouveau tirage avec les numéros du tirage précédent.
+
+    Arrivé le 09/10/2026 : au run de 21h25, euro-millions.com donnait la date du tirage du soir
+    mais encore les boules, étoiles et code du 06/10, enregistrés tels quels. Deux tirages
+    identiques (1 chance sur 139 838 160) signalent une page pas encore à jour.
+    """
+    return (
+        previous is not None
+        and previous.get("date") != draw["date"]
+        and sorted(previous.get("balls", [])) == draw["balls"]
+        and sorted(previous.get("stars", [])) == draw["stars"]
+    )
+
+
+def _fallback_on_existing(today: date) -> dict | None:
+    """Régénère le HTML depuis le tirage déjà enregistré (solution.json), sans rien écrire de neuf."""
+    solution_path = EM_DIR / "solution.json"
+    if solution_path.exists():
+        existing = json.loads(solution_path.read_text(encoding="utf-8"))
+        print(f"[EuroMillions] ℹ Fallback sur tirage existant ({existing.get('date')}) — régénération HTML.")
+        _generate_all_html(date.fromisoformat(existing["date"]), existing)
+        return existing
+    print("[EuroMillions] ⚠ Tirage non disponible — génération page indisponible.")
+    generate_unavailable_html(today)
+    return None
+
+
 def run(today: date) -> dict | None:
     """
     Scrape le dernier tirage EuroMillions et génère tous les fichiers.
@@ -1594,15 +1628,7 @@ def run(today: date) -> dict | None:
 
     if not draw:
         # Fallback : si solution.json existe déjà, régénérer HTML depuis les archives
-        solution_path = EM_DIR / "solution.json"
-        if solution_path.exists():
-            existing = json.loads(solution_path.read_text(encoding="utf-8"))
-            print(f"[EuroMillions] ℹ Fallback sur tirage existant ({existing.get('date')}) — régénération HTML.")
-            _generate_all_html(date.fromisoformat(existing["date"]), existing)
-            return existing
-        print("[EuroMillions] ⚠ Tirage non disponible — génération page indisponible.")
-        generate_unavailable_html(today)
-        return None
+        return _fallback_on_existing(today)
 
     draw_date_str = draw["date"]
     print(f"[EuroMillions] ✅ Dernier tirage : {draw_date_str} — {draw['balls']} ★ {draw['stars']}")
@@ -1635,8 +1661,11 @@ def run(today: date) -> dict | None:
             if next_jk and existing.get("next_jackpot") != next_jk:
                 existing["next_jackpot"] = next_jk
                 updated = True
-            # Ajouter le code My Million s'il est absent et qu'on vient de le scraper
-            if "code" not in existing and draw.get("code"):
+            # Ajouter le code My Million s'il est absent ou vide (pas encore publié au run du soir),
+            # sauf si la source affiche encore celui du tirage précédent.
+            previous = _previous_archive(draw_date_str)
+            if (not existing.get("code") and draw.get("code")
+                    and not (previous and previous.get("code") == draw["code"])):
                 existing["code"] = draw["code"]
                 updated = True
                 print(f"[EuroMillions] Code My Million ajouté : {draw['code']}")
@@ -1645,6 +1674,16 @@ def run(today: date) -> dict | None:
             print(f"[EuroMillions] ℹ Tirage déjà présent ({draw_date_str}) — régénération HTML uniquement.")
             _generate_all_html(date.fromisoformat(draw_date_str), existing)
             return existing
+
+    # Nouveau tirage : vérifier que la source n'affiche pas encore le tirage précédent
+    previous = _previous_archive(draw_date_str)
+    if _is_stale_repeat(draw, previous):
+        print(f"[EuroMillions] ⚠ La source date du {draw_date_str} les numéros du {previous['date']} : "
+              "page pas encore à jour, tirage ignoré jusqu'au prochain run.")
+        return _fallback_on_existing(today)
+    if previous and draw.get("code") and draw["code"] == previous.get("code"):
+        print(f"[EuroMillions] ⚠ Code My Million identique au tirage du {previous['date']} : ignoré pour l'instant.")
+        draw["code"] = ""
 
     # Nouveau tirage → enrichir avec jackpot puis sauvegarder
     print("[EuroMillions] Récupération données jackpot…")

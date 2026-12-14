@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "puzzle_num": 2004,
+  "word": "VISTA",
+  "letter_count": 5,
+  "translation": "perspective",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Perspective."
+    },
+    {
+      "pos": "nom",
+      "text": "Vue."
+    }
+  ],
+  "definition_en": "Nom : A distant view or prospect, especially one seen through some opening, avenue or passage.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-14T08:02:00.296720+00:00"
+}

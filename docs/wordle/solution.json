@@ -1,16 +1,20 @@
 {
-  "date": "2026-12-12",
-  "puzzle_num": 2002,
-  "word": "AGAVE",
+  "date": "2026-12-14",
+  "puzzle_num": 2004,
+  "word": "VISTA",
   "letter_count": 5,
-  "translation": "agave",
+  "translation": "perspective",
   "senses": [
     {
       "pos": "nom",
-      "text": "Agave."
+      "text": "Perspective."
+    },
+    {
+      "pos": "nom",
+      "text": "Vue."
     }
   ],
-  "definition_en": "Nom : Any plant in the large, variable genus Agave of succulent plants, commonly armed with formidable prickles, flowering at maturity after several years, and generally dying thereafter; large species, such as the maguey or century plant, (Agave americana), produce gigantic inflorescences. Several ",
+  "definition_en": "Nom : A distant view or prospect, especially one seen through some opening, avenue or passage.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-12T01:38:14.395935+00:00"
+  "generated_at": "2026-12-14T08:02:00.296720+00:00"
 }

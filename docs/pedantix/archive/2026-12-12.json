@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12",
+  "puzzle_num": 1674,
+  "word": "Pergélisol",
+  "title_slug": "Pergélisol",
+  "title_display": "Pergélisol",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Pergélisol",
+  "hints": {
+    "level1": [
+      "1 mot · 10 lettres",
+      "Première lettre : P"
+    ],
+    "level2": [
+      "sol gelé en permanence",
+      "Climatologie",
+      "Pédologie",
+      "Géomorphologie en milieu périglaciaire"
+    ],
+    "level3": [
+      "Le ___, parfois désigné par le terme anglais permafrost, est la partie d'un cryosol, gelée en permanence — au moins pendant deux ans —, et de ce fait imperméable."
+    ]
+  },
+  "extract": "Le pergélisol, parfois désigné par le terme anglais permafrost, est la partie d'un cryosol, gelée en permanence — au moins pendant deux ans —, et de ce fait imperméable.",
+  "categories": [
+    "sol gelé en permanence",
+    "Climatologie",
+    "Pédologie",
+    "Géomorphologie en milieu périglaciaire"
+  ],
+  "generated_at": "2026-12-14T08:02:10.973214+00:00"
+}

@@ -1,23 +1,25 @@
 {
-  "date": "2026-12-11",
-  "puzzle_num": 1673,
-  "word": "Grand cachalot",
-  "title_slug": "Grand_cachalot",
-  "title_display": "Grand cachalot",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Grand_cachalot",
+  "date": "2026-12-13",
+  "puzzle_num": 1675,
+  "word": "Histoire de l'astronomie",
+  "title_slug": "Histoire_de_l'astronomie",
+  "title_display": "Histoire de l'astronomie",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Histoire_de_l'astronomie",
   "hints": {
     "level1": [
-      "2 mots · 13 lettres",
-      "Premières lettres : G · C"
+      "3 mots · 22 lettres",
+      "Premières lettres : H · D · L"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "chronologie de la discipline de l'observation des corps célestes"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Vieille de plusieurs milliers d'années, l’astronomie est probablement une des plus anciennes des sciences naturelles, ses origines remontant au-delà de l'Antiquité, dans les pratiques religieuses préhistoriques."
     ]
   },
-  "extract": "",
-  "categories": [],
-  "generated_at": "2026-12-12T01:39:17.241100+00:00"
+  "extract": "Vieille de plusieurs milliers d'années, l’astronomie est probablement une des plus anciennes des sciences naturelles, ses origines remontant au-delà de l'Antiquité, dans les pratiques religieuses préhistoriques.",
+  "categories": [
+    "chronologie de la discipline de l'observation des corps célestes"
+  ],
+  "generated_at": "2026-12-14T08:02:57.870340+00:00"
 }

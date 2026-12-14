@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-13",
+  "puzzle_num": 1747,
+  "word": "extension",
+  "first_letter": "E",
+  "word_length": 9,
+  "definition": "Accroissement d’étendue.",
+  "hints": {
+    "level1": [],
+    "level2": [],
+    "level3": [
+      {
+        "word": "prétraitement",
+        "percentile": 900,
+        "definition": "Opération préliminaire avant le traitement proprement dit."
+      },
+      {
+        "word": "affouillement",
+        "percentile": 917,
+        "definition": "Phénomène d’érosion causé par le mouvement de l’eau courante et qui consiste en un creusement des berges, du littoral et de tout ce qui fait obstacle au courant."
+      },
+      {
+        "word": "délimitation",
+        "percentile": 934,
+        "definition": "Action de délimiter ou résultat de cette action."
+      }
+    ]
+  },
+  "tried_count": 0,
+  "nearby_top": [
+    {
+      "word": "extension",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "existant",
+      "percentile": 999,
+      "similarity": 51.79
+    },
+    {
+      "word": "étendre",
+      "percentile": 998,
+      "similarity": 49.16
+    },
+    {
+      "word": "agrandissement",
+      "percentile": 997,
+      "similarity": 49.01
+    },
+    {
+      "word": "implantation",
+      "percentile": 996,
+      "similarity": 48.33
+    },
+    {
+      "word": "construction",
+      "percentile": 995,
+      "similarity": 47.92
+    },
+    {
+      "word": "surélévation",
+      "percentile": 994,
+      "similarity": 46.51
+    },
+    {
+      "word": "réaménagement",
+      "percentile": 993,
+      "similarity": 46.08
+    },
+    {
+      "word": "aménagement",
+      "percentile": 992,
+      "similarity": 43.15
+    },
+    {
+      "word": "restructuration",
+      "percentile": 991,
+      "similarity": 43.0
+    },
+    {
+      "word": "zone",
+      "percentile": 990,
+      "similarity": 42.29
+    },
+    {
+      "word": "périmètre",
+      "percentile": 989,
+      "similarity": 42.06
+    },
+    {
+      "word": "installation",
+      "percentile": 988,
+      "similarity": 41.01
+    },
+    {
+      "word": "modification",
+      "percentile": 987,
+      "similarity": 40.77
+    },
+    {
+      "word": "application",
+      "percentile": 986,
+      "similarity": 40.63
+    },
+    {
+      "word": "renforcement",
+      "percentile": 985,
+      "similarity": 40.13
+    },
+    {
+      "word": "réhabilitation",
+      "percentile": 984,
+      "similarity": 40.1
+    },
+    {
+      "word": "urbanisation",
+      "percentile": 983,
+      "similarity": 39.34
+    },
+    {
+      "word": "création",
+      "percentile": 982,
+      "similarity": 39.27
+    },
+    {
+      "word": "équipement",
+      "percentile": 981,
+      "similarity": 39.17
+    }
+  ]
+}

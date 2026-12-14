@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-14",
+  "puzzle_num": 1748,
+  "word": "suivi",
+  "first_letter": "S",
+  "word_length": 5,
+  "definition": "Ce qui est continu, sans interruption.",
+  "hints": {
+    "level1": [
+      {
+        "word": "généralisé",
+        "percentile": 200,
+        "definition": "Qui s’est généralisé, qui est devenu la règle générale."
+      },
+      {
+        "word": "enseignant",
+        "percentile": 267,
+        "definition": "Celui qui est chargé d’enseigner aux autres."
+      },
+      {
+        "word": "biostatisticien",
+        "percentile": 334,
+        "definition": "Personne chargée de collecter et d’analyser les données chiffrées provenant d’une étude biologique ou épidémiologique."
+      }
+    ],
+    "level2": [
+      {
+        "word": "logigramme",
+        "percentile": 500,
+        "definition": "Organigramme de programmation, schéma logique."
+      },
+      {
+        "word": "documentation",
+        "percentile": 567,
+        "definition": "Ensemble de documents recueillis sur une question."
+      },
+      {
+        "word": "transfusionnel",
+        "percentile": 634,
+        "definition": "Relatif à la transfusion de sang."
+      }
+    ],
+    "level3": [
+      {
+        "word": "comptabilité",
+        "percentile": 800,
+        "definition": "Tenue des comptes, la manière, l’action de rendre et d’établir des comptes."
+      },
+      {
+        "word": "fiabiliser",
+        "percentile": 850,
+        "definition": "Accroître la fiabilité, rendre plus fiable."
+      },
+      {
+        "word": "tutorat",
+        "percentile": 900,
+        "definition": "Qualité de tuteur."
+      }
+    ]
+  },
+  "tried_count": 270,
+  "generated_at": "2026-12-14T08:01:51.546548+00:00",
+  "nearby_top": [
+    {
+      "word": "suivi",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "gestion",
+      "percentile": 999,
+      "similarity": 61.54
+    },
+    {
+      "word": "pilotage",
+      "percentile": 998,
+      "similarity": 60.81
+    },
+    {
+      "word": "élaboration",
+      "percentile": 997,
+      "similarity": 60.44
+    },
+    {
+      "word": "évaluation",
+      "percentile": 996,
+      "similarity": 60.33
+    },
+    {
+      "word": "coordination",
+      "percentile": 995,
+      "similarity": 57.15
+    },
+    {
+      "word": "mise",
+      "percentile": 994,
+      "similarity": 56.86
+    },
+    {
+      "word": "accompagnement",
+      "percentile": 993,
+      "similarity": 55.42
+    },
+    {
+      "word": "assurer",
+      "percentile": 992,
+      "similarity": 55.3
+    },
+    {
+      "word": "opérationnel",
+      "percentile": 991,
+      "similarity": 53.62
+    },
+    {
+      "word": "reporting",
+      "percentile": 990,
+      "similarity": 53.05
+    },
+    {
+      "word": "coordonner",
+      "percentile": 989,
+      "similarity": 52.79
+    },
+    {
+      "word": "validation",
+      "percentile": 988,
+      "similarity": 52.45
+    },
+    {
+      "word": "planification",
+      "percentile": 987,
+      "similarity": 52.05
+    },
+    {
+      "word": "planning",
+      "percentile": 986,
+      "similarity": 50.83
+    },
+    {
+      "word": "réalisation",
+      "percentile": 985,
+      "similarity": 50.22
+    },
+    {
+      "word": "spécifique",
+      "percentile": 984,
+      "similarity": 50.04
+    },
+    {
+      "word": "supervision",
+      "percentile": 983,
+      "similarity": 49.77
+    },
+    {
+      "word": "indicateur",
+      "percentile": 982,
+      "similarity": 49.55
+    },
+    {
+      "word": "contrôle",
+      "percentile": 981,
+      "similarity": 49.52
+    }
+  ]
+}

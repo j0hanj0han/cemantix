@@ -506,8 +506,9 @@ def _about_body() -> str:
         en français, ainsi que les <strong>résultats Loto, EuroMillions et Keno</strong>.
       </p>
       <p class="mt-3">
-        Le site est gratuit, sans inscription et sans publicité. Il ne vend rien et ne reçoit aucune
-        rémunération des jeux présentés.
+        Le site est gratuit et sans inscription. Il est financé par la publicité (Google AdSense), sauf les
+        pages Wordle. Il ne vend rien et ne reçoit aucune rémunération des jeux présentés. Les cookies et
+        vos choix sont détaillés sur la page <a href="/confidentialite/">Données personnelles et cookies</a>.
       </p>
     </div>
     <div class="card" id="methode">

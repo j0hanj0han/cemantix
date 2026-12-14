@@ -487,6 +487,13 @@ img { max-width: 100%; height: auto; }
   .nav-archive { font-size: .85rem; }
 }
 
+/* ---------- Derniers tirages (index des archives EuroMillions) ---------- */
+.draws-table td { white-space: nowrap; }
+@media (max-width: 599px) {
+  .draws-table .wd { display: none; }
+  .draws-table th, .draws-table td { padding: 7px 4px; font-size: .84rem; }
+}
+
 /* ---------- Bandeau 18+ des loteries (core.RESPONSIBLE_STRIP_HTML) ---------- */
 .rg-strip {
   margin-top: 12px; padding: 8px 12px;

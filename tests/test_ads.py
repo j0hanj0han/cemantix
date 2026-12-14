@@ -58,7 +58,12 @@ def _enabled(client=CLIENT, slots=None, ga4=""):
 
 
 class AdsOffTest(unittest.TestCase):
-    """Par défaut (identifiants vides), rien ne change sur le site."""
+    """Identifiant éditeur vide : la publicité est entièrement éteinte."""
+
+    def setUp(self):
+        patcher = mock.patch.multiple(core, ADSENSE_CLIENT="", GA4_ID="")
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_aucune_balise_ni_emplacement(self):
         h = _shell(game="cemantix")

@@ -283,16 +283,16 @@ GOATCOUNTER_TAG = (
 )
 
 # ── Publicité (Google AdSense) et Google Analytics ───────────────────────────
-# Tout est éteint tant que ADSENSE_CLIENT est vide : ni balise Google, ni emplacement, ni ads.txt,
-# et la page « Données personnelles » dit que le site ne dépose aucun cookie.
+# Vider ADSENSE_CLIENT éteint tout : ni balise Google, ni emplacement, ni ads.txt, et la page
+# « Données personnelles » redit que le site ne dépose aucun cookie (régénérer le site ensuite).
 # Les identifiants sont publics (ils figurent dans le HTML) : ils se règlent ici, dans le code.
-ADSENSE_CLIENT = ""  # identifiant éditeur, ex. "ca-pub-0000000000000000"
+ADSENSE_CLIENT = "ca-pub-4622998410555338"  # identifiant éditeur ("" = publicité éteinte)
 # data-ad-slot des blocs d'annonces display créés dans AdSense (Annonces > Par bloc d'annonces).
 # Un emplacement dont l'identifiant est vide n'est pas affiché.
 ADSENSE_SLOTS = {
-    "contenu": "",  # sdj-contenu : juste après le bloc de la solution ou du tirage
-    "bas": "",      # sdj-bas : en fin de contenu
-    "colonne": "",  # sdj-colonne : bas de la colonne latérale, écrans larges seulement
+    "contenu": "2637811477",  # sdj-contenu : juste après le bloc de la solution ou du tirage
+    "bas": "2438180122",      # sdj-bas : en fin de contenu
+    "colonne": "5954239955",  # sdj-colonne : bas de la colonne latérale, écrans larges seulement
 }
 # Taille fixe de chaque emplacement (style en ligne sur <ins>, comme le permet AdSense) :
 # la place est réservée avant l'arrivée de l'annonce, donc la page ne bouge pas (CLS).
@@ -303,7 +303,7 @@ AD_SLOT_STYLES = {
 }
 # Google Analytics 4 (sert à candidater à Journey by Mediavine). Chargé seulement après
 # consentement, via le message RGPD de Google (mode consentement à activer dans AdSense).
-GA4_ID = ""  # ID de mesure, ex. "G-XXXXXXXXXX"
+GA4_ID = "G-2MXBE847NC"  # ID de mesure ("" = pas d'Analytics)
 # Jeux sans publicité : les réponses Wordle sont lues sur l'API du NYT, dont les conditions
 # d'utilisation l'interdisent ; on ne monétise pas ces pages.
 NO_ADS_GAMES = frozenset({"wordle"})

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-15",
+  "puzzle_num": 1749,
+  "word": "robe",
+  "first_letter": "R",
+  "word_length": 4,
+  "definition": "Vêtement long, en forme de fourreau plus ou moins ample, qui enveloppe le corps, tient aux épaules et a des manches ou des ouvertures pour les bras.",
+  "hints": {
+    "level1": [
+      {
+        "word": "duffle-coat",
+        "percentile": 200,
+        "definition": "Manteau long à capuche, qui se reconnaît à ses attaches, faites en petits cônes incurvés de bois tenus par un lien de cuir, qui se rentre sur l’autre partie dans une petite boucle de cuir."
+      },
+      {
+        "word": "croquet",
+        "percentile": 267,
+        "definition": "Jeu que l’on joue en poussant des boules de bois, avec un maillet, sous des arceaux dans un espace de terrain limité."
+      },
+      {
+        "word": "vermillon",
+        "percentile": 334,
+        "definition": "Sulfure de mercure(II) rouge réduit en poudre et utilisé en peinture comme pigment."
+      }
+    ],
+    "level2": [
+      {
+        "word": "agouti",
+        "percentile": 500,
+        "definition": "Rongeur terrestre d’Amérique tropicale, du genre Dasyprocta."
+      },
+      {
+        "word": "rajuster",
+        "percentile": 567,
+        "definition": "Ajuster de nouveau, remettre en état, réparer."
+      },
+      {
+        "word": "passepoil",
+        "percentile": 634,
+        "definition": "Bande étroite d’étoffe qu’on met entre les deux parties d’une couture, ou entre le dessus et la doublure, de manière qu’elle dépasse un peu l’un et l’autre."
+      }
+    ],
+    "level3": [
+      {
+        "word": "frisotter",
+        "percentile": 800,
+        "definition": "Friser souvent et par menues boucles. Il ne se dit guère que par plaisanterie."
+      },
+      {
+        "word": "fringue",
+        "percentile": 850,
+        "definition": "Habit ; vêtement."
+      },
+      {
+        "word": "lacer",
+        "percentile": 900,
+        "definition": "Serrer avec un lacet."
+      }
+    ]
+  },
+  "tried_count": 102,
+  "generated_at": "2026-12-14T23:16:00.700814+00:00",
+  "nearby_top": [
+    {
+      "word": "robe",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "jupe",
+      "percentile": 999,
+      "similarity": 62.52
+    },
+    {
+      "word": "bustier",
+      "percentile": 998,
+      "similarity": 59.27
+    },
+    {
+      "word": "capeline",
+      "percentile": 997,
+      "similarity": 58.58
+    },
+    {
+      "word": "corsage",
+      "percentile": 996,
+      "similarity": 57.15
+    },
+    {
+      "word": "taffetas",
+      "percentile": 995,
+      "similarity": 56.63
+    },
+    {
+      "word": "nuisette",
+      "percentile": 994,
+      "similarity": 56.11
+    },
+    {
+      "word": "moulant",
+      "percentile": 993,
+      "similarity": 55.12
+    },
+    {
+      "word": "décolleter",
+      "percentile": 992,
+      "similarity": 55.07
+    },
+    {
+      "word": "chemisier",
+      "percentile": 991,
+      "similarity": 54.6
+    },
+    {
+      "word": "justaucorps",
+      "percentile": 990,
+      "similarity": 54.58
+    },
+    {
+      "word": "froufrou",
+      "percentile": 989,
+      "similarity": 54.36
+    },
+    {
+      "word": "châle",
+      "percentile": 988,
+      "similarity": 53.78
+    },
+    {
+      "word": "tunique",
+      "percentile": 987,
+      "similarity": 53.58
+    },
+    {
+      "word": "étole",
+      "percentile": 986,
+      "similarity": 53.34
+    },
+    {
+      "word": "mousseline",
+      "percentile": 985,
+      "similarity": 52.82
+    },
+    {
+      "word": "pantalon",
+      "percentile": 984,
+      "similarity": 52.61
+    },
+    {
+      "word": "cardigan",
+      "percentile": 983,
+      "similarity": 52.55
+    },
+    {
+      "word": "débardeur",
+      "percentile": 982,
+      "similarity": 52.32
+    },
+    {
+      "word": "habiller",
+      "percentile": 981,
+      "similarity": 51.95
+    }
+  ]
+}

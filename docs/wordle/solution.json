@@ -1,20 +1,16 @@
 {
-  "date": "2026-12-14",
-  "puzzle_num": 2004,
-  "word": "VISTA",
+  "date": "2026-12-15",
+  "puzzle_num": 2005,
+  "word": "AFIRE",
   "letter_count": 5,
-  "translation": "perspective",
+  "translation": "ardent",
   "senses": [
     {
-      "pos": "nom",
-      "text": "Perspective."
-    },
-    {
-      "pos": "nom",
-      "text": "Vue."
+      "pos": "adjectif",
+      "text": "Ardent."
     }
   ],
-  "definition_en": "Nom : A distant view or prospect, especially one seen through some opening, avenue or passage.",
+  "definition_en": "Adverbe : On fire (often metaphorically).",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-14T08:02:00.296720+00:00"
+  "generated_at": "2026-12-14T23:16:02.522259+00:00"
 }

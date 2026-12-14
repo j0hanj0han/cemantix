@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-14",
-  "puzzle_num": 1748,
-  "word": "suivi",
-  "first_letter": "S",
-  "word_length": 5,
-  "definition": "Ce qui est continu, sans interruption.",
+  "date": "2026-12-15",
+  "puzzle_num": 1749,
+  "word": "robe",
+  "first_letter": "R",
+  "word_length": 4,
+  "definition": "Vêtement long, en forme de fourreau plus ou moins ample, qui enveloppe le corps, tient aux épaules et a des manches ou des ouvertures pour les bras.",
   "hints": {
     "level1": [
       {
-        "word": "généralisé",
+        "word": "duffle-coat",
         "percentile": 200,
-        "definition": "Qui s’est généralisé, qui est devenu la règle générale."
+        "definition": "Manteau long à capuche, qui se reconnaît à ses attaches, faites en petits cônes incurvés de bois tenus par un lien de cuir, qui se rentre sur l’autre partie dans une petite boucle de cuir."
       },
       {
-        "word": "enseignant",
+        "word": "croquet",
         "percentile": 267,
-        "definition": "Celui qui est chargé d’enseigner aux autres."
+        "definition": "Jeu que l’on joue en poussant des boules de bois, avec un maillet, sous des arceaux dans un espace de terrain limité."
       },
       {
-        "word": "biostatisticien",
+        "word": "vermillon",
         "percentile": 334,
-        "definition": "Personne chargée de collecter et d’analyser les données chiffrées provenant d’une étude biologique ou épidémiologique."
+        "definition": "Sulfure de mercure(II) rouge réduit en poudre et utilisé en peinture comme pigment."
       }
     ],
     "level2": [
       {
-        "word": "logigramme",
+        "word": "agouti",
         "percentile": 500,
-        "definition": "Organigramme de programmation, schéma logique."
+        "definition": "Rongeur terrestre d’Amérique tropicale, du genre Dasyprocta."
       },
       {
-        "word": "documentation",
+        "word": "rajuster",
         "percentile": 567,
-        "definition": "Ensemble de documents recueillis sur une question."
+        "definition": "Ajuster de nouveau, remettre en état, réparer."
       },
       {
-        "word": "transfusionnel",
+        "word": "passepoil",
         "percentile": 634,
-        "definition": "Relatif à la transfusion de sang."
+        "definition": "Bande étroite d’étoffe qu’on met entre les deux parties d’une couture, ou entre le dessus et la doublure, de manière qu’elle dépasse un peu l’un et l’autre."
       }
     ],
     "level3": [
       {
-        "word": "comptabilité",
+        "word": "frisotter",
         "percentile": 800,
-        "definition": "Tenue des comptes, la manière, l’action de rendre et d’établir des comptes."
+        "definition": "Friser souvent et par menues boucles. Il ne se dit guère que par plaisanterie."
       },
       {
-        "word": "fiabiliser",
+        "word": "fringue",
         "percentile": 850,
-        "definition": "Accroître la fiabilité, rendre plus fiable."
+        "definition": "Habit ; vêtement."
       },
       {
-        "word": "tutorat",
+        "word": "lacer",
         "percentile": 900,
-        "definition": "Qualité de tuteur."
+        "definition": "Serrer avec un lacet."
       }
     ]
   },
-  "tried_count": 270,
-  "generated_at": "2026-12-14T08:01:51.546548+00:00",
+  "tried_count": 102,
+  "generated_at": "2026-12-14T23:16:00.700814+00:00",
   "nearby_top": [
     {
-      "word": "suivi",
+      "word": "robe",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "gestion",
+      "word": "jupe",
       "percentile": 999,
-      "similarity": 61.54
+      "similarity": 62.52
     },
     {
-      "word": "pilotage",
+      "word": "bustier",
       "percentile": 998,
-      "similarity": 60.81
+      "similarity": 59.27
     },
     {
-      "word": "élaboration",
+      "word": "capeline",
       "percentile": 997,
-      "similarity": 60.44
+      "similarity": 58.58
     },
     {
-      "word": "évaluation",
+      "word": "corsage",
       "percentile": 996,
-      "similarity": 60.33
-    },
-    {
-      "word": "coordination",
-      "percentile": 995,
       "similarity": 57.15
     },
     {
-      "word": "mise",
+      "word": "taffetas",
+      "percentile": 995,
+      "similarity": 56.63
+    },
+    {
+      "word": "nuisette",
       "percentile": 994,
-      "similarity": 56.86
+      "similarity": 56.11
     },
     {
-      "word": "accompagnement",
+      "word": "moulant",
       "percentile": 993,
-      "similarity": 55.42
+      "similarity": 55.12
     },
     {
-      "word": "assurer",
+      "word": "décolleter",
       "percentile": 992,
-      "similarity": 55.3
+      "similarity": 55.07
     },
     {
-      "word": "opérationnel",
+      "word": "chemisier",
       "percentile": 991,
-      "similarity": 53.62
+      "similarity": 54.6
     },
     {
-      "word": "reporting",
+      "word": "justaucorps",
       "percentile": 990,
-      "similarity": 53.05
+      "similarity": 54.58
     },
     {
-      "word": "coordonner",
+      "word": "froufrou",
       "percentile": 989,
-      "similarity": 52.79
+      "similarity": 54.36
     },
     {
-      "word": "validation",
+      "word": "châle",
       "percentile": 988,
-      "similarity": 52.45
+      "similarity": 53.78
     },
     {
-      "word": "planification",
+      "word": "tunique",
       "percentile": 987,
-      "similarity": 52.05
+      "similarity": 53.58
     },
     {
-      "word": "planning",
+      "word": "étole",
       "percentile": 986,
-      "similarity": 50.83
+      "similarity": 53.34
     },
     {
-      "word": "réalisation",
+      "word": "mousseline",
       "percentile": 985,
-      "similarity": 50.22
+      "similarity": 52.82
     },
     {
-      "word": "spécifique",
+      "word": "pantalon",
       "percentile": 984,
-      "similarity": 50.04
+      "similarity": 52.61
     },
     {
-      "word": "supervision",
+      "word": "cardigan",
       "percentile": 983,
-      "similarity": 49.77
+      "similarity": 52.55
     },
     {
-      "word": "indicateur",
+      "word": "débardeur",
       "percentile": 982,
-      "similarity": 49.55
+      "similarity": 52.32
     },
     {
-      "word": "contrôle",
+      "word": "habiller",
       "percentile": 981,
-      "similarity": 49.52
+      "similarity": 51.95
     }
   ]
 }

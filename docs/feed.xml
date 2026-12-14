@@ -4,7 +4,7 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-14T17:00:06+01:00</updated>
+  <updated>2026-12-14T21:29:30+01:00</updated>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-14</id>
     <link href="https://solution-du-jour.fr/cemantix/"/>
@@ -44,6 +44,14 @@
     <updated>2026-12-14T17:00:06+01:00</updated>
     <summary>Solution et détails pour le lundi 14 décembre 2026.</summary>
     <content type="html">Article : &lt;strong&gt;Pittsburgh&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/loto/archive/2026-12-14</id>
+    <link href="https://solution-du-jour.fr/loto/"/>
+    <title>Résultats Loto du lundi 14 décembre 2026</title>
+    <updated>2026-12-14T21:29:30+01:00</updated>
+    <summary>Solution et détails pour le lundi 14 décembre 2026.</summary>
+    <content type="html">Numéros : &lt;strong&gt;4 · 6 · 14 · 28 · 38&lt;/strong&gt; + chance 7</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-13</id>
@@ -127,7 +135,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/loto/archive/2026-12-12</id>
-    <link href="https://solution-du-jour.fr/loto/"/>
+    <link href="https://solution-du-jour.fr/loto/archive/2026-12-12"/>
     <title>Résultats Loto du samedi 12 décembre 2026</title>
     <updated>2026-12-14T09:02:02+01:00</updated>
     <summary>Solution et détails pour le samedi 12 décembre 2026.</summary>

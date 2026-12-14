@@ -275,12 +275,132 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=5"
+CSS_HREF = "/css/style.css?v=6"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
     '          async src="https://gc.zgo.at/count.js"></script>'
 )
+
+# ── Publicité (Google AdSense) et Google Analytics ───────────────────────────
+# Vider ADSENSE_CLIENT éteint tout : ni balise Google, ni emplacement, ni ads.txt, et la page
+# « Données personnelles » redit que le site ne dépose aucun cookie (régénérer le site ensuite).
+# Les identifiants sont publics (ils figurent dans le HTML) : ils se règlent ici, dans le code.
+ADSENSE_CLIENT = "ca-pub-4622998410555338"  # identifiant éditeur ("" = publicité éteinte)
+# data-ad-slot des blocs d'annonces display créés dans AdSense (Annonces > Par bloc d'annonces).
+# Un emplacement dont l'identifiant est vide n'est pas affiché.
+ADSENSE_SLOTS = {
+    "contenu": "2637811477",  # sdj-contenu : juste après le bloc de la solution ou du tirage
+    "bas": "2438180122",      # sdj-bas : en fin de contenu
+    "colonne": "5954239955",  # sdj-colonne : bas de la colonne latérale, écrans larges seulement
+}
+# Taille fixe de chaque emplacement (style en ligne sur <ins>, comme le permet AdSense) :
+# la place est réservée avant l'arrivée de l'annonce, donc la page ne bouge pas (CLS).
+AD_SLOT_STYLES = {
+    "contenu": "display:block;width:100%;height:280px",
+    "bas": "display:block;width:100%;height:280px",
+    "colonne": "display:block;width:300px;height:600px",
+}
+# Google Analytics 4 (sert à candidater à Journey by Mediavine). Chargé seulement après
+# consentement, via le message RGPD de Google (mode consentement à activer dans AdSense).
+GA4_ID = "G-2MXBE847NC"  # ID de mesure ("" = pas d'Analytics)
+# Jeux sans publicité : les réponses Wordle sont lues sur l'API du NYT, dont les conditions
+# d'utilisation l'interdisent ; on ne monétise pas ces pages.
+NO_ADS_GAMES = frozenset({"wordle"})
+# Ligne ads.txt de Google (f08c47fec0942fa0 = identifiant de Google auprès du TAG).
+ADS_TXT_LINE = "google.com, {pub}, DIRECT, f08c47fec0942fa0"
+# Blocs principaux après lesquels se place l'emplacement « contenu » : le mot de la solution
+# (solution_box_html ; pas « solution-box », que Sutom et Tusmo emploient aussi pour l'indice
+# « première lettre ») ou le ticket du tirage (loteries).
+_CONTENT_AD_ANCHORS = ('class="solution-word"', 'class="card ticket"')
+_DIV_TAG = re.compile(r"<(/?)div\b[^>]*>", re.I)
+
+
+def ads_active() -> bool:
+    """Vrai si la publicité est configurée (identifiant éditeur renseigné)."""
+    return bool(ADSENSE_CLIENT)
+
+
+def ads_allowed(game: str | None, analytics: bool = True) -> bool:
+    """La page charge-t-elle AdSense (et le message de consentement) ?
+
+    Non pour Wordle et pour les pages non comptées (404, pages « indisponible »).
+    """
+    return ads_active() and analytics and game not in NO_ADS_GAMES
+
+
+def ads_head_html() -> str:
+    """Balises <head> : file d'attente du message RGPD, script AdSense et, si GA4_ID, Analytics
+    chargé seulement si le visiteur accepte la mesure d'audience (ou hors Europe)."""
+    if not ads_active():
+        return ""
+    tags = [
+        "  <script>window.googlefc=window.googlefc||{};"
+        "googlefc.callbackQueue=googlefc.callbackQueue||[];</script>",
+        '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+        f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>',
+    ]
+    if GA4_ID:
+        # Mode consentement « de base » : gtag.js n'est chargé qu'une fois le choix connu.
+        # 1 = accordé, 3 = sans objet (visiteur hors des pays où le RGPD s'applique).
+        tags.append(
+            "  <script>googlefc.callbackQueue.push({CONSENT_MODE_DATA_READY:function(){"
+            "var s=googlefc.getGoogleConsentModeValues().analyticsStoragePurposeConsentStatus;"
+            "if(s!==1&&s!==3)return;"
+            "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};"
+            "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',"
+            "ad_user_data:'denied',ad_personalization:'denied'});"
+            f"gtag('js',new Date());gtag('config','{GA4_ID}');"
+            "var t=document.createElement('script');t.async=true;"
+            f"t.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';"
+            "document.head.appendChild(t);}});</script>"
+        )
+    return "\n".join(tags)
+
+
+def ad_slot_html(name: str) -> str:
+    """Emplacement d'annonce (libellé « Publicité » + bloc AdSense de taille fixe), ou "" s'il
+    n'est pas configuré."""
+    slot = ADSENSE_SLOTS.get(name, "")
+    if not (ads_active() and slot):
+        return ""
+    return (f'<div class="ad-slot ad-slot--{name}">\n'
+            '  <p class="ad-label">Publicité</p>\n'
+            f'  <ins class="adsbygoogle" style="{AD_SLOT_STYLES[name]}" '
+            f'data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{slot}"></ins>\n'
+            '</div>')
+
+
+# Remplit chaque emplacement visible ; retire ceux masqués par le CSS (colonne sur mobile),
+# sinon AdSense signalerait un bloc de largeur nulle.
+ADS_LOADER_SCRIPT = (
+    "<script>(function(){var q=window.adsbygoogle=window.adsbygoogle||[];"
+    "document.querySelectorAll('.ad-slot').forEach(function(s){"
+    "if(!s.offsetWidth){s.remove();return;}q.push({});});})();</script>"
+)
+
+# Lien de retrait du consentement (obligatoire avec le message RGPD de Google).
+CONSENT_LINK_HTML = (
+    '<a href="javascript:googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});">'
+    "Gérer les cookies</a>"
+)
+
+
+def insert_content_ad(body: str, ad_html: str) -> str:
+    """Place `ad_html` juste après le bloc de premier niveau qui contient la solution (jeux de mots)
+    ou le ticket du tirage (loteries). Sans ce repère, la page n'a pas d'emplacement « contenu »."""
+    if not ad_html:
+        return body
+    positions = [body.find(a) for a in _CONTENT_AD_ANCHORS if a in body]
+    if not positions:
+        return body
+    anchor = min(positions)
+    depth = 0
+    for m in _DIV_TAG.finditer(body):
+        depth += -1 if m.group(1) else 1
+        if m.start() > anchor and depth == 0:
+            return f"{body[:m.end()]}\n{ad_html}{body[m.end():]}"
+    return body
 
 # Logo = le favicon 🎯 redessiné (cible + fléchette), identique sur tous les systèmes.
 LOGO_SVG = (
@@ -322,6 +442,7 @@ FOOTER_SITE_LINKS = [
     ("À propos et méthode", "/a-propos/"),
     ("Jeu responsable", "/jeu-responsable/"),
     ("Mentions légales", "/mentions-legales/"),
+    ("Données personnelles", "/confidentialite/"),
     ("Flux Atom", "/feed.xml"),
 ]
 LOTTERY_KEYS = frozenset(key for key, *_ in NAV_LOTTERIES)
@@ -449,11 +570,12 @@ def site_header_html(game: str | None = None) -> str:
     )
 
 
-def site_footer_html(note_html: str = "") -> str:
-    """Pied de page en 4 colonnes + mentions. note_html : liens/mentions propres à la page."""
-    def col(title: str, links: list[tuple[str, str]]) -> str:
+def site_footer_html(note_html: str = "", consent: bool = False) -> str:
+    """Pied de page en 4 colonnes + mentions. note_html : liens/mentions propres à la page ;
+    consent : ajoute « Gérer les cookies » (pages qui chargent le message de consentement)."""
+    def col(title: str, links: list[tuple[str, str]], extra: str = "") -> str:
         lis = "".join(f'<li><a href="{url}">{name}</a></li>' for name, url in links)
-        return f'      <div><h2>{title}</h2><ul>{lis}</ul></div>'
+        return f'      <div><h2>{title}</h2><ul>{lis}{extra}</ul></div>'
 
     note = f'\n    <div class="footer-note">\n{note_html.strip()}\n    </div>' if note_html.strip() else ""
     return (
@@ -463,7 +585,7 @@ def site_footer_html(note_html: str = "") -> str:
         f'{col("Jeux de mots", [(n, p) for _, n, p, _ in NAV_WORD_GAMES])}\n'
         f'{col("Loteries", [(n, p) for _, n, p, _ in NAV_LOTTERIES])}\n'
         f'{col("Outils", [(n, p) for _, n, p in NAV_TOOLS])}\n'
-        f'{col("Le site", FOOTER_SITE_LINKS)}\n'
+        f'{col("Le site", FOOTER_SITE_LINKS, f"<li>{CONSENT_LINK_HTML}</li>" if consent else "")}\n'
         f'    </div>{note}\n'
         '    <div class="footer-legal">\n'
         '      <p>Site indépendant, non affilié à la FDJ, au New York Times ni aux auteurs des jeux. '
@@ -524,6 +646,7 @@ def page_shell(
     analytics: bool = True,
     date_strip: str = "",
     aside: str | None = None,
+    ads: bool | None = None,
 ) -> str:
     """Page complète au thème « Portail clair ».
 
@@ -538,6 +661,9 @@ def page_shell(
     analytics    : False pour ne pas compter la page dans GoatCounter (pages « indisponible »)
     date_strip   : bandeau des jours/tirages voisins (date_strip_html), sous le H1
     aside        : colonne latérale ; None = colonne par défaut du jeu (aside_html), "" = aucune
+    ads          : None = selon ads_allowed(game) ; False = aucune balise Google sur la page.
+                   Les emplacements ne vont que sur les pages d'un jeu : après la solution ou le
+                   ticket du tirage, en fin de contenu et en bas de la colonne (écrans larges).
     """
     breadcrumb = ""
     m = _LEADING_BREADCRUMB.match(body)
@@ -552,13 +678,24 @@ def page_shell(
     if game in LOTTERY_KEYS:
         extra += f"\n{RESPONSIBLE_STRIP_HTML}"
     aside_block = aside_html(game) if aside is None else aside
+    with_ads = ads_allowed(game, analytics) if ads is None else (ads and ads_allowed(game, analytics))
+    slots = with_ads and game is not None
+    if slots:
+        body = insert_content_ad(body, ad_slot_html("contenu"))
+        body = f"{body.rstrip()}\n{ad_slot_html('bas')}"
+        if aside_block.strip():
+            aside_block = f"{aside_block.rstrip()}\n{ad_slot_html('colonne')}"
     content = f'<div class="content">\n{body.strip()}\n</div>'
     if aside_block.strip():
         content = (f'<div class="layout">\n{content}\n'
                    f'<aside class="sidebar" aria-label="Pages {GAME_NAMES.get(game, "du site")}">\n'
                    f'{aside_block.strip()}\n</aside>\n</div>')
+    if slots and 'class="ad-slot' in content:
+        scripts = f"{scripts.strip()}\n{ADS_LOADER_SCRIPT}"
     scripts_html = f"\n{scripts.strip()}" if scripts.strip() else ""
     analytics_tag = f"\n{GOATCOUNTER_TAG}" if analytics else ""
+    if with_ads:
+        analytics_tag += f"\n{ads_head_html()}"
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -580,7 +717,7 @@ def page_shell(
 {content}
 </main>
 
-{site_footer_html(footer_note)}{scripts_html}
+{site_footer_html(footer_note, consent=with_ads)}{scripts_html}
 
 </body>
 </html>"""

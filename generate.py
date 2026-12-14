@@ -663,7 +663,7 @@ def _game_sitemap(
 
 
 def _pages_sitemap(today_str: str, loto_dates: list[date], em_dates: list[date]) -> list[str]:
-    """URLs hors jeux : hub, simulateurs, stats, pages evergreen, pages du site (à propos, jeu responsable, mentions légales)."""
+    """URLs hors jeux : hub, simulateurs, stats, pages evergreen, pages du site (à propos, jeu responsable, mentions légales, données personnelles)."""
     urls = [_url_entry(f"{SITE_URL}/", today_str)]
     if loto_dates:
         loto_lastmod = loto_dates[0].isoformat()
@@ -685,7 +685,7 @@ def _pages_sitemap(today_str: str, loto_dates: list[date], em_dates: list[date])
     for page in EVERGREEN_PAGES:
         if (DOCS_DIR / page.path / "index.html").exists():
             urls.append(_url_entry(f"{SITE_URL}/{page.path}/", today_str))
-    for path in ("a-propos", "jeu-responsable", "mentions-legales"):
+    for path in ("a-propos", "jeu-responsable", "mentions-legales", "confidentialite"):
         if (DOCS_DIR / path / "index.html").exists():
             urls.append(_url_entry(f"{SITE_URL}/{path}/", today_str))
     return urls

@@ -26,6 +26,7 @@ from html import escape as _html_escape
 from pathlib import Path
 from typing import Callable
 
+import core
 from core import SITE_URL, DOCS_DIR, atomic_write, render_page, page_shell, other_games_html, load_all_archives, faq_html, faq_jsonld
 
 
@@ -744,14 +745,8 @@ _LEGAL_BODY = """    <div class="card">
     <div class="card">
       <h2>Données personnelles et cookies</h2>
       <p>
-        Le site ne dépose aucun cookie et ne demande aucune donnée personnelle : il n'y a ni compte,
-        ni formulaire, ni lettre d'information. Les simulateurs et calculateurs fonctionnent entièrement
-        dans votre navigateur, sans rien enregistrer.
-      </p>
-      <p class="mt-3">
-        La fréquentation est mesurée avec <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>,
-        un outil de statistiques qui n'utilise pas de cookie et ne conserve ni adresse IP ni identifiant permettant
-        de vous suivre. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs à des fins de sécurité.
+        Ce que le site collecte, les cookies éventuels et vos choix sont détaillés sur la page
+        <a href="/confidentialite/">Données personnelles et cookies</a>.
       </p>
     </div>
     <div class="card">
@@ -789,12 +784,113 @@ def generate_legal_page() -> None:
     atomic_write(out_dir / "index.html", html)
 
 
+_GOATCOUNTER_CARD = """    <div class="card">
+      <h2>Mesure d'audience sans cookie</h2>
+      <p>
+        La fréquentation est mesurée avec <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>,
+        un outil de statistiques qui n'utilise pas de cookie et ne conserve ni adresse IP ni identifiant permettant
+        de vous suivre. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs à des fins de sécurité.
+      </p>
+    </div>"""
+
+_NO_DATA_CARD = """    <div class="card">
+      <h2>Aucun compte, aucun formulaire</h2>
+      <p>
+        Le site ne demande aucune donnée personnelle : il n'y a ni compte, ni formulaire, ni lettre d'information.
+        Les simulateurs et calculateurs fonctionnent entièrement dans votre navigateur, sans rien enregistrer.
+      </p>
+    </div>"""
+
+
+def _privacy_body() -> str:
+    """Contenu de /confidentialite/, selon que la publicité (et Google Analytics) est active ou non."""
+    if not core.ads_active():
+        intro = """    <div class="card">
+      <h2>En bref</h2>
+      <p>Le site ne dépose aucun cookie et ne vous suit pas d'une page à l'autre.</p>
+    </div>"""
+        return "\n".join([intro, _NO_DATA_CARD, _GOATCOUNTER_CARD])
+
+    ga_line = (
+        "<li>Si vous l'acceptez, la fréquentation est aussi mesurée avec Google Analytics.</li>"
+        if core.GA4_ID else ""
+    )
+    intro = f"""    <div class="card">
+      <h2>En bref</h2>
+      <ul class="list">
+        <li>Le site est financé par de la publicité diffusée par Google AdSense.</li>
+        <li>À votre première visite, un message de Google vous demande si vous acceptez les cookies publicitaires.
+            Refuser est aussi simple qu'accepter, et ne vous empêche pas d'utiliser le site.</li>
+        {ga_line}
+        <li>Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies », en bas des pages.</li>
+      </ul>
+    </div>"""
+    ads_card = """    <div class="card">
+      <h2>Publicité (Google AdSense)</h2>
+      <p>
+        Des annonces sont affichées par Google AdSense. Google et ses partenaires publicitaires peuvent déposer
+        ou lire des cookies et des identifiants sur votre appareil pour afficher les annonces, limiter leur répétition,
+        lutter contre la fraude et mesurer leur efficacité. Si vous l'acceptez, ces données servent aussi à vous
+        montrer des annonces adaptées à vos centres d'intérêt.
+      </p>
+      <p class="mt-3">
+        Vos choix sont recueillis par le message de consentement de Google, conforme au cadre TCF de l'IAB Europe.
+        Si vous refusez, des annonces non personnalisées peuvent rester affichées.
+      </p>
+      <ul class="list mt-3">
+        <li><a href="javascript:googlefc.callbackQueue.push(function(){googlefc.showRevocationMessage();});">Gérer les cookies</a>
+            sur ce site (modifier ou retirer votre consentement).</li>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=fr" rel="noopener" target="_blank">Comment
+            Google utilise les données des sites partenaires</a>.</li>
+        <li><a href="https://myadcenter.google.com/" rel="noopener" target="_blank">Mon Ad Center</a> :
+            vos paramètres publicitaires chez Google.</li>
+      </ul>
+      <p class="fs-sm muted mt-3">Les pages Wordle n'affichent pas de publicité.</p>
+    </div>"""
+    ga_card = """    <div class="card">
+      <h2>Statistiques Google Analytics</h2>
+      <p>
+        Si vous acceptez la mesure d'audience dans le message de consentement, Google Analytics est chargé
+        pour compter les visites (pages vues, durée, type d'appareil). Sinon, il n'est pas chargé du tout.
+        Les données sont conservées 2 mois, la durée par défaut de Google Analytics.
+      </p>
+    </div>""" if core.GA4_ID else ""
+    return "\n".join(c for c in [intro, ads_card, ga_card, _GOATCOUNTER_CARD, _NO_DATA_CARD] if c)
+
+
+def generate_privacy_page() -> None:
+    """Génère docs/confidentialite/index.html : données collectées, cookies, consentement."""
+    canonical = f"{SITE_URL}/confidentialite/"
+    html = render_page(
+        title="Données personnelles et cookies — Solutions du Jour",
+        description="Ce que solution-du-jour.fr collecte, les cookies déposés et comment gérer votre consentement.",
+        canonical=canonical,
+        h1="Données personnelles et cookies",
+        body_html=_privacy_body(),
+        breadcrumb=[("Accueil", f"{SITE_URL}/"), ("Données personnelles et cookies", canonical)],
+    )
+    out_dir = DOCS_DIR / "confidentialite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write(out_dir / "index.html", html)
+
+
+def generate_ads_txt() -> None:
+    """Écrit docs/ads.txt (vendeurs autorisés) quand la publicité est configurée."""
+    if not core.ads_active():
+        return
+    pub = core.ADSENSE_CLIENT.removeprefix("ca-")
+    atomic_write(DOCS_DIR / "ads.txt", core.ADS_TXT_LINE.format(pub=pub) + "\n")
+
+
 def generate_site_pages() -> None:
-    """Pages du site hors jeux : à propos, jeu responsable, mentions légales, 404."""
+    """Pages du site hors jeux : à propos, jeu responsable, mentions légales, données personnelles,
+    404, et ads.txt si la publicité est configurée."""
     generate_about_page()
     generate_responsible_page()
     generate_legal_page()
+    generate_privacy_page()
     generate_404_page()
+    generate_ads_txt()
 
 
 def generate_404_page() -> None:

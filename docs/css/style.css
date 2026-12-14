@@ -586,3 +586,11 @@ a.ds-item:hover { border-color: var(--accent); }
   .ticket-date { font-size: 1.6rem; letter-spacing: -.02em; }
   .ticket-body { padding: 18px; }
 }
+
+/* ---------- Publicité (emplacements AdSense) ----------
+   Taille fixe posée sur <ins> par core.AD_SLOT_STYLES : la place est réservée, la page ne bouge pas.
+   La colonne n'existe qu'à partir de 960px (sinon le script de chargement retire l'emplacement). */
+.ad-slot { text-align: center; overflow: hidden; }
+.ad-label { margin: 0 0 4px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.sidebar .ad-slot ins { margin: 0 auto; }
+@media (max-width: 959px) { .ad-slot--colonne { display: none; } }

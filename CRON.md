@@ -84,6 +84,12 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/io.cemantix.pedantix.pli
 launchctl print gui/$(id -u)/io.cemantix.pedantix
 ```
 
+### Alerte de publication (`check-publication.yml`)
+
+Ce workflow GitHub Actions échoue (donc e-mail) si l'archive Cémantix ou Sutom attendue n'est
+pas sur `main`. GitHub lance les workflows planifiés avec 7 h à plus de 24 h de retard : il est
+donc planifié toutes les 4 h, et vérifie la veille tant qu'il n'est pas 3 h du matin à Paris.
+
 ---
 
 ## Fichiers impliqués

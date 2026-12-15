@@ -13,7 +13,7 @@ from games import evergreen
 
 HEAD = "  <title>Titre de test</title>"
 CLIENT = "ca-pub-1234567890123456"
-SLOTS = {"contenu": "111", "bas": "222", "colonne": "333"}
+SLOTS = {"contenu": "111", "bas": "222", "colonne": "333", "haut": "444"}
 
 # Corps type d'une page de jeu de mots : la solution est dans la 2e carte.
 WORD_BODY = """<article>
@@ -92,7 +92,7 @@ class AdsOnTest(unittest.TestCase):
         self.assertLess(head.index("googlefc.callbackQueue"), head.index("adsbygoogle.js"))
         for slot in SLOTS.values():
             self.assertEqual(h.count(f'data-ad-slot="{slot}"'), 1)
-        self.assertEqual(h.count('<p class="ad-label">Publicité</p>'), 3)
+        self.assertEqual(h.count('<p class="ad-label">Publicité</p>'), len(SLOTS))
         self.assertIn(core.ADS_LOADER_SCRIPT, h)
         self.assertIn("Gérer les cookies", h[h.index("<footer"):])
         self.assertNotIn("googletagmanager", h)
@@ -121,6 +121,23 @@ class AdsOnTest(unittest.TestCase):
         self.assertGreater(content.index('data-ad-slot="222"'), content.index("</article>"))
         self.assertIn('data-ad-slot="333"', aside)
         self.assertIn("width:300px;height:600px", aside)
+        # en haut de la colonne, avant les liens du jeu
+        self.assertLess(aside.index('data-ad-slot="333"'), aside.index("aside-links"))
+
+    def test_emplacement_haut_entre_l_introduction_et_les_indices(self):
+        intro = '<div class="card"><h2>Introduction</h2><div><p>Texte</p></div></div>'
+        with _enabled():
+            h = _shell(game="cemantix", body=WORD_BODY.replace("<article>", f"<article>\n{intro}"))
+        main = h[h.index('<div class="content">'):h.index("</main>")]
+        self.assertIn(f'{intro}\n<div class="ad-slot ad-slot--haut">', main)
+        self.assertLess(main.index('data-ad-slot="444"'), main.index("Indice : première lettre"))
+
+    def test_pas_d_emplacement_haut_si_la_premiere_carte_donne_la_solution(self):
+        body = '<article><div class="card"><span class="solution-word">MOT</span></div></article>'
+        with _enabled():
+            h = _shell(game="cemantix", body=body)
+        self.assertIn('data-ad-slot="111"', h)
+        self.assertNotIn('data-ad-slot="444"', h)
 
     def test_ticket_de_loterie(self):
         with _enabled():
@@ -129,6 +146,7 @@ class AdsOnTest(unittest.TestCase):
         ad = main.index('data-ad-slot="111"')
         self.assertLess(main.index('class="ticket-body"'), ad)
         self.assertLess(ad, main.index('id="verifier"'))
+        self.assertNotIn('data-ad-slot="444"', h)  # « haut » : jeux de mots seulement
 
     def test_sans_repere_pas_d_emplacement_contenu(self):
         with _enabled():
@@ -162,7 +180,7 @@ class AdsOnTest(unittest.TestCase):
         self.assertNotIn(core.ADS_LOADER_SCRIPT, h)
 
     def test_emplacements_non_configures(self):
-        with _enabled(slots={"contenu": "", "bas": "", "colonne": ""}):
+        with _enabled(slots=dict.fromkeys(SLOTS, "")):
             h = _shell(game="cemantix")
         self.assertIn("adsbygoogle.js", h)
         self.assertNotIn("ad-slot", h)

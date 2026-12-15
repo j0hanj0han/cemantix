@@ -275,7 +275,7 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=6"
+CSS_HREF = "/css/style.css?v=7"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
@@ -292,7 +292,11 @@ ADSENSE_CLIENT = "ca-pub-4622998410555338"  # identifiant éditeur ("" = publici
 ADSENSE_SLOTS = {
     "contenu": "2637811477",  # sdj-contenu : juste après le bloc de la solution ou du tirage
     "bas": "2438180122",      # sdj-bas : en fin de contenu
-    "colonne": "5954239955",  # sdj-colonne : bas de la colonne latérale, écrans larges seulement
+    "colonne": "5954239955",  # sdj-colonne : haut de la colonne latérale, écrans larges seulement
+    # Jeux de mots, petits écrans seulement : après la carte d'introduction, avant les indices.
+    # Même bloc que la colonne : les deux ne s'affichent jamais ensemble, et les rapports AdSense
+    # par plate-forme les distinguent.
+    "haut": "5954239955",
 }
 # Taille fixe de chaque emplacement (style en ligne sur <ins>, comme le permet AdSense) :
 # la place est réservée avant l'arrivée de l'annonce, donc la page ne bouge pas (CLS).
@@ -300,6 +304,7 @@ AD_SLOT_STYLES = {
     "contenu": "display:block;width:100%;height:280px",
     "bas": "display:block;width:100%;height:280px",
     "colonne": "display:block;width:300px;height:600px",
+    "haut": "display:block;width:100%;height:280px",
 }
 # Google Analytics 4 (sert à candidater à Journey by Mediavine). Chargé seulement après
 # consentement, via le message RGPD de Google (mode consentement à activer dans AdSense).
@@ -371,12 +376,20 @@ def ad_slot_html(name: str) -> str:
             '</div>')
 
 
-# Remplit chaque emplacement visible ; retire ceux masqués par le CSS (colonne sur mobile),
-# sinon AdSense signalerait un bloc de largeur nulle.
+# Remplit chaque emplacement visible ; retire ceux masqués par le CSS (colonne sur mobile, haut
+# sur ordinateur), sinon AdSense signalerait un bloc de largeur nulle.
+# Bloc resté sans annonce : on ne le replie que s'il est encore sous l'écran. Visible, il garde sa
+# hauteur (min-height du CSS), sinon la page sauterait sous le doigt du lecteur. La colonne, elle,
+# est repliée par le CSS dans tous les cas.
 ADS_LOADER_SCRIPT = (
     "<script>(function(){var q=window.adsbygoogle=window.adsbygoogle||[];"
     "document.querySelectorAll('.ad-slot').forEach(function(s){"
-    "if(!s.offsetWidth){s.remove();return;}q.push({});});})();</script>"
+    "if(!s.offsetWidth){s.remove();return;}"
+    "var i=s.querySelector('ins');"
+    "new MutationObserver(function(){"
+    "if(i.dataset.adStatus==='unfilled'&&s.getBoundingClientRect().top>=innerHeight)s.style.display='none';"
+    "}).observe(i,{attributes:true,attributeFilter:['data-ad-status']});"
+    "q.push({});});})();</script>"
 )
 
 # Lien de retrait du consentement (obligatoire avec le message RGPD de Google).
@@ -394,13 +407,33 @@ def insert_content_ad(body: str, ad_html: str) -> str:
     positions = [body.find(a) for a in _CONTENT_AD_ANCHORS if a in body]
     if not positions:
         return body
-    anchor = min(positions)
+    end = _top_level_block_end(body, min(positions))
+    return body if end is None else f"{body[:end]}\n{ad_html}{body[end:]}"
+
+
+def insert_top_ad(body: str, ad_html: str) -> str:
+    """Jeux de mots : place `ad_html` après la première carte (introduction), donc avant les indices
+    et à l'écart de leurs boutons. Rien si cette carte contient déjà la solution (l'emplacement
+    « contenu » la suit) ou si la page ne donne pas de solution."""
+    first_card = body.find('<div class="card')
+    solution = body.find('class="solution-word"')
+    if not ad_html or first_card < 0 or solution < 0:
+        return body
+    end = _top_level_block_end(body, first_card)
+    if end is None or end > solution:
+        return body
+    return f"{body[:end]}\n{ad_html}{body[end:]}"
+
+
+def _top_level_block_end(body: str, pos: int) -> int | None:
+    """Fin du <div> de premier niveau qui contient la position `pos` (None s'il n'est pas fermé)."""
     depth = 0
     for m in _DIV_TAG.finditer(body):
         depth += -1 if m.group(1) else 1
-        if m.start() > anchor and depth == 0:
-            return f"{body[:m.end()]}\n{ad_html}{body[m.end():]}"
-    return body
+        if m.start() > pos and depth == 0:
+            return m.end()
+    return None
+
 
 # Logo = le favicon 🎯 redessiné (cible + fléchette), identique sur tous les systèmes.
 LOGO_SVG = (
@@ -663,7 +696,8 @@ def page_shell(
     aside        : colonne latérale ; None = colonne par défaut du jeu (aside_html), "" = aucune
     ads          : None = selon ads_allowed(game) ; False = aucune balise Google sur la page.
                    Les emplacements ne vont que sur les pages d'un jeu : après la solution ou le
-                   ticket du tirage, en fin de contenu et en bas de la colonne (écrans larges).
+                   ticket du tirage, en fin de contenu, en haut de la colonne (écrans larges) et,
+                   pour les jeux de mots, avant les indices (petits écrans).
     """
     breadcrumb = ""
     m = _LEADING_BREADCRUMB.match(body)
@@ -682,9 +716,10 @@ def page_shell(
     slots = with_ads and game is not None
     if slots:
         body = insert_content_ad(body, ad_slot_html("contenu"))
+        body = insert_top_ad(body, ad_slot_html("haut"))
         body = f"{body.rstrip()}\n{ad_slot_html('bas')}"
         if aside_block.strip():
-            aside_block = f"{aside_block.rstrip()}\n{ad_slot_html('colonne')}"
+            aside_block = f"{ad_slot_html('colonne')}\n{aside_block.strip()}"
     content = f'<div class="content">\n{body.strip()}\n</div>'
     if aside_block.strip():
         content = (f'<div class="layout">\n{content}\n'

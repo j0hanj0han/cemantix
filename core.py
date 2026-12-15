@@ -275,7 +275,7 @@ def breadcrumb_jsonld(items: list[tuple[str, str]]) -> dict:
 # Les balises SEO propres à chaque page (title, canonical, OG, JSON-LD…) restent écrites
 # par chaque template et sont passées telles quelles dans `head`.
 
-CSS_HREF = "/css/style.css?v=7"
+CSS_HREF = "/css/style.css?v=8"
 
 GOATCOUNTER_TAG = (
     '  <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"\n'
@@ -293,7 +293,7 @@ ADSENSE_SLOTS = {
     "contenu": "2637811477",  # sdj-contenu : juste après le bloc de la solution ou du tirage
     "bas": "2438180122",      # sdj-bas : en fin de contenu
     "colonne": "5954239955",  # sdj-colonne : haut de la colonne latérale, écrans larges seulement
-    # Jeux de mots, petits écrans seulement : après la carte d'introduction, avant les indices.
+    # Jeux de mots, petits écrans seulement : sous les dates, avant l'introduction.
     # Même bloc que la colonne : les deux ne s'affichent jamais ensemble, et les rapports AdSense
     # par plate-forme les distinguent.
     "haut": "5954239955",
@@ -304,7 +304,7 @@ AD_SLOT_STYLES = {
     "contenu": "display:block;width:100%;height:280px",
     "bas": "display:block;width:100%;height:280px",
     "colonne": "display:block;width:300px;height:600px",
-    "haut": "display:block;width:100%;height:280px",
+    "haut": "display:block;width:100%;height:250px",
 }
 # Google Analytics 4 (sert à candidater à Journey by Mediavine). Chargé seulement après
 # consentement, via le message RGPD de Google (mode consentement à activer dans AdSense).
@@ -378,17 +378,23 @@ def ad_slot_html(name: str) -> str:
 
 # Remplit chaque emplacement visible ; retire ceux masqués par le CSS (colonne sur mobile, haut
 # sur ordinateur), sinon AdSense signalerait un bloc de largeur nulle.
-# Bloc resté sans annonce : on ne le replie que s'il est encore sous l'écran. Visible, il garde sa
-# hauteur (min-height du CSS), sinon la page sauterait sous le doigt du lecteur. La colonne, elle,
-# est repliée par le CSS dans tous les cas.
+# Bloc resté sans annonce (ou script AdSense bloqué) : replié s'il est encore sous l'écran. Visible,
+# il garde sa hauteur (min-height du CSS), sinon la page sauterait sous le doigt du lecteur ; celui
+# du haut montre alors la carte « Autres jeux du jour » au lieu d'un vide. La colonne est repliée
+# par le CSS dans tous les cas (.is-empty).
 ADS_LOADER_SCRIPT = (
     "<script>(function(){var q=window.adsbygoogle=window.adsbygoogle||[];"
     "document.querySelectorAll('.ad-slot').forEach(function(s){"
     "if(!s.offsetWidth){s.remove();return;}"
     "var i=s.querySelector('ins');"
-    "new MutationObserver(function(){"
-    "if(i.dataset.adStatus==='unfilled'&&s.getBoundingClientRect().top>=innerHeight)s.style.display='none';"
-    "}).observe(i,{attributes:true,attributeFilter:['data-ad-status']});"
+    "function vide(v){"
+    "if(v&&s.getBoundingClientRect().top>=innerHeight){s.style.display='none';return;}"
+    "s.classList.toggle('is-empty',v);"
+    "var o=document.querySelector('.sidebar .other-games');"
+    "if(v&&o&&s.matches('.ad-slot--haut')&&!s.querySelector('.other-games'))s.appendChild(o.cloneNode(true));}"
+    "new MutationObserver(function(){if(i.dataset.adStatus)vide(i.dataset.adStatus==='unfilled');})"
+    ".observe(i,{attributes:true,attributeFilter:['data-ad-status']});"
+    "setTimeout(function(){if(!window.adsbygoogle.loaded)vide(true);},4000);"
     "q.push({});});})();</script>"
 )
 
@@ -411,10 +417,18 @@ def insert_content_ad(body: str, ad_html: str) -> str:
     return body if end is None else f"{body[:end]}\n{ad_html}{body[end:]}"
 
 
+# Repère sous l'emplacement « haut » : la flèche part de l'annonce vers les indices. Ne jamais la
+# placer au-dessus : le règlement AdSense interdit les flèches qui désignent une annonce. Simple
+# texte, pas un lien, pour ne pas provoquer de clics accidentels à côté de l'annonce.
+SCROLL_CUE_HTML = (
+    '<p class="scroll-cue">Indices et solution juste en dessous '
+    '<span aria-hidden="true">↓</span></p>'
+)
+
+
 def insert_top_ad(body: str, ad_html: str) -> str:
-    """Jeux de mots : place `ad_html` après la première carte (introduction), donc avant les indices
-    et à l'écart de leurs boutons. Rien si cette carte contient déjà la solution (l'emplacement
-    « contenu » la suit) ou si la page ne donne pas de solution."""
+    """Jeux de mots : place `ad_html` et le repère de défilement avant la première carte
+    (introduction). Rien si cette carte donne déjà la solution ou si la page n'en donne pas."""
     first_card = body.find('<div class="card')
     solution = body.find('class="solution-word"')
     if not ad_html or first_card < 0 or solution < 0:
@@ -422,7 +436,7 @@ def insert_top_ad(body: str, ad_html: str) -> str:
     end = _top_level_block_end(body, first_card)
     if end is None or end > solution:
         return body
-    return f"{body[:end]}\n{ad_html}{body[end:]}"
+    return f"{body[:first_card]}{ad_html}\n{SCROLL_CUE_HTML}\n    {body[first_card:]}"
 
 
 def _top_level_block_end(body: str, pos: int) -> int | None:
@@ -697,7 +711,7 @@ def page_shell(
     ads          : None = selon ads_allowed(game) ; False = aucune balise Google sur la page.
                    Les emplacements ne vont que sur les pages d'un jeu : après la solution ou le
                    ticket du tirage, en fin de contenu, en haut de la colonne (écrans larges) et,
-                   pour les jeux de mots, avant les indices (petits écrans).
+                   pour les jeux de mots, avant l'introduction (petits écrans).
     """
     breadcrumb = ""
     m = _LEADING_BREADCRUMB.match(body)
@@ -721,10 +735,14 @@ def page_shell(
         if aside_block.strip():
             aside_block = f"{ad_slot_html('colonne')}\n{aside_block.strip()}"
     content = f'<div class="content">\n{body.strip()}\n</div>'
+    page_head = f'<div class="page-head">\n{breadcrumb}  <h1>{h1.strip()}</h1>{extra}\n</div>'
     if aside_block.strip():
-        content = (f'<div class="layout">\n{content}\n'
+        # l'en-tête est dans la grille : sur grand écran, la colonne commence à la hauteur du titre
+        content = (f'<div class="layout">\n{page_head}\n{content}\n'
                    f'<aside class="sidebar" aria-label="Pages {GAME_NAMES.get(game, "du site")}">\n'
                    f'{aside_block.strip()}\n</aside>\n</div>')
+    else:
+        content = f"{page_head}\n{content}"
     if slots and 'class="ad-slot' in content:
         scripts = f"{scripts.strip()}\n{ADS_LOADER_SCRIPT}"
     scripts_html = f"\n{scripts.strip()}" if scripts.strip() else ""
@@ -746,9 +764,6 @@ def page_shell(
 {site_header_html(game)}
 
 <main id="contenu" class="{main_cls}">
-<div class="page-head">
-{breadcrumb}  <h1>{h1.strip()}</h1>{extra}
-</div>
 {content}
 </main>
 

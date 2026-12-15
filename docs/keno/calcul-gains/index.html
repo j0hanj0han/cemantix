@@ -36,7 +36,7 @@
   {"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur de gains Keno", "description": "Calcul du gain Keno selon les numéros cochés et trouvés, la mise et le multiplicateur, et test d'une grille sur tous les tirages depuis le 3 novembre 2025.", "url": "https://solution-du-jour.fr/keno/calcul-gains/", "applicationCategory": "UtilityApplication", "operatingSystem": "Web", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
   </script>
 
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
   <script data-goatcounter="https://j0hanj0han.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
   <script>window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];</script>
@@ -296,6 +296,10 @@
 </div>
 </div>
 <aside class="sidebar" aria-label="Pages Keno">
+<div class="ad-slot ad-slot--colonne">
+  <p class="ad-label">Publicité</p>
+  <ins class="adsbygoogle" style="display:block;width:300px;height:600px" data-ad-client="ca-pub-4622998410555338" data-ad-slot="5954239955"></ins>
+</div>
 <div class="card aside-links">
       <h2>Keno</h2>
       <ul class="link-list"><li><a href="/keno/">Dernier tirage</a></li><li><a href="/keno/calcul-gains/">Calcul des gains</a></li><li><a href="/keno/stats/">Statistiques des numéros</a></li></ul>
@@ -314,10 +318,6 @@
         <li data-game="euromillions"><a class="chip" href="/euromillions/">EuroMillions</a></li>
       </ul>
     </div>
-<div class="ad-slot ad-slot--colonne">
-  <p class="ad-label">Publicité</p>
-  <ins class="adsbygoogle" style="display:block;width:300px;height:600px" data-ad-client="ca-pub-4622998410555338" data-ad-slot="5954239955"></ins>
-</div>
 </aside>
 </div>
 </main>
@@ -450,7 +450,7 @@
   refresh();
 })();
 </script>
-<script>(function(){var q=window.adsbygoogle=window.adsbygoogle||[];document.querySelectorAll('.ad-slot').forEach(function(s){if(!s.offsetWidth){s.remove();return;}q.push({});});})();</script>
+<script>(function(){var q=window.adsbygoogle=window.adsbygoogle||[];document.querySelectorAll('.ad-slot').forEach(function(s){if(!s.offsetWidth){s.remove();return;}var i=s.querySelector('ins');new MutationObserver(function(){if(i.dataset.adStatus==='unfilled'&&s.getBoundingClientRect().top>=innerHeight)s.style.display='none';}).observe(i,{attributes:true,attributeFilter:['data-ad-status']});q.push({});});})();</script>
 
 </body>
 </html>

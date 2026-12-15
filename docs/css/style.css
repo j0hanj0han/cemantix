@@ -596,8 +596,16 @@ a.ds-item:hover { border-color: var(--accent); }
 
 /* ---------- Publicité (emplacements AdSense) ----------
    Taille fixe posée sur <ins> par core.AD_SLOT_STYLES : la place est réservée, la page ne bouge pas.
-   La colonne n'existe qu'à partir de 960px (sinon le script de chargement retire l'emplacement). */
+   La colonne n'existe qu'à partir de 960px, l'emplacement « haut » qu'en dessous (le script de
+   chargement retire celui qui est masqué).
+   Sans annonce à diffuser, AdSense met <ins> à 0 px. Colonne : on masque tout l'emplacement.
+   Contenu : la hauteur reste réservée (libellé 22px + 280px) et le libellé disparaît ; le script de
+   chargement ne replie que les emplacements encore sous l'écran, pour que la page ne saute pas. */
 .ad-slot { text-align: center; overflow: hidden; }
 .ad-label { margin: 0 0 4px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .sidebar .ad-slot ins { margin: 0 auto; }
+.content .ad-slot { min-height: 302px; }
+.ad-slot:has(> ins[data-ad-status="unfilled"]) .ad-label { visibility: hidden; }
+.sidebar .ad-slot:has(> ins[data-ad-status="unfilled"]) { display: none; }
 @media (max-width: 959px) { .ad-slot--colonne { display: none; } }
+@media (min-width: 960px) { .ad-slot--haut { display: none; } }

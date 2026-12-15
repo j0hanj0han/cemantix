@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-16",
+  "puzzle_num": 1750,
+  "word": "couloir",
+  "first_letter": "C",
+  "word_length": 7,
+  "definition": "Passage long et étroit allant d’un point à un autre, dans un bâtiment, un train, etc.",
+  "hints": {
+    "level1": [
+      {
+        "word": "vite",
+        "percentile": 200,
+        "definition": "Rapide, qui se meut avec célérité, avec promptitude ; se dit surtout dans le sport, sinon plutôt des animaux et des choses dont le mouvement est rapide."
+      },
+      {
+        "word": "frayer",
+        "percentile": 267,
+        "definition": "Ouvrir une voie, rendre praticable un chemin, une route ; en écarter les obstacles."
+      },
+      {
+        "word": "gyrophare",
+        "percentile": 334,
+        "definition": "Feu spécial d’avertissement émettant de la lumière tournant autour d’un axe vertical."
+      }
+    ],
+    "level2": [
+      {
+        "word": "appartement",
+        "percentile": 500,
+        "definition": "Ensemble de pièces formant une habitation indépendante dans un immeuble collectif."
+      },
+      {
+        "word": "atrium",
+        "percentile": 567,
+        "definition": "Pièce principale pourvue d’un toit ouvert, généralement entourée d’un portique, et sur laquelle donnaient les autres pièces de la maison."
+      },
+      {
+        "word": "endolorir",
+        "percentile": 634,
+        "definition": "Rendre douloureux."
+      }
+    ],
+    "level3": [
+      {
+        "word": "bunker",
+        "percentile": 800,
+        "definition": "Casemate où l’on peut s’abriter contre une attaque, une intempérie, une force externe."
+      },
+      {
+        "word": "douche",
+        "percentile": 850,
+        "definition": "Eau naturelle ou minérale qu’on projette sur tout le corps ou sur une partie du corps pour produire une action hygiénique ou thérapeutique."
+      },
+      {
+        "word": "machinalement",
+        "percentile": 900,
+        "definition": "D’une manière machinale."
+      }
+    ]
+  },
+  "tried_count": 333,
+  "generated_at": "2026-12-15T23:22:01.848648+00:00",
+  "nearby_top": [
+    {
+      "word": "couloir",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "escalier",
+      "percentile": 999,
+      "similarity": 57.43
+    },
+    {
+      "word": "renfoncement",
+      "percentile": 998,
+      "similarity": 48.54
+    },
+    {
+      "word": "corridor",
+      "percentile": 997,
+      "similarity": 47.7
+    },
+    {
+      "word": "porte",
+      "percentile": 996,
+      "similarity": 45.51
+    },
+    {
+      "word": "rimaye",
+      "percentile": 995,
+      "similarity": 45.28
+    },
+    {
+      "word": "escalator",
+      "percentile": 994,
+      "similarity": 44.94
+    },
+    {
+      "word": "coursive",
+      "percentile": 993,
+      "similarity": 44.87
+    },
+    {
+      "word": "descendre",
+      "percentile": 992,
+      "similarity": 44.1
+    },
+    {
+      "word": "antichambre",
+      "percentile": 991,
+      "similarity": 44.0
+    },
+    {
+      "word": "hall",
+      "percentile": 990,
+      "similarity": 43.14
+    },
+    {
+      "word": "étage",
+      "percentile": 989,
+      "similarity": 42.32
+    },
+    {
+      "word": "faufiler",
+      "percentile": 988,
+      "similarity": 41.83
+    },
+    {
+      "word": "étroiture",
+      "percentile": 987,
+      "similarity": 41.5
+    },
+    {
+      "word": "mur",
+      "percentile": 986,
+      "similarity": 41.46
+    },
+    {
+      "word": "furtivement",
+      "percentile": 985,
+      "similarity": 41.27
+    },
+    {
+      "word": "entrebâillement",
+      "percentile": 984,
+      "similarity": 41.12
+    },
+    {
+      "word": "vasistas",
+      "percentile": 983,
+      "similarity": 41.02
+    },
+    {
+      "word": "pénombre",
+      "percentile": 982,
+      "similarity": 39.98
+    },
+    {
+      "word": "longer",
+      "percentile": 981,
+      "similarity": 39.97
+    }
+  ]
+}

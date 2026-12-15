@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-15",
-  "puzzle_num": 1749,
-  "word": "robe",
-  "first_letter": "R",
-  "word_length": 4,
-  "definition": "Vêtement long, en forme de fourreau plus ou moins ample, qui enveloppe le corps, tient aux épaules et a des manches ou des ouvertures pour les bras.",
+  "date": "2026-12-16",
+  "puzzle_num": 1750,
+  "word": "couloir",
+  "first_letter": "C",
+  "word_length": 7,
+  "definition": "Passage long et étroit allant d’un point à un autre, dans un bâtiment, un train, etc.",
   "hints": {
     "level1": [
       {
-        "word": "duffle-coat",
+        "word": "vite",
         "percentile": 200,
-        "definition": "Manteau long à capuche, qui se reconnaît à ses attaches, faites en petits cônes incurvés de bois tenus par un lien de cuir, qui se rentre sur l’autre partie dans une petite boucle de cuir."
+        "definition": "Rapide, qui se meut avec célérité, avec promptitude ; se dit surtout dans le sport, sinon plutôt des animaux et des choses dont le mouvement est rapide."
       },
       {
-        "word": "croquet",
+        "word": "frayer",
         "percentile": 267,
-        "definition": "Jeu que l’on joue en poussant des boules de bois, avec un maillet, sous des arceaux dans un espace de terrain limité."
+        "definition": "Ouvrir une voie, rendre praticable un chemin, une route ; en écarter les obstacles."
       },
       {
-        "word": "vermillon",
+        "word": "gyrophare",
         "percentile": 334,
-        "definition": "Sulfure de mercure(II) rouge réduit en poudre et utilisé en peinture comme pigment."
+        "definition": "Feu spécial d’avertissement émettant de la lumière tournant autour d’un axe vertical."
       }
     ],
     "level2": [
       {
-        "word": "agouti",
+        "word": "appartement",
         "percentile": 500,
-        "definition": "Rongeur terrestre d’Amérique tropicale, du genre Dasyprocta."
+        "definition": "Ensemble de pièces formant une habitation indépendante dans un immeuble collectif."
       },
       {
-        "word": "rajuster",
+        "word": "atrium",
         "percentile": 567,
-        "definition": "Ajuster de nouveau, remettre en état, réparer."
+        "definition": "Pièce principale pourvue d’un toit ouvert, généralement entourée d’un portique, et sur laquelle donnaient les autres pièces de la maison."
       },
       {
-        "word": "passepoil",
+        "word": "endolorir",
         "percentile": 634,
-        "definition": "Bande étroite d’étoffe qu’on met entre les deux parties d’une couture, ou entre le dessus et la doublure, de manière qu’elle dépasse un peu l’un et l’autre."
+        "definition": "Rendre douloureux."
       }
     ],
     "level3": [
       {
-        "word": "frisotter",
+        "word": "bunker",
         "percentile": 800,
-        "definition": "Friser souvent et par menues boucles. Il ne se dit guère que par plaisanterie."
+        "definition": "Casemate où l’on peut s’abriter contre une attaque, une intempérie, une force externe."
       },
       {
-        "word": "fringue",
+        "word": "douche",
         "percentile": 850,
-        "definition": "Habit ; vêtement."
+        "definition": "Eau naturelle ou minérale qu’on projette sur tout le corps ou sur une partie du corps pour produire une action hygiénique ou thérapeutique."
       },
       {
-        "word": "lacer",
+        "word": "machinalement",
         "percentile": 900,
-        "definition": "Serrer avec un lacet."
+        "definition": "D’une manière machinale."
       }
     ]
   },
-  "tried_count": 102,
-  "generated_at": "2026-12-14T23:16:00.700814+00:00",
+  "tried_count": 333,
+  "generated_at": "2026-12-15T23:22:01.848648+00:00",
   "nearby_top": [
     {
-      "word": "robe",
+      "word": "couloir",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "jupe",
+      "word": "escalier",
       "percentile": 999,
-      "similarity": 62.52
+      "similarity": 57.43
     },
     {
-      "word": "bustier",
+      "word": "renfoncement",
       "percentile": 998,
-      "similarity": 59.27
+      "similarity": 48.54
     },
     {
-      "word": "capeline",
+      "word": "corridor",
       "percentile": 997,
-      "similarity": 58.58
+      "similarity": 47.7
     },
     {
-      "word": "corsage",
+      "word": "porte",
       "percentile": 996,
-      "similarity": 57.15
+      "similarity": 45.51
     },
     {
-      "word": "taffetas",
+      "word": "rimaye",
       "percentile": 995,
-      "similarity": 56.63
+      "similarity": 45.28
     },
     {
-      "word": "nuisette",
+      "word": "escalator",
       "percentile": 994,
-      "similarity": 56.11
+      "similarity": 44.94
     },
     {
-      "word": "moulant",
+      "word": "coursive",
       "percentile": 993,
-      "similarity": 55.12
+      "similarity": 44.87
     },
     {
-      "word": "décolleter",
+      "word": "descendre",
       "percentile": 992,
-      "similarity": 55.07
+      "similarity": 44.1
     },
     {
-      "word": "chemisier",
+      "word": "antichambre",
       "percentile": 991,
-      "similarity": 54.6
+      "similarity": 44.0
     },
     {
-      "word": "justaucorps",
+      "word": "hall",
       "percentile": 990,
-      "similarity": 54.58
+      "similarity": 43.14
     },
     {
-      "word": "froufrou",
+      "word": "étage",
       "percentile": 989,
-      "similarity": 54.36
+      "similarity": 42.32
     },
     {
-      "word": "châle",
+      "word": "faufiler",
       "percentile": 988,
-      "similarity": 53.78
+      "similarity": 41.83
     },
     {
-      "word": "tunique",
+      "word": "étroiture",
       "percentile": 987,
-      "similarity": 53.58
+      "similarity": 41.5
     },
     {
-      "word": "étole",
+      "word": "mur",
       "percentile": 986,
-      "similarity": 53.34
+      "similarity": 41.46
     },
     {
-      "word": "mousseline",
+      "word": "furtivement",
       "percentile": 985,
-      "similarity": 52.82
+      "similarity": 41.27
     },
     {
-      "word": "pantalon",
+      "word": "entrebâillement",
       "percentile": 984,
-      "similarity": 52.61
+      "similarity": 41.12
     },
     {
-      "word": "cardigan",
+      "word": "vasistas",
       "percentile": 983,
-      "similarity": 52.55
+      "similarity": 41.02
     },
     {
-      "word": "débardeur",
+      "word": "pénombre",
       "percentile": 982,
-      "similarity": 52.32
+      "similarity": 39.98
     },
     {
-      "word": "habiller",
+      "word": "longer",
       "percentile": 981,
-      "similarity": 51.95
+      "similarity": 39.97
     }
   ]
 }

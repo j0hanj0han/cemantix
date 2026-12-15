@@ -1,31 +1,23 @@
 {
-  "date": "2026-12-14",
-  "puzzle_num": 1676,
-  "word": "Pittsburgh",
-  "title_slug": "Pittsburgh",
-  "title_display": "Pittsburgh",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Pittsburgh",
+  "date": "2026-12-15",
+  "puzzle_num": 1677,
+  "word": "Équilibre chimique",
+  "title_slug": "Équilibre_chimique",
+  "title_display": "Équilibre chimique",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Équilibre_chimique",
   "hints": {
     "level1": [
-      "1 mot · 10 lettres",
-      "Première lettre : P"
+      "2 mots · 17 lettres",
+      "Premières lettres : É · C"
     ],
     "level2": [
-      "deuxième ville la plus peuplée de Pennsylvanie, aux États-Unis",
-      "Population de 2022 en infobox",
-      "Division administrative fondée en 1758",
-      "Éponyme d'un objet céleste"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "___, ou plus rarement en français Pittsbourg est une ville américaine, deuxième plus grande ville du Commonwealth de Pennsylvanie après Philadelphie."
+      "Extrait non disponible"
     ]
   },
-  "extract": "Pittsburgh, ou plus rarement en français Pittsbourg est une ville américaine, deuxième plus grande ville du Commonwealth de Pennsylvanie après Philadelphie.",
-  "categories": [
-    "deuxième ville la plus peuplée de Pennsylvanie, aux États-Unis",
-    "Population de 2022 en infobox",
-    "Division administrative fondée en 1758",
-    "Éponyme d'un objet céleste"
-  ],
-  "generated_at": "2026-12-14T16:00:06.431015+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-12-15T11:08:30.326716+00:00"
 }

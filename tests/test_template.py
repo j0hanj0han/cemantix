@@ -145,7 +145,7 @@ class DateStripTest(unittest.TestCase):
     def test_place_sous_le_h1(self):
         strip = core.date_strip_html("sutom", "2026-11-29", ["2026-11-28"])
         h = core.page_shell(head=HEAD, h1="x", body="<p>x</p>", game="sutom", date_strip=strip)
-        head = h[h.index('<div class="page-head">'):h.index('<div class="layout">')]
+        head = h[h.index('<div class="page-head">'):h.index('<div class="content">')]
         self.assertLess(head.index("<h1>"), head.index('class="date-strip"'))
 
 

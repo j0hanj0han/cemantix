@@ -524,6 +524,7 @@ a.ds-item:hover { border-color: var(--accent); }
 
 /* ---------- Mise en page à deux colonnes + colonne latérale (core.aside_html) ---------- */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.layout > .page-head { margin-bottom: 0; }
 .sidebar { display: grid; gap: 20px; align-content: start; max-width: var(--measure); }
 .sidebar .card { padding: 20px; }
 .sidebar h2 { font-size: 1.05rem; margin-bottom: 8px; }
@@ -535,7 +536,14 @@ a.ds-item:hover { border-color: var(--accent); }
 .link-list li:last-child a { border-bottom: 0; }
 .link-list a:hover { color: var(--accent-ink); text-decoration: underline; }
 @media (min-width: 960px) {
-  .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .layout { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto 1fr; gap: 20px 32px; align-items: start; }
+  .layout > .page-head { grid-column: 1 / -1; }
+}
+@media (min-width: 1280px) {
+  /* la colonne part de la hauteur du titre. Pas en dessous de 1280px : une annonce absente y ferait
+     trop bouger la page (CLS 0,15 mesuré à 1024px). */
+  .layout > .page-head { grid-column: 1; }
+  .layout > .sidebar { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 /* ---------- Carte de résultat des loteries ---------- */
@@ -598,14 +606,25 @@ a.ds-item:hover { border-color: var(--accent); }
    Taille fixe posée sur <ins> par core.AD_SLOT_STYLES : la place est réservée, la page ne bouge pas.
    La colonne n'existe qu'à partir de 960px, l'emplacement « haut » qu'en dessous (le script de
    chargement retire celui qui est masqué).
-   Sans annonce à diffuser, AdSense met <ins> à 0 px. Colonne : on masque tout l'emplacement.
-   Contenu : la hauteur reste réservée (libellé 22px + 280px) et le libellé disparaît ; le script de
-   chargement ne replie que les emplacements encore sous l'écran, pour que la page ne saute pas. */
+   Sans annonce à diffuser, AdSense met <ins> à 0 px et le script pose .is-empty. Colonne : on masque
+   tout l'emplacement. Contenu : la hauteur reste réservée (libellé 22px + annonce) et le libellé
+   disparaît ; le script ne replie que les emplacements encore sous l'écran, pour que la page ne
+   saute pas. « haut » : la carte « Autres jeux du jour » prend la place de l'annonce. */
 .ad-slot { text-align: center; overflow: hidden; }
 .ad-label { margin: 0 0 4px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .sidebar .ad-slot ins { margin: 0 auto; }
 .content .ad-slot { min-height: 302px; }
-.ad-slot:has(> ins[data-ad-status="unfilled"]) .ad-label { visibility: hidden; }
-.sidebar .ad-slot:has(> ins[data-ad-status="unfilled"]) { display: none; }
+.content .ad-slot--haut { position: relative; min-height: 272px; }
+.ad-slot.is-empty .ad-label { visibility: hidden; }
+.sidebar .ad-slot.is-empty { display: none; }
+.ad-slot .other-games {
+  position: absolute; inset: 0; overflow: auto; text-align: left;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.content .scroll-cue { margin-top: 12px; text-align: center; font-weight: 700; color: var(--accent-ink); }
 @media (max-width: 959px) { .ad-slot--colonne { display: none; } }
-@media (min-width: 960px) { .ad-slot--haut { display: none; } }
+@media (max-width: 599px) { .page:has(.ad-slot--haut) .subtitle { display: none; } }
+@media (min-width: 960px) {
+  .ad-slot--haut, .scroll-cue { display: none; }
+  .content .scroll-cue + .card { margin-top: 0; }
+}

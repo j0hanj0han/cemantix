@@ -124,13 +124,17 @@ class AdsOnTest(unittest.TestCase):
         # en haut de la colonne, avant les liens du jeu
         self.assertLess(aside.index('data-ad-slot="333"'), aside.index("aside-links"))
 
-    def test_emplacement_haut_entre_l_introduction_et_les_indices(self):
+    def test_emplacement_haut_avant_l_introduction_fleche_dessous(self):
         intro = '<div class="card"><h2>Introduction</h2><div><p>Texte</p></div></div>'
         with _enabled():
             h = _shell(game="cemantix", body=WORD_BODY.replace("<article>", f"<article>\n{intro}"))
         main = h[h.index('<div class="content">'):h.index("</main>")]
-        self.assertIn(f'{intro}\n<div class="ad-slot ad-slot--haut">', main)
-        self.assertLess(main.index('data-ad-slot="444"'), main.index("Indice : première lettre"))
+        # la flèche est sous l'annonce, jamais au-dessus (règlement AdSense), et n'est pas un lien
+        ad, cue = main.index('<div class="ad-slot ad-slot--haut">'), main.index(core.SCROLL_CUE_HTML)
+        self.assertLess(ad, cue)
+        self.assertLess(cue, main.index(intro))
+        self.assertNotIn("↓", main[:ad])
+        self.assertNotIn("<a", core.SCROLL_CUE_HTML)
 
     def test_pas_d_emplacement_haut_si_la_premiere_carte_donne_la_solution(self):
         body = '<article><div class="card"><span class="solution-word">MOT</span></div></article>'
@@ -147,6 +151,7 @@ class AdsOnTest(unittest.TestCase):
         self.assertLess(main.index('class="ticket-body"'), ad)
         self.assertLess(ad, main.index('id="verifier"'))
         self.assertNotIn('data-ad-slot="444"', h)  # « haut » : jeux de mots seulement
+        self.assertNotIn("scroll-cue", h)
 
     def test_sans_repere_pas_d_emplacement_contenu(self):
         with _enabled():

@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-16",
-  "puzzle_num": 1750,
-  "word": "couloir",
-  "first_letter": "C",
-  "word_length": 7,
-  "definition": "Passage long et étroit allant d’un point à un autre, dans un bâtiment, un train, etc.",
+  "date": "2026-12-17",
+  "puzzle_num": 1751,
+  "word": "golfe",
+  "first_letter": "G",
+  "word_length": 5,
+  "definition": "Partie de mer plus ou moins vaste, qui entre, qui avance dans les terres, et dont l’ouverture du côté de la mer est ordinairement fort large.",
   "hints": {
     "level1": [
       {
-        "word": "vite",
+        "word": "interethnique",
         "percentile": 200,
-        "definition": "Rapide, qui se meut avec célérité, avec promptitude ; se dit surtout dans le sport, sinon plutôt des animaux et des choses dont le mouvement est rapide."
+        "definition": "Relatif aux rapports entre deux ou plusieurs ethnies."
       },
       {
-        "word": "frayer",
+        "word": "fluviatile",
         "percentile": 267,
-        "definition": "Ouvrir une voie, rendre praticable un chemin, une route ; en écarter les obstacles."
+        "definition": "Qui est dû aux fleuve, qui est généré par les fleuves."
       },
       {
-        "word": "gyrophare",
+        "word": "coquillier",
         "percentile": 334,
-        "definition": "Feu spécial d’avertissement émettant de la lumière tournant autour d’un axe vertical."
+        "definition": "Qui contient des coquilles fossiles."
       }
     ],
     "level2": [
       {
-        "word": "appartement",
+        "word": "nidifier",
         "percentile": 500,
-        "definition": "Ensemble de pièces formant une habitation indépendante dans un immeuble collectif."
+        "definition": "Faire son nid."
       },
       {
-        "word": "atrium",
+        "word": "palangrier",
         "percentile": 567,
-        "definition": "Pièce principale pourvue d’un toit ouvert, généralement entourée d’un portique, et sur laquelle donnaient les autres pièces de la maison."
+        "definition": "Bateau pêchant à la palangre."
       },
       {
-        "word": "endolorir",
+        "word": "galéasse",
         "percentile": 634,
-        "definition": "Rendre douloureux."
+        "definition": "Grand navire d’une construction particulière, qui allait à voiles et à rames comme une galère."
       }
     ],
     "level3": [
       {
-        "word": "bunker",
+        "word": "méditerranéen",
         "percentile": 800,
-        "definition": "Casemate où l’on peut s’abriter contre une attaque, une intempérie, une force externe."
+        "definition": "Qui appartient à la mer Méditerranée ou aux pays qui bordent cette mer."
       },
       {
-        "word": "douche",
+        "word": "démersal",
         "percentile": 850,
-        "definition": "Eau naturelle ou minérale qu’on projette sur tout le corps ou sur une partie du corps pour produire une action hygiénique ou thérapeutique."
+        "definition": "Relatif aux poissons vivant au fond de la mer, ou près du fond, qui dépendent du fond pour leur nourriture."
       },
       {
-        "word": "machinalement",
+        "word": "irisation",
         "percentile": 900,
-        "definition": "D’une manière machinale."
+        "definition": "Production des couleurs de l’iris à la surface de certains minéraux ou métaux."
       }
     ]
   },
-  "tried_count": 333,
-  "generated_at": "2026-12-15T23:22:01.848648+00:00",
+  "tried_count": 45,
+  "generated_at": "2026-12-16T23:15:34.936345+00:00",
   "nearby_top": [
     {
-      "word": "couloir",
+      "word": "golfe",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "escalier",
+      "word": "pétromonarchie",
       "percentile": 999,
-      "similarity": 57.43
+      "similarity": 41.36
     },
     {
-      "word": "renfoncement",
+      "word": "mer",
       "percentile": 998,
-      "similarity": 48.54
+      "similarity": 38.72
     },
     {
-      "word": "corridor",
+      "word": "adriatique",
       "percentile": 997,
-      "similarity": 47.7
+      "similarity": 38.49
     },
     {
-      "word": "porte",
+      "word": "pétrolier",
       "percentile": 996,
-      "similarity": 45.51
+      "similarity": 38.43
     },
     {
-      "word": "rimaye",
+      "word": "chalutage",
       "percentile": 995,
-      "similarity": 45.28
+      "similarity": 37.57
     },
     {
-      "word": "escalator",
+      "word": "émirat",
       "percentile": 994,
-      "similarity": 44.94
+      "similarity": 37.03
     },
     {
-      "word": "coursive",
+      "word": "siroco",
       "percentile": 993,
-      "similarity": 44.87
+      "similarity": 36.21
     },
     {
-      "word": "descendre",
+      "word": "upwelling",
       "percentile": 992,
-      "similarity": 44.1
+      "similarity": 36.19
     },
     {
-      "word": "antichambre",
+      "word": "omanais",
       "percentile": 991,
-      "similarity": 44.0
+      "similarity": 36.09
     },
     {
-      "word": "hall",
+      "word": "porte-avion",
       "percentile": 990,
-      "similarity": 43.14
+      "similarity": 35.99
     },
     {
-      "word": "étage",
+      "word": "caspienne",
       "percentile": 989,
-      "similarity": 42.32
+      "similarity": 35.81
     },
     {
-      "word": "faufiler",
+      "word": "côtier",
       "percentile": 988,
-      "similarity": 41.83
+      "similarity": 35.66
     },
     {
-      "word": "étroiture",
+      "word": "haut-fond",
       "percentile": 987,
-      "similarity": 41.5
+      "similarity": 35.47
     },
     {
-      "word": "mur",
+      "word": "géostratégique",
       "percentile": 986,
-      "similarity": 41.46
+      "similarity": 35.43
     },
     {
-      "word": "furtivement",
+      "word": "atlantique",
       "percentile": 985,
-      "similarity": 41.27
+      "similarity": 35.0
     },
     {
-      "word": "entrebâillement",
+      "word": "détroit",
       "percentile": 984,
-      "similarity": 41.12
+      "similarity": 34.83
     },
     {
-      "word": "vasistas",
+      "word": "isthme",
       "percentile": 983,
-      "similarity": 41.02
+      "similarity": 34.49
     },
     {
-      "word": "pénombre",
+      "word": "déballastage",
       "percentile": 982,
-      "similarity": 39.98
+      "similarity": 34.22
     },
     {
-      "word": "longer",
+      "word": "langoustier",
       "percentile": 981,
-      "similarity": 39.97
+      "similarity": 33.59
     }
   ]
 }

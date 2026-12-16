@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-17",
+  "puzzle_num": 1751,
+  "word": "golfe",
+  "first_letter": "G",
+  "word_length": 5,
+  "definition": "Partie de mer plus ou moins vaste, qui entre, qui avance dans les terres, et dont l’ouverture du côté de la mer est ordinairement fort large.",
+  "hints": {
+    "level1": [
+      {
+        "word": "interethnique",
+        "percentile": 200,
+        "definition": "Relatif aux rapports entre deux ou plusieurs ethnies."
+      },
+      {
+        "word": "fluviatile",
+        "percentile": 267,
+        "definition": "Qui est dû aux fleuve, qui est généré par les fleuves."
+      },
+      {
+        "word": "coquillier",
+        "percentile": 334,
+        "definition": "Qui contient des coquilles fossiles."
+      }
+    ],
+    "level2": [
+      {
+        "word": "nidifier",
+        "percentile": 500,
+        "definition": "Faire son nid."
+      },
+      {
+        "word": "palangrier",
+        "percentile": 567,
+        "definition": "Bateau pêchant à la palangre."
+      },
+      {
+        "word": "galéasse",
+        "percentile": 634,
+        "definition": "Grand navire d’une construction particulière, qui allait à voiles et à rames comme une galère."
+      }
+    ],
+    "level3": [
+      {
+        "word": "méditerranéen",
+        "percentile": 800,
+        "definition": "Qui appartient à la mer Méditerranée ou aux pays qui bordent cette mer."
+      },
+      {
+        "word": "démersal",
+        "percentile": 850,
+        "definition": "Relatif aux poissons vivant au fond de la mer, ou près du fond, qui dépendent du fond pour leur nourriture."
+      },
+      {
+        "word": "irisation",
+        "percentile": 900,
+        "definition": "Production des couleurs de l’iris à la surface de certains minéraux ou métaux."
+      }
+    ]
+  },
+  "tried_count": 45,
+  "generated_at": "2026-12-16T23:15:34.936345+00:00",
+  "nearby_top": [
+    {
+      "word": "golfe",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "pétromonarchie",
+      "percentile": 999,
+      "similarity": 41.36
+    },
+    {
+      "word": "mer",
+      "percentile": 998,
+      "similarity": 38.72
+    },
+    {
+      "word": "adriatique",
+      "percentile": 997,
+      "similarity": 38.49
+    },
+    {
+      "word": "pétrolier",
+      "percentile": 996,
+      "similarity": 38.43
+    },
+    {
+      "word": "chalutage",
+      "percentile": 995,
+      "similarity": 37.57
+    },
+    {
+      "word": "émirat",
+      "percentile": 994,
+      "similarity": 37.03
+    },
+    {
+      "word": "siroco",
+      "percentile": 993,
+      "similarity": 36.21
+    },
+    {
+      "word": "upwelling",
+      "percentile": 992,
+      "similarity": 36.19
+    },
+    {
+      "word": "omanais",
+      "percentile": 991,
+      "similarity": 36.09
+    },
+    {
+      "word": "porte-avion",
+      "percentile": 990,
+      "similarity": 35.99
+    },
+    {
+      "word": "caspienne",
+      "percentile": 989,
+      "similarity": 35.81
+    },
+    {
+      "word": "côtier",
+      "percentile": 988,
+      "similarity": 35.66
+    },
+    {
+      "word": "haut-fond",
+      "percentile": 987,
+      "similarity": 35.47
+    },
+    {
+      "word": "géostratégique",
+      "percentile": 986,
+      "similarity": 35.43
+    },
+    {
+      "word": "atlantique",
+      "percentile": 985,
+      "similarity": 35.0
+    },
+    {
+      "word": "détroit",
+      "percentile": 984,
+      "similarity": 34.83
+    },
+    {
+      "word": "isthme",
+      "percentile": 983,
+      "similarity": 34.49
+    },
+    {
+      "word": "déballastage",
+      "percentile": 982,
+      "similarity": 34.22
+    },
+    {
+      "word": "langoustier",
+      "percentile": 981,
+      "similarity": 33.59
+    }
+  ]
+}

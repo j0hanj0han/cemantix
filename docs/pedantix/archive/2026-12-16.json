@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-16",
+  "puzzle_num": 1678,
+  "word": "Acide chlorhydrique",
+  "title_slug": "Acide_chlorhydrique",
+  "title_display": "Acide chlorhydrique",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Acide_chlorhydrique",
+  "hints": {
+    "level1": [
+      "2 mots · 18 lettres",
+      "Premières lettres : A · C"
+    ],
+    "level2": [
+      "acide fort en solution aqueuse"
+    ],
+    "level3": [
+      "L'___ (aussi anciennement appelé ___ muriatique) est une solution de chlorure d'hydrogène dans l'eau."
+    ]
+  },
+  "extract": "L'acide chlorhydrique (aussi anciennement appelé acide muriatique) est une solution de chlorure d'hydrogène dans l'eau.",
+  "categories": [
+    "acide fort en solution aqueuse"
+  ],
+  "generated_at": "2026-12-16T11:09:26.806696+00:00"
+}

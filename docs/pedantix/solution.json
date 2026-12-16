@@ -1,23 +1,25 @@
 {
-  "date": "2026-12-15",
-  "puzzle_num": 1677,
-  "word": "Équilibre chimique",
-  "title_slug": "Équilibre_chimique",
-  "title_display": "Équilibre chimique",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Équilibre_chimique",
+  "date": "2026-12-16",
+  "puzzle_num": 1678,
+  "word": "Acide chlorhydrique",
+  "title_slug": "Acide_chlorhydrique",
+  "title_display": "Acide chlorhydrique",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Acide_chlorhydrique",
   "hints": {
     "level1": [
-      "2 mots · 17 lettres",
-      "Premières lettres : É · C"
+      "2 mots · 18 lettres",
+      "Premières lettres : A · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "acide fort en solution aqueuse"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___ (aussi anciennement appelé ___ muriatique) est une solution de chlorure d'hydrogène dans l'eau."
     ]
   },
-  "extract": "",
-  "categories": [],
-  "generated_at": "2026-12-15T11:08:30.326716+00:00"
+  "extract": "L'acide chlorhydrique (aussi anciennement appelé acide muriatique) est une solution de chlorure d'hydrogène dans l'eau.",
+  "categories": [
+    "acide fort en solution aqueuse"
+  ],
+  "generated_at": "2026-12-16T11:09:26.806696+00:00"
 }

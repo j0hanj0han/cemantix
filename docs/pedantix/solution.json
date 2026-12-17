@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-16",
-  "puzzle_num": 1678,
-  "word": "Acide chlorhydrique",
-  "title_slug": "Acide_chlorhydrique",
-  "title_display": "Acide chlorhydrique",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Acide_chlorhydrique",
+  "date": "2026-12-17",
+  "puzzle_num": 1679,
+  "word": "Fusil (arme)",
+  "title_slug": "Fusil_(arme)",
+  "title_display": "Fusil (arme)",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Fusil_(arme)",
   "hints": {
     "level1": [
-      "2 mots · 18 lettres",
-      "Premières lettres : A · C"
+      "2 mots · 11 lettres",
+      "Premières lettres : F · ("
     ],
     "level2": [
-      "acide fort en solution aqueuse"
+      "arme à feu conçue pour être tirée depuis l'épaule"
     ],
     "level3": [
-      "L'___ (aussi anciennement appelé ___ muriatique) est une solution de chlorure d'hydrogène dans l'eau."
+      "Le ___ est un type d'arme à feu pourvu d'un canon long et d'une crosse d'épaule."
     ]
   },
-  "extract": "L'acide chlorhydrique (aussi anciennement appelé acide muriatique) est une solution de chlorure d'hydrogène dans l'eau.",
+  "extract": "Le fusil est un type d'arme à feu pourvu d'un canon long et d'une crosse d'épaule.",
   "categories": [
-    "acide fort en solution aqueuse"
+    "arme à feu conçue pour être tirée depuis l'épaule"
   ],
-  "generated_at": "2026-12-16T11:09:26.806696+00:00"
+  "generated_at": "2026-12-17T11:06:16.298536+00:00"
 }

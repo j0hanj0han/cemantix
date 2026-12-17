@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-17",
-  "puzzle_num": 1751,
-  "word": "golfe",
-  "first_letter": "G",
+  "date": "2026-12-18",
+  "puzzle_num": 1752,
+  "word": "rejet",
+  "first_letter": "R",
   "word_length": 5,
-  "definition": "Partie de mer plus ou moins vaste, qui entre, qui avance dans les terres, et dont l’ouverture du côté de la mer est ordinairement fort large.",
+  "definition": "Action de repousser une chose, de n’en pas vouloir, de ne pas l’admettre.",
   "hints": {
     "level1": [
       {
-        "word": "interethnique",
+        "word": "mercaptan",
         "percentile": 200,
-        "definition": "Relatif aux rapports entre deux ou plusieurs ethnies."
+        "definition": "Thiol."
       },
       {
-        "word": "fluviatile",
+        "word": "unilatéralisme",
         "percentile": 267,
-        "definition": "Qui est dû aux fleuve, qui est généré par les fleuves."
+        "definition": "Position unilatérale, doctrine qui ne prend en compte qu’un seul côté de la situation."
       },
       {
-        "word": "coquillier",
+        "word": "dramatisation",
         "percentile": 334,
-        "definition": "Qui contient des coquilles fossiles."
+        "definition": "Adaptation d’un récit ou d’un matériau narratif à la forme dramatique (dialogues, scènes, mise en intrigue) pour la scène, la radio, la télévision ou le cinéma."
       }
     ],
     "level2": [
       {
-        "word": "nidifier",
+        "word": "idéologie",
         "percentile": 500,
-        "definition": "Faire son nid."
+        "definition": "Science des idées ; étude de l’origine, de la formation et de la propagation des idées."
       },
       {
-        "word": "palangrier",
+        "word": "eurosceptique",
         "percentile": 567,
-        "definition": "Bateau pêchant à la palangre."
+        "definition": "Qui fait preuve d’euroscepticisme."
       },
       {
-        "word": "galéasse",
+        "word": "décantation",
         "percentile": 634,
-        "definition": "Grand navire d’une construction particulière, qui allait à voiles et à rames comme une galère."
+        "definition": "Action de décanter."
       }
     ],
     "level3": [
       {
-        "word": "méditerranéen",
+        "word": "nocif",
         "percentile": 800,
-        "definition": "Qui appartient à la mer Méditerranée ou aux pays qui bordent cette mer."
+        "definition": "Qui est nuisible, qui a des effets malfaisants."
       },
       {
-        "word": "démersal",
+        "word": "délégitimer",
         "percentile": 850,
-        "definition": "Relatif aux poissons vivant au fond de la mer, ou près du fond, qui dépendent du fond pour leur nourriture."
+        "definition": "Enlever son caractère légitime à."
       },
       {
-        "word": "irisation",
+        "word": "incontrôlé",
         "percentile": 900,
-        "definition": "Production des couleurs de l’iris à la surface de certains minéraux ou métaux."
+        "definition": "Qui n’est pas contrôlé."
       }
     ]
   },
-  "tried_count": 45,
-  "generated_at": "2026-12-16T23:15:34.936345+00:00",
+  "tried_count": 271,
+  "generated_at": "2026-12-17T23:18:37.216776+00:00",
   "nearby_top": [
     {
-      "word": "golfe",
+      "word": "rejet",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "pétromonarchie",
+      "word": "rejeter",
       "percentile": 999,
-      "similarity": 41.36
+      "similarity": 63.11
     },
     {
-      "word": "mer",
+      "word": "refus",
       "percentile": 998,
-      "similarity": 38.72
+      "similarity": 51.44
     },
     {
-      "word": "adriatique",
+      "word": "effluent",
       "percentile": 997,
-      "similarity": 38.49
+      "similarity": 47.38
     },
     {
-      "word": "pétrolier",
+      "word": "polluant",
       "percentile": 996,
-      "similarity": 38.43
+      "similarity": 44.03
     },
     {
-      "word": "chalutage",
+      "word": "pollution",
       "percentile": 995,
-      "similarity": 37.57
+      "similarity": 43.43
     },
     {
-      "word": "émirat",
+      "word": "déversement",
       "percentile": 994,
-      "similarity": 37.03
+      "similarity": 42.87
     },
     {
-      "word": "siroco",
+      "word": "conséquence",
       "percentile": 993,
-      "similarity": 36.21
+      "similarity": 41.78
     },
     {
-      "word": "upwelling",
+      "word": "recours",
       "percentile": 992,
-      "similarity": 36.19
+      "similarity": 41.41
     },
     {
-      "word": "omanais",
+      "word": "résulter",
       "percentile": 991,
-      "similarity": 36.09
+      "similarity": 40.77
     },
     {
-      "word": "porte-avion",
+      "word": "eutrophisation",
       "percentile": 990,
-      "similarity": 35.99
+      "similarity": 40.66
     },
     {
-      "word": "caspienne",
+      "word": "épuration",
       "percentile": 989,
-      "similarity": 35.81
+      "similarity": 40.61
     },
     {
-      "word": "côtier",
+      "word": "considérer",
       "percentile": 988,
-      "similarity": 35.66
+      "similarity": 39.09
     },
     {
-      "word": "haut-fond",
+      "word": "déphosphatation",
       "percentile": 987,
-      "similarity": 35.47
+      "similarity": 38.78
     },
     {
-      "word": "géostratégique",
+      "word": "lixiviat",
       "percentile": 986,
-      "similarity": 35.43
+      "similarity": 38.5
     },
     {
-      "word": "atlantique",
+      "word": "incinération",
       "percentile": 985,
-      "similarity": 35.0
+      "similarity": 38.1
     },
     {
-      "word": "détroit",
+      "word": "justifier",
       "percentile": 984,
-      "similarity": 34.83
+      "similarity": 37.9
     },
     {
-      "word": "isthme",
+      "word": "prélèvement",
       "percentile": 983,
-      "similarity": 34.49
+      "similarity": 37.53
     },
     {
-      "word": "déballastage",
+      "word": "décision",
       "percentile": 982,
-      "similarity": 34.22
+      "similarity": 37.2
     },
     {
-      "word": "langoustier",
+      "word": "dioxine",
       "percentile": 981,
-      "similarity": 33.59
+      "similarity": 36.89
     }
   ]
 }

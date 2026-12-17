@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-18",
+  "puzzle_num": 1752,
+  "word": "rejet",
+  "first_letter": "R",
+  "word_length": 5,
+  "definition": "Action de repousser une chose, de n’en pas vouloir, de ne pas l’admettre.",
+  "hints": {
+    "level1": [
+      {
+        "word": "mercaptan",
+        "percentile": 200,
+        "definition": "Thiol."
+      },
+      {
+        "word": "unilatéralisme",
+        "percentile": 267,
+        "definition": "Position unilatérale, doctrine qui ne prend en compte qu’un seul côté de la situation."
+      },
+      {
+        "word": "dramatisation",
+        "percentile": 334,
+        "definition": "Adaptation d’un récit ou d’un matériau narratif à la forme dramatique (dialogues, scènes, mise en intrigue) pour la scène, la radio, la télévision ou le cinéma."
+      }
+    ],
+    "level2": [
+      {
+        "word": "idéologie",
+        "percentile": 500,
+        "definition": "Science des idées ; étude de l’origine, de la formation et de la propagation des idées."
+      },
+      {
+        "word": "eurosceptique",
+        "percentile": 567,
+        "definition": "Qui fait preuve d’euroscepticisme."
+      },
+      {
+        "word": "décantation",
+        "percentile": 634,
+        "definition": "Action de décanter."
+      }
+    ],
+    "level3": [
+      {
+        "word": "nocif",
+        "percentile": 800,
+        "definition": "Qui est nuisible, qui a des effets malfaisants."
+      },
+      {
+        "word": "délégitimer",
+        "percentile": 850,
+        "definition": "Enlever son caractère légitime à."
+      },
+      {
+        "word": "incontrôlé",
+        "percentile": 900,
+        "definition": "Qui n’est pas contrôlé."
+      }
+    ]
+  },
+  "tried_count": 271,
+  "generated_at": "2026-12-17T23:18:37.216776+00:00",
+  "nearby_top": [
+    {
+      "word": "rejet",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "rejeter",
+      "percentile": 999,
+      "similarity": 63.11
+    },
+    {
+      "word": "refus",
+      "percentile": 998,
+      "similarity": 51.44
+    },
+    {
+      "word": "effluent",
+      "percentile": 997,
+      "similarity": 47.38
+    },
+    {
+      "word": "polluant",
+      "percentile": 996,
+      "similarity": 44.03
+    },
+    {
+      "word": "pollution",
+      "percentile": 995,
+      "similarity": 43.43
+    },
+    {
+      "word": "déversement",
+      "percentile": 994,
+      "similarity": 42.87
+    },
+    {
+      "word": "conséquence",
+      "percentile": 993,
+      "similarity": 41.78
+    },
+    {
+      "word": "recours",
+      "percentile": 992,
+      "similarity": 41.41
+    },
+    {
+      "word": "résulter",
+      "percentile": 991,
+      "similarity": 40.77
+    },
+    {
+      "word": "eutrophisation",
+      "percentile": 990,
+      "similarity": 40.66
+    },
+    {
+      "word": "épuration",
+      "percentile": 989,
+      "similarity": 40.61
+    },
+    {
+      "word": "considérer",
+      "percentile": 988,
+      "similarity": 39.09
+    },
+    {
+      "word": "déphosphatation",
+      "percentile": 987,
+      "similarity": 38.78
+    },
+    {
+      "word": "lixiviat",
+      "percentile": 986,
+      "similarity": 38.5
+    },
+    {
+      "word": "incinération",
+      "percentile": 985,
+      "similarity": 38.1
+    },
+    {
+      "word": "justifier",
+      "percentile": 984,
+      "similarity": 37.9
+    },
+    {
+      "word": "prélèvement",
+      "percentile": 983,
+      "similarity": 37.53
+    },
+    {
+      "word": "décision",
+      "percentile": 982,
+      "similarity": 37.2
+    },
+    {
+      "word": "dioxine",
+      "percentile": 981,
+      "similarity": 36.89
+    }
+  ]
+}

@@ -1,11 +1,28 @@
 {
-  "date": "2026-12-17",
-  "puzzle_num": 2007,
-  "word": "VROOM",
+  "date": "2026-12-18",
+  "puzzle_num": 2008,
+  "word": "TREAD",
   "letter_count": 5,
-  "translation": "",
-  "senses": [],
-  "definition_en": "Interjection : The sound of an engine, especially when it is revving up.",
+  "translation": "pas",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Pas."
+    },
+    {
+      "pos": "nom",
+      "text": "Pas, démarche ; manière de marcher."
+    },
+    {
+      "pos": "nom",
+      "text": "Chemin, piste."
+    },
+    {
+      "pos": "nom",
+      "text": "Giron d'une marche d'escalier ; partie horizontale d'une marche d'escalier ou de restanque."
+    }
+  ],
+  "definition_en": "Verbe : To step or walk (on or across something); to trample.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-16T23:15:38.019880+00:00"
+  "generated_at": "2026-12-17T23:18:41.603644+00:00"
 }

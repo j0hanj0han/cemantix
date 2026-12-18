@@ -1,25 +1,23 @@
 {
-  "date": "2026-12-17",
-  "puzzle_num": 1679,
-  "word": "Fusil (arme)",
-  "title_slug": "Fusil_(arme)",
-  "title_display": "Fusil (arme)",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Fusil_(arme)",
+  "date": "2026-12-18",
+  "puzzle_num": 1680,
+  "word": "Réseau de diffraction",
+  "title_slug": "Réseau_de_diffraction",
+  "title_display": "Réseau de diffraction",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Réseau_de_diffraction",
   "hints": {
     "level1": [
-      "2 mots · 11 lettres",
-      "Premières lettres : F · ("
+      "3 mots · 19 lettres",
+      "Premières lettres : R · D · D"
     ],
     "level2": [
-      "arme à feu conçue pour être tirée depuis l'épaule"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "Le ___ est un type d'arme à feu pourvu d'un canon long et d'une crosse d'épaule."
+      "Extrait non disponible"
     ]
   },
-  "extract": "Le fusil est un type d'arme à feu pourvu d'un canon long et d'une crosse d'épaule.",
-  "categories": [
-    "arme à feu conçue pour être tirée depuis l'épaule"
-  ],
-  "generated_at": "2026-12-17T11:06:16.298536+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-12-18T11:08:06.517304+00:00"
 }

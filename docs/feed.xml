@@ -4,7 +4,7 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-18T00:18:41+01:00</updated>
+  <updated>2026-12-18T02:30:14+01:00</updated>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-18</id>
     <link href="https://solution-du-jour.fr/cemantix/"/>
@@ -20,6 +20,14 @@
     <updated>2026-12-18T00:18:37+01:00</updated>
     <summary>Solution et détails pour le vendredi 18 décembre 2026.</summary>
     <content type="html">Mot : &lt;strong&gt;AMORCER&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/tusmo/archive/2026-12-18</id>
+    <link href="https://solution-du-jour.fr/tusmo/"/>
+    <title>Solution Tusmo du vendredi 18 décembre 2026</title>
+    <updated>2026-12-18T02:30:14+01:00</updated>
+    <summary>Solution et détails pour le vendredi 18 décembre 2026.</summary>
+    <content type="html">Mot : &lt;strong&gt;DENATUREE&lt;/strong&gt;</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/wordle/archive/2026-12-18</id>
@@ -47,7 +55,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/tusmo/archive/2026-12-17</id>
-    <link href="https://solution-du-jour.fr/tusmo/"/>
+    <link href="https://solution-du-jour.fr/tusmo/archive/2026-12-17"/>
     <title>Solution Tusmo du jeudi 17 décembre 2026</title>
     <updated>2026-12-17T02:30:19+01:00</updated>
     <summary>Solution et détails pour le jeudi 17 décembre 2026.</summary>

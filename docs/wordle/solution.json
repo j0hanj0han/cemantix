@@ -1,28 +1,24 @@
 {
-  "date": "2026-12-18",
-  "puzzle_num": 2008,
-  "word": "TREAD",
+  "date": "2026-12-19",
+  "puzzle_num": 2009,
+  "word": "STUCK",
   "letter_count": 5,
-  "translation": "pas",
+  "translation": "collé",
   "senses": [
     {
-      "pos": "nom",
-      "text": "Pas."
+      "pos": "adjectif",
+      "text": "Collé."
     },
     {
-      "pos": "nom",
-      "text": "Pas, démarche ; manière de marcher."
+      "pos": "adjectif",
+      "text": "Coincé, bloqué."
     },
     {
-      "pos": "nom",
-      "text": "Chemin, piste."
-    },
-    {
-      "pos": "nom",
-      "text": "Giron d'une marche d'escalier ; partie horizontale d'une marche d'escalier ou de restanque."
+      "pos": "adjectif",
+      "text": "Fichu."
     }
   ],
-  "definition_en": "Verbe : To step or walk (on or across something); to trample.",
+  "definition_en": "Verbe : simple past and past participle of stick (archaic sticked)",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-17T23:18:41.603644+00:00"
+  "generated_at": "2026-12-18T23:15:56.741107+00:00"
 }

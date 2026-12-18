@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-19",
+  "puzzle_num": 1753,
+  "word": "prédécesseur",
+  "first_letter": "P",
+  "word_length": 12,
+  "definition": "Personne qui a précédé quelqu’un.",
+  "hints": {
+    "level1": [
+      {
+        "word": "palinodie",
+        "percentile": 200,
+        "definition": "Pièce de vers dans laquelle le poète rétractait ce qu’il avait dit contre quelqu’un dans un poème antérieur."
+      },
+      {
+        "word": "honnir",
+        "percentile": 267,
+        "definition": "Blâmer quelqu’un en lui faisant honte, en le vouant au mépris public."
+      },
+      {
+        "word": "impréparation",
+        "percentile": 334,
+        "definition": "Manque de préparation."
+      }
+    ],
+    "level2": [
+      {
+        "word": "critiquer",
+        "percentile": 500,
+        "definition": "Faire des critiques, des reproches, faire ressortir uniquement les défauts."
+      },
+      {
+        "word": "princier",
+        "percentile": 567,
+        "definition": "Qui se rapporte à un prince, une princesse."
+      },
+      {
+        "word": "mégalomanie",
+        "percentile": 634,
+        "definition": "Manie qui consiste soit en un désir insatiable de gloire, de grandeur, soit dans l’illusion qu’on les possède."
+      }
+    ],
+    "level3": [
+      {
+        "word": "repentance",
+        "percentile": 800,
+        "definition": "Regret, douleur qu’on a de ses péchés."
+      },
+      {
+        "word": "profondément",
+        "percentile": 850,
+        "definition": "Bien avant."
+      },
+      {
+        "word": "pontife",
+        "percentile": 900,
+        "definition": "Personne revêtue d’un ministère sacré ; ministre d’une religion."
+      }
+    ]
+  },
+  "tried_count": 77,
+  "generated_at": "2026-12-18T23:15:54.582130+00:00",
+  "nearby_top": [
+    {
+      "word": "prédécesseur",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "successeur",
+      "percentile": 999,
+      "similarity": 63.72
+    },
+    {
+      "word": "devancier",
+      "percentile": 998,
+      "similarity": 47.11
+    },
+    {
+      "word": "succéder",
+      "percentile": 997,
+      "similarity": 44.9
+    },
+    {
+      "word": "gaullien",
+      "percentile": 996,
+      "similarity": 44.45
+    },
+    {
+      "word": "certes",
+      "percentile": 995,
+      "similarity": 42.55
+    },
+    {
+      "word": "guère",
+      "percentile": 994,
+      "similarity": 41.12
+    },
+    {
+      "word": "assurément",
+      "percentile": 993,
+      "similarity": 40.21
+    },
+    {
+      "word": "septennat",
+      "percentile": 992,
+      "similarity": 39.41
+    },
+    {
+      "word": "affirmer",
+      "percentile": 991,
+      "similarity": 39.26
+    },
+    {
+      "word": "incontestable",
+      "percentile": 990,
+      "similarity": 38.3
+    },
+    {
+      "word": "réformateur",
+      "percentile": 989,
+      "similarity": 38.27
+    },
+    {
+      "word": "époque",
+      "percentile": 988,
+      "similarity": 38.12
+    },
+    {
+      "word": "continuateur",
+      "percentile": 987,
+      "similarity": 38.03
+    },
+    {
+      "word": "impopularité",
+      "percentile": 986,
+      "similarity": 38.01
+    },
+    {
+      "word": "incontestablement",
+      "percentile": 985,
+      "similarity": 38.01
+    },
+    {
+      "word": "instar",
+      "percentile": 984,
+      "similarity": 37.98
+    },
+    {
+      "word": "néanmoins",
+      "percentile": 983,
+      "similarity": 37.72
+    },
+    {
+      "word": "pourtant",
+      "percentile": 982,
+      "similarity": 37.66
+    },
+    {
+      "word": "chiraquien",
+      "percentile": 981,
+      "similarity": 37.52
+    }
+  ]
+}

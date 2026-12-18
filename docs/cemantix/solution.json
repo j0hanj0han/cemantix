@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-18",
-  "puzzle_num": 1752,
-  "word": "rejet",
-  "first_letter": "R",
-  "word_length": 5,
-  "definition": "Action de repousser une chose, de n’en pas vouloir, de ne pas l’admettre.",
+  "date": "2026-12-19",
+  "puzzle_num": 1753,
+  "word": "prédécesseur",
+  "first_letter": "P",
+  "word_length": 12,
+  "definition": "Personne qui a précédé quelqu’un.",
   "hints": {
     "level1": [
       {
-        "word": "mercaptan",
+        "word": "palinodie",
         "percentile": 200,
-        "definition": "Thiol."
+        "definition": "Pièce de vers dans laquelle le poète rétractait ce qu’il avait dit contre quelqu’un dans un poème antérieur."
       },
       {
-        "word": "unilatéralisme",
+        "word": "honnir",
         "percentile": 267,
-        "definition": "Position unilatérale, doctrine qui ne prend en compte qu’un seul côté de la situation."
+        "definition": "Blâmer quelqu’un en lui faisant honte, en le vouant au mépris public."
       },
       {
-        "word": "dramatisation",
+        "word": "impréparation",
         "percentile": 334,
-        "definition": "Adaptation d’un récit ou d’un matériau narratif à la forme dramatique (dialogues, scènes, mise en intrigue) pour la scène, la radio, la télévision ou le cinéma."
+        "definition": "Manque de préparation."
       }
     ],
     "level2": [
       {
-        "word": "idéologie",
+        "word": "critiquer",
         "percentile": 500,
-        "definition": "Science des idées ; étude de l’origine, de la formation et de la propagation des idées."
+        "definition": "Faire des critiques, des reproches, faire ressortir uniquement les défauts."
       },
       {
-        "word": "eurosceptique",
+        "word": "princier",
         "percentile": 567,
-        "definition": "Qui fait preuve d’euroscepticisme."
+        "definition": "Qui se rapporte à un prince, une princesse."
       },
       {
-        "word": "décantation",
+        "word": "mégalomanie",
         "percentile": 634,
-        "definition": "Action de décanter."
+        "definition": "Manie qui consiste soit en un désir insatiable de gloire, de grandeur, soit dans l’illusion qu’on les possède."
       }
     ],
     "level3": [
       {
-        "word": "nocif",
+        "word": "repentance",
         "percentile": 800,
-        "definition": "Qui est nuisible, qui a des effets malfaisants."
+        "definition": "Regret, douleur qu’on a de ses péchés."
       },
       {
-        "word": "délégitimer",
+        "word": "profondément",
         "percentile": 850,
-        "definition": "Enlever son caractère légitime à."
+        "definition": "Bien avant."
       },
       {
-        "word": "incontrôlé",
+        "word": "pontife",
         "percentile": 900,
-        "definition": "Qui n’est pas contrôlé."
+        "definition": "Personne revêtue d’un ministère sacré ; ministre d’une religion."
       }
     ]
   },
-  "tried_count": 271,
-  "generated_at": "2026-12-17T23:18:37.216776+00:00",
+  "tried_count": 77,
+  "generated_at": "2026-12-18T23:15:54.582130+00:00",
   "nearby_top": [
     {
-      "word": "rejet",
+      "word": "prédécesseur",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "rejeter",
+      "word": "successeur",
       "percentile": 999,
-      "similarity": 63.11
+      "similarity": 63.72
     },
     {
-      "word": "refus",
+      "word": "devancier",
       "percentile": 998,
-      "similarity": 51.44
+      "similarity": 47.11
     },
     {
-      "word": "effluent",
+      "word": "succéder",
       "percentile": 997,
-      "similarity": 47.38
+      "similarity": 44.9
     },
     {
-      "word": "polluant",
+      "word": "gaullien",
       "percentile": 996,
-      "similarity": 44.03
+      "similarity": 44.45
     },
     {
-      "word": "pollution",
+      "word": "certes",
       "percentile": 995,
-      "similarity": 43.43
+      "similarity": 42.55
     },
     {
-      "word": "déversement",
+      "word": "guère",
       "percentile": 994,
-      "similarity": 42.87
+      "similarity": 41.12
     },
     {
-      "word": "conséquence",
+      "word": "assurément",
       "percentile": 993,
-      "similarity": 41.78
+      "similarity": 40.21
     },
     {
-      "word": "recours",
+      "word": "septennat",
       "percentile": 992,
-      "similarity": 41.41
+      "similarity": 39.41
     },
     {
-      "word": "résulter",
+      "word": "affirmer",
       "percentile": 991,
-      "similarity": 40.77
+      "similarity": 39.26
     },
     {
-      "word": "eutrophisation",
+      "word": "incontestable",
       "percentile": 990,
-      "similarity": 40.66
+      "similarity": 38.3
     },
     {
-      "word": "épuration",
+      "word": "réformateur",
       "percentile": 989,
-      "similarity": 40.61
+      "similarity": 38.27
     },
     {
-      "word": "considérer",
+      "word": "époque",
       "percentile": 988,
-      "similarity": 39.09
+      "similarity": 38.12
     },
     {
-      "word": "déphosphatation",
+      "word": "continuateur",
       "percentile": 987,
-      "similarity": 38.78
+      "similarity": 38.03
     },
     {
-      "word": "lixiviat",
+      "word": "impopularité",
       "percentile": 986,
-      "similarity": 38.5
+      "similarity": 38.01
     },
     {
-      "word": "incinération",
+      "word": "incontestablement",
       "percentile": 985,
-      "similarity": 38.1
+      "similarity": 38.01
     },
     {
-      "word": "justifier",
+      "word": "instar",
       "percentile": 984,
-      "similarity": 37.9
+      "similarity": 37.98
     },
     {
-      "word": "prélèvement",
+      "word": "néanmoins",
       "percentile": 983,
-      "similarity": 37.53
+      "similarity": 37.72
     },
     {
-      "word": "décision",
+      "word": "pourtant",
       "percentile": 982,
-      "similarity": 37.2
+      "similarity": 37.66
     },
     {
-      "word": "dioxine",
+      "word": "chiraquien",
       "percentile": 981,
-      "similarity": 36.89
+      "similarity": 37.52
     }
   ]
 }

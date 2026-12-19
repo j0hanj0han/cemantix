@@ -4,7 +4,7 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-19T12:09:34+01:00</updated>
+  <updated>2026-12-19T20:40:11+01:00</updated>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-19</id>
     <link href="https://solution-du-jour.fr/cemantix/"/>
@@ -44,6 +44,14 @@
     <updated>2026-12-19T12:09:34+01:00</updated>
     <summary>Solution et détails pour le samedi 19 décembre 2026.</summary>
     <content type="html">Article : &lt;strong&gt;Pluton (planète naine)&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/loto/archive/2026-12-19</id>
+    <link href="https://solution-du-jour.fr/loto/"/>
+    <title>Résultats Loto du samedi 19 décembre 2026</title>
+    <updated>2026-12-19T20:40:11+01:00</updated>
+    <summary>Solution et détails pour le samedi 19 décembre 2026.</summary>
+    <content type="html">Numéros : &lt;strong&gt;8 · 10 · 27 · 39 · 43&lt;/strong&gt; + chance 5</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-18</id>
@@ -175,7 +183,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/loto/archive/2026-12-16</id>
-    <link href="https://solution-du-jour.fr/loto/"/>
+    <link href="https://solution-du-jour.fr/loto/archive/2026-12-16"/>
     <title>Résultats Loto du mercredi 16 décembre 2026</title>
     <updated>2026-12-16T20:40:10+01:00</updated>
     <summary>Solution et détails pour le mercredi 16 décembre 2026.</summary>

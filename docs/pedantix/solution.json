@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-18",
-  "puzzle_num": 1680,
-  "word": "Réseau de diffraction",
-  "title_slug": "Réseau_de_diffraction",
-  "title_display": "Réseau de diffraction",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Réseau_de_diffraction",
+  "date": "2026-12-19",
+  "puzzle_num": 1681,
+  "word": "Pluton (planète naine)",
+  "title_slug": "Pluton_(planète_naine)",
+  "title_display": "Pluton (planète naine)",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Pluton_(planète_naine)",
   "hints": {
     "level1": [
-      "3 mots · 19 lettres",
-      "Premières lettres : R · D · D"
+      "3 mots · 20 lettres",
+      "Premières lettres : P · ( · N"
     ],
     "level2": [
       "Catégories non disponibles"
@@ -19,5 +19,5 @@
   },
   "extract": "",
   "categories": [],
-  "generated_at": "2026-12-18T11:08:06.517304+00:00"
+  "generated_at": "2026-12-19T11:09:34.631468+00:00"
 }

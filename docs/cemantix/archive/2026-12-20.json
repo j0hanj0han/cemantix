@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-20",
+  "puzzle_num": 1754,
+  "word": "chimique",
+  "first_letter": "C",
+  "word_length": 8,
+  "definition": "Relatif à ou issu de la chimie.",
+  "hints": {
+    "level1": [
+      {
+        "word": "galvanoplastie",
+        "percentile": 200,
+        "definition": "Procédé qui consiste à précipiter, par l’action d’un courant galvanique, un métal en dissolution dans un liquide sur une matière, soit pour l’orner ou la préserver des influences atmosphériques, soit pour en prendre l’empreinte."
+      },
+      {
+        "word": "estérase",
+        "percentile": 267,
+        "definition": "Enzyme hydrolase qui catalyse l'hydrolyse des liaisons ester en un alcool ou phénol et un acide."
+      },
+      {
+        "word": "protéinique",
+        "percentile": 334,
+        "definition": "Relatif aux protéines."
+      }
+    ],
+    "level2": [
+      {
+        "word": "tritié",
+        "percentile": 500,
+        "definition": "Qui contient du tritium."
+      },
+      {
+        "word": "toluène",
+        "percentile": 567,
+        "definition": "Composé aromatique de formule chimique brute , écrite aussi . Il est utilisé comme solvant industriel."
+      },
+      {
+        "word": "limonène",
+        "percentile": 634,
+        "definition": "Hydrocarbure de la famille des terpènes monocycliques di-insaturés , de formule , rencontré dans les essences de citron, d’orange, de bergamote, carvi, etc. ; c'est un irritant cutané."
+      }
+    ],
+    "level3": [
+      {
+        "word": "basicité",
+        "percentile": 800,
+        "definition": "Propriété qu’a un corps de jouer le rôle de base dans certaines combinaisons ou même dans toutes."
+      },
+      {
+        "word": "hydroxyle",
+        "percentile": 850,
+        "definition": "Groupement R-OH qui se rencontre en particulier dans les alcools et les phénols."
+      },
+      {
+        "word": "métallographie",
+        "percentile": 900,
+        "definition": "Ensemble des diverses méthodes d’essais physiques et chimiques employées pour l’étude approfondie des métaux."
+      }
+    ]
+  },
+  "tried_count": 275,
+  "generated_at": "2026-12-19T23:20:36.977905+00:00",
+  "nearby_top": [
+    {
+      "word": "chimique",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "biologique",
+      "percentile": 999,
+      "similarity": 59.28
+    },
+    {
+      "word": "phosgène",
+      "percentile": 998,
+      "similarity": 58.13
+    },
+    {
+      "word": "stéréochimie",
+      "percentile": 997,
+      "similarity": 55.83
+    },
+    {
+      "word": "complexant",
+      "percentile": 996,
+      "similarity": 55.78
+    },
+    {
+      "word": "physicochimique",
+      "percentile": 995,
+      "similarity": 55.25
+    },
+    {
+      "word": "solubilisation",
+      "percentile": 994,
+      "similarity": 55.0
+    },
+    {
+      "word": "nitration",
+      "percentile": 993,
+      "similarity": 54.76
+    },
+    {
+      "word": "inorganique",
+      "percentile": 992,
+      "similarity": 54.71
+    },
+    {
+      "word": "radicalaire",
+      "percentile": 991,
+      "similarity": 54.65
+    },
+    {
+      "word": "hydrogénation",
+      "percentile": 990,
+      "similarity": 54.19
+    },
+    {
+      "word": "chimie",
+      "percentile": 989,
+      "similarity": 54.11
+    },
+    {
+      "word": "biochimique",
+      "percentile": 988,
+      "similarity": 53.49
+    },
+    {
+      "word": "alkylation",
+      "percentile": 987,
+      "similarity": 53.48
+    },
+    {
+      "word": "nitrique",
+      "percentile": 986,
+      "similarity": 53.45
+    },
+    {
+      "word": "hémisynthèse",
+      "percentile": 985,
+      "similarity": 52.94
+    },
+    {
+      "word": "halogénure",
+      "percentile": 984,
+      "similarity": 52.88
+    },
+    {
+      "word": "bromé",
+      "percentile": 983,
+      "similarity": 52.12
+    },
+    {
+      "word": "amphiphile",
+      "percentile": 982,
+      "similarity": 51.68
+    },
+    {
+      "word": "radiolyse",
+      "percentile": 981,
+      "similarity": 51.62
+    }
+  ]
+}

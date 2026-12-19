@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-19",
-  "puzzle_num": 1753,
-  "word": "prédécesseur",
-  "first_letter": "P",
-  "word_length": 12,
-  "definition": "Personne qui a précédé quelqu’un.",
+  "date": "2026-12-20",
+  "puzzle_num": 1754,
+  "word": "chimique",
+  "first_letter": "C",
+  "word_length": 8,
+  "definition": "Relatif à ou issu de la chimie.",
   "hints": {
     "level1": [
       {
-        "word": "palinodie",
+        "word": "galvanoplastie",
         "percentile": 200,
-        "definition": "Pièce de vers dans laquelle le poète rétractait ce qu’il avait dit contre quelqu’un dans un poème antérieur."
+        "definition": "Procédé qui consiste à précipiter, par l’action d’un courant galvanique, un métal en dissolution dans un liquide sur une matière, soit pour l’orner ou la préserver des influences atmosphériques, soit pour en prendre l’empreinte."
       },
       {
-        "word": "honnir",
+        "word": "estérase",
         "percentile": 267,
-        "definition": "Blâmer quelqu’un en lui faisant honte, en le vouant au mépris public."
+        "definition": "Enzyme hydrolase qui catalyse l'hydrolyse des liaisons ester en un alcool ou phénol et un acide."
       },
       {
-        "word": "impréparation",
+        "word": "protéinique",
         "percentile": 334,
-        "definition": "Manque de préparation."
+        "definition": "Relatif aux protéines."
       }
     ],
     "level2": [
       {
-        "word": "critiquer",
+        "word": "tritié",
         "percentile": 500,
-        "definition": "Faire des critiques, des reproches, faire ressortir uniquement les défauts."
+        "definition": "Qui contient du tritium."
       },
       {
-        "word": "princier",
+        "word": "toluène",
         "percentile": 567,
-        "definition": "Qui se rapporte à un prince, une princesse."
+        "definition": "Composé aromatique de formule chimique brute , écrite aussi . Il est utilisé comme solvant industriel."
       },
       {
-        "word": "mégalomanie",
+        "word": "limonène",
         "percentile": 634,
-        "definition": "Manie qui consiste soit en un désir insatiable de gloire, de grandeur, soit dans l’illusion qu’on les possède."
+        "definition": "Hydrocarbure de la famille des terpènes monocycliques di-insaturés , de formule , rencontré dans les essences de citron, d’orange, de bergamote, carvi, etc. ; c'est un irritant cutané."
       }
     ],
     "level3": [
       {
-        "word": "repentance",
+        "word": "basicité",
         "percentile": 800,
-        "definition": "Regret, douleur qu’on a de ses péchés."
+        "definition": "Propriété qu’a un corps de jouer le rôle de base dans certaines combinaisons ou même dans toutes."
       },
       {
-        "word": "profondément",
+        "word": "hydroxyle",
         "percentile": 850,
-        "definition": "Bien avant."
+        "definition": "Groupement R-OH qui se rencontre en particulier dans les alcools et les phénols."
       },
       {
-        "word": "pontife",
+        "word": "métallographie",
         "percentile": 900,
-        "definition": "Personne revêtue d’un ministère sacré ; ministre d’une religion."
+        "definition": "Ensemble des diverses méthodes d’essais physiques et chimiques employées pour l’étude approfondie des métaux."
       }
     ]
   },
-  "tried_count": 77,
-  "generated_at": "2026-12-18T23:15:54.582130+00:00",
+  "tried_count": 275,
+  "generated_at": "2026-12-19T23:20:36.977905+00:00",
   "nearby_top": [
     {
-      "word": "prédécesseur",
+      "word": "chimique",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "successeur",
+      "word": "biologique",
       "percentile": 999,
-      "similarity": 63.72
+      "similarity": 59.28
     },
     {
-      "word": "devancier",
+      "word": "phosgène",
       "percentile": 998,
-      "similarity": 47.11
+      "similarity": 58.13
     },
     {
-      "word": "succéder",
+      "word": "stéréochimie",
       "percentile": 997,
-      "similarity": 44.9
+      "similarity": 55.83
     },
     {
-      "word": "gaullien",
+      "word": "complexant",
       "percentile": 996,
-      "similarity": 44.45
+      "similarity": 55.78
     },
     {
-      "word": "certes",
+      "word": "physicochimique",
       "percentile": 995,
-      "similarity": 42.55
+      "similarity": 55.25
     },
     {
-      "word": "guère",
+      "word": "solubilisation",
       "percentile": 994,
-      "similarity": 41.12
+      "similarity": 55.0
     },
     {
-      "word": "assurément",
+      "word": "nitration",
       "percentile": 993,
-      "similarity": 40.21
+      "similarity": 54.76
     },
     {
-      "word": "septennat",
+      "word": "inorganique",
       "percentile": 992,
-      "similarity": 39.41
+      "similarity": 54.71
     },
     {
-      "word": "affirmer",
+      "word": "radicalaire",
       "percentile": 991,
-      "similarity": 39.26
+      "similarity": 54.65
     },
     {
-      "word": "incontestable",
+      "word": "hydrogénation",
       "percentile": 990,
-      "similarity": 38.3
+      "similarity": 54.19
     },
     {
-      "word": "réformateur",
+      "word": "chimie",
       "percentile": 989,
-      "similarity": 38.27
+      "similarity": 54.11
     },
     {
-      "word": "époque",
+      "word": "biochimique",
       "percentile": 988,
-      "similarity": 38.12
+      "similarity": 53.49
     },
     {
-      "word": "continuateur",
+      "word": "alkylation",
       "percentile": 987,
-      "similarity": 38.03
+      "similarity": 53.48
     },
     {
-      "word": "impopularité",
+      "word": "nitrique",
       "percentile": 986,
-      "similarity": 38.01
+      "similarity": 53.45
     },
     {
-      "word": "incontestablement",
+      "word": "hémisynthèse",
       "percentile": 985,
-      "similarity": 38.01
+      "similarity": 52.94
     },
     {
-      "word": "instar",
+      "word": "halogénure",
       "percentile": 984,
-      "similarity": 37.98
+      "similarity": 52.88
     },
     {
-      "word": "néanmoins",
+      "word": "bromé",
       "percentile": 983,
-      "similarity": 37.72
+      "similarity": 52.12
     },
     {
-      "word": "pourtant",
+      "word": "amphiphile",
       "percentile": 982,
-      "similarity": 37.66
+      "similarity": 51.68
     },
     {
-      "word": "chiraquien",
+      "word": "radiolyse",
       "percentile": 981,
-      "similarity": 37.52
+      "similarity": 51.62
     }
   ]
 }

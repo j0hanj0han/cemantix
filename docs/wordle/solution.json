@@ -1,24 +1,11 @@
 {
-  "date": "2026-12-19",
-  "puzzle_num": 2009,
-  "word": "STUCK",
+  "date": "2026-12-20",
+  "puzzle_num": 2010,
+  "word": "NEXUS",
   "letter_count": 5,
-  "translation": "collé",
-  "senses": [
-    {
-      "pos": "adjectif",
-      "text": "Collé."
-    },
-    {
-      "pos": "adjectif",
-      "text": "Coincé, bloqué."
-    },
-    {
-      "pos": "adjectif",
-      "text": "Fichu."
-    }
-  ],
-  "definition_en": "Verbe : simple past and past participle of stick (archaic sticked)",
+  "translation": "",
+  "senses": [],
+  "definition_en": "Nom : A form or state of connection.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-18T23:15:56.741107+00:00"
+  "generated_at": "2026-12-19T23:20:40.596024+00:00"
 }

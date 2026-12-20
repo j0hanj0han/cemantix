@@ -72,7 +72,7 @@ cemantix/
 ├── core.py               ← utilitaires partagés (session, date_fr, atomic_write, load_all_archives)
 ├── games/
 │   ├── cemantix.py       ← logique Cémantix complète (API, hints, HTML)
-│   ├── solver.py         ← algorithme word2vec (phases seeds→reconstruction→itération)
+│   ├── solver.py         ← algorithme word2vec (seeds → reconstruction → fin de partie dès 990‰)
 │   └── sutom.py          ← récupération Sutom + HTML
 ├── generate.py           ← orchestrateur (hub + sitemap global)
 ├── run_daily.sh          ← script lancé par launchd

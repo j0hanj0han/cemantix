@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-20",
-  "puzzle_num": 1754,
-  "word": "chimique",
-  "first_letter": "C",
-  "word_length": 8,
-  "definition": "Relatif à ou issu de la chimie.",
+  "date": "2026-12-21",
+  "puzzle_num": 1755,
+  "word": "fumée",
+  "first_letter": "F",
+  "word_length": 5,
+  "definition": "Nuée de particules en suspension dans l’air formant une masse gazeuse opaque, qui sort des choses brûlées, ou extrêmement échauffées par le feu.",
   "hints": {
     "level1": [
       {
-        "word": "galvanoplastie",
+        "word": "dégorgement",
         "percentile": 200,
-        "definition": "Procédé qui consiste à précipiter, par l’action d’un courant galvanique, un métal en dissolution dans un liquide sur une matière, soit pour l’orner ou la préserver des influences atmosphériques, soit pour en prendre l’empreinte."
+        "definition": "Action de dégorger, de se dégorger ou résultat de cette action."
       },
       {
-        "word": "estérase",
+        "word": "bouillir",
         "percentile": 267,
-        "definition": "Enzyme hydrolase qui catalyse l'hydrolyse des liaisons ester en un alcool ou phénol et un acide."
+        "definition": "Être dans l’état d’ébullition. — Se dit proprement des liquides, lorsque la chaleur ou la fermentation y produit un mouvement et qu’il se forme des bulles à la surface."
       },
       {
-        "word": "protéinique",
+        "word": "séchoir",
         "percentile": 334,
-        "definition": "Relatif aux protéines."
+        "definition": "Lieu où l’on étend, où l’on suspend les toiles, les cuirs, les papiers, etc., pour les faire sécher."
       }
     ],
     "level2": [
       {
-        "word": "tritié",
+        "word": "corrosif",
         "percentile": 500,
-        "definition": "Qui contient du tritium."
+        "definition": "Qui par son action chimique corrode ou attaque les chairs ou quelque autre matière."
       },
       {
-        "word": "toluène",
+        "word": "gris",
         "percentile": 567,
-        "definition": "Composé aromatique de formule chimique brute , écrite aussi . Il est utilisé comme solvant industriel."
+        "definition": "De couleur grise, entre le blanc et le noir."
       },
       {
-        "word": "limonène",
+        "word": "cancérigène",
         "percentile": 634,
-        "definition": "Hydrocarbure de la famille des terpènes monocycliques di-insaturés , de formule , rencontré dans les essences de citron, d’orange, de bergamote, carvi, etc. ; c'est un irritant cutané."
+        "definition": "Caractérise une substance qui peut favoriser l’apparition d’un cancer ; synonyme dans ce sens de cancérogène."
       }
     ],
     "level3": [
       {
-        "word": "basicité",
+        "word": "suintement",
         "percentile": 800,
-        "definition": "Propriété qu’a un corps de jouer le rôle de base dans certaines combinaisons ou même dans toutes."
+        "definition": "Action de suinter."
       },
       {
-        "word": "hydroxyle",
+        "word": "âtre",
         "percentile": 850,
-        "definition": "Groupement R-OH qui se rencontre en particulier dans les alcools et les phénols."
+        "definition": "Noir foncé et mat."
       },
       {
-        "word": "métallographie",
+        "word": "sprinkler",
         "percentile": 900,
-        "definition": "Ensemble des diverses méthodes d’essais physiques et chimiques employées pour l’étude approfondie des métaux."
+        "definition": "."
       }
     ]
   },
-  "tried_count": 275,
-  "generated_at": "2026-12-19T23:20:36.977905+00:00",
+  "tried_count": 265,
+  "generated_at": "2026-12-20T23:19:33.065453+00:00",
   "nearby_top": [
     {
-      "word": "chimique",
+      "word": "fumée",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "biologique",
+      "word": "suie",
       "percentile": 999,
-      "similarity": 59.28
+      "similarity": 52.18
     },
     {
-      "word": "phosgène",
+      "word": "poussière",
       "percentile": 998,
-      "similarity": 58.13
+      "similarity": 47.86
     },
     {
-      "word": "stéréochimie",
+      "word": "fumé",
       "percentile": 997,
-      "similarity": 55.83
+      "similarity": 47.64
     },
     {
-      "word": "complexant",
+      "word": "feu",
       "percentile": 996,
-      "similarity": 55.78
+      "similarity": 46.56
     },
     {
-      "word": "physicochimique",
+      "word": "cheminée",
       "percentile": 995,
-      "similarity": 55.25
+      "similarity": 46.31
     },
     {
-      "word": "solubilisation",
+      "word": "odeur",
       "percentile": 994,
-      "similarity": 55.0
+      "similarity": 45.55
     },
     {
-      "word": "nitration",
+      "word": "incommoder",
       "percentile": 993,
-      "similarity": 54.76
+      "similarity": 45.49
     },
     {
-      "word": "inorganique",
+      "word": "flammèche",
       "percentile": 992,
-      "similarity": 54.71
+      "similarity": 44.61
     },
     {
-      "word": "radicalaire",
+      "word": "volute",
       "percentile": 991,
-      "similarity": 54.65
+      "similarity": 44.55
     },
     {
-      "word": "hydrogénation",
+      "word": "fumigène",
       "percentile": 990,
-      "similarity": 54.19
+      "similarity": 43.91
     },
     {
-      "word": "chimie",
+      "word": "âcre",
       "percentile": 989,
-      "similarity": 54.11
+      "similarity": 43.13
     },
     {
-      "word": "biochimique",
+      "word": "nuage",
       "percentile": 988,
-      "similarity": 53.49
+      "similarity": 43.01
     },
     {
-      "word": "alkylation",
+      "word": "brûler",
       "percentile": 987,
-      "similarity": 53.48
+      "similarity": 43.0
     },
     {
-      "word": "nitrique",
+      "word": "flamme",
       "percentile": 986,
-      "similarity": 53.45
+      "similarity": 42.84
     },
     {
-      "word": "hémisynthèse",
+      "word": "fumerolle",
       "percentile": 985,
-      "similarity": 52.94
+      "similarity": 42.58
     },
     {
-      "word": "halogénure",
+      "word": "ignition",
       "percentile": 984,
-      "similarity": 52.88
+      "similarity": 42.39
     },
     {
-      "word": "bromé",
+      "word": "comburant",
       "percentile": 983,
-      "similarity": 52.12
+      "similarity": 42.33
     },
     {
-      "word": "amphiphile",
+      "word": "torchère",
       "percentile": 982,
-      "similarity": 51.68
+      "similarity": 41.82
     },
     {
-      "word": "radiolyse",
+      "word": "vapeur",
       "percentile": 981,
-      "similarity": 51.62
+      "similarity": 41.7
     }
   ]
 }

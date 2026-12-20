@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-21",
+  "puzzle_num": 1755,
+  "word": "fumée",
+  "first_letter": "F",
+  "word_length": 5,
+  "definition": "Nuée de particules en suspension dans l’air formant une masse gazeuse opaque, qui sort des choses brûlées, ou extrêmement échauffées par le feu.",
+  "hints": {
+    "level1": [
+      {
+        "word": "dégorgement",
+        "percentile": 200,
+        "definition": "Action de dégorger, de se dégorger ou résultat de cette action."
+      },
+      {
+        "word": "bouillir",
+        "percentile": 267,
+        "definition": "Être dans l’état d’ébullition. — Se dit proprement des liquides, lorsque la chaleur ou la fermentation y produit un mouvement et qu’il se forme des bulles à la surface."
+      },
+      {
+        "word": "séchoir",
+        "percentile": 334,
+        "definition": "Lieu où l’on étend, où l’on suspend les toiles, les cuirs, les papiers, etc., pour les faire sécher."
+      }
+    ],
+    "level2": [
+      {
+        "word": "corrosif",
+        "percentile": 500,
+        "definition": "Qui par son action chimique corrode ou attaque les chairs ou quelque autre matière."
+      },
+      {
+        "word": "gris",
+        "percentile": 567,
+        "definition": "De couleur grise, entre le blanc et le noir."
+      },
+      {
+        "word": "cancérigène",
+        "percentile": 634,
+        "definition": "Caractérise une substance qui peut favoriser l’apparition d’un cancer ; synonyme dans ce sens de cancérogène."
+      }
+    ],
+    "level3": [
+      {
+        "word": "suintement",
+        "percentile": 800,
+        "definition": "Action de suinter."
+      },
+      {
+        "word": "âtre",
+        "percentile": 850,
+        "definition": "Noir foncé et mat."
+      },
+      {
+        "word": "sprinkler",
+        "percentile": 900,
+        "definition": "."
+      }
+    ]
+  },
+  "tried_count": 265,
+  "generated_at": "2026-12-20T23:19:33.065453+00:00",
+  "nearby_top": [
+    {
+      "word": "fumée",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "suie",
+      "percentile": 999,
+      "similarity": 52.18
+    },
+    {
+      "word": "poussière",
+      "percentile": 998,
+      "similarity": 47.86
+    },
+    {
+      "word": "fumé",
+      "percentile": 997,
+      "similarity": 47.64
+    },
+    {
+      "word": "feu",
+      "percentile": 996,
+      "similarity": 46.56
+    },
+    {
+      "word": "cheminée",
+      "percentile": 995,
+      "similarity": 46.31
+    },
+    {
+      "word": "odeur",
+      "percentile": 994,
+      "similarity": 45.55
+    },
+    {
+      "word": "incommoder",
+      "percentile": 993,
+      "similarity": 45.49
+    },
+    {
+      "word": "flammèche",
+      "percentile": 992,
+      "similarity": 44.61
+    },
+    {
+      "word": "volute",
+      "percentile": 991,
+      "similarity": 44.55
+    },
+    {
+      "word": "fumigène",
+      "percentile": 990,
+      "similarity": 43.91
+    },
+    {
+      "word": "âcre",
+      "percentile": 989,
+      "similarity": 43.13
+    },
+    {
+      "word": "nuage",
+      "percentile": 988,
+      "similarity": 43.01
+    },
+    {
+      "word": "brûler",
+      "percentile": 987,
+      "similarity": 43.0
+    },
+    {
+      "word": "flamme",
+      "percentile": 986,
+      "similarity": 42.84
+    },
+    {
+      "word": "fumerolle",
+      "percentile": 985,
+      "similarity": 42.58
+    },
+    {
+      "word": "ignition",
+      "percentile": 984,
+      "similarity": 42.39
+    },
+    {
+      "word": "comburant",
+      "percentile": 983,
+      "similarity": 42.33
+    },
+    {
+      "word": "torchère",
+      "percentile": 982,
+      "similarity": 41.82
+    },
+    {
+      "word": "vapeur",
+      "percentile": 981,
+      "similarity": 41.7
+    }
+  ]
+}

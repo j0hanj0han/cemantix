@@ -1,11 +1,28 @@
 {
-  "date": "2026-12-20",
-  "puzzle_num": 2010,
-  "word": "NEXUS",
+  "date": "2026-12-21",
+  "puzzle_num": 2011,
+  "word": "FLUSH",
   "letter_count": 5,
-  "translation": "",
-  "senses": [],
-  "definition_en": "Nom : A form or state of connection.",
+  "translation": "aligné, de niveau",
+  "senses": [
+    {
+      "pos": "adjectif",
+      "text": "Aligné, de niveau."
+    },
+    {
+      "pos": "adjectif",
+      "text": "Riche, en fonds."
+    },
+    {
+      "pos": "adjectif",
+      "text": "Alignement au fer à gauche et à droite ; justifié."
+    },
+    {
+      "pos": "nom",
+      "text": "Rougissement du visage."
+    }
+  ],
+  "definition_en": "Nom : A group of birds that have suddenly started up from undergrowth, trees, etc.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-19T23:20:40.596024+00:00"
+  "generated_at": "2026-12-20T23:19:35.944410+00:00"
 }

@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-19",
-  "puzzle_num": 1681,
-  "word": "Pluton (planète naine)",
-  "title_slug": "Pluton_(planète_naine)",
-  "title_display": "Pluton (planète naine)",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Pluton_(planète_naine)",
+  "date": "2026-12-20",
+  "puzzle_num": 1682,
+  "word": "Guitare",
+  "title_slug": "Guitare",
+  "title_display": "Guitare",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Guitare",
   "hints": {
     "level1": [
-      "3 mots · 20 lettres",
-      "Premières lettres : P · ( · N"
+      "1 mot · 7 lettres",
+      "Première lettre : G"
     ],
     "level2": [
       "Catégories non disponibles"
@@ -19,5 +19,5 @@
   },
   "extract": "",
   "categories": [],
-  "generated_at": "2026-12-19T11:09:34.631468+00:00"
+  "generated_at": "2026-12-20T11:06:12.054566+00:00"
 }

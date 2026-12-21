@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-21",
-  "puzzle_num": 1755,
-  "word": "fumée",
-  "first_letter": "F",
-  "word_length": 5,
-  "definition": "Nuée de particules en suspension dans l’air formant une masse gazeuse opaque, qui sort des choses brûlées, ou extrêmement échauffées par le feu.",
+  "date": "2026-12-22",
+  "puzzle_num": 1756,
+  "word": "dispositif",
+  "first_letter": "D",
+  "word_length": 10,
+  "definition": "Agencement d’éléments techniques accomplissant un but précis.",
   "hints": {
     "level1": [
       {
-        "word": "dégorgement",
+        "word": "paritaire",
         "percentile": 200,
-        "definition": "Action de dégorger, de se dégorger ou résultat de cette action."
+        "definition": "Relatif à la parité."
       },
       {
-        "word": "bouillir",
+        "word": "fragiliser",
         "percentile": 267,
-        "definition": "Être dans l’état d’ébullition. — Se dit proprement des liquides, lorsque la chaleur ou la fermentation y produit un mouvement et qu’il se forme des bulles à la surface."
+        "definition": "Rendre fragile."
       },
       {
-        "word": "séchoir",
+        "word": "sinistralité",
         "percentile": 334,
-        "definition": "Lieu où l’on étend, où l’on suspend les toiles, les cuirs, les papiers, etc., pour les faire sécher."
+        "definition": "Fait d’être gaucher."
       }
     ],
     "level2": [
       {
-        "word": "corrosif",
+        "word": "allocataire",
         "percentile": 500,
-        "definition": "Qui par son action chimique corrode ou attaque les chairs ou quelque autre matière."
+        "definition": "Celui ou celle qui perçoit une allocation."
       },
       {
-        "word": "gris",
+        "word": "concret",
         "percentile": 567,
-        "definition": "De couleur grise, entre le blanc et le noir."
+        "definition": "Concept distinguant le réel de l’imaginaire."
       },
       {
-        "word": "cancérigène",
+        "word": "préalablement",
         "percentile": 634,
-        "definition": "Caractérise une substance qui peut favoriser l’apparition d’un cancer ; synonyme dans ce sens de cancérogène."
+        "definition": "Avant toute autre chose."
       }
     ],
     "level3": [
       {
-        "word": "suintement",
+        "word": "référentiel",
         "percentile": 800,
-        "definition": "Action de suinter."
+        "definition": "Système de coordonnées, système de référence, permettant de localiser tout point d’un espace donné."
       },
       {
-        "word": "âtre",
+        "word": "mobiliser",
         "percentile": 850,
-        "definition": "Noir foncé et mat."
+        "definition": "Faire appel à, des forces physiques ou intellectuelles."
       },
       {
-        "word": "sprinkler",
+        "word": "opération",
         "percentile": 900,
-        "definition": "."
+        "definition": "Action d’opérer."
       }
     ]
   },
-  "tried_count": 265,
-  "generated_at": "2026-12-20T23:19:33.065453+00:00",
+  "tried_count": 247,
+  "generated_at": "2026-12-21T23:20:10.555079+00:00",
   "nearby_top": [
     {
-      "word": "fumée",
+      "word": "dispositif",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "suie",
+      "word": "mesure",
       "percentile": 999,
-      "similarity": 52.18
+      "similarity": 61.23
     },
     {
-      "word": "poussière",
+      "word": "spécifique",
       "percentile": 998,
-      "similarity": 47.86
+      "similarity": 60.8
     },
     {
-      "word": "fumé",
+      "word": "viser",
       "percentile": 997,
-      "similarity": 47.64
+      "similarity": 59.33
     },
     {
-      "word": "feu",
+      "word": "existant",
       "percentile": 996,
-      "similarity": 46.56
+      "similarity": 57.59
     },
     {
-      "word": "cheminée",
+      "word": "accompagnement",
       "percentile": 995,
-      "similarity": 46.31
+      "similarity": 56.91
     },
     {
-      "word": "odeur",
+      "word": "modalité",
       "percentile": 994,
-      "similarity": 45.55
+      "similarity": 55.76
     },
     {
-      "word": "incommoder",
+      "word": "mise",
       "percentile": 993,
-      "similarity": 45.49
+      "similarity": 55.57
     },
     {
-      "word": "flammèche",
+      "word": "notamment",
       "percentile": 992,
-      "similarity": 44.61
+      "similarity": 55.56
     },
     {
-      "word": "volute",
+      "word": "action",
       "percentile": 991,
-      "similarity": 44.55
+      "similarity": 54.51
     },
     {
-      "word": "fumigène",
+      "word": "permettre",
       "percentile": 990,
-      "similarity": 43.91
+      "similarity": 53.82
     },
     {
-      "word": "âcre",
+      "word": "renforcer",
       "percentile": 989,
-      "similarity": 43.13
+      "similarity": 53.76
     },
     {
-      "word": "nuage",
+      "word": "objectif",
       "percentile": 988,
-      "similarity": 43.01
+      "similarity": 53.05
     },
     {
-      "word": "brûler",
+      "word": "structure",
       "percentile": 987,
-      "similarity": 43.0
+      "similarity": 52.38
     },
     {
-      "word": "flamme",
+      "word": "faciliter",
       "percentile": 986,
-      "similarity": 42.84
+      "similarity": 51.83
     },
     {
-      "word": "fumerolle",
+      "word": "partenarial",
       "percentile": 985,
-      "similarity": 42.58
+      "similarity": 51.38
     },
     {
-      "word": "ignition",
+      "word": "expérimentation",
       "percentile": 984,
-      "similarity": 42.39
+      "similarity": 51.31
     },
     {
-      "word": "comburant",
+      "word": "renforcement",
       "percentile": 983,
-      "similarity": 42.33
+      "similarity": 51.03
     },
     {
-      "word": "torchère",
+      "word": "pérennisation",
       "percentile": 982,
-      "similarity": 41.82
+      "similarity": 50.77
     },
     {
-      "word": "vapeur",
+      "word": "système",
       "percentile": 981,
-      "similarity": 41.7
+      "similarity": 50.72
     }
   ]
 }

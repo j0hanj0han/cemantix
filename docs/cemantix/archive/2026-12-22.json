@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-22",
+  "puzzle_num": 1756,
+  "word": "dispositif",
+  "first_letter": "D",
+  "word_length": 10,
+  "definition": "Agencement d’éléments techniques accomplissant un but précis.",
+  "hints": {
+    "level1": [
+      {
+        "word": "paritaire",
+        "percentile": 200,
+        "definition": "Relatif à la parité."
+      },
+      {
+        "word": "fragiliser",
+        "percentile": 267,
+        "definition": "Rendre fragile."
+      },
+      {
+        "word": "sinistralité",
+        "percentile": 334,
+        "definition": "Fait d’être gaucher."
+      }
+    ],
+    "level2": [
+      {
+        "word": "allocataire",
+        "percentile": 500,
+        "definition": "Celui ou celle qui perçoit une allocation."
+      },
+      {
+        "word": "concret",
+        "percentile": 567,
+        "definition": "Concept distinguant le réel de l’imaginaire."
+      },
+      {
+        "word": "préalablement",
+        "percentile": 634,
+        "definition": "Avant toute autre chose."
+      }
+    ],
+    "level3": [
+      {
+        "word": "référentiel",
+        "percentile": 800,
+        "definition": "Système de coordonnées, système de référence, permettant de localiser tout point d’un espace donné."
+      },
+      {
+        "word": "mobiliser",
+        "percentile": 850,
+        "definition": "Faire appel à, des forces physiques ou intellectuelles."
+      },
+      {
+        "word": "opération",
+        "percentile": 900,
+        "definition": "Action d’opérer."
+      }
+    ]
+  },
+  "tried_count": 247,
+  "generated_at": "2026-12-21T23:20:10.555079+00:00",
+  "nearby_top": [
+    {
+      "word": "dispositif",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "mesure",
+      "percentile": 999,
+      "similarity": 61.23
+    },
+    {
+      "word": "spécifique",
+      "percentile": 998,
+      "similarity": 60.8
+    },
+    {
+      "word": "viser",
+      "percentile": 997,
+      "similarity": 59.33
+    },
+    {
+      "word": "existant",
+      "percentile": 996,
+      "similarity": 57.59
+    },
+    {
+      "word": "accompagnement",
+      "percentile": 995,
+      "similarity": 56.91
+    },
+    {
+      "word": "modalité",
+      "percentile": 994,
+      "similarity": 55.76
+    },
+    {
+      "word": "mise",
+      "percentile": 993,
+      "similarity": 55.57
+    },
+    {
+      "word": "notamment",
+      "percentile": 992,
+      "similarity": 55.56
+    },
+    {
+      "word": "action",
+      "percentile": 991,
+      "similarity": 54.51
+    },
+    {
+      "word": "permettre",
+      "percentile": 990,
+      "similarity": 53.82
+    },
+    {
+      "word": "renforcer",
+      "percentile": 989,
+      "similarity": 53.76
+    },
+    {
+      "word": "objectif",
+      "percentile": 988,
+      "similarity": 53.05
+    },
+    {
+      "word": "structure",
+      "percentile": 987,
+      "similarity": 52.38
+    },
+    {
+      "word": "faciliter",
+      "percentile": 986,
+      "similarity": 51.83
+    },
+    {
+      "word": "partenarial",
+      "percentile": 985,
+      "similarity": 51.38
+    },
+    {
+      "word": "expérimentation",
+      "percentile": 984,
+      "similarity": 51.31
+    },
+    {
+      "word": "renforcement",
+      "percentile": 983,
+      "similarity": 51.03
+    },
+    {
+      "word": "pérennisation",
+      "percentile": 982,
+      "similarity": 50.77
+    },
+    {
+      "word": "système",
+      "percentile": 981,
+      "similarity": 50.72
+    }
+  ]
+}

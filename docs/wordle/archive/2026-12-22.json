@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-22",
+  "puzzle_num": 2012,
+  "word": "DOZEN",
+  "letter_count": 5,
+  "translation": "douzaine",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Douzaine. Groupe d’exactement douze unités."
+    },
+    {
+      "pos": "nom",
+      "text": "Dizaine, signifiant un nombre inexact."
+    }
+  ],
+  "definition_en": "Nom : A set of twelve.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-21T23:20:13.591070+00:00"
+}

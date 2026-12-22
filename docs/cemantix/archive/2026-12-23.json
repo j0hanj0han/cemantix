@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-23",
+  "puzzle_num": 1757,
+  "word": "rigoureux",
+  "first_letter": "R",
+  "word_length": 9,
+  "definition": "Qui fait preuve de rigueur, qui est d’une sévérité inflexible.",
+  "hints": {
+    "level1": [
+      {
+        "word": "réalisation",
+        "percentile": 200,
+        "definition": "Action de réaliser ; résultat de cette action."
+      },
+      {
+        "word": "solidité",
+        "percentile": 267,
+        "definition": "Caractère de ce qui est solide, stable, ferme, fort."
+      },
+      {
+        "word": "procédé",
+        "percentile": 334,
+        "definition": "Conduite, manière d’agir d’une personne envers une autre."
+      }
+    ],
+    "level2": [
+      {
+        "word": "outre",
+        "percentile": 500,
+        "definition": "Peau de bouc préparée et cousue pour recevoir des liquides."
+      },
+      {
+        "word": "organisation",
+        "percentile": 567,
+        "definition": "Action d’organiser."
+      },
+      {
+        "word": "enseignable",
+        "percentile": 634,
+        "definition": "Qui peut être enseigné, en parlant des personnes et des choses."
+      }
+    ],
+    "level3": [
+      {
+        "word": "mathématiser",
+        "percentile": 800,
+        "definition": "Utiliser les mathématiques, les méthodes mathématiques, pour comprendre, expliquer, étudier (quelque chose, un domaine)."
+      },
+      {
+        "word": "perfectionnisme",
+        "percentile": 850,
+        "definition": "Tendance à estimer inacceptable un travail qui ne s’approche pas de la perfection."
+      },
+      {
+        "word": "approche",
+        "percentile": 900,
+        "definition": "Action de s’approcher."
+      }
+    ]
+  },
+  "tried_count": 300,
+  "generated_at": "2026-12-22T23:18:41.251536+00:00",
+  "nearby_top": [
+    {
+      "word": "rigoureux",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "rigueur",
+      "percentile": 999,
+      "similarity": 69.53
+    },
+    {
+      "word": "méthodique",
+      "percentile": 998,
+      "similarity": 64.13
+    },
+    {
+      "word": "exigeant",
+      "percentile": 997,
+      "similarity": 56.15
+    },
+    {
+      "word": "strict",
+      "percentile": 996,
+      "similarity": 53.72
+    },
+    {
+      "word": "minutieux",
+      "percentile": 995,
+      "similarity": 51.9
+    },
+    {
+      "word": "méticuleux",
+      "percentile": 994,
+      "similarity": 50.75
+    },
+    {
+      "word": "maîtriser",
+      "percentile": 993,
+      "similarity": 49.27
+    },
+    {
+      "word": "exigence",
+      "percentile": 992,
+      "similarity": 49.23
+    },
+    {
+      "word": "scrupuleux",
+      "percentile": 991,
+      "similarity": 48.58
+    },
+    {
+      "word": "rigoureusement",
+      "percentile": 990,
+      "similarity": 48.53
+    },
+    {
+      "word": "exiger",
+      "percentile": 989,
+      "similarity": 48.35
+    },
+    {
+      "word": "précis",
+      "percentile": 988,
+      "similarity": 48.27
+    },
+    {
+      "word": "idéalement",
+      "percentile": 987,
+      "similarity": 45.91
+    },
+    {
+      "word": "systématique",
+      "percentile": 986,
+      "similarity": 45.68
+    },
+    {
+      "word": "qualité",
+      "percentile": 985,
+      "similarity": 45.23
+    },
+    {
+      "word": "solide",
+      "percentile": 984,
+      "similarity": 44.95
+    },
+    {
+      "word": "indispensable",
+      "percentile": 983,
+      "similarity": 44.89
+    },
+    {
+      "word": "impératif",
+      "percentile": 982,
+      "similarity": 44.44
+    },
+    {
+      "word": "pragmatique",
+      "percentile": 981,
+      "similarity": 44.33
+    }
+  ]
+}

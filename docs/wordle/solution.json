@@ -1,20 +1,28 @@
 {
-  "date": "2026-12-22",
-  "puzzle_num": 2012,
-  "word": "DOZEN",
+  "date": "2026-12-23",
+  "puzzle_num": 2013,
+  "word": "HEDGE",
   "letter_count": 5,
-  "translation": "douzaine",
+  "translation": "haie",
   "senses": [
     {
       "pos": "nom",
-      "text": "Douzaine. Groupe d’exactement douze unités."
+      "text": "Haie."
     },
     {
-      "pos": "nom",
-      "text": "Dizaine, signifiant un nombre inexact."
+      "pos": "verbe",
+      "text": "Entourer d'une haie."
+    },
+    {
+      "pos": "verbe",
+      "text": "Minimiser, nuancer (des propos)."
+    },
+    {
+      "pos": "verbe",
+      "text": "Couvrir (des risques)."
     }
   ],
-  "definition_en": "Nom : A set of twelve.",
+  "definition_en": "Nom : A thicket of bushes or other shrubbery, especially one planted as a fence between two portions of land, or to separate the parts of a garden.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-21T23:20:13.591070+00:00"
+  "generated_at": "2026-12-22T23:18:43.395390+00:00"
 }

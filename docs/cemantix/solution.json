@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-22",
-  "puzzle_num": 1756,
-  "word": "dispositif",
-  "first_letter": "D",
-  "word_length": 10,
-  "definition": "Agencement d’éléments techniques accomplissant un but précis.",
+  "date": "2026-12-23",
+  "puzzle_num": 1757,
+  "word": "rigoureux",
+  "first_letter": "R",
+  "word_length": 9,
+  "definition": "Qui fait preuve de rigueur, qui est d’une sévérité inflexible.",
   "hints": {
     "level1": [
       {
-        "word": "paritaire",
+        "word": "réalisation",
         "percentile": 200,
-        "definition": "Relatif à la parité."
+        "definition": "Action de réaliser ; résultat de cette action."
       },
       {
-        "word": "fragiliser",
+        "word": "solidité",
         "percentile": 267,
-        "definition": "Rendre fragile."
+        "definition": "Caractère de ce qui est solide, stable, ferme, fort."
       },
       {
-        "word": "sinistralité",
+        "word": "procédé",
         "percentile": 334,
-        "definition": "Fait d’être gaucher."
+        "definition": "Conduite, manière d’agir d’une personne envers une autre."
       }
     ],
     "level2": [
       {
-        "word": "allocataire",
+        "word": "outre",
         "percentile": 500,
-        "definition": "Celui ou celle qui perçoit une allocation."
+        "definition": "Peau de bouc préparée et cousue pour recevoir des liquides."
       },
       {
-        "word": "concret",
+        "word": "organisation",
         "percentile": 567,
-        "definition": "Concept distinguant le réel de l’imaginaire."
+        "definition": "Action d’organiser."
       },
       {
-        "word": "préalablement",
+        "word": "enseignable",
         "percentile": 634,
-        "definition": "Avant toute autre chose."
+        "definition": "Qui peut être enseigné, en parlant des personnes et des choses."
       }
     ],
     "level3": [
       {
-        "word": "référentiel",
+        "word": "mathématiser",
         "percentile": 800,
-        "definition": "Système de coordonnées, système de référence, permettant de localiser tout point d’un espace donné."
+        "definition": "Utiliser les mathématiques, les méthodes mathématiques, pour comprendre, expliquer, étudier (quelque chose, un domaine)."
       },
       {
-        "word": "mobiliser",
+        "word": "perfectionnisme",
         "percentile": 850,
-        "definition": "Faire appel à, des forces physiques ou intellectuelles."
+        "definition": "Tendance à estimer inacceptable un travail qui ne s’approche pas de la perfection."
       },
       {
-        "word": "opération",
+        "word": "approche",
         "percentile": 900,
-        "definition": "Action d’opérer."
+        "definition": "Action de s’approcher."
       }
     ]
   },
-  "tried_count": 247,
-  "generated_at": "2026-12-21T23:20:10.555079+00:00",
+  "tried_count": 300,
+  "generated_at": "2026-12-22T23:18:41.251536+00:00",
   "nearby_top": [
     {
-      "word": "dispositif",
+      "word": "rigoureux",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "mesure",
+      "word": "rigueur",
       "percentile": 999,
-      "similarity": 61.23
+      "similarity": 69.53
     },
     {
-      "word": "spécifique",
+      "word": "méthodique",
       "percentile": 998,
-      "similarity": 60.8
+      "similarity": 64.13
     },
     {
-      "word": "viser",
+      "word": "exigeant",
       "percentile": 997,
-      "similarity": 59.33
+      "similarity": 56.15
     },
     {
-      "word": "existant",
+      "word": "strict",
       "percentile": 996,
-      "similarity": 57.59
+      "similarity": 53.72
     },
     {
-      "word": "accompagnement",
+      "word": "minutieux",
       "percentile": 995,
-      "similarity": 56.91
+      "similarity": 51.9
     },
     {
-      "word": "modalité",
+      "word": "méticuleux",
       "percentile": 994,
-      "similarity": 55.76
+      "similarity": 50.75
     },
     {
-      "word": "mise",
+      "word": "maîtriser",
       "percentile": 993,
-      "similarity": 55.57
+      "similarity": 49.27
     },
     {
-      "word": "notamment",
+      "word": "exigence",
       "percentile": 992,
-      "similarity": 55.56
+      "similarity": 49.23
     },
     {
-      "word": "action",
+      "word": "scrupuleux",
       "percentile": 991,
-      "similarity": 54.51
+      "similarity": 48.58
     },
     {
-      "word": "permettre",
+      "word": "rigoureusement",
       "percentile": 990,
-      "similarity": 53.82
+      "similarity": 48.53
     },
     {
-      "word": "renforcer",
+      "word": "exiger",
       "percentile": 989,
-      "similarity": 53.76
+      "similarity": 48.35
     },
     {
-      "word": "objectif",
+      "word": "précis",
       "percentile": 988,
-      "similarity": 53.05
+      "similarity": 48.27
     },
     {
-      "word": "structure",
+      "word": "idéalement",
       "percentile": 987,
-      "similarity": 52.38
+      "similarity": 45.91
     },
     {
-      "word": "faciliter",
+      "word": "systématique",
       "percentile": 986,
-      "similarity": 51.83
+      "similarity": 45.68
     },
     {
-      "word": "partenarial",
+      "word": "qualité",
       "percentile": 985,
-      "similarity": 51.38
+      "similarity": 45.23
     },
     {
-      "word": "expérimentation",
+      "word": "solide",
       "percentile": 984,
-      "similarity": 51.31
+      "similarity": 44.95
     },
     {
-      "word": "renforcement",
+      "word": "indispensable",
       "percentile": 983,
-      "similarity": 51.03
+      "similarity": 44.89
     },
     {
-      "word": "pérennisation",
+      "word": "impératif",
       "percentile": 982,
-      "similarity": 50.77
+      "similarity": 44.44
     },
     {
-      "word": "système",
+      "word": "pragmatique",
       "percentile": 981,
-      "similarity": 50.72
+      "similarity": 44.33
     }
   ]
 }

@@ -100,4 +100,26 @@
       <news:title>Réponse Wordle du mardi 22 décembre 2026</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T12:12:52+01:00</news:publication_date>
+      <news:title>Solution Pédantix du mercredi 23 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/archive/2026-12-22</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T12:06:25+01:00</news:publication_date>
+      <news:title>Solution Pédantix du mardi 22 décembre 2026</news:title>
+    </news:news>
+  </url>
 </urlset>

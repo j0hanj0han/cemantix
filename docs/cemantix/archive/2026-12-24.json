@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-24",
+  "puzzle_num": 1758,
+  "word": "crucial",
+  "first_letter": "C",
+  "word_length": 7,
+  "definition": "Qui est en forme de croix.",
+  "hints": {
+    "level1": [
+      {
+        "word": "pénaliser",
+        "percentile": 200,
+        "definition": "Rendre le droit pénal applicable à."
+      },
+      {
+        "word": "conceptuel",
+        "percentile": 267,
+        "definition": "Relatif au concept, à l’abstraction."
+      },
+      {
+        "word": "trancher",
+        "percentile": 334,
+        "definition": "Couper net ; séparer en coupant."
+      }
+    ],
+    "level2": [
+      {
+        "word": "obsolescence",
+        "percentile": 500,
+        "definition": "Désuétude ; vieillissement."
+      },
+      {
+        "word": "précis",
+        "percentile": 567,
+        "definition": "Qui est entièrement déterminé, qui ne laisse place à aucune incertitude."
+      },
+      {
+        "word": "compétitivité",
+        "percentile": 634,
+        "definition": "Capacité d’une offre, d’une entreprise à affronter la concurrence avec des chances de succès."
+      }
+    ],
+    "level3": [
+      {
+        "word": "infrastructure",
+        "percentile": 800,
+        "definition": "Ensemble des éléments constituant la base nécessaire à l’édification et au fonctionnement d’un système, abstrait ou concret."
+      },
+      {
+        "word": "efficace",
+        "percentile": 850,
+        "definition": "Qui produit son effet."
+      },
+      {
+        "word": "énergétique",
+        "percentile": 900,
+        "definition": "Qui est en rapport positif avec l’énergie ; qui contient de l’énergie."
+      }
+    ]
+  },
+  "tried_count": 44,
+  "generated_at": "2026-12-23T23:15:30.061298+00:00",
+  "nearby_top": [
+    {
+      "word": "crucial",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "décisif",
+      "percentile": 999,
+      "similarity": 60.96
+    },
+    {
+      "word": "essentiel",
+      "percentile": 998,
+      "similarity": 57.13
+    },
+    {
+      "word": "primordial",
+      "percentile": 997,
+      "similarity": 57.01
+    },
+    {
+      "word": "enjeu",
+      "percentile": 996,
+      "similarity": 54.01
+    },
+    {
+      "word": "déterminant",
+      "percentile": 995,
+      "similarity": 53.0
+    },
+    {
+      "word": "important",
+      "percentile": 994,
+      "similarity": 52.74
+    },
+    {
+      "word": "fondamental",
+      "percentile": 993,
+      "similarity": 51.33
+    },
+    {
+      "word": "préoccupation",
+      "percentile": 992,
+      "similarity": 47.01
+    },
+    {
+      "word": "nécessité",
+      "percentile": 991,
+      "similarity": 46.92
+    },
+    {
+      "word": "considérable",
+      "percentile": 990,
+      "similarity": 46.39
+    },
+    {
+      "word": "confronter",
+      "percentile": 989,
+      "similarity": 46.11
+    },
+    {
+      "word": "vital",
+      "percentile": 988,
+      "similarity": 46.08
+    },
+    {
+      "word": "importance",
+      "percentile": 987,
+      "similarity": 46.03
+    },
+    {
+      "word": "préoccuper",
+      "percentile": 986,
+      "similarity": 45.95
+    },
+    {
+      "word": "majeur",
+      "percentile": 985,
+      "similarity": 45.88
+    },
+    {
+      "word": "indispensable",
+      "percentile": 984,
+      "similarity": 45.57
+    },
+    {
+      "word": "difficile",
+      "percentile": 983,
+      "similarity": 45.11
+    },
+    {
+      "word": "problème",
+      "percentile": 982,
+      "similarity": 44.89
+    },
+    {
+      "word": "résoudre",
+      "percentile": 981,
+      "similarity": 44.87
+    }
+  ]
+}

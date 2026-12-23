@@ -1,28 +1,16 @@
 {
-  "date": "2026-12-23",
-  "puzzle_num": 2013,
-  "word": "HEDGE",
+  "date": "2026-12-24",
+  "puzzle_num": 2014,
+  "word": "ABODE",
   "letter_count": 5,
-  "translation": "haie",
+  "translation": "demeure",
   "senses": [
     {
       "pos": "nom",
-      "text": "Haie."
-    },
-    {
-      "pos": "verbe",
-      "text": "Entourer d'une haie."
-    },
-    {
-      "pos": "verbe",
-      "text": "Minimiser, nuancer (des propos)."
-    },
-    {
-      "pos": "verbe",
-      "text": "Couvrir (des risques)."
+      "text": "Demeure."
     }
   ],
-  "definition_en": "Nom : A thicket of bushes or other shrubbery, especially one planted as a fence between two portions of land, or to separate the parts of a garden.",
+  "definition_en": "Nom : Act of waiting; delay.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-22T23:18:43.395390+00:00"
+  "generated_at": "2026-12-23T23:15:32.428774+00:00"
 }

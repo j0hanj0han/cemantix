@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-25",
+  "puzzle_num": 2015,
+  "word": "SWIFT",
+  "letter_count": 5,
+  "translation": "prompt, rapide",
+  "senses": [
+    {
+      "pos": "adjectif",
+      "text": "Prompt, rapide."
+    },
+    {
+      "pos": "nom",
+      "text": "Martinet."
+    },
+    {
+      "pos": "nom",
+      "text": "Courant de rivière."
+    }
+  ],
+  "definition_en": "Adjectif : Fast; quick; rapid.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-24T23:23:32.329172+00:00"
+}

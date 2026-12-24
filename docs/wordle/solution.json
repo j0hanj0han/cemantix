@@ -1,16 +1,24 @@
 {
-  "date": "2026-12-24",
-  "puzzle_num": 2014,
-  "word": "ABODE",
+  "date": "2026-12-25",
+  "puzzle_num": 2015,
+  "word": "SWIFT",
   "letter_count": 5,
-  "translation": "demeure",
+  "translation": "prompt, rapide",
   "senses": [
     {
+      "pos": "adjectif",
+      "text": "Prompt, rapide."
+    },
+    {
       "pos": "nom",
-      "text": "Demeure."
+      "text": "Martinet."
+    },
+    {
+      "pos": "nom",
+      "text": "Courant de rivière."
     }
   ],
-  "definition_en": "Nom : Act of waiting; delay.",
+  "definition_en": "Adjectif : Fast; quick; rapid.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-23T23:15:32.428774+00:00"
+  "generated_at": "2026-12-24T23:23:32.329172+00:00"
 }

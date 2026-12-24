@@ -1,25 +1,23 @@
 {
-  "date": "2026-12-23",
-  "puzzle_num": 1685,
-  "word": "Schiste bitumineux",
-  "title_slug": "Schiste_bitumineux",
-  "title_display": "Schiste bitumineux",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Schiste_bitumineux",
+  "date": "2026-12-24",
+  "puzzle_num": 1686,
+  "word": "Denver",
+  "title_slug": "Denver",
+  "title_display": "Denver",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Denver",
   "hints": {
     "level1": [
-      "2 mots · 17 lettres",
-      "Premières lettres : S · B"
+      "1 mot · 6 lettres",
+      "Première lettre : D"
     ],
     "level2": [
-      "roche sédimentaire à grain fin, contenant des substances organiques, les kérogènes, en quantité suffisante pour fournir du pétrole et du gaz combustible"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "Les ___s ___ sont des roches sédimentaires à grain fin, contenant des substances organiques, les kérogènes, en quantité suffisante pour fournir du pétrole et du gaz combustible."
+      "Extrait non disponible"
     ]
   },
-  "extract": "Les schistes bitumineux sont des roches sédimentaires à grain fin, contenant des substances organiques, les kérogènes, en quantité suffisante pour fournir du pétrole et du gaz combustible.",
-  "categories": [
-    "roche sédimentaire à grain fin, contenant des substances organiques, les kérogènes, en quantité suffisante pour fournir du pétrole et du gaz combustible"
-  ],
-  "generated_at": "2026-12-23T11:12:52.049572+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-12-24T11:08:02.730951+00:00"
 }

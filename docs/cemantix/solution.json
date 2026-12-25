@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-24",
-  "puzzle_num": 1758,
-  "word": "crucial",
-  "first_letter": "C",
-  "word_length": 7,
-  "definition": "Qui est en forme de croix.",
+  "date": "2026-12-26",
+  "puzzle_num": 1760,
+  "word": "vitre",
+  "first_letter": "V",
+  "word_length": 5,
+  "definition": "Plaque de verre située sur une ouverture telle qu’une porte ou une fenêtre.",
   "hints": {
     "level1": [
       {
-        "word": "pénaliser",
+        "word": "immobile",
         "percentile": 200,
-        "definition": "Rendre le droit pénal applicable à."
+        "definition": "Qui ne se meut pas."
       },
       {
-        "word": "conceptuel",
+        "word": "fracturer",
         "percentile": 267,
-        "definition": "Relatif au concept, à l’abstraction."
+        "definition": "Rompre, briser avec violence."
       },
       {
-        "word": "trancher",
+        "word": "tournicoter",
         "percentile": 334,
-        "definition": "Couper net ; séparer en coupant."
+        "definition": "Tourner en de petits ronds, en de nombreux va-et-vient."
       }
     ],
     "level2": [
       {
-        "word": "obsolescence",
+        "word": "télécommander",
         "percentile": 500,
-        "definition": "Désuétude ; vieillissement."
+        "definition": "Commander (un appareil, un véhicule) à distance."
       },
       {
-        "word": "précis",
+        "word": "déplumer",
         "percentile": 567,
-        "definition": "Qui est entièrement déterminé, qui ne laisse place à aucune incertitude."
+        "definition": "Dépouiller un oiseau de ses plumes."
       },
       {
-        "word": "compétitivité",
+        "word": "revisser",
         "percentile": 634,
-        "definition": "Capacité d’une offre, d’une entreprise à affronter la concurrence avec des chances de succès."
+        "definition": "Visser de nouveau (quelque chose qui avait été dévissé)."
       }
     ],
     "level3": [
       {
-        "word": "infrastructure",
+        "word": "cendrier",
         "percentile": 800,
-        "definition": "Ensemble des éléments constituant la base nécessaire à l’édification et au fonctionnement d’un système, abstrait ou concret."
+        "definition": "Partie du fourneau qui est au-dessous de la grille ou du foyer, et dans laquelle tombent les cendres du bois ou du charbon."
       },
       {
-        "word": "efficace",
+        "word": "repeindre",
         "percentile": 850,
-        "definition": "Qui produit son effet."
+        "definition": "Peindre à nouveau."
       },
       {
-        "word": "énergétique",
+        "word": "oeil-de-boeuf",
         "percentile": 900,
-        "definition": "Qui est en rapport positif avec l’énergie ; qui contient de l’énergie."
+        "definition": "Un œil-de-bœuf est une baie verticale de forme ovale ou circulaire."
       }
     ]
   },
-  "tried_count": 44,
-  "generated_at": "2026-12-23T23:15:30.061298+00:00",
+  "tried_count": 255,
+  "generated_at": "2026-12-25T23:21:37.628549+00:00",
   "nearby_top": [
     {
-      "word": "crucial",
+      "word": "vitre",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "décisif",
+      "word": "pare-brise",
       "percentile": 999,
-      "similarity": 60.96
+      "similarity": 60.78
     },
     {
-      "word": "essentiel",
+      "word": "buée",
       "percentile": 998,
-      "similarity": 57.13
+      "similarity": 48.35
     },
     {
-      "word": "primordial",
+      "word": "persienne",
       "percentile": 997,
-      "similarity": 57.01
+      "similarity": 46.67
     },
     {
-      "word": "enjeu",
+      "word": "dégivrer",
       "percentile": 996,
-      "similarity": 54.01
+      "similarity": 46.61
     },
     {
-      "word": "déterminant",
+      "word": "vitrer",
       "percentile": 995,
-      "similarity": 53.0
+      "similarity": 46.52
     },
     {
-      "word": "important",
+      "word": "plafonnier",
       "percentile": 994,
-      "similarity": 52.74
+      "similarity": 46.15
     },
     {
-      "word": "fondamental",
+      "word": "porte",
       "percentile": 993,
-      "similarity": 51.33
+      "similarity": 45.48
     },
     {
-      "word": "préoccupation",
+      "word": "pare-soleil",
       "percentile": 992,
-      "similarity": 47.01
+      "similarity": 45.12
     },
     {
-      "word": "nécessité",
+      "word": "vasistas",
       "percentile": 991,
-      "similarity": 46.92
+      "similarity": 44.77
     },
     {
-      "word": "considérable",
+      "word": "rétroviseur",
       "percentile": 990,
-      "similarity": 46.39
+      "similarity": 44.13
     },
     {
-      "word": "confronter",
+      "word": "rambarde",
       "percentile": 989,
-      "similarity": 46.11
+      "similarity": 43.79
     },
     {
-      "word": "vital",
+      "word": "dépolir",
       "percentile": 988,
-      "similarity": 46.08
+      "similarity": 43.57
     },
     {
-      "word": "importance",
+      "word": "fenêtre",
       "percentile": 987,
-      "similarity": 46.03
+      "similarity": 43.51
     },
     {
-      "word": "préoccuper",
+      "word": "voiture",
       "percentile": 986,
-      "similarity": 45.95
+      "similarity": 43.26
     },
     {
-      "word": "majeur",
+      "word": "entrebâillement",
       "percentile": 985,
-      "similarity": 45.88
+      "similarity": 42.91
     },
     {
-      "word": "indispensable",
+      "word": "renfoncement",
       "percentile": 984,
-      "similarity": 45.57
+      "similarity": 42.87
     },
     {
-      "word": "difficile",
+      "word": "capot",
       "percentile": 983,
-      "similarity": 45.11
+      "similarity": 42.83
     },
     {
-      "word": "problème",
+      "word": "vitrage",
       "percentile": 982,
-      "similarity": 44.89
+      "similarity": 42.75
     },
     {
-      "word": "résoudre",
+      "word": "pare-chocs",
       "percentile": 981,
-      "similarity": 44.87
+      "similarity": 42.42
     }
   ]
 }

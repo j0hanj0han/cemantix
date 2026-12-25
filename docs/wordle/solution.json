@@ -1,24 +1,16 @@
 {
-  "date": "2026-12-25",
-  "puzzle_num": 2015,
-  "word": "SWIFT",
+  "date": "2026-12-26",
+  "puzzle_num": 2016,
+  "word": "REACT",
   "letter_count": 5,
-  "translation": "prompt, rapide",
+  "translation": "réagir",
   "senses": [
     {
-      "pos": "adjectif",
-      "text": "Prompt, rapide."
-    },
-    {
-      "pos": "nom",
-      "text": "Martinet."
-    },
-    {
-      "pos": "nom",
-      "text": "Courant de rivière."
+      "pos": "verbe",
+      "text": "Réagir."
     }
   ],
-  "definition_en": "Adjectif : Fast; quick; rapid.",
+  "definition_en": "Verbe : To act in response.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-24T23:23:32.329172+00:00"
+  "generated_at": "2026-12-25T23:21:43.246092+00:00"
 }

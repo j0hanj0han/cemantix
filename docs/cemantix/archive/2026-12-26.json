@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-26",
+  "puzzle_num": 1760,
+  "word": "vitre",
+  "first_letter": "V",
+  "word_length": 5,
+  "definition": "Plaque de verre située sur une ouverture telle qu’une porte ou une fenêtre.",
+  "hints": {
+    "level1": [
+      {
+        "word": "immobile",
+        "percentile": 200,
+        "definition": "Qui ne se meut pas."
+      },
+      {
+        "word": "fracturer",
+        "percentile": 267,
+        "definition": "Rompre, briser avec violence."
+      },
+      {
+        "word": "tournicoter",
+        "percentile": 334,
+        "definition": "Tourner en de petits ronds, en de nombreux va-et-vient."
+      }
+    ],
+    "level2": [
+      {
+        "word": "télécommander",
+        "percentile": 500,
+        "definition": "Commander (un appareil, un véhicule) à distance."
+      },
+      {
+        "word": "déplumer",
+        "percentile": 567,
+        "definition": "Dépouiller un oiseau de ses plumes."
+      },
+      {
+        "word": "revisser",
+        "percentile": 634,
+        "definition": "Visser de nouveau (quelque chose qui avait été dévissé)."
+      }
+    ],
+    "level3": [
+      {
+        "word": "cendrier",
+        "percentile": 800,
+        "definition": "Partie du fourneau qui est au-dessous de la grille ou du foyer, et dans laquelle tombent les cendres du bois ou du charbon."
+      },
+      {
+        "word": "repeindre",
+        "percentile": 850,
+        "definition": "Peindre à nouveau."
+      },
+      {
+        "word": "oeil-de-boeuf",
+        "percentile": 900,
+        "definition": "Un œil-de-bœuf est une baie verticale de forme ovale ou circulaire."
+      }
+    ]
+  },
+  "tried_count": 255,
+  "generated_at": "2026-12-25T23:21:37.628549+00:00",
+  "nearby_top": [
+    {
+      "word": "vitre",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "pare-brise",
+      "percentile": 999,
+      "similarity": 60.78
+    },
+    {
+      "word": "buée",
+      "percentile": 998,
+      "similarity": 48.35
+    },
+    {
+      "word": "persienne",
+      "percentile": 997,
+      "similarity": 46.67
+    },
+    {
+      "word": "dégivrer",
+      "percentile": 996,
+      "similarity": 46.61
+    },
+    {
+      "word": "vitrer",
+      "percentile": 995,
+      "similarity": 46.52
+    },
+    {
+      "word": "plafonnier",
+      "percentile": 994,
+      "similarity": 46.15
+    },
+    {
+      "word": "porte",
+      "percentile": 993,
+      "similarity": 45.48
+    },
+    {
+      "word": "pare-soleil",
+      "percentile": 992,
+      "similarity": 45.12
+    },
+    {
+      "word": "vasistas",
+      "percentile": 991,
+      "similarity": 44.77
+    },
+    {
+      "word": "rétroviseur",
+      "percentile": 990,
+      "similarity": 44.13
+    },
+    {
+      "word": "rambarde",
+      "percentile": 989,
+      "similarity": 43.79
+    },
+    {
+      "word": "dépolir",
+      "percentile": 988,
+      "similarity": 43.57
+    },
+    {
+      "word": "fenêtre",
+      "percentile": 987,
+      "similarity": 43.51
+    },
+    {
+      "word": "voiture",
+      "percentile": 986,
+      "similarity": 43.26
+    },
+    {
+      "word": "entrebâillement",
+      "percentile": 985,
+      "similarity": 42.91
+    },
+    {
+      "word": "renfoncement",
+      "percentile": 984,
+      "similarity": 42.87
+    },
+    {
+      "word": "capot",
+      "percentile": 983,
+      "similarity": 42.83
+    },
+    {
+      "word": "vitrage",
+      "percentile": 982,
+      "similarity": 42.75
+    },
+    {
+      "word": "pare-chocs",
+      "percentile": 981,
+      "similarity": 42.42
+    }
+  ]
+}

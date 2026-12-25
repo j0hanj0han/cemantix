@@ -1,23 +1,25 @@
 {
-  "date": "2026-12-24",
-  "puzzle_num": 1686,
-  "word": "Denver",
-  "title_slug": "Denver",
-  "title_display": "Denver",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Denver",
+  "date": "2026-12-25",
+  "puzzle_num": 1687,
+  "word": "Floride",
+  "title_slug": "Floride",
+  "title_display": "Floride",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Floride",
   "hints": {
     "level1": [
-      "1 mot · 6 lettres",
-      "Première lettre : D"
+      "1 mot · 7 lettres",
+      "Première lettre : F"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "État des États-Unis"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est un État du Sud-Est des États-Unis, sur la côte du Golfe."
     ]
   },
-  "extract": "",
-  "categories": [],
-  "generated_at": "2026-12-24T11:08:02.730951+00:00"
+  "extract": "La Floride est un État du Sud-Est des États-Unis, sur la côte du Golfe.",
+  "categories": [
+    "État des États-Unis"
+  ],
+  "generated_at": "2026-12-25T20:32:12.231573+00:00"
 }

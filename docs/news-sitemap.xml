@@ -89,4 +89,48 @@
       <news:title>Réponse Wordle du vendredi 25 décembre 2026</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T20:41:41+01:00</news:publication_date>
+      <news:title>Solution Pédantix du samedi 26 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/pedantix/archive/2026-12-25</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T21:32:12+01:00</news:publication_date>
+      <news:title>Solution Pédantix du vendredi 25 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/loto/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T20:40:10+01:00</news:publication_date>
+      <news:title>Résultats Loto du samedi 26 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/loto/archive/2026-12-25</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T21:30:42+01:00</news:publication_date>
+      <news:title>Résultats Loto du vendredi 25 décembre 2026</news:title>
+    </news:news>
+  </url>
 </urlset>

@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-25",
-  "puzzle_num": 1687,
-  "word": "Floride",
-  "title_slug": "Floride",
-  "title_display": "Floride",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Floride",
+  "date": "2026-12-26",
+  "puzzle_num": 1688,
+  "word": "Irving Berlin",
+  "title_slug": "Irving_Berlin",
+  "title_display": "Irving Berlin",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Irving_Berlin",
   "hints": {
     "level1": [
-      "1 mot · 7 lettres",
-      "Première lettre : F"
+      "2 mots · 12 lettres",
+      "Premières lettres : I · B"
     ],
     "level2": [
-      "État des États-Unis"
+      "auteur compositeur américain de chansons, de comédies musicales et de musique de films"
     ],
     "level3": [
-      "La ___ est un État du Sud-Est des États-Unis, sur la côte du Golfe."
+      "___, de son vrai nom Israel Isidore Beilin puis Baline, est un compositeur et parolier américain d'origine juive russe, né le 11 mai 1888 dans l'Empire russe, soit à Talatchyn près de Moguilev en actuelle Biélorussie - soit à Tioumen dans l'actuelle Russie - et mort le 22 septembre 1989 à New York (États-Unis)."
     ]
   },
-  "extract": "La Floride est un État du Sud-Est des États-Unis, sur la côte du Golfe.",
+  "extract": "Irving Berlin, de son vrai nom Israel Isidore Beilin puis Baline, est un compositeur et parolier américain d'origine juive russe, né le 11 mai 1888 dans l'Empire russe, soit à Talatchyn près de Moguilev en actuelle Biélorussie - soit à Tioumen dans l'actuelle Russie - et mort le 22 septembre 1989 à New York (États-Unis).",
   "categories": [
-    "État des États-Unis"
+    "auteur compositeur américain de chansons, de comédies musicales et de musique de films"
   ],
-  "generated_at": "2026-12-25T20:32:12.231573+00:00"
+  "generated_at": "2026-12-26T19:41:41.493637+00:00"
 }

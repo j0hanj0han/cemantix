@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-27",
+  "puzzle_num": 1761,
+  "word": "apprentissage",
+  "first_letter": "A",
+  "word_length": 13,
+  "definition": "Action d’apprendre un métier ; état d’un apprenti.",
+  "hints": {
+    "level1": [
+      {
+        "word": "domaine",
+        "percentile": 200,
+        "definition": "Propriété d’une assez vaste étendue et contenant des biens-fonds de diverse nature."
+      },
+      {
+        "word": "désapprendre",
+        "percentile": 267,
+        "definition": "Oublier ce qu’on a appris."
+      },
+      {
+        "word": "concept",
+        "percentile": 334,
+        "definition": "Idée abstraite et générale ; abstraction."
+      }
+    ],
+    "level2": [
+      {
+        "word": "cédérom",
+        "percentile": 500,
+        "definition": "."
+      },
+      {
+        "word": "échange",
+        "percentile": 567,
+        "definition": "Action d’échanger une chose contre une autre reçue en contrepartie ; troc."
+      },
+      {
+        "word": "biais",
+        "percentile": 634,
+        "definition": "Qui est de biais, oblique."
+      }
+    ],
+    "level3": [
+      {
+        "word": "dysorthographie",
+        "percentile": 800,
+        "definition": "Trouble d’apprentissage caractérisé par un défaut d’assimilation important et durable des règles orthographiques (altération de l’écriture spontanée ou de l’écriture sous dictée)."
+      },
+      {
+        "word": "verbalisation",
+        "percentile": 850,
+        "definition": "Action de verbaliser."
+      },
+      {
+        "word": "pédagogue",
+        "percentile": 900,
+        "definition": "Celui ou celle qui enseigne aux enfants et qui a soin de leur éducation."
+      }
+    ]
+  },
+  "tried_count": 169,
+  "generated_at": "2026-12-26T23:17:05.115453+00:00",
+  "nearby_top": [
+    {
+      "word": "apprentissage",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "apprenant",
+      "percentile": 999,
+      "similarity": 68.55
+    },
+    {
+      "word": "pédagogie",
+      "percentile": 998,
+      "similarity": 64.5
+    },
+    {
+      "word": "pédagogique",
+      "percentile": 997,
+      "similarity": 60.59
+    },
+    {
+      "word": "élève",
+      "percentile": 996,
+      "similarity": 59.38
+    },
+    {
+      "word": "enseignement",
+      "percentile": 995,
+      "similarity": 58.7
+    },
+    {
+      "word": "remédiation",
+      "percentile": 994,
+      "similarity": 57.56
+    },
+    {
+      "word": "formation",
+      "percentile": 993,
+      "similarity": 57.21
+    },
+    {
+      "word": "enseignant",
+      "percentile": 992,
+      "similarity": 56.86
+    },
+    {
+      "word": "didactique",
+      "percentile": 991,
+      "similarity": 56.68
+    },
+    {
+      "word": "métacognition",
+      "percentile": 990,
+      "similarity": 56.09
+    },
+    {
+      "word": "cognitif",
+      "percentile": 989,
+      "similarity": 55.13
+    },
+    {
+      "word": "formatif",
+      "percentile": 988,
+      "similarity": 54.03
+    },
+    {
+      "word": "alternance",
+      "percentile": 987,
+      "similarity": 52.66
+    },
+    {
+      "word": "scolaire",
+      "percentile": 986,
+      "similarity": 51.83
+    },
+    {
+      "word": "formateur",
+      "percentile": 985,
+      "similarity": 51.56
+    },
+    {
+      "word": "apprenti",
+      "percentile": 984,
+      "similarity": 51.42
+    },
+    {
+      "word": "tutorat",
+      "percentile": 983,
+      "similarity": 50.99
+    },
+    {
+      "word": "familiarisation",
+      "percentile": 982,
+      "similarity": 50.77
+    },
+    {
+      "word": "langagier",
+      "percentile": 981,
+      "similarity": 50.59
+    }
+  ]
+}

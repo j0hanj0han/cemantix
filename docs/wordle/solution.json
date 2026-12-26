@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-26",
-  "puzzle_num": 2016,
-  "word": "REACT",
+  "date": "2026-12-27",
+  "puzzle_num": 2017,
+  "word": "GUILT",
   "letter_count": 5,
-  "translation": "réagir",
+  "translation": "culpabilité",
   "senses": [
     {
-      "pos": "verbe",
-      "text": "Réagir."
+      "pos": "nom",
+      "text": "Culpabilité."
     }
   ],
-  "definition_en": "Verbe : To act in response.",
+  "definition_en": "Nom : Responsibility for wrongdoing.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-25T23:21:43.246092+00:00"
+  "generated_at": "2026-12-26T23:17:09.724220+00:00"
 }

@@ -8,8 +8,8 @@
         <news:name>Solutions du Jour</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-12-26T00:21:37+01:00</news:publication_date>
-      <news:title>Solution Cémantix du samedi 26 décembre 2026</news:title>
+      <news:publication_date>2026-12-27T00:17:05+01:00</news:publication_date>
+      <news:title>Solution Cémantix du dimanche 27 décembre 2026</news:title>
     </news:news>
   </url>
   <url>
@@ -19,12 +19,34 @@
         <news:name>Solutions du Jour</news:name>
         <news:language>fr</news:language>
       </news:publication>
+      <news:publication_date>2026-12-27T00:17:05+01:00</news:publication_date>
+      <news:title>Indices Cémantix du dimanche 27 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/cemantix/archive/2026-12-26</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
       <news:publication_date>2026-12-26T00:21:37+01:00</news:publication_date>
-      <news:title>Indices Cémantix du samedi 26 décembre 2026</news:title>
+      <news:title>Solution Cémantix du samedi 26 décembre 2026</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://solution-du-jour.fr/sutom/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T00:17:08+01:00</news:publication_date>
+      <news:title>Solution Sutom du dimanche 27 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/sutom/archive/2026-12-26</loc>
     <news:news>
       <news:publication>
         <news:name>Solutions du Jour</news:name>
@@ -35,40 +57,18 @@
     </news:news>
   </url>
   <url>
-    <loc>https://solution-du-jour.fr/sutom/archive/2026-12-25</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T00:23:30+01:00</news:publication_date>
-      <news:title>Solution Sutom du vendredi 25 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/tusmo/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T02:30:15+01:00</news:publication_date>
-      <news:title>Solution Tusmo du samedi 26 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/tusmo/archive/2026-12-25</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T02:38:25+01:00</news:publication_date>
-      <news:title>Solution Tusmo du vendredi 25 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://solution-du-jour.fr/wordle/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Solutions du Jour</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T00:17:09+01:00</news:publication_date>
+      <news:title>Réponse Wordle du dimanche 27 décembre 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://solution-du-jour.fr/wordle/archive/2026-12-26</loc>
     <news:news>
       <news:publication>
         <news:name>Solutions du Jour</news:name>
@@ -76,61 +76,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T00:21:43+01:00</news:publication_date>
       <news:title>Réponse Wordle du samedi 26 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/wordle/archive/2026-12-25</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T00:23:32+01:00</news:publication_date>
-      <news:title>Réponse Wordle du vendredi 25 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/pedantix/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T20:41:41+01:00</news:publication_date>
-      <news:title>Solution Pédantix du samedi 26 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/pedantix/archive/2026-12-25</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T21:32:12+01:00</news:publication_date>
-      <news:title>Solution Pédantix du vendredi 25 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/loto/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T20:40:10+01:00</news:publication_date>
-      <news:title>Résultats Loto du samedi 26 décembre 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://solution-du-jour.fr/loto/archive/2026-12-25</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Solutions du Jour</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T21:30:42+01:00</news:publication_date>
-      <news:title>Résultats Loto du vendredi 25 décembre 2026</news:title>
     </news:news>
   </url>
 </urlset>

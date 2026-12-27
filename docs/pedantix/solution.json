@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-26",
-  "puzzle_num": 1688,
-  "word": "Irving Berlin",
-  "title_slug": "Irving_Berlin",
-  "title_display": "Irving Berlin",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Irving_Berlin",
+  "date": "2026-12-27",
+  "puzzle_num": 1689,
+  "word": "Asexualité",
+  "title_slug": "Asexualité",
+  "title_display": "Asexualité",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Asexualité",
   "hints": {
     "level1": [
-      "2 mots · 12 lettres",
-      "Premières lettres : I · B"
+      "1 mot · 10 lettres",
+      "Première lettre : A"
     ],
     "level2": [
-      "auteur compositeur américain de chansons, de comédies musicales et de musique de films"
+      "absence d'attirance sexuelle pour une autre personne"
     ],
     "level3": [
-      "___, de son vrai nom Israel Isidore Beilin puis Baline, est un compositeur et parolier américain d'origine juive russe, né le 11 mai 1888 dans l'Empire russe, soit à Talatchyn près de Moguilev en actuelle Biélorussie - soit à Tioumen dans l'actuelle Russie - et mort le 22 septembre 1989 à New York (États-Unis)."
+      "L’___ est l'orientation sexuelle d'une personne qui ne ressent pas ou peu d'attirance sexuelle pour d’autres personnes, ou ne veut pas de relations sexuelles."
     ]
   },
-  "extract": "Irving Berlin, de son vrai nom Israel Isidore Beilin puis Baline, est un compositeur et parolier américain d'origine juive russe, né le 11 mai 1888 dans l'Empire russe, soit à Talatchyn près de Moguilev en actuelle Biélorussie - soit à Tioumen dans l'actuelle Russie - et mort le 22 septembre 1989 à New York (États-Unis).",
+  "extract": "L’asexualité est l'orientation sexuelle d'une personne qui ne ressent pas ou peu d'attirance sexuelle pour d’autres personnes, ou ne veut pas de relations sexuelles.",
   "categories": [
-    "auteur compositeur américain de chansons, de comédies musicales et de musique de films"
+    "absence d'attirance sexuelle pour une autre personne"
   ],
-  "generated_at": "2026-12-26T19:41:41.493637+00:00"
+  "generated_at": "2026-12-27T11:06:31.203046+00:00"
 }

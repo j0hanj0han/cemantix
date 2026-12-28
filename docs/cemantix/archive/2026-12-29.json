@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-29",
+  "puzzle_num": 1763,
+  "word": "cynique",
+  "first_letter": "C",
+  "word_length": 7,
+  "definition": "Qui a rapport au chien.",
+  "hints": {
+    "level1": [
+      {
+        "word": "détourner",
+        "percentile": 200,
+        "definition": "Éloigner dans une autre direction."
+      },
+      {
+        "word": "binoclard",
+        "percentile": 267,
+        "definition": "souvent Qui porte des lunettes."
+      },
+      {
+        "word": "autocritiquer",
+        "percentile": 334,
+        "definition": "Se critiquer soi-même."
+      }
+    ],
+    "level2": [
+      {
+        "word": "simpliste",
+        "percentile": 500,
+        "definition": "Qui donne une vision simple, mais trompeuse, parce qu’elle oublie de prendre certaines choses en compte."
+      },
+      {
+        "word": "gloriole",
+        "percentile": 567,
+        "definition": "Vaine gloire que l’on tire de petites choses."
+      },
+      {
+        "word": "râleur",
+        "percentile": 634,
+        "definition": "Qui est porté à protester de façon hargneuse."
+      }
+    ],
+    "level3": [
+      {
+        "word": "ingénu",
+        "percentile": 800,
+        "definition": "Qui a de la simplicité et presque de la naïveté dans la franchise."
+      },
+      {
+        "word": "pacotille",
+        "percentile": 850,
+        "definition": "Les marchandises, qu’il était permis à ceux qui s’embarquaient sur un vaisseau, comme officiers, matelots, gens de l’équipage ou passagers, d’emporter avec eux, afin d’en faire commerce pour leur propre compte."
+      },
+      {
+        "word": "inepte",
+        "percentile": 900,
+        "definition": "Qui fait preuve de sottise, d’absurdité."
+      }
+    ]
+  },
+  "tried_count": 56,
+  "generated_at": "2026-12-28T23:15:37.899719+00:00",
+  "nearby_top": [
+    {
+      "word": "cynique",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "cynisme",
+      "percentile": 999,
+      "similarity": 62.29
+    },
+    {
+      "word": "ironique",
+      "percentile": 998,
+      "similarity": 58.16
+    },
+    {
+      "word": "amoral",
+      "percentile": 997,
+      "similarity": 57.17
+    },
+    {
+      "word": "naïf",
+      "percentile": 996,
+      "similarity": 55.65
+    },
+    {
+      "word": "désabuser",
+      "percentile": 995,
+      "similarity": 54.78
+    },
+    {
+      "word": "arrogant",
+      "percentile": 994,
+      "similarity": 54.55
+    },
+    {
+      "word": "jouisseur",
+      "percentile": 993,
+      "similarity": 54.4
+    },
+    {
+      "word": "cupide",
+      "percentile": 992,
+      "similarity": 53.4
+    },
+    {
+      "word": "pathétique",
+      "percentile": 991,
+      "similarity": 53.25
+    },
+    {
+      "word": "sarcastique",
+      "percentile": 990,
+      "similarity": 52.25
+    },
+    {
+      "word": "moralisateur",
+      "percentile": 989,
+      "similarity": 51.95
+    },
+    {
+      "word": "naïveté",
+      "percentile": 988,
+      "similarity": 51.67
+    },
+    {
+      "word": "faussement",
+      "percentile": 987,
+      "similarity": 51.33
+    },
+    {
+      "word": "arrivisme",
+      "percentile": 986,
+      "similarity": 50.56
+    },
+    {
+      "word": "arriviste",
+      "percentile": 985,
+      "similarity": 50.33
+    },
+    {
+      "word": "machiavélique",
+      "percentile": 984,
+      "similarity": 50.04
+    },
+    {
+      "word": "hypocrite",
+      "percentile": 983,
+      "similarity": 49.96
+    },
+    {
+      "word": "hâbleur",
+      "percentile": 982,
+      "similarity": 49.83
+    },
+    {
+      "word": "nihiliste",
+      "percentile": 981,
+      "similarity": 49.8
+    }
+  ]
+}

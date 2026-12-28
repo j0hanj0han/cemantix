@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-28",
-  "puzzle_num": 1762,
-  "word": "correspondance",
+  "date": "2026-12-29",
+  "puzzle_num": 1763,
+  "word": "cynique",
   "first_letter": "C",
-  "word_length": 14,
-  "definition": "Relation de conformité.",
+  "word_length": 7,
+  "definition": "Qui a rapport au chien.",
   "hints": {
     "level1": [
       {
-        "word": "possession",
+        "word": "détourner",
         "percentile": 200,
-        "definition": "Jouissance, faculté actuelle de disposer ou de jouir d’un bien."
+        "definition": "Éloigner dans une autre direction."
       },
       {
-        "word": "distribuable",
+        "word": "binoclard",
         "percentile": 267,
-        "definition": "Qui peut, qui doit être distribué."
+        "definition": "souvent Qui porte des lunettes."
       },
       {
-        "word": "lexicalisation",
+        "word": "autocritiquer",
         "percentile": 334,
-        "definition": "Intégration d'un lemme dans une langue, reconnaissance officielle ou validation par l'usage de néologismes."
+        "definition": "Se critiquer soi-même."
       }
     ],
     "level2": [
       {
-        "word": "reproduction",
+        "word": "simpliste",
         "percentile": 500,
-        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
+        "definition": "Qui donne une vision simple, mais trompeuse, parce qu’elle oublie de prendre certaines choses en compte."
       },
       {
-        "word": "livre",
+        "word": "gloriole",
         "percentile": 567,
-        "definition": "Assemblage de feuilles manuscrites ou imprimées destinées à être lues."
+        "definition": "Vaine gloire que l’on tire de petites choses."
       },
       {
-        "word": "facture",
+        "word": "râleur",
         "percentile": 634,
-        "definition": "Manière dont est composée une œuvre d’art."
+        "definition": "Qui est porté à protester de façon hargneuse."
       }
     ],
     "level3": [
       {
-        "word": "relative",
+        "word": "ingénu",
         "percentile": 800,
-        "definition": "Proposition relative."
+        "definition": "Qui a de la simplicité et presque de la naïveté dans la franchise."
       },
       {
-        "word": "colportage",
+        "word": "pacotille",
         "percentile": 850,
-        "definition": "Action de colporter."
+        "definition": "Les marchandises, qu’il était permis à ceux qui s’embarquaient sur un vaisseau, comme officiers, matelots, gens de l’équipage ou passagers, d’emporter avec eux, afin d’en faire commerce pour leur propre compte."
       },
       {
-        "word": "ligne",
+        "word": "inepte",
         "percentile": 900,
-        "definition": "Trait simple, considéré comme n’ayant ni largeur ni profondeur. — Il s’emploie surtout dans les sciences mathématiques."
+        "definition": "Qui fait preuve de sottise, d’absurdité."
       }
     ]
   },
-  "tried_count": 257,
-  "generated_at": "2026-12-28T09:08:19.418200+00:00",
+  "tried_count": 56,
+  "generated_at": "2026-12-28T23:15:37.899719+00:00",
   "nearby_top": [
     {
-      "word": "correspondance",
+      "word": "cynique",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "communicable",
+      "word": "cynisme",
       "percentile": 999,
-      "similarity": 49.86
+      "similarity": 62.29
     },
     {
-      "word": "épistolaire",
+      "word": "ironique",
       "percentile": 998,
-      "similarity": 46.9
+      "similarity": 58.16
     },
     {
-      "word": "lettre",
+      "word": "amoral",
       "percentile": 997,
-      "similarity": 44.94
+      "similarity": 57.17
     },
     {
-      "word": "manuscrit",
+      "word": "naïf",
       "percentile": 996,
-      "similarity": 41.27
+      "similarity": 55.65
     },
     {
-      "word": "épistolier",
+      "word": "désabuser",
       "percentile": 995,
-      "similarity": 40.35
+      "similarity": 54.78
     },
     {
-      "word": "procès-verbal",
+      "word": "arrogant",
       "percentile": 994,
-      "similarity": 39.44
+      "similarity": 54.55
     },
     {
-      "word": "document",
+      "word": "jouisseur",
       "percentile": 993,
-      "similarity": 38.92
+      "similarity": 54.4
     },
     {
-      "word": "télégraphique",
+      "word": "cupide",
       "percentile": 992,
-      "similarity": 38.49
+      "similarity": 53.4
     },
     {
-      "word": "courrier",
+      "word": "pathétique",
       "percentile": 991,
-      "similarity": 38.49
+      "similarity": 53.25
     },
     {
-      "word": "envoi",
+      "word": "sarcastique",
       "percentile": 990,
-      "similarity": 38.09
+      "similarity": 52.25
     },
     {
-      "word": "dactylographie",
+      "word": "moralisateur",
       "percentile": 989,
-      "similarity": 38.0
+      "similarity": 51.95
     },
     {
-      "word": "annoter",
+      "word": "naïveté",
       "percentile": 988,
-      "similarity": 37.35
+      "similarity": 51.67
     },
     {
-      "word": "établir",
+      "word": "faussement",
       "percentile": 987,
-      "similarity": 36.79
+      "similarity": 51.33
     },
     {
-      "word": "correspondant",
+      "word": "arrivisme",
       "percentile": 986,
-      "similarity": 35.92
+      "similarity": 50.56
     },
     {
-      "word": "alphabétique",
+      "word": "arriviste",
       "percentile": 985,
-      "similarity": 35.83
+      "similarity": 50.33
     },
     {
-      "word": "collationner",
+      "word": "machiavélique",
       "percentile": 984,
-      "similarity": 35.52
+      "similarity": 50.04
     },
     {
-      "word": "dactylographier",
+      "word": "hypocrite",
       "percentile": 983,
-      "similarity": 35.42
+      "similarity": 49.96
     },
     {
-      "word": "destinataire",
+      "word": "hâbleur",
       "percentile": 982,
-      "similarity": 35.4
+      "similarity": 49.83
     },
     {
-      "word": "folioter",
+      "word": "nihiliste",
       "percentile": 981,
-      "similarity": 35.22
+      "similarity": 49.8
     }
   ]
 }

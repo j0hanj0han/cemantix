@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-27",
-  "puzzle_num": 1761,
-  "word": "apprentissage",
-  "first_letter": "A",
-  "word_length": 13,
-  "definition": "Action d’apprendre un métier ; état d’un apprenti.",
+  "date": "2026-12-28",
+  "puzzle_num": 1762,
+  "word": "correspondance",
+  "first_letter": "C",
+  "word_length": 14,
+  "definition": "Relation de conformité.",
   "hints": {
     "level1": [
       {
-        "word": "domaine",
+        "word": "possession",
         "percentile": 200,
-        "definition": "Propriété d’une assez vaste étendue et contenant des biens-fonds de diverse nature."
+        "definition": "Jouissance, faculté actuelle de disposer ou de jouir d’un bien."
       },
       {
-        "word": "désapprendre",
+        "word": "distribuable",
         "percentile": 267,
-        "definition": "Oublier ce qu’on a appris."
+        "definition": "Qui peut, qui doit être distribué."
       },
       {
-        "word": "concept",
+        "word": "lexicalisation",
         "percentile": 334,
-        "definition": "Idée abstraite et générale ; abstraction."
+        "definition": "Intégration d'un lemme dans une langue, reconnaissance officielle ou validation par l'usage de néologismes."
       }
     ],
     "level2": [
       {
-        "word": "cédérom",
+        "word": "reproduction",
         "percentile": 500,
-        "definition": "."
+        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
       },
       {
-        "word": "échange",
+        "word": "livre",
         "percentile": 567,
-        "definition": "Action d’échanger une chose contre une autre reçue en contrepartie ; troc."
+        "definition": "Assemblage de feuilles manuscrites ou imprimées destinées à être lues."
       },
       {
-        "word": "biais",
+        "word": "facture",
         "percentile": 634,
-        "definition": "Qui est de biais, oblique."
+        "definition": "Manière dont est composée une œuvre d’art."
       }
     ],
     "level3": [
       {
-        "word": "dysorthographie",
+        "word": "relative",
         "percentile": 800,
-        "definition": "Trouble d’apprentissage caractérisé par un défaut d’assimilation important et durable des règles orthographiques (altération de l’écriture spontanée ou de l’écriture sous dictée)."
+        "definition": "Proposition relative."
       },
       {
-        "word": "verbalisation",
+        "word": "colportage",
         "percentile": 850,
-        "definition": "Action de verbaliser."
+        "definition": "Action de colporter."
       },
       {
-        "word": "pédagogue",
+        "word": "ligne",
         "percentile": 900,
-        "definition": "Celui ou celle qui enseigne aux enfants et qui a soin de leur éducation."
+        "definition": "Trait simple, considéré comme n’ayant ni largeur ni profondeur. — Il s’emploie surtout dans les sciences mathématiques."
       }
     ]
   },
-  "tried_count": 169,
-  "generated_at": "2026-12-26T23:17:05.115453+00:00",
+  "tried_count": 257,
+  "generated_at": "2026-12-28T09:08:19.418200+00:00",
   "nearby_top": [
     {
-      "word": "apprentissage",
+      "word": "correspondance",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "apprenant",
+      "word": "communicable",
       "percentile": 999,
-      "similarity": 68.55
+      "similarity": 49.86
     },
     {
-      "word": "pédagogie",
+      "word": "épistolaire",
       "percentile": 998,
-      "similarity": 64.5
+      "similarity": 46.9
     },
     {
-      "word": "pédagogique",
+      "word": "lettre",
       "percentile": 997,
-      "similarity": 60.59
+      "similarity": 44.94
     },
     {
-      "word": "élève",
+      "word": "manuscrit",
       "percentile": 996,
-      "similarity": 59.38
+      "similarity": 41.27
     },
     {
-      "word": "enseignement",
+      "word": "épistolier",
       "percentile": 995,
-      "similarity": 58.7
+      "similarity": 40.35
     },
     {
-      "word": "remédiation",
+      "word": "procès-verbal",
       "percentile": 994,
-      "similarity": 57.56
+      "similarity": 39.44
     },
     {
-      "word": "formation",
+      "word": "document",
       "percentile": 993,
-      "similarity": 57.21
+      "similarity": 38.92
     },
     {
-      "word": "enseignant",
+      "word": "télégraphique",
       "percentile": 992,
-      "similarity": 56.86
+      "similarity": 38.49
     },
     {
-      "word": "didactique",
+      "word": "courrier",
       "percentile": 991,
-      "similarity": 56.68
+      "similarity": 38.49
     },
     {
-      "word": "métacognition",
+      "word": "envoi",
       "percentile": 990,
-      "similarity": 56.09
+      "similarity": 38.09
     },
     {
-      "word": "cognitif",
+      "word": "dactylographie",
       "percentile": 989,
-      "similarity": 55.13
+      "similarity": 38.0
     },
     {
-      "word": "formatif",
+      "word": "annoter",
       "percentile": 988,
-      "similarity": 54.03
+      "similarity": 37.35
     },
     {
-      "word": "alternance",
+      "word": "établir",
       "percentile": 987,
-      "similarity": 52.66
+      "similarity": 36.79
     },
     {
-      "word": "scolaire",
+      "word": "correspondant",
       "percentile": 986,
-      "similarity": 51.83
+      "similarity": 35.92
     },
     {
-      "word": "formateur",
+      "word": "alphabétique",
       "percentile": 985,
-      "similarity": 51.56
+      "similarity": 35.83
     },
     {
-      "word": "apprenti",
+      "word": "collationner",
       "percentile": 984,
-      "similarity": 51.42
+      "similarity": 35.52
     },
     {
-      "word": "tutorat",
+      "word": "dactylographier",
       "percentile": 983,
-      "similarity": 50.99
+      "similarity": 35.42
     },
     {
-      "word": "familiarisation",
+      "word": "destinataire",
       "percentile": 982,
-      "similarity": 50.77
+      "similarity": 35.4
     },
     {
-      "word": "langagier",
+      "word": "folioter",
       "percentile": 981,
-      "similarity": 50.59
+      "similarity": 35.22
     }
   ]
 }

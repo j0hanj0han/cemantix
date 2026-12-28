@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-28",
+  "puzzle_num": 1762,
+  "word": "correspondance",
+  "first_letter": "C",
+  "word_length": 14,
+  "definition": "Relation de conformité.",
+  "hints": {
+    "level1": [
+      {
+        "word": "possession",
+        "percentile": 200,
+        "definition": "Jouissance, faculté actuelle de disposer ou de jouir d’un bien."
+      },
+      {
+        "word": "distribuable",
+        "percentile": 267,
+        "definition": "Qui peut, qui doit être distribué."
+      },
+      {
+        "word": "lexicalisation",
+        "percentile": 334,
+        "definition": "Intégration d'un lemme dans une langue, reconnaissance officielle ou validation par l'usage de néologismes."
+      }
+    ],
+    "level2": [
+      {
+        "word": "reproduction",
+        "percentile": 500,
+        "definition": "Action par laquelle les êtres vivants perpétuent leurs espèces."
+      },
+      {
+        "word": "livre",
+        "percentile": 567,
+        "definition": "Assemblage de feuilles manuscrites ou imprimées destinées à être lues."
+      },
+      {
+        "word": "facture",
+        "percentile": 634,
+        "definition": "Manière dont est composée une œuvre d’art."
+      }
+    ],
+    "level3": [
+      {
+        "word": "relative",
+        "percentile": 800,
+        "definition": "Proposition relative."
+      },
+      {
+        "word": "colportage",
+        "percentile": 850,
+        "definition": "Action de colporter."
+      },
+      {
+        "word": "ligne",
+        "percentile": 900,
+        "definition": "Trait simple, considéré comme n’ayant ni largeur ni profondeur. — Il s’emploie surtout dans les sciences mathématiques."
+      }
+    ]
+  },
+  "tried_count": 257,
+  "generated_at": "2026-12-28T09:08:19.418200+00:00",
+  "nearby_top": [
+    {
+      "word": "correspondance",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "communicable",
+      "percentile": 999,
+      "similarity": 49.86
+    },
+    {
+      "word": "épistolaire",
+      "percentile": 998,
+      "similarity": 46.9
+    },
+    {
+      "word": "lettre",
+      "percentile": 997,
+      "similarity": 44.94
+    },
+    {
+      "word": "manuscrit",
+      "percentile": 996,
+      "similarity": 41.27
+    },
+    {
+      "word": "épistolier",
+      "percentile": 995,
+      "similarity": 40.35
+    },
+    {
+      "word": "procès-verbal",
+      "percentile": 994,
+      "similarity": 39.44
+    },
+    {
+      "word": "document",
+      "percentile": 993,
+      "similarity": 38.92
+    },
+    {
+      "word": "télégraphique",
+      "percentile": 992,
+      "similarity": 38.49
+    },
+    {
+      "word": "courrier",
+      "percentile": 991,
+      "similarity": 38.49
+    },
+    {
+      "word": "envoi",
+      "percentile": 990,
+      "similarity": 38.09
+    },
+    {
+      "word": "dactylographie",
+      "percentile": 989,
+      "similarity": 38.0
+    },
+    {
+      "word": "annoter",
+      "percentile": 988,
+      "similarity": 37.35
+    },
+    {
+      "word": "établir",
+      "percentile": 987,
+      "similarity": 36.79
+    },
+    {
+      "word": "correspondant",
+      "percentile": 986,
+      "similarity": 35.92
+    },
+    {
+      "word": "alphabétique",
+      "percentile": 985,
+      "similarity": 35.83
+    },
+    {
+      "word": "collationner",
+      "percentile": 984,
+      "similarity": 35.52
+    },
+    {
+      "word": "dactylographier",
+      "percentile": 983,
+      "similarity": 35.42
+    },
+    {
+      "word": "destinataire",
+      "percentile": 982,
+      "similarity": 35.4
+    },
+    {
+      "word": "folioter",
+      "percentile": 981,
+      "similarity": 35.22
+    }
+  ]
+}

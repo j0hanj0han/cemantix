@@ -1,16 +1,20 @@
 {
-  "date": "2026-12-27",
-  "puzzle_num": 2017,
-  "word": "GUILT",
+  "date": "2026-12-28",
+  "puzzle_num": 2018,
+  "word": "SLEET",
   "letter_count": 5,
-  "translation": "culpabilité",
+  "translation": "grésil",
   "senses": [
     {
       "pos": "nom",
-      "text": "Culpabilité."
+      "text": "Grésil."
+    },
+    {
+      "pos": "verbe",
+      "text": "Grésiller."
     }
   ],
-  "definition_en": "Nom : Responsibility for wrongdoing.",
+  "definition_en": "Nom : Pellets of ice made of mostly-frozen raindrops or refrozen melted snowflakes.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-26T23:17:09.724220+00:00"
+  "generated_at": "2026-12-28T09:08:24.836264+00:00"
 }

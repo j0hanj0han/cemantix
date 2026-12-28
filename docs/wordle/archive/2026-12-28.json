@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-28",
+  "puzzle_num": 2018,
+  "word": "SLEET",
+  "letter_count": 5,
+  "translation": "grésil",
+  "senses": [
+    {
+      "pos": "nom",
+      "text": "Grésil."
+    },
+    {
+      "pos": "verbe",
+      "text": "Grésiller."
+    }
+  ],
+  "definition_en": "Nom : Pellets of ice made of mostly-frozen raindrops or refrozen melted snowflakes.",
+  "editor": "Tracy Bennett",
+  "generated_at": "2026-12-28T09:08:24.836264+00:00"
+}

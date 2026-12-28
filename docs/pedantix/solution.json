@@ -1,25 +1,23 @@
 {
-  "date": "2026-12-27",
-  "puzzle_num": 1689,
-  "word": "Asexualité",
-  "title_slug": "Asexualité",
-  "title_display": "Asexualité",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Asexualité",
+  "date": "2026-12-28",
+  "puzzle_num": 1690,
+  "word": "Falun Gong",
+  "title_slug": "Falun_Gong",
+  "title_display": "Falun Gong",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Falun_Gong",
   "hints": {
     "level1": [
-      "1 mot · 10 lettres",
-      "Première lettre : A"
+      "2 mots · 9 lettres",
+      "Premières lettres : F · G"
     ],
     "level2": [
-      "absence d'attirance sexuelle pour une autre personne"
+      "Catégories non disponibles"
     ],
     "level3": [
-      "L’___ est l'orientation sexuelle d'une personne qui ne ressent pas ou peu d'attirance sexuelle pour d’autres personnes, ou ne veut pas de relations sexuelles."
+      "Extrait non disponible"
     ]
   },
-  "extract": "L’asexualité est l'orientation sexuelle d'une personne qui ne ressent pas ou peu d'attirance sexuelle pour d’autres personnes, ou ne veut pas de relations sexuelles.",
-  "categories": [
-    "absence d'attirance sexuelle pour une autre personne"
-  ],
-  "generated_at": "2026-12-27T11:06:31.203046+00:00"
+  "extract": "",
+  "categories": [],
+  "generated_at": "2026-12-28T11:07:07.496292+00:00"
 }

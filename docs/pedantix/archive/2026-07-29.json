@@ -11,13 +11,21 @@
       "Premières lettres : G · D · D · É"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "guerre d’émancipation des colonies américaines de la tutelle de la Grande-Bretagne, de 1775 à 1783",
+      "Conflit militaire géolocalisable sans coordonnées paramétrées",
+      "Invasion aux États-Unis",
+      "Invasion par le Royaume-Uni"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___, également désignée aux ___ comme la ___ de la révolution américaine, qui oppose les Treize Colonies, un groupe de colonies frontalières d'Amérique du Nord, au royaume de Grande-Bretagne, de 1775 à 1783, est l'un des processus de la révolution américaine qui voit les ___ s'émanciper de l'Empire britannique et accéder à l'indépendance en fond"
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La guerre d'indépendance des États-Unis, également désignée aux États-Unis comme la guerre de la révolution américaine, qui oppose les Treize Colonies, un groupe de colonies frontalières d'Amérique du Nord, au royaume de Grande-Bretagne, de 1775 à 1783, est l'un des processus de la révolution américaine qui voit les États-Unis s'émanciper de l'Empire britannique et accéder à l'indépendance en fond",
+  "categories": [
+    "guerre d’émancipation des colonies américaines de la tutelle de la Grande-Bretagne, de 1775 à 1783",
+    "Conflit militaire géolocalisable sans coordonnées paramétrées",
+    "Invasion aux États-Unis",
+    "Invasion par le Royaume-Uni"
+  ],
   "generated_at": "2026-07-30T22:15:34.559520+00:00"
 }

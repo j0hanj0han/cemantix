@@ -11,13 +11,21 @@
       "Première lettre : C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "ancienne cité autochtone d'Amérique du Nord",
+      "Patrimoine mondial aux États-Unis",
+      "Patrimoine mondial inscrit en 1982",
+      "Site archéologique en Illinois"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ fut l'une des plus grandes cités autochtones d'Amérique du Nord."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Cahokia fut l'une des plus grandes cités autochtones d'Amérique du Nord.",
+  "categories": [
+    "ancienne cité autochtone d'Amérique du Nord",
+    "Patrimoine mondial aux États-Unis",
+    "Patrimoine mondial inscrit en 1982",
+    "Site archéologique en Illinois"
+  ],
   "generated_at": "2026-07-30T07:20:34.393225+00:00"
 }

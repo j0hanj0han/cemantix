@@ -11,13 +11,21 @@
       "Première lettre : R"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "phénomène selon lequel certains systèmes physiques (électriques, mécaniques...) sont sensibles à certaines fréquences",
+      "Concept en physique",
+      "Système oscillant",
+      "Onde"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est un phénomène selon lequel certains systèmes physiques sont sensibles à certaines fréquences."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La résonance est un phénomène selon lequel certains systèmes physiques sont sensibles à certaines fréquences.",
+  "categories": [
+    "phénomène selon lequel certains systèmes physiques (électriques, mécaniques...) sont sensibles à certaines fréquences",
+    "Concept en physique",
+    "Système oscillant",
+    "Onde"
+  ],
   "generated_at": "2026-06-05T22:15:56.135405+00:00"
 }

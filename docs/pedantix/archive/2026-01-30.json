@@ -11,13 +11,21 @@
       "Première lettre : H"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "procédé d'enregistrement de la phase et de l'amplitude de l'onde diffractée par un objet",
+      "Optique ondulatoire",
+      "3D",
+      "Télécommunications de fiction"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___ est un procédé d'enregistrement de la phase et de l'amplitude de l'onde diffractée par un objet."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L'holographie est un procédé d'enregistrement de la phase et de l'amplitude de l'onde diffractée par un objet.",
+  "categories": [
+    "procédé d'enregistrement de la phase et de l'amplitude de l'onde diffractée par un objet",
+    "Optique ondulatoire",
+    "3D",
+    "Télécommunications de fiction"
+  ],
   "generated_at": "2026-04-28T22:16:26.001309+00:00"
 }

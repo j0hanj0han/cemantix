@@ -11,13 +11,19 @@
       "Premières lettres : I · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "illusion qui trompe le système visuel humain",
+      "Prestidigitation",
+      "Illusionnisme"
     ],
     "level3": [
-      "Extrait non disponible"
+      "On appelle ___ une perception visuelle qui s'oppose à l'expérience de la réalité qu'on peut avoir par ailleurs."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "On appelle illusion d'optique une perception visuelle qui s'oppose à l'expérience de la réalité qu'on peut avoir par ailleurs.",
+  "categories": [
+    "illusion qui trompe le système visuel humain",
+    "Prestidigitation",
+    "Illusionnisme"
+  ],
   "generated_at": "2026-05-22T22:15:29.684256+00:00"
 }

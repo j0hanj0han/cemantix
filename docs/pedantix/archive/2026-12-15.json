@@ -11,13 +11,21 @@
       "Premières lettres : É · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "résultat de deux réactions chimiques simultanées dont les effets s'annulent mutuellement",
+      "Thermodynamique",
+      "Thermodynamique chimique",
+      "Chimie générale"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Un ___ est l'état d'un milieu réactionnel dans lequel deux réactions opposées annulent mutuellement leurs effets."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Un équilibre chimique est l'état d'un milieu réactionnel dans lequel deux réactions opposées annulent mutuellement leurs effets.",
+  "categories": [
+    "résultat de deux réactions chimiques simultanées dont les effets s'annulent mutuellement",
+    "Thermodynamique",
+    "Thermodynamique chimique",
+    "Chimie générale"
+  ],
   "generated_at": "2026-12-15T11:08:30.326716+00:00"
 }

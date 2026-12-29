@@ -11,13 +11,21 @@
       "Première lettre : D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "espèce d'arbre tropical et fruit de l'Asie du sud-est",
+      "Taxobox utilisant la classification APG III",
+      "Taxobox début par provenance de l'image - A",
+      "Helicteroideae"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ ou durion, Durio zibethinus (Murray), est une espèce d'arbres tropicaux à feuillage persistant de la famille des Bombacaceae ou des Malvaceae qui produit des fruits comestibles."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le durian ou durion, Durio zibethinus (Murray), est une espèce d'arbres tropicaux à feuillage persistant de la famille des Bombacaceae ou des Malvaceae qui produit des fruits comestibles.",
+  "categories": [
+    "espèce d'arbre tropical et fruit de l'Asie du sud-est",
+    "Taxobox utilisant la classification APG III",
+    "Taxobox début par provenance de l'image - A",
+    "Helicteroideae"
+  ],
   "generated_at": "2026-05-02T22:15:30.627049+00:00"
 }

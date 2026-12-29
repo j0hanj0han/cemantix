@@ -11,13 +11,21 @@
       "Première lettre : K"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "volcan de Tanzanie et point culminant de l'Afrique",
+      "Volcan endormi",
+      "Volcan de rift",
+      "Éponyme d'un objet céleste"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ ou Kilimanjaro est une montagne située dans le Nord-Est de la Tanzanie et composée de trois volcans : le Shira à l'ouest, culminant à 3 962 mètres d'altitude, le Mawenzi à l'est, s'élevant à 5 149 mètres d'altitude, et le Kibo, le plus récent géologiquement, situé entre les deux autres et dont le pic Uhuru à 5 891,8 mètres d'altitude constitue le point culminant de l'Afrique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le Kilimandjaro ou Kilimanjaro est une montagne située dans le Nord-Est de la Tanzanie et composée de trois volcans : le Shira à l'ouest, culminant à 3 962 mètres d'altitude, le Mawenzi à l'est, s'élevant à 5 149 mètres d'altitude, et le Kibo, le plus récent géologiquement, situé entre les deux autres et dont le pic Uhuru à 5 891,8 mètres d'altitude constitue le point culminant de l'Afrique.",
+  "categories": [
+    "volcan de Tanzanie et point culminant de l'Afrique",
+    "Volcan endormi",
+    "Volcan de rift",
+    "Éponyme d'un objet céleste"
+  ],
   "generated_at": "2026-04-28T22:16:27.094192+00:00"
 }

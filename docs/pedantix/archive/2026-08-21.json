@@ -11,13 +11,21 @@
       "Première lettre : D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "trouble spécifique de l'apprentissage de la lecture",
+      "Trouble d'apprentissage du langage et des acquisitions scolaires",
+      "Symptôme en neurologie",
+      "Terme médical"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est un trouble de la lecture et de l'écriture spécifique et durable qui apparaît chez l'enfant et l'adolescent."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La dyslexie est un trouble de la lecture et de l'écriture spécifique et durable qui apparaît chez l'enfant et l'adolescent.",
+  "categories": [
+    "trouble spécifique de l'apprentissage de la lecture",
+    "Trouble d'apprentissage du langage et des acquisitions scolaires",
+    "Symptôme en neurologie",
+    "Terme médical"
+  ],
   "generated_at": "2026-08-22T22:17:32.943656+00:00"
 }

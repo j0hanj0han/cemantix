@@ -11,13 +11,21 @@
       "Première lettre : C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "véhicule attelé à un ou plusieurs animaux et roulant sur des roues",
+      "Orthographe à vérifier",
+      "Véhicule militaire de l'Antiquité",
+      "Archéologie"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un véhicule attelé à un ou plusieurs animaux et reposant sur des roues, celles-ci assemblées par paire via un essieu, chaque paire solidaire formant un train roulant."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le char est un véhicule attelé à un ou plusieurs animaux et reposant sur des roues, celles-ci assemblées par paire via un essieu, chaque paire solidaire formant un train roulant.",
+  "categories": [
+    "véhicule attelé à un ou plusieurs animaux et roulant sur des roues",
+    "Orthographe à vérifier",
+    "Véhicule militaire de l'Antiquité",
+    "Archéologie"
+  ],
   "generated_at": "2026-07-07T22:15:54.712315+00:00"
 }

@@ -11,13 +11,15 @@
       "Premières lettres : H · D · P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "étude et narration du passé du Portugal"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___ au sens strict commence au IXe siècle avec la naissance des premiers États portugais : les comtés de ___ et de Coimbra au temps d'Henri de Bourgogne."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L'histoire du Portugal au sens strict commence au IXe siècle avec la naissance des premiers États portugais : les comtés de Portugal et de Coimbra au temps d'Henri de Bourgogne.",
+  "categories": [
+    "étude et narration du passé du Portugal"
+  ],
   "generated_at": "2026-08-17T07:51:33.997218+00:00"
 }

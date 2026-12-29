@@ -11,13 +11,21 @@
       "Première lettre : M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "véhicule motorisé à deux roues monotraces",
+      "Motocyclette",
+      "Marque de transport",
+      "Invention française"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Une ___, abréviation par apocope de ___cyclette, est un véhicule ___risé, sans carrosserie, à deux roues le plus souvent monotraces, pouvant être équipé d'un side-car."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Une moto, abréviation par apocope de motocyclette, est un véhicule motorisé, sans carrosserie, à deux roues le plus souvent monotraces, pouvant être équipé d'un side-car.",
+  "categories": [
+    "véhicule motorisé à deux roues monotraces",
+    "Motocyclette",
+    "Marque de transport",
+    "Invention française"
+  ],
   "generated_at": "2026-04-29T22:18:16.842248+00:00"
 }

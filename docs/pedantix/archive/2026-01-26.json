@@ -11,13 +11,21 @@
       "Premières lettres : I · ("
     ],
     "level2": [
-      "Catégories non disponibles"
+      "doctrine philosophique portant sur la nature du monde et de la connaissance",
+      "Courant métaphysique",
+      "Courant épistémologique",
+      "Ontologie (philosophie)"
     ],
     "level3": [
-      "Extrait non disponible"
+      "En philosophie, l'___ est la position selon laquelle toute réalité se ramène à des déterminations de l'esprit, qu'il s'agisse d'« idées », de représentations mentales ou de déterminations plus subjectives comme les « expériences sensibles » ou les sensations."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "En philosophie, l'idéalisme est la position selon laquelle toute réalité se ramène à des déterminations de l'esprit, qu'il s'agisse d'« idées », de représentations mentales ou de déterminations plus subjectives comme les « expériences sensibles » ou les sensations.",
+  "categories": [
+    "doctrine philosophique portant sur la nature du monde et de la connaissance",
+    "Courant métaphysique",
+    "Courant épistémologique",
+    "Ontologie (philosophie)"
+  ],
   "generated_at": "2026-04-28T22:16:26.863419+00:00"
 }

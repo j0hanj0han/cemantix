@@ -11,13 +11,15 @@
       "Premières lettres : A · P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "anneau de poussière cosmique orbitant un objet céleste"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Un ___, ou simplement ___, est une région en forme d'___ plat se situant autour d'une planète, d'une planète naine, d'un petit corps ou même d'un satellite naturel et formé principalement de poussières et de petites particules diverses."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Un anneau planétaire, ou simplement anneau, est une région en forme d'anneau plat se situant autour d'une planète, d'une planète naine, d'un petit corps ou même d'un satellite naturel et formé principalement de poussières et de petites particules diverses.",
+  "categories": [
+    "anneau de poussière cosmique orbitant un objet céleste"
+  ],
   "generated_at": "2026-07-06T22:21:44.869875+00:00"
 }

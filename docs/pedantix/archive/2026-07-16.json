@@ -11,13 +11,21 @@
       "Premières lettres : R · N"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "joueur de tennis espagnol",
+      "Joueur espagnol de tennis",
+      "Joueur de tennis gaucher",
+      "Joueur de tennis victorieux en Coupe Davis"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ Parera, plus simplement appelé Rafa ___, né le 3 juin 1986 à Manacor (Espagne), est un joueur de tennis espagnol, professionnel de 2001 à 2024."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Rafael Nadal Parera, plus simplement appelé Rafa Nadal, né le 3 juin 1986 à Manacor (Espagne), est un joueur de tennis espagnol, professionnel de 2001 à 2024.",
+  "categories": [
+    "joueur de tennis espagnol",
+    "Joueur espagnol de tennis",
+    "Joueur de tennis gaucher",
+    "Joueur de tennis victorieux en Coupe Davis"
+  ],
   "generated_at": "2026-07-17T22:19:37.331715+00:00"
 }

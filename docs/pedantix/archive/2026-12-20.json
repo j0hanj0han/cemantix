@@ -11,13 +11,21 @@
       "Première lettre : G"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "instrument de musique",
+      "Guide pratique",
+      "Instrument à cordes pincées",
+      "Instrument de la musique polynésienne"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est un instrument de musique à cordes pincées."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La guitare est un instrument de musique à cordes pincées.",
+  "categories": [
+    "instrument de musique",
+    "Guide pratique",
+    "Instrument à cordes pincées",
+    "Instrument de la musique polynésienne"
+  ],
   "generated_at": "2026-12-20T11:06:12.054566+00:00"
 }

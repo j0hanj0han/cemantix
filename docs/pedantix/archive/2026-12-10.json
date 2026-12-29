@@ -11,13 +11,17 @@
       "Premières lettres : C · O"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "deuxième Califat",
+      "Typographie à vérifier"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un ___ fondé par la dynastie arabe des ___s, qui gouverne le monde musulman de 661 à 750."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le califat omeyyade est un califat fondé par la dynastie arabe des Omeyyades, qui gouverne le monde musulman de 661 à 750.",
+  "categories": [
+    "deuxième Califat",
+    "Typographie à vérifier"
+  ],
   "generated_at": "2026-12-12T01:38:19.909248+00:00"
 }

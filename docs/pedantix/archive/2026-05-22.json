@@ -11,13 +11,21 @@
       "Première lettre : T"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "philosophe et savant grec",
+      "Astronome de la Grèce antique",
+      "Mathématicien de la Grèce antique",
+      "Philosophe prédémocrite"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ de Milet, appelé communément ___, est un philosophe et savant grec, né vers 625-620 av."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Thalès de Milet, appelé communément Thalès, est un philosophe et savant grec, né vers 625-620 av.",
+  "categories": [
+    "philosophe et savant grec",
+    "Astronome de la Grèce antique",
+    "Mathématicien de la Grèce antique",
+    "Philosophe prédémocrite"
+  ],
   "generated_at": "2026-05-23T22:15:33.902181+00:00"
 }

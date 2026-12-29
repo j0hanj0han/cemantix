@@ -11,13 +11,21 @@
       "Première lettre : Z"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "ville la plus peuplée de Suisse et chef-lieu du canton de Zurich",
+      "Population de 2025 en infobox",
+      "Population de 2021 en infobox",
+      "Ville en Suisse"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ est une ville suisse et la capitale du canton de ___."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Zurich est une ville suisse et la capitale du canton de Zurich.",
+  "categories": [
+    "ville la plus peuplée de Suisse et chef-lieu du canton de Zurich",
+    "Population de 2025 en infobox",
+    "Population de 2021 en infobox",
+    "Ville en Suisse"
+  ],
   "generated_at": "2026-11-29T23:21:12.958415+00:00"
 }

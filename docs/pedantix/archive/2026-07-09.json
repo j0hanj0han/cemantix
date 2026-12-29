@@ -11,13 +11,21 @@
       "Première lettre : P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "ville de Pennsylvanie, aux États-Unis",
+      "Population de 2024 en infobox",
+      "Population de 2020 en infobox",
+      "Division administrative fondée en 1682"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, surnommée Philly, est une ville du Commonwealth de Pennsylvanie, située dans le Nord-Est des États-Unis, entre New York et Washington D.C."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Philadelphie, surnommée Philly, est une ville du Commonwealth de Pennsylvanie, située dans le Nord-Est des États-Unis, entre New York et Washington D.C.",
+  "categories": [
+    "ville de Pennsylvanie, aux États-Unis",
+    "Population de 2024 en infobox",
+    "Population de 2020 en infobox",
+    "Division administrative fondée en 1682"
+  ],
   "generated_at": "2026-07-10T22:18:34.829946+00:00"
 }

@@ -11,13 +11,19 @@
       "Premières lettres : R · D · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "système optique diffractant la lumière en plusieurs composants sur la base d'interférences",
+      "Diffraction",
+      "Instrument optique"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Un ___ est un dispositif optique composé d'une série de fentes parallèles, ou de rayures réfléchissantes."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Un réseau de diffraction est un dispositif optique composé d'une série de fentes parallèles, ou de rayures réfléchissantes.",
+  "categories": [
+    "système optique diffractant la lumière en plusieurs composants sur la base d'interférences",
+    "Diffraction",
+    "Instrument optique"
+  ],
   "generated_at": "2026-12-18T11:08:06.517304+00:00"
 }

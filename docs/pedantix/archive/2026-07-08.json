@@ -11,13 +11,21 @@
       "Premières lettres : C · ("
     ],
     "level2": [
-      "Catégories non disponibles"
+      "film de Michael Curtiz, sorti en 1942",
+      "Film américain sorti en 1942",
+      "Film dramatique américain",
+      "Film romantique américain"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ est un film américain réalisé par Michael Curtiz, sorti en 1942."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Casablanca est un film américain réalisé par Michael Curtiz, sorti en 1942.",
+  "categories": [
+    "film de Michael Curtiz, sorti en 1942",
+    "Film américain sorti en 1942",
+    "Film dramatique américain",
+    "Film romantique américain"
+  ],
   "generated_at": "2026-07-09T22:15:54.041189+00:00"
 }

@@ -11,13 +11,21 @@
       "Premières lettres : J · V"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "écrivain français",
+      "Dramaturge français du XIXe siècle",
+      "Essayiste français du XIXe siècle",
+      "Nouvelliste français du XIXe siècle"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, né le 8 février 1828 à Nantes et mort le 24 mars 1905 à Amiens, est un écrivain français dont l'œuvre est, pour la plus grande partie, constituée de romans d'aventures évoquant les progrès scientifiques du XIXe siècle."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Jules Verne, né le 8 février 1828 à Nantes et mort le 24 mars 1905 à Amiens, est un écrivain français dont l'œuvre est, pour la plus grande partie, constituée de romans d'aventures évoquant les progrès scientifiques du XIXe siècle.",
+  "categories": [
+    "écrivain français",
+    "Dramaturge français du XIXe siècle",
+    "Essayiste français du XIXe siècle",
+    "Nouvelliste français du XIXe siècle"
+  ],
   "generated_at": "2026-11-26T23:18:56.907878+00:00"
 }

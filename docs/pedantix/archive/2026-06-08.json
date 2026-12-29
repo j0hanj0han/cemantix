@@ -11,13 +11,17 @@
       "Premières lettres : R · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "État historique des îles Britanniques, 927–1649 et 1660–1707",
+      "Histoire de l'Angleterre médiévale"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un État souverain, situé en Europe de l'Ouest, dans la partie méridionale de l'île de Grande-Bretagne."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le royaume d'Angleterre est un État souverain, situé en Europe de l'Ouest, dans la partie méridionale de l'île de Grande-Bretagne.",
+  "categories": [
+    "État historique des îles Britanniques, 927–1649 et 1660–1707",
+    "Histoire de l'Angleterre médiévale"
+  ],
   "generated_at": "2026-06-09T22:16:25.291535+00:00"
 }

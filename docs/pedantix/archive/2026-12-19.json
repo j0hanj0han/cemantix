@@ -11,13 +11,21 @@
       "Premières lettres : P · ( · N"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "planète naine du Système solaire",
+      "Pluton",
+      "Planète naine",
+      "Plutoïde"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, officiellement désignée par (134340) ___, est une planète naine, la plus volumineuse connue dans le Système solaire, et la deuxième en ce qui concerne sa masse."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Pluton, officiellement désignée par (134340) Pluton, est une planète naine, la plus volumineuse connue dans le Système solaire, et la deuxième en ce qui concerne sa masse.",
+  "categories": [
+    "planète naine du Système solaire",
+    "Pluton",
+    "Planète naine",
+    "Plutoïde"
+  ],
   "generated_at": "2026-12-19T11:09:34.631468+00:00"
 }

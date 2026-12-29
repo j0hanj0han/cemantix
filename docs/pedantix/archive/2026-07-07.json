@@ -11,13 +11,21 @@
       "Premières lettres : J · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "philosophe américain (1859-1952)",
+      "Philosophe américain du XIXe siècle",
+      "Psychologue américain",
+      "Pédagogue américain"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, né le 20 octobre 1859 à Burlington et mort le 1er juin 1952 à New York, est un philosophe et psychologue américain, une des figures majeures de l'école philosophique américaine du pragmatisme fondée par Charles Sanders Peirce et William James."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "John Dewey, né le 20 octobre 1859 à Burlington et mort le 1er juin 1952 à New York, est un philosophe et psychologue américain, une des figures majeures de l'école philosophique américaine du pragmatisme fondée par Charles Sanders Peirce et William James.",
+  "categories": [
+    "philosophe américain (1859-1952)",
+    "Philosophe américain du XIXe siècle",
+    "Psychologue américain",
+    "Pédagogue américain"
+  ],
   "generated_at": "2026-07-08T22:18:41.068297+00:00"
 }

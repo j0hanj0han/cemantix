@@ -11,13 +11,21 @@
       "Premières lettres : P · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "composé chimique à la fois oxydant et réducteur",
+      "Produit chimique comburant",
+      "Produit chimique corrosif",
+      "Chimiebox à maintenir"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un composé chimique de formule H2O2."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le peroxyde d'hydrogène est un composé chimique de formule H2O2.",
+  "categories": [
+    "composé chimique à la fois oxydant et réducteur",
+    "Produit chimique comburant",
+    "Produit chimique corrosif",
+    "Chimiebox à maintenir"
+  ],
   "generated_at": "2026-04-28T22:16:27.323944+00:00"
 }

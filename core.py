@@ -1086,7 +1086,10 @@ def _page_wikitext(title: str) -> str | None:
 
 
 def _clean_wikitext(wt: str) -> str:
-    """Nettoie le wikitext : retire templates, liens, gras, HTML."""
+    """Nettoie le wikitext : retire images, notes, templates, liens, gras, HTML."""
+    wt = re.sub(r"\[\[(?:Fichier|Image|File)\s*:(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]", "", wt, flags=re.IGNORECASE)
+    wt = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", wt, flags=re.S)
+    wt = re.sub(r"\{\{(?:lien|w|ucf|nobr|l)\|([^{}|]*)[^{}]*\}\}", r"\1", wt)   # templates qui portent du texte
     wt = re.sub(r"\{\{[^{}]*\}\}", "", wt)                       # {{templates}}
     wt = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", wt)    # [[liens|texte]]
     wt = re.sub(r"'''?", "", wt)                                  # '''gras'''/''italique''

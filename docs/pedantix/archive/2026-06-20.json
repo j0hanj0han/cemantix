@@ -11,13 +11,17 @@
       "Premières lettres : B · M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "musée de l’histoire et de la culture humaine, situé à Londres",
+      "Typographie à vérifier"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un musée de l'histoire et de la culture humaine, situé dans le quartier de Bloomsbury à Londres, au Royaume-Uni."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le British Museum est un musée de l'histoire et de la culture humaine, situé dans le quartier de Bloomsbury à Londres, au Royaume-Uni.",
+  "categories": [
+    "musée de l’histoire et de la culture humaine, situé à Londres",
+    "Typographie à vérifier"
+  ],
   "generated_at": "2026-06-21T22:15:41.915050+00:00"
 }

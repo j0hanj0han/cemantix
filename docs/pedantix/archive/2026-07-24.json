@@ -11,13 +11,21 @@
       "Premières lettres : D · ("
     ],
     "level2": [
-      "Catégories non disponibles"
+      "trouble mental",
+      "Histoire de la médecine",
+      "Psychopathologie",
+      "Trouble de l'humeur"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___, également appelée trouble dépressif, est un trouble ou une maladie psychique caractérisé par des épisodes de baisse d'humeur accompagnés de symptômes tels qu'une faible estime de soi, des difficultés à se concentrer ou à mémoriser, une perte ou une prise de poids, de troubles du sommeil, ainsi qu'une perte de plaisir ou d'intérêt (anhédonie) dans des activités habituellement ressenties comme agréables par la personne."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La dépression, également appelée trouble dépressif, est un trouble ou une maladie psychique caractérisé par des épisodes de baisse d'humeur accompagnés de symptômes tels qu'une faible estime de soi, des difficultés à se concentrer ou à mémoriser, une perte ou une prise de poids, de troubles du sommeil, ainsi qu'une perte de plaisir ou d'intérêt (anhédonie) dans des activités habituellement ressenties comme agréables par la personne.",
+  "categories": [
+    "trouble mental",
+    "Histoire de la médecine",
+    "Psychopathologie",
+    "Trouble de l'humeur"
+  ],
   "generated_at": "2026-07-25T22:15:43.026773+00:00"
 }

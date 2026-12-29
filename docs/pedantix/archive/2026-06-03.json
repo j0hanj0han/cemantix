@@ -11,13 +11,21 @@
       "Premières lettres : N · D · L · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "grande nébuleuse faisant partie de la constellation de la Carène",
+      "NGC 3000 à 3499",
+      "Objet du New General Catalogue",
+      "Constellation de la Carène"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est une ___ en émission et une ___ par réflexion située dans la constellation de la ___."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La nébuleuse de la Carène est une nébuleuse en émission et une nébuleuse par réflexion située dans la constellation de la Carène.",
+  "categories": [
+    "grande nébuleuse faisant partie de la constellation de la Carène",
+    "NGC 3000 à 3499",
+    "Objet du New General Catalogue",
+    "Constellation de la Carène"
+  ],
   "generated_at": "2026-06-04T22:15:44.444331+00:00"
 }

@@ -11,13 +11,15 @@
       "Première lettre : P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "psychologie appliquée en milieu clinique visant à induire un changement de comportement souhaité"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ comprend les soins ou l'accompagnement, prodigués par une personne formée à cela, à une ou plusieurs autres personnes souffrant de problèmes psychologiques, parfois en complément d'autres types d'interventions à visée thérapeutique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La psychothérapie comprend les soins ou l'accompagnement, prodigués par une personne formée à cela, à une ou plusieurs autres personnes souffrant de problèmes psychologiques, parfois en complément d'autres types d'interventions à visée thérapeutique.",
+  "categories": [
+    "psychologie appliquée en milieu clinique visant à induire un changement de comportement souhaité"
+  ],
   "generated_at": "2026-12-04T23:18:56.829190+00:00"
 }

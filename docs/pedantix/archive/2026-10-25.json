@@ -11,13 +11,19 @@
       "Premières lettres : R · S · S · B"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "mesure comparant le niveau d'un signal recherché au niveau du bruit de fond",
+      "Mesure physique",
+      "Traitement du signal"
     ],
     "level3": [
-      "Extrait non disponible"
+      "En électronique, le ___ est le ___ des puissances entre la partie du ___ qui représente une information et le reste, qui constitue un ___ de fond."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "En électronique, le rapport signal sur bruit est le rapport des puissances entre la partie du signal qui représente une information et le reste, qui constitue un bruit de fond.",
+  "categories": [
+    "mesure comparant le niveau d'un signal recherché au niveau du bruit de fond",
+    "Mesure physique",
+    "Traitement du signal"
+  ],
   "generated_at": "2026-11-26T23:18:56.876255+00:00"
 }

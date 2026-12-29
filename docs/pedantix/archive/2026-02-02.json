@@ -11,13 +11,19 @@
       "Premières lettres : A · E"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "période de 2700 à 2200 avant J.-C. en Égypte ancienne",
+      "Index égyptologique",
+      "Ancien Empire égyptien"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___ égyptien est une période de l'histoire de l'Égypte antique qui couvre approximativement la moitié du troisième millénaire avant notre ère."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L'Ancien Empire égyptien est une période de l'histoire de l'Égypte antique qui couvre approximativement la moitié du troisième millénaire avant notre ère.",
+  "categories": [
+    "période de 2700 à 2200 avant J.-C. en Égypte ancienne",
+    "Index égyptologique",
+    "Ancien Empire égyptien"
+  ],
   "generated_at": "2026-04-28T22:16:25.295159+00:00"
 }

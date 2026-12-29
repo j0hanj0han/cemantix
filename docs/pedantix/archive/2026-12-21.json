@@ -11,13 +11,19 @@
       "Première lettre : M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "pays insulaire situé dans la partie occidentale de l'océan Indien",
+      "Éponyme d'une épithète spécifique",
+      "État traversé par le tropique du Capricorne"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, en forme longue la république de ___, est un État insulaire situé dans l'océan Indien et géographiquement rattaché au continent africain, dont il est séparé par le canal du Mozambique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Madagascar, en forme longue la république de Madagascar, est un État insulaire situé dans l'océan Indien et géographiquement rattaché au continent africain, dont il est séparé par le canal du Mozambique.",
+  "categories": [
+    "pays insulaire situé dans la partie occidentale de l'océan Indien",
+    "Éponyme d'une épithète spécifique",
+    "État traversé par le tropique du Capricorne"
+  ],
   "generated_at": "2026-12-21T11:06:18.602618+00:00"
 }

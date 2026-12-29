@@ -10,7 +10,6 @@ Génère :
 """
 
 import json
-import re
 from datetime import date, datetime, timezone
 from html import escape as _html_escape
 from pathlib import Path
@@ -23,6 +22,7 @@ from core import (
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
     fetch_definition, render_page, month_fr, de_month_fr, group_by_month,
 )
+from games.definitions import fetch_best_definition, is_useful_hint, mask_family
 import og_images
 
 # ── Configuration Cémantix ────────────────────────────────────────────────────
@@ -181,11 +181,6 @@ def generate_archive_json(today: date, data: dict) -> None:
                  json.dumps(data, ensure_ascii=False, indent=2))
 
 
-def _mask_word(word: str, text: str) -> str:
-    """Remplace le mot (insensible à la casse) par ___ dans le texte."""
-    return re.sub(re.escape(word), "___", text, flags=re.IGNORECASE)
-
-
 def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> str:
     """Card 'Indices du mot' / 'Le mot en détail' : nb lettres, première lettre, définition.
     reveal=False (page du jour) : chaque valeur masquée derrière un bouton JS (anti-spoiler).
@@ -224,8 +219,8 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
         )
 
     def_row = ""
-    if definition:
-        masked = _html_escape(_mask_word(word, definition))
+    if definition and is_useful_hint(word, definition):
+        masked = _html_escape(mask_family(word, definition))
         def_row = (
             '\n        <div class="word-hint-item">'
             '\n          <span class="word-hint-icon">&#128218;</span>'
@@ -317,10 +312,10 @@ def _faq_items(word: str, puzzle_num: int, date_display: str, definition: str, *
         f"Combien de lettres contient le mot du Cémantix du {date_display} ?",
         f"Le mot du Cémantix #{puzzle_num} du {date_display} contient {word_length} lettre{plural}.",
     ))
-    if definition:
+    if definition and (not is_index or is_useful_hint(word, definition)):
         items.append((
             f"Quelle est la définition du mot du Cémantix du {date_display} ?",
-            definition,
+            mask_family(word, definition) if is_index else definition,
         ))
     return items
 
@@ -1063,8 +1058,8 @@ def generate_indice_html(
     canonical = f"{CEMANTIX_SITE_URL}/indice/"
 
     def_row = ""
-    if definition:
-        masked = _html_escape(_mask_word(word, definition))
+    if definition and is_useful_hint(word, definition):
+        masked = _html_escape(mask_family(word, definition))
         def_row = (
             '\n        <div class="word-hint-item">'
             '\n          <span class="word-hint-icon">&#128218;</span>'
@@ -1123,7 +1118,7 @@ def generate_indice_html(
     </div>"""
 
     scripts = ""
-    if definition:
+    if def_row:
         scripts = (
             "<script>\n"
             "  function revealWordHint(key) {\n"
@@ -1266,8 +1261,11 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
 
     # Résolution via solver.py
     print(f"[Cémantix] Résolution du puzzle #{puzzle_num}…")
+    from gensim.models import KeyedVectors
+
     from games.solver import solve
-    word, tried = solve(puzzle_num, model_path)
+    model = KeyedVectors.load_word2vec_format(model_path, binary=True, unicode_errors="ignore")
+    word, tried = solve(puzzle_num, model_path, model=model)
 
     if not word:
         print("[Cémantix] ❌ Le solveur n'a pas trouvé la solution.")
@@ -1291,7 +1289,7 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
 
     # Définition via Wiktionnaire
     print("[Cémantix] Récupération de la définition…")
-    definition = fetch_definition(word)
+    definition = fetch_best_definition(word, [n["word"] for n in _compute_nearby_top(nearby)], model)
     if definition:
         print(f"[Cémantix]    Définition : {definition[:80]}…")
     else:

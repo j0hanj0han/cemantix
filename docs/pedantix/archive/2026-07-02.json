@@ -11,13 +11,21 @@
       "Premières lettres : M · P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "famille royale angevine",
+      "Plantagenêts",
+      "Histoire de l'Anjou",
+      "Duché de Bretagne"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Les ___s sont une ___ royale issue de la première ___ d'Anjou avec le mariage en 1127 de Geoffroy V dit ___, fils de Foulques V d'Anjou, comte d'Anjou et du Maine, avec Mathilde l'Emperesse, fille d'Henri Ier Beauclerc, duc de Normandie et roi d'Angleterre."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Les Plantagenêts sont une maison royale issue de la première maison d'Anjou avec le mariage en 1127 de Geoffroy V dit Plantagenêt, fils de Foulques V d'Anjou, comte d'Anjou et du Maine, avec Mathilde l'Emperesse, fille d'Henri Ier Beauclerc, duc de Normandie et roi d'Angleterre.",
+  "categories": [
+    "famille royale angevine",
+    "Plantagenêts",
+    "Histoire de l'Anjou",
+    "Duché de Bretagne"
+  ],
   "generated_at": "2026-07-03T22:20:27.400057+00:00"
 }

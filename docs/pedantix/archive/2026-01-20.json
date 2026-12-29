@@ -11,13 +11,21 @@
       "Première lettre : I"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "représentation de personnages saints dans la tradition chrétienne",
+      "Icône chrétienne",
+      "Christianisme orthodoxe",
+      "Église catholique orientale"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Une ___ est une représentation de personnages saints dans la tradition chrétienne."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Une icône est une représentation de personnages saints dans la tradition chrétienne.",
+  "categories": [
+    "représentation de personnages saints dans la tradition chrétienne",
+    "Icône chrétienne",
+    "Christianisme orthodoxe",
+    "Église catholique orientale"
+  ],
   "generated_at": "2026-04-28T22:16:28.156811+00:00"
 }

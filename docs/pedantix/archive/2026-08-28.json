@@ -11,13 +11,21 @@
       "Premières lettres : T · F · D · L"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "théorème d'analyse complexe et d'algèbre",
+      "Équation polynomiale",
+      "Nombre complexe",
+      "Théorème d'algèbre"
     ],
     "level3": [
-      "Extrait non disponible"
+      "En mathématiques, le ___, aussi appelé ___ de d'Alembert-Gauss et ___ de d'Alembert, indique que tout polynôme non constant, à coefficients complexes, admet au moins une racine."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "En mathématiques, le théorème fondamental de l'algèbre, aussi appelé théorème de d'Alembert-Gauss et théorème de d'Alembert, indique que tout polynôme non constant, à coefficients complexes, admet au moins une racine.",
+  "categories": [
+    "théorème d'analyse complexe et d'algèbre",
+    "Équation polynomiale",
+    "Nombre complexe",
+    "Théorème d'algèbre"
+  ],
   "generated_at": "2026-08-29T22:15:58.831414+00:00"
 }

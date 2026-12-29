@@ -11,13 +11,19 @@
       "Première lettre : M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "lieu de culte où se rassemblent les musulmans pour les prières communes",
+      "Architecture islamique",
+      "Vocabulaire de l'islam"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Une ___ est un lieu de culte où se rassemble la communauté musulmane pour les prières communes."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Une mosquée est un lieu de culte où se rassemble la communauté musulmane pour les prières communes.",
+  "categories": [
+    "lieu de culte où se rassemblent les musulmans pour les prières communes",
+    "Architecture islamique",
+    "Vocabulaire de l'islam"
+  ],
   "generated_at": "2026-08-07T22:15:36.283018+00:00"
 }

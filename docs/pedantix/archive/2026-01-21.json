@@ -11,13 +11,21 @@
       "Premières lettres : V · D · B"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "commune dans la Région de Bruxelles-Capitale et capitale de la Belgique",
+      "Bruxelles-ville",
+      "Ville membre de l'Association internationale des maires francophones",
+      "Capitale européenne de la culture"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est la capitale de la Belgique composée de 198 674 habitants."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La ville de Bruxelles est la capitale de la Belgique composée de 198 674 habitants.",
+  "categories": [
+    "commune dans la Région de Bruxelles-Capitale et capitale de la Belgique",
+    "Bruxelles-ville",
+    "Ville membre de l'Association internationale des maires francophones",
+    "Capitale européenne de la culture"
+  ],
   "generated_at": "2026-04-28T22:16:27.931954+00:00"
 }

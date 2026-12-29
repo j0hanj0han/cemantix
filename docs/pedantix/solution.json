@@ -11,13 +11,21 @@
       "Premières lettres : F · G"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "mouvement religieux originaire de Chine",
+      "Persécutions en Chine",
+      "Ufologie",
+      "Organisme fondé en 1992"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, dont le nom officiel est ___ Dafa, est un mouvement spirituel inspiré du qi___, créé en 1992 en Chine par Li Hongzhi."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le Falun Gong, dont le nom officiel est Falun Dafa, est un mouvement spirituel inspiré du qigong, créé en 1992 en Chine par Li Hongzhi.",
+  "categories": [
+    "mouvement religieux originaire de Chine",
+    "Persécutions en Chine",
+    "Ufologie",
+    "Organisme fondé en 1992"
+  ],
   "generated_at": "2026-12-28T11:07:07.496292+00:00"
 }

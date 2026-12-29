@@ -11,13 +11,21 @@
       "Premières lettres : H · D · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "espèce éteinte du genre Homo",
+      "Taxobox utilisant une classification non précisée",
+      "Taxobox début par provenance de l'image - A",
+      "Taxon avec une citation d'auteurs indisponible"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___, ou Dénisovien, est une espèce éteinte du genre Homo, identifiée par analyse génétique en mars 2010 à partir d'une phalange humaine fossile datée d'environ 41 000 ans, trouvée dans la grotte de ___, dans les montagnes de l'Altaï en Sibérie (Russie)."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L'Homme de Denisova, ou Dénisovien, est une espèce éteinte du genre Homo, identifiée par analyse génétique en mars 2010 à partir d'une phalange humaine fossile datée d'environ 41 000 ans, trouvée dans la grotte de Denisova, dans les montagnes de l'Altaï en Sibérie (Russie).",
+  "categories": [
+    "espèce éteinte du genre Homo",
+    "Taxobox utilisant une classification non précisée",
+    "Taxobox début par provenance de l'image - A",
+    "Taxon avec une citation d'auteurs indisponible"
+  ],
   "generated_at": "2026-06-17T22:16:52.028622+00:00"
 }

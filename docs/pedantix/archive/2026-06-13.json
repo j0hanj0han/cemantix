@@ -11,13 +11,21 @@
       "Première lettre : A"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "maladies de l'appareil de la glande sébacée et des follicules pileux",
+      "Maladie de la peau",
+      "Adolescence",
+      "Maladie liée au mode de vie"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L'___ est une maladie dermatologique courante et chronique du système pilosébacé."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L'acné est une maladie dermatologique courante et chronique du système pilosébacé.",
+  "categories": [
+    "maladies de l'appareil de la glande sébacée et des follicules pileux",
+    "Maladie de la peau",
+    "Adolescence",
+    "Maladie liée au mode de vie"
+  ],
   "generated_at": "2026-06-14T22:15:38.842655+00:00"
 }

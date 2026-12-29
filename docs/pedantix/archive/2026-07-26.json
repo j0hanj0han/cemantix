@@ -11,13 +11,21 @@
       "Première lettre : W"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "espèce de mammifères herbivores de la famille des cervidés",
+      "Taxobox utilisant une classification non précisée",
+      "Taxobox début par provenance de l'image - A",
+      "Statut UICN Préoccupation mineure"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est une espèce de mammifères herbivores de la famille des cervidés."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le wapiti est une espèce de mammifères herbivores de la famille des cervidés.",
+  "categories": [
+    "espèce de mammifères herbivores de la famille des cervidés",
+    "Taxobox utilisant une classification non précisée",
+    "Taxobox début par provenance de l'image - A",
+    "Statut UICN Préoccupation mineure"
+  ],
   "generated_at": "2026-07-30T07:20:34.781225+00:00"
 }

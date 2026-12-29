@@ -11,13 +11,17 @@
       "Premières lettres : É · D · J"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "différents systèmes d’écriture de cette langue, utilisant ou combinant des caractères hiragana, katakana et kanji, hérités ou dérivés des sinogrammes chinois",
+      "Écriture du japonais"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Les types d'___ sont composés de systèmes graphiques :Kanji : un ensemble de logogrammes ou sinogrammes utilisés pendant des siècles, optionnellement annotés de translittération phonétique kana de type furigana ;\nKana : deux ___ syllabaires hiragana et katakana équivalentes ;\nRōmaji : une romanisation dans l'alphabet latin dans certains cas plus restreints."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Les types d'écritures du japonais sont composés de systèmes graphiques :Kanji : un ensemble de logogrammes ou sinogrammes utilisés pendant des siècles, optionnellement annotés de translittération phonétique kana de type furigana ;\nKana : deux écritures syllabaires hiragana et katakana équivalentes ;\nRōmaji : une romanisation dans l'alphabet latin dans certains cas plus restreints.",
+  "categories": [
+    "différents systèmes d’écriture de cette langue, utilisant ou combinant des caractères hiragana, katakana et kanji, hérités ou dérivés des sinogrammes chinois",
+    "Écriture du japonais"
+  ],
   "generated_at": "2026-04-28T22:16:25.522042+00:00"
 }

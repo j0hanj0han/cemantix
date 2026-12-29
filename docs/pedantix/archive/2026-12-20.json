@@ -12,9 +12,9 @@
     ],
     "level2": [
       "instrument de musique",
-      "Guide pratique",
       "Instrument à cordes pincées",
-      "Instrument de la musique polynésienne"
+      "Instrument de la musique polynésienne",
+      "Instrument de la musique espagnole"
     ],
     "level3": [
       "La ___ est un instrument de musique à cordes pincées."
@@ -23,9 +23,9 @@
   "extract": "La guitare est un instrument de musique à cordes pincées.",
   "categories": [
     "instrument de musique",
-    "Guide pratique",
     "Instrument à cordes pincées",
-    "Instrument de la musique polynésienne"
+    "Instrument de la musique polynésienne",
+    "Instrument de la musique espagnole"
   ],
   "generated_at": "2026-12-20T11:06:12.054566+00:00"
 }

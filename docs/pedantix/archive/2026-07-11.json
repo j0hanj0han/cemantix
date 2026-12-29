@@ -12,9 +12,9 @@
     ],
     "level2": [
       "fleuve en France",
-      "Accessibilité : Graphique timeline sans alternative",
-      "Loire (fleuve)",
-      "Système hydrologique de la Loire"
+      "Cours d'eau navigable en France",
+      "Fleuve en France",
+      "Cours d'eau à crue exceptionnelle enregistrée de plus de trois mètres de hauteur"
     ],
     "level3": [
       "La ___ est, avec une longueur de 1 006 kilomètres, le plus long fleuve s’écoulant entièrement en France."
@@ -23,9 +23,9 @@
   "extract": "La Loire est, avec une longueur de 1 006 kilomètres, le plus long fleuve s’écoulant entièrement en France.",
   "categories": [
     "fleuve en France",
-    "Accessibilité : Graphique timeline sans alternative",
-    "Loire (fleuve)",
-    "Système hydrologique de la Loire"
+    "Cours d'eau navigable en France",
+    "Fleuve en France",
+    "Cours d'eau à crue exceptionnelle enregistrée de plus de trois mètres de hauteur"
   ],
   "generated_at": "2026-07-12T22:16:07.172125+00:00"
 }

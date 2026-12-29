@@ -12,9 +12,9 @@
     ],
     "level2": [
       "composé chimique",
-      "Chimiebox à maintenir",
-      "Infobox Chimie avec données 67/548/EEC redondantes à supprimer",
-      "4,5-Époxymorphinane"
+      "4,5-Époxymorphinane",
+      "Phénol",
+      "Diol"
     ],
     "level3": [
       "La ___ est le principal alcaloïde de l'opium, le latex du pavot somnifère."
@@ -23,9 +23,9 @@
   "extract": "La morphine est le principal alcaloïde de l'opium, le latex du pavot somnifère.",
   "categories": [
     "composé chimique",
-    "Chimiebox à maintenir",
-    "Infobox Chimie avec données 67/548/EEC redondantes à supprimer",
-    "4,5-Époxymorphinane"
+    "4,5-Époxymorphinane",
+    "Phénol",
+    "Diol"
   ],
   "generated_at": "2026-04-26T22:15:37.569721+00:00"
 }

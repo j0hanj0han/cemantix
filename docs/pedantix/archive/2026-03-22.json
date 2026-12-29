@@ -12,9 +12,9 @@
     ],
     "level2": [
       "ville d'Allemagne",
-      "Population de 2025 en infobox",
       "Ville en Rhénanie-du-Nord-Westphalie",
-      "Hanse"
+      "Hanse",
+      "Ville-étape du Tour de France en Allemagne"
     ],
     "level3": [
       "___ est une ville de l'Ouest de l'Allemagne, en Rhénanie-du-Nord-Westphalie."
@@ -23,9 +23,9 @@
   "extract": "Cologne est une ville de l'Ouest de l'Allemagne, en Rhénanie-du-Nord-Westphalie.",
   "categories": [
     "ville d'Allemagne",
-    "Population de 2025 en infobox",
     "Ville en Rhénanie-du-Nord-Westphalie",
-    "Hanse"
+    "Hanse",
+    "Ville-étape du Tour de France en Allemagne"
   ],
   "generated_at": "2026-04-26T19:49:41.283353+00:00"
 }

@@ -12,9 +12,9 @@
     ],
     "level2": [
       "alcool",
-      "Chimiebox à maintenir",
-      "Rédaction à améliorer",
-      "Alcool primaire"
+      "Alcool primaire",
+      "Solvant",
+      "Carburant"
     ],
     "level3": [
       "Le ___ (ou alcool méthylique, carbinol, alcool de bois, naphte de bois ou esprit de bois) est un composé organique de formule : CH3OH (souvent abrégé en MeOH)."
@@ -23,9 +23,9 @@
   "extract": "Le méthanol (ou alcool méthylique, carbinol, alcool de bois, naphte de bois ou esprit de bois) est un composé organique de formule : CH3OH (souvent abrégé en MeOH).",
   "categories": [
     "alcool",
-    "Chimiebox à maintenir",
-    "Rédaction à améliorer",
-    "Alcool primaire"
+    "Alcool primaire",
+    "Solvant",
+    "Carburant"
   ],
   "generated_at": "2026-08-05T06:56:11.133951+00:00"
 }

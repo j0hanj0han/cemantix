@@ -12,9 +12,9 @@
     ],
     "level2": [
       "fleuve de Russie",
-      "Accessibilité : Graphique timeline sans alternative",
-      "Système hydrologique de la Volga",
-      "Cours d'eau dans l'oblast de Kostroma"
+      "Cours d'eau dans l'oblast de Kostroma",
+      "Cours d'eau dans l'oblast de Nijni Novgorod",
+      "Cours d'eau dans l'oblast de Saratov"
     ],
     "level3": [
       "La ___ est le plus long fleuve d'Europe."
@@ -23,9 +23,9 @@
   "extract": "La Volga est le plus long fleuve d'Europe.",
   "categories": [
     "fleuve de Russie",
-    "Accessibilité : Graphique timeline sans alternative",
-    "Système hydrologique de la Volga",
-    "Cours d'eau dans l'oblast de Kostroma"
+    "Cours d'eau dans l'oblast de Kostroma",
+    "Cours d'eau dans l'oblast de Nijni Novgorod",
+    "Cours d'eau dans l'oblast de Saratov"
   ],
   "generated_at": "2026-11-26T23:18:56.851290+00:00"
 }

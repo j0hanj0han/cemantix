@@ -26,6 +26,7 @@ from core import (
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
     month_fr, de_month_fr, group_by_month,
 )
+from games.definitions import same_family
 import og_images
 
 # ── Configuration Pédantix ────────────────────────────────────────────────────
@@ -137,6 +138,12 @@ def _first_sentence(text: str, min_len: int = 60) -> str:
     return text[:end]
 
 
+def _reveals_title(title_words: list[str], text: str) -> bool:
+    """Le texte contient-il tous les mots importants du titre (« Crocodylia » pour Crocodilia) ?"""
+    tokens = re.findall(r"[^\W\d_]+", text)
+    return bool(title_words) and all(any(same_family(w, t) for t in tokens) for w in title_words)
+
+
 def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
     """Retourne (extrait, tags_descriptifs) depuis l'API Wikipedia FR."""
     extract = ""
@@ -169,14 +176,18 @@ def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
                               "qualité", "traduction", "liens", "mort", "vide",
                               "wikidata", "commons", "catégorie", "identifiant",
                               "lien", "import", "export", "modèle", "projet"]
+                title_words = [w for w in re.findall(r"[^\W\d_]+", unquote(slug)) if len(w) > 3]
                 for c in cats:
+                    if "hidden" in c:      # catégorie de maintenance (« Taxobox utilisant… »)
+                        continue
                     title = c.get("*", "")
                     title_lower = title.lower()
                     title_clean = title.replace("_", " ")
                     slug_normalized = slug.replace("_", " ").lower()
                     if (not any(skip in title_lower for skip in skip_words)
                             and title_clean not in categories
-                            and title_clean.lower() != slug_normalized):
+                            and title_clean.lower() != slug_normalized
+                            and not _reveals_title(title_words, title_clean)):
                         categories.append(title_clean)
                         if len(categories) >= 4:
                             break

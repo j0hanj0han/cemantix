@@ -13,8 +13,8 @@
     "level2": [
       "composé chimique",
       "Produit chimique corrosif",
-      "Chimiebox à maintenir",
-      "Composé de l'azote"
+      "Composé de l'azote",
+      "Composé de l'hydrogène"
     ],
     "level3": [
       "L'___ est un composé chimique de formule NH3."
@@ -24,8 +24,8 @@
   "categories": [
     "composé chimique",
     "Produit chimique corrosif",
-    "Chimiebox à maintenir",
-    "Composé de l'azote"
+    "Composé de l'azote",
+    "Composé de l'hydrogène"
   ],
   "generated_at": "2026-05-01T22:16:01.922691+00:00"
 }

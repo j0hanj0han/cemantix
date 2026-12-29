@@ -12,9 +12,9 @@
     ],
     "level2": [
       "espèce de mammifères",
-      "Taxobox utilisant une classification non précisée",
-      "Taxobox début par provenance de l'image - A",
-      "Statut UICN En danger"
+      "Statut UICN En danger",
+      "Marsupial (nom vernaculaire)",
+      "Dasyuridae"
     ],
     "level3": [
       "Le ___ est une espèce de marsupiaux carnivores ne vivant qu'en ___, au sud de l'Australie."
@@ -23,9 +23,9 @@
   "extract": "Le diable de Tasmanie est une espèce de marsupiaux carnivores ne vivant qu'en Tasmanie, au sud de l'Australie.",
   "categories": [
     "espèce de mammifères",
-    "Taxobox utilisant une classification non précisée",
-    "Taxobox début par provenance de l'image - A",
-    "Statut UICN En danger"
+    "Statut UICN En danger",
+    "Marsupial (nom vernaculaire)",
+    "Dasyuridae"
   ],
   "generated_at": "2026-10-29T13:42:41.445077+00:00"
 }

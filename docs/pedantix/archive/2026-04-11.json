@@ -12,9 +12,9 @@
     ],
     "level2": [
       "espèce de mammifères",
-      "Taxobox utilisant la classification Mammal Diversity Database",
-      "Taxobox début par provenance de l'image - A",
-      "CITES annexe I"
+      "Statut UICN Préoccupation mineure",
+      "CITES annexe I",
+      "Carnivore (nom vernaculaire)"
     ],
     "level3": [
       "L'___ est une espèce de mammifères de l'ordre des Carnivores et de la famille des Ursidés."
@@ -23,9 +23,9 @@
   "extract": "L'Ours brun est une espèce de mammifères de l'ordre des Carnivores et de la famille des Ursidés.",
   "categories": [
     "espèce de mammifères",
-    "Taxobox utilisant la classification Mammal Diversity Database",
-    "Taxobox début par provenance de l'image - A",
-    "CITES annexe I"
+    "Statut UICN Préoccupation mineure",
+    "CITES annexe I",
+    "Carnivore (nom vernaculaire)"
   ],
   "generated_at": "2026-04-26T19:49:16.769190+00:00"
 }

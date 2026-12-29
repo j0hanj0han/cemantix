@@ -12,9 +12,8 @@
     ],
     "level2": [
       "tumeur maligne de la glande mammaire",
-      "Orthographe à vérifier",
-      "Typographie à vérifier",
-      "Maladie liée au chromosome 13 humain"
+      "Maladie liée au chromosome 13 humain",
+      "Maladie liée au chromosome 17 humain"
     ],
     "level3": [
       "Le ___ est un ___ de la glande mammaire, dont la fonction est de sécréter le lait."
@@ -23,9 +22,8 @@
   "extract": "Le cancer du sein est un cancer de la glande mammaire, dont la fonction est de sécréter le lait.",
   "categories": [
     "tumeur maligne de la glande mammaire",
-    "Orthographe à vérifier",
-    "Typographie à vérifier",
-    "Maladie liée au chromosome 13 humain"
+    "Maladie liée au chromosome 13 humain",
+    "Maladie liée au chromosome 17 humain"
   ],
   "generated_at": "2026-04-26T22:15:34.657570+00:00"
 }

@@ -203,6 +203,20 @@ class WikipediaTests(unittest.TestCase):
         for call in get.call_args_list:
             self.assertIn("solution-du-jour.fr", call.kwargs["headers"]["User-Agent"])
 
+    def test_maintenance_and_revealing_categories_skipped(self):
+        summary = self.response(200, {"extract": "Crocodilia est un ordre de reptiles.", "description": "ordre de reptiles"})
+        cats = [{"hidden": "", "*": "Taxobox_utilisant_une_classification_non_précisée"}, {"*": "Crocodylia"},
+                {"*": "Taxon_décrit_par_Richard_Owen"}]
+        parse = self.response(200, {"parse": {"categories": cats}})
+        with mock.patch.object(px._session, "get", side_effect=[summary, parse]):
+            _, categories = px.fetch_wikipedia_data("Crocodilia")
+        self.assertEqual(categories, ["ordre de reptiles", "Taxon décrit par Richard Owen"])
+
+    def test_reveals_title(self):
+        self.assertTrue(px._reveals_title(["Guerre", "Vietnam"], "Guerre du Viêt Nam ou du Vietnam"))
+        self.assertFalse(px._reveals_title(["Guerre", "Vietnam"], "Guerre froide"))
+        self.assertFalse(px._reveals_title([], "Guerre froide"))
+
     def test_first_sentence_not_cut_on_abbreviation(self):
         text = "Walker Smith Jr. dit Sugar Ray Robinson, né le 3 mai 1921 à Ailey, est un boxeur américain. Il meurt en 1989."
         self.assertEqual(px._first_sentence(text),

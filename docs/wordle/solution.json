@@ -1,20 +1,16 @@
 {
-  "date": "2026-12-29",
-  "puzzle_num": 2019,
-  "word": "IMPLY",
+  "date": "2026-12-30",
+  "puzzle_num": 2020,
+  "word": "TIMID",
   "letter_count": 5,
-  "translation": "impliquer",
+  "translation": "timide",
   "senses": [
     {
-      "pos": "verbe",
-      "text": "Impliquer."
-    },
-    {
-      "pos": "verbe",
-      "text": "Insinuer."
+      "pos": "adjectif",
+      "text": "Timide."
     }
   ],
-  "definition_en": "Verbe : To have as a necessary consequence; to lead to (something) as a consequence.",
+  "definition_en": "Adjectif : Lacking in courage or confidence.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-28T23:15:42.249062+00:00"
+  "generated_at": "2026-12-29T23:15:45.159686+00:00"
 }

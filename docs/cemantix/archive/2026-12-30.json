@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-30",
+  "puzzle_num": 1764,
+  "word": "technologique",
+  "first_letter": "T",
+  "word_length": 13,
+  "definition": "Relatif à la technologie.",
+  "hints": {
+    "level1": [
+      {
+        "word": "préfabrication",
+        "percentile": 200,
+        "definition": "La préfabrication est une technique de construction qui consiste à fabriquer à l'écart de l'ouvrage les éléments constitutifs, puis à les assembler sur le site de l'ouvrage pour le former."
+      },
+      {
+        "word": "trisannuel",
+        "percentile": 267,
+        "definition": "Qui se produit tous les trois ans."
+      },
+      {
+        "word": "génique",
+        "percentile": 334,
+        "definition": "Qui concerne les gènes."
+      }
+    ],
+    "level2": [
+      {
+        "word": "phytochimie",
+        "percentile": 500,
+        "definition": "Étude biochimique des substances végétales."
+      },
+      {
+        "word": "crucial",
+        "percentile": 567,
+        "definition": "Qui est en forme de croix."
+      },
+      {
+        "word": "décisionnel",
+        "percentile": 634,
+        "definition": "Qui permet de décider."
+      }
+    ],
+    "level3": [
+      {
+        "word": "environnemental",
+        "percentile": 800,
+        "definition": "Relatif à l’environnement."
+      },
+      {
+        "word": "agroalimentaire",
+        "percentile": 850,
+        "definition": "Qualifie l'ensemble des activités de transformation des produits alimentaires."
+      },
+      {
+        "word": "bioscience",
+        "percentile": 900,
+        "definition": "Science biologique."
+      }
+    ]
+  },
+  "tried_count": 53,
+  "generated_at": "2026-12-29T23:15:43.422423+00:00",
+  "nearby_top": [
+    {
+      "word": "technologique",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "technologie",
+      "percentile": 999,
+      "similarity": 71.13
+    },
+    {
+      "word": "innovation",
+      "percentile": 998,
+      "similarity": 61.62
+    },
+    {
+      "word": "industriel",
+      "percentile": 997,
+      "similarity": 57.47
+    },
+    {
+      "word": "technique",
+      "percentile": 996,
+      "similarity": 54.95
+    },
+    {
+      "word": "innovant",
+      "percentile": 995,
+      "similarity": 53.63
+    },
+    {
+      "word": "développement",
+      "percentile": 994,
+      "similarity": 53.22
+    },
+    {
+      "word": "scientifique",
+      "percentile": 993,
+      "similarity": 52.66
+    },
+    {
+      "word": "développer",
+      "percentile": 992,
+      "similarity": 49.22
+    },
+    {
+      "word": "biotechnologie",
+      "percentile": 991,
+      "similarity": 48.77
+    },
+    {
+      "word": "savoir-faire",
+      "percentile": 990,
+      "similarity": 48.09
+    },
+    {
+      "word": "filière",
+      "percentile": 989,
+      "similarity": 47.69
+    },
+    {
+      "word": "stratégique",
+      "percentile": 988,
+      "similarity": 46.38
+    },
+    {
+      "word": "expertise",
+      "percentile": 987,
+      "similarity": 46.08
+    },
+    {
+      "word": "organisationnel",
+      "percentile": 986,
+      "similarity": 45.97
+    },
+    {
+      "word": "recherche",
+      "percentile": 985,
+      "similarity": 45.64
+    },
+    {
+      "word": "valorisation",
+      "percentile": 984,
+      "similarity": 45.57
+    },
+    {
+      "word": "émergent",
+      "percentile": 983,
+      "similarity": 44.98
+    },
+    {
+      "word": "économique",
+      "percentile": 982,
+      "similarity": 44.63
+    },
+    {
+      "word": "mécatronique",
+      "percentile": 981,
+      "similarity": 44.38
+    }
+  ]
+}

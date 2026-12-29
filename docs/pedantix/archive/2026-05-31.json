@@ -11,13 +11,17 @@
       "Premières lettres : T · S · L · V · A"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "impôt indirect sur la consommation",
+      "Taxe sur la consommation"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ ou TVA est un impôt indirect."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La taxe sur la valeur ajoutée ou TVA est un impôt indirect.",
+  "categories": [
+    "impôt indirect sur la consommation",
+    "Taxe sur la consommation"
+  ],
   "generated_at": "2026-06-01T22:15:37.844108+00:00"
 }

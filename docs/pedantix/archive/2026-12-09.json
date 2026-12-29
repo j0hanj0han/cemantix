@@ -11,13 +11,15 @@
       "Premières lettres : L · D · C · D · L"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "compétition européenne de football"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___, parfois abrégée en C1 et anciennement dénommée Coupe des clubs ___ européens, est une compétition annuelle de football organisée par l'Union des associations européennes de football (UEFA) et regroupant les meilleurs clubs du continent européen."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La Ligue des champions de l'UEFA, parfois abrégée en C1 et anciennement dénommée Coupe des clubs champions européens, est une compétition annuelle de football organisée par l'Union des associations européennes de football (UEFA) et regroupant les meilleurs clubs du continent européen.",
+  "categories": [
+    "compétition européenne de football"
+  ],
   "generated_at": "2026-12-09T19:41:27.223350+00:00"
 }

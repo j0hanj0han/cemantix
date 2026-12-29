@@ -11,13 +11,21 @@
       "Première lettre : S"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "causes et conséquences",
+      "Dynamique des populations",
+      "Futurologie",
+      "Surexploitation"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est un état démographique caractérisé par le fait que le nombre d'individus d'une espèce vivante excède la capacité de charge de son habitat, c'est-à-dire sa capacité à :fournir les ressources nécessaires pour assurer la pérennité de cette espèce ;\nréparer les agressions infligées par cette espèce à son environnement."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La surpopulation est un état démographique caractérisé par le fait que le nombre d'individus d'une espèce vivante excède la capacité de charge de son habitat, c'est-à-dire sa capacité à :fournir les ressources nécessaires pour assurer la pérennité de cette espèce ;\nréparer les agressions infligées par cette espèce à son environnement.",
+  "categories": [
+    "causes et conséquences",
+    "Dynamique des populations",
+    "Futurologie",
+    "Surexploitation"
+  ],
   "generated_at": "2026-12-22T11:06:25.090476+00:00"
 }

@@ -11,13 +11,21 @@
       "Premières lettres : P · À · R"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "mode de déplacement qui consiste à se déplacer sur des chaussures montées sur roues",
+      "Roller",
+      "Locomotion",
+      "Véhicule mu par l'homme"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ ou roller est un mode de déplacement qui consiste à se déplacer sur des chaussures montées sur roues, appelées patins à ___ ou rollers."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le patinage à roulettes ou roller est un mode de déplacement qui consiste à se déplacer sur des chaussures montées sur roues, appelées patins à roulettes ou rollers.",
+  "categories": [
+    "mode de déplacement qui consiste à se déplacer sur des chaussures montées sur roues",
+    "Roller",
+    "Locomotion",
+    "Véhicule mu par l'homme"
+  ],
   "generated_at": "2026-04-28T22:16:25.065398+00:00"
 }

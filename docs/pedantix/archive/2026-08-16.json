@@ -11,13 +11,21 @@
       "Première lettre : K"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "volcan de subduction de la ceinture de feu péri-Pacifique, Indonésie",
+      "Volcan en éruption",
+      "Volcan de subduction",
+      "Volcan de l'océan Indien"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, Krakatau ou Gunung Krakatau en indonésien et en javanais, est un volcan de subduction du détroit de la Sonde, entre Sumatra et Java (Indonésie), dont les éruptions sont à forte dominante explosive."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le Krakatoa, Krakatau ou Gunung Krakatau en indonésien et en javanais, est un volcan de subduction du détroit de la Sonde, entre Sumatra et Java (Indonésie), dont les éruptions sont à forte dominante explosive.",
+  "categories": [
+    "volcan de subduction de la ceinture de feu péri-Pacifique, Indonésie",
+    "Volcan en éruption",
+    "Volcan de subduction",
+    "Volcan de l'océan Indien"
+  ],
   "generated_at": "2026-08-17T22:16:52.984184+00:00"
 }

@@ -11,15 +11,21 @@
       "Premières lettres : S · R · R"
     ],
     "level2": [
-      "boxeur américain"
+      "boxeur américain",
+      "Boxeur américain",
+      "Champion du monde de boxe professionnelle",
+      "Sportif afro-américain"
     ],
     "level3": [
-      "Walker Smith Jr."
+      "Walker Smith Jr. dit ___, né le 3 mai 1921 à Ailey (Géorgie) et mort le 12 avril 1989 à Culver City (Californie), est un boxeur américain professionnel et acteur s'étant illustré entre les années 1940 et les années 1960, et souvent cité à ce titre parmi les plus illustres pugilistes de l'histoire."
     ]
   },
-  "extract": "Walker Smith Jr.",
+  "extract": "Walker Smith Jr. dit Sugar Ray Robinson, né le 3 mai 1921 à Ailey (Géorgie) et mort le 12 avril 1989 à Culver City (Californie), est un boxeur américain professionnel et acteur s'étant illustré entre les années 1940 et les années 1960, et souvent cité à ce titre parmi les plus illustres pugilistes de l'histoire.",
   "categories": [
-    "boxeur américain"
+    "boxeur américain",
+    "Boxeur américain",
+    "Champion du monde de boxe professionnelle",
+    "Sportif afro-américain"
   ],
   "generated_at": "2026-12-06T23:21:01.443990+00:00"
 }

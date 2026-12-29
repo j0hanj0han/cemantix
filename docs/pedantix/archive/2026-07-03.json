@@ -11,13 +11,15 @@
       "Premières lettres : P · D · F"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "instrument financier qui est soutenu par des valeurs économiques réelles"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Un ___ ___ ou contrat ___ ou encore derivative product est un instrument ___ :dont la valeur fluctue en fonction de l'évolution du taux ou du prix d'un autre ___ appelé sous-jacent ;\nqui requiert peu ou pas de placement initial ;\ndont le règlement s'effectue à une date future."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Un produit dérivé ou contrat dérivé ou encore derivative product est un instrument financier :dont la valeur fluctue en fonction de l'évolution du taux ou du prix d'un autre produit appelé sous-jacent ;\nqui requiert peu ou pas de placement initial ;\ndont le règlement s'effectue à une date future.",
+  "categories": [
+    "instrument financier qui est soutenu par des valeurs économiques réelles"
+  ],
   "generated_at": "2026-07-04T22:16:40.037806+00:00"
 }

@@ -11,13 +11,15 @@
       "Premières lettres : S · A"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "sport de neige"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un ensemble de disciplines du ski qui se pratiquent dans un contexte de loisirs ou de compétition."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le ski alpin est un ensemble de disciplines du ski qui se pratiquent dans un contexte de loisirs ou de compétition.",
+  "categories": [
+    "sport de neige"
+  ],
   "generated_at": "2026-08-12T22:21:18.341534+00:00"
 }

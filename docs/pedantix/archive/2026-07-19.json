@@ -11,13 +11,19 @@
       "Première lettre : P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "région dans la partie méridionale de l'Amérique du Sud",
+      "Population de 2001 en infobox",
+      "Frontière entre l'Argentine et le Chili"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___, également appelée « le Grand Sud », est une région géographique appartenant au cône Sud située dans la partie méridionale de l'Amérique du Sud et partagée entre une ___ chilienne à l'ouest et une ___ argentine à l'est."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La Patagonie, également appelée « le Grand Sud », est une région géographique appartenant au cône Sud située dans la partie méridionale de l'Amérique du Sud et partagée entre une Patagonie chilienne à l'ouest et une Patagonie argentine à l'est.",
+  "categories": [
+    "région dans la partie méridionale de l'Amérique du Sud",
+    "Population de 2001 en infobox",
+    "Frontière entre l'Argentine et le Chili"
+  ],
   "generated_at": "2026-07-20T22:17:38.045573+00:00"
 }

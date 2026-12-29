@@ -11,13 +11,21 @@
       "Premières lettres : M · ("
     ],
     "level2": [
-      "Catégories non disponibles"
+      "ancienne capitale de l'Égypte antique",
+      "Index égyptologique",
+      "Patrimoine mondial en Égypte",
+      "Ville d'Égypte antique"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___ est une ville antique, capitale du premier nome de Basse-Égypte, le nome de la Muraille blanche."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Memphis est une ville antique, capitale du premier nome de Basse-Égypte, le nome de la Muraille blanche.",
+  "categories": [
+    "ancienne capitale de l'Égypte antique",
+    "Index égyptologique",
+    "Patrimoine mondial en Égypte",
+    "Ville d'Égypte antique"
+  ],
   "generated_at": "2026-08-24T22:19:32.497838+00:00"
 }

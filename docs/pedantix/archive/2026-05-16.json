@@ -11,13 +11,17 @@
       "Première lettre : B"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "élément chimique de numéro atomique 83 et de symbole Bi",
+      "Écotoxicologie"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est l'élément chimique de numéro atomique 83, de symbole Bi."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le bismuth est l'élément chimique de numéro atomique 83, de symbole Bi.",
+  "categories": [
+    "élément chimique de numéro atomique 83 et de symbole Bi",
+    "Écotoxicologie"
+  ],
   "generated_at": "2026-05-17T22:17:46.491490+00:00"
 }

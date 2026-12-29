@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from core import _session
+from core import _session, _WIKI_UA
 
 BASE_URL = "https://pedantix.certitudes.org"
 WIKI_API = "https://fr.wikipedia.org/w/api.php"
@@ -384,7 +384,7 @@ class PedantixSolver:
 # ── Wikipédia ──────────────────────────────────────────────────────────────────
 
 _wiki = requests.Session()
-_wiki.headers["User-Agent"] = "PedantixSolver/1.0 (python-requests)"
+_wiki.headers["User-Agent"] = _WIKI_UA   # policy Wikimedia : sans UA identifiant + contact → 429
 
 
 def wikipedia_titles(query: str, limit: int = 20) -> list[str]:
@@ -408,7 +408,7 @@ def wikipedia_slug(title: str) -> str:
     """Slug canonique de l'article (suit les redirections), repli sur titre_avec_underscores."""
     fallback = title.replace(" ", "_")
     try:
-        resp = _session.get(f"https://fr.wikipedia.org/api/rest_v1/page/summary/{fallback}", timeout=15)
+        resp = _wiki.get(f"https://fr.wikipedia.org/api/rest_v1/page/summary/{fallback}", timeout=15)
         if resp.status_code == 200:
             return resp.json().get("titles", {}).get("canonical") or fallback
     except Exception:

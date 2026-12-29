@@ -11,13 +11,21 @@
       "Premières lettres : P · M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "œuvre d'art sur un mur ou un plafond",
+      "Arts pluridisciplinaires",
+      "Mouvement artistique",
+      "Revêtement immobilier"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est une ___ monumentale dont le support est un mur intérieur ou extérieur, une voûte ou un plafond, par opposition à la ___ de chevalet qui est transportable."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La peinture murale est une peinture monumentale dont le support est un mur intérieur ou extérieur, une voûte ou un plafond, par opposition à la peinture de chevalet qui est transportable.",
+  "categories": [
+    "œuvre d'art sur un mur ou un plafond",
+    "Arts pluridisciplinaires",
+    "Mouvement artistique",
+    "Revêtement immobilier"
+  ],
   "generated_at": "2026-08-14T22:15:34.001469+00:00"
 }

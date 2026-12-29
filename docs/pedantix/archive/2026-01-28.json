@@ -11,13 +11,15 @@
       "Première lettre : B"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "type de blessure de la peau ou de la chair"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Une ___ est une destruction partielle ou totale pouvant concerner la peau, les parties molles des tissus, ou même les os."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Une brûlure est une destruction partielle ou totale pouvant concerner la peau, les parties molles des tissus, ou même les os.",
+  "categories": [
+    "type de blessure de la peau ou de la chair"
+  ],
   "generated_at": "2026-04-28T22:16:26.464463+00:00"
 }

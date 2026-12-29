@@ -11,13 +11,19 @@
       "Premières lettres : P · F"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "collectivité d'outre-mer française dans l'océan Pacifique de cinq archipels regroupant 118 îles dont 76 sont habitées",
+      "Population de 2022 en infobox",
+      "Éponyme d'un objet céleste"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est une collectivité d'outre-mer au sein de la République ___, composée de cinq archipels regroupant 118 îles dont 76 sont habitées : l'archipel de la Société avec les îles du Vent et les îles Sous-le-Vent, l'archipel des Tuamotu, l'archipel des Gambier, les îles Australes et l'archipel des Marquises."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La Polynésie française est une collectivité d'outre-mer au sein de la République française, composée de cinq archipels regroupant 118 îles dont 76 sont habitées : l'archipel de la Société avec les îles du Vent et les îles Sous-le-Vent, l'archipel des Tuamotu, l'archipel des Gambier, les îles Australes et l'archipel des Marquises.",
+  "categories": [
+    "collectivité d'outre-mer française dans l'océan Pacifique de cinq archipels regroupant 118 îles dont 76 sont habitées",
+    "Population de 2022 en infobox",
+    "Éponyme d'un objet céleste"
+  ],
   "generated_at": "2026-04-28T22:16:24.599089+00:00"
 }

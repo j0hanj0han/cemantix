@@ -11,13 +11,21 @@
       "Premières lettres : G · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "espèce de mammifères",
+      "Taxobox utilisant une classification non précisée",
+      "Taxobox début par provenance de l'image - A",
+      "Statut UICN Vulnérable"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, communément appelé ___ et parfois ___ macrocéphale, est une espèce de cétacés à dents de la famille des physétéridés et unique représentant actuel de son genre, Physeter."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le Grand cachalot, communément appelé cachalot et parfois cachalot macrocéphale, est une espèce de cétacés à dents de la famille des physétéridés et unique représentant actuel de son genre, Physeter.",
+  "categories": [
+    "espèce de mammifères",
+    "Taxobox utilisant une classification non précisée",
+    "Taxobox début par provenance de l'image - A",
+    "Statut UICN Vulnérable"
+  ],
   "generated_at": "2026-12-12T01:39:17.241100+00:00"
 }

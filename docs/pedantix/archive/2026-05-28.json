@@ -11,13 +11,21 @@
       "Premières lettres : E · S"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "explorateur anglo-irlandais",
+      "Knight Bachelor",
+      "Navigateur britannique du XXe siècle",
+      "Explorateur britannique du XXe siècle"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, né le 15 février 1874 à Kilkea en Irlande et mort le 5 janvier 1922 sur l'île de la Géorgie du Sud, est un explorateur anglo-irlandais, considéré comme l'une des principales figures de l'âge héroïque de l'exploration en Antarctique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Ernest Shackleton, né le 15 février 1874 à Kilkea en Irlande et mort le 5 janvier 1922 sur l'île de la Géorgie du Sud, est un explorateur anglo-irlandais, considéré comme l'une des principales figures de l'âge héroïque de l'exploration en Antarctique.",
+  "categories": [
+    "explorateur anglo-irlandais",
+    "Knight Bachelor",
+    "Navigateur britannique du XXe siècle",
+    "Explorateur britannique du XXe siècle"
+  ],
   "generated_at": "2026-05-29T22:17:48.120300+00:00"
 }

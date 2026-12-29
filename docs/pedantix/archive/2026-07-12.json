@@ -11,13 +11,19 @@
       "Premières lettres : G · ("
     ],
     "level2": [
-      "Catégories non disponibles"
+      "roche sédimentaire détritique issue de l’agrégation de grains majoritairement de la taille des grains de sables",
+      "Grès",
+      "Type de sol viticole"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est une roche sédimentaire détritique majoritairement sableuse, issue de l’agrégation de grains de taille et consolidée lors de la diagenèse."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le grès est une roche sédimentaire détritique majoritairement sableuse, issue de l’agrégation de grains de taille et consolidée lors de la diagenèse.",
+  "categories": [
+    "roche sédimentaire détritique issue de l’agrégation de grains majoritairement de la taille des grains de sables",
+    "Grès",
+    "Type de sol viticole"
+  ],
   "generated_at": "2026-07-13T22:16:50.561781+00:00"
 }

@@ -11,13 +11,21 @@
       "Premières lettres : B · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "bataille au cours de la conquête normande de l'Angleterre, 1066",
+      "Conquête normande de l'Angleterre",
+      "Bataille de Guillaume le Conquérant",
+      "Bataille des Normands"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ se déroule au cours de la conquête normande de l'Angleterre le 14 octobre 1066 à une dizaine de kilomètres au nord-ouest de la ville ___, dans le Sussex de l'Est."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La bataille d'Hastings se déroule au cours de la conquête normande de l'Angleterre le 14 octobre 1066 à une dizaine de kilomètres au nord-ouest de la ville d'Hastings, dans le Sussex de l'Est.",
+  "categories": [
+    "bataille au cours de la conquête normande de l'Angleterre, 1066",
+    "Conquête normande de l'Angleterre",
+    "Bataille de Guillaume le Conquérant",
+    "Bataille des Normands"
+  ],
   "generated_at": "2026-08-27T22:15:42.839270+00:00"
 }

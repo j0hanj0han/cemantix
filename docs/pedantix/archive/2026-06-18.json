@@ -11,13 +11,21 @@
       "Première lettre : C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "courant d'air rapide",
+      "Circulation atmosphérique",
+      "Météorologie aéronautique",
+      "Vent"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Un ___ ou courant d'altitude, aussi couramment désigné par sa dénomination anglophone de jet stream, est un courant d'air rapide et confiné que l'on trouve dans l'atmosphère de certaines planètes telles que la Terre."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Un courant-jet ou courant d'altitude, aussi couramment désigné par sa dénomination anglophone de jet stream, est un courant d'air rapide et confiné que l'on trouve dans l'atmosphère de certaines planètes telles que la Terre.",
+  "categories": [
+    "courant d'air rapide",
+    "Circulation atmosphérique",
+    "Météorologie aéronautique",
+    "Vent"
+  ],
   "generated_at": "2026-06-19T22:15:33.443246+00:00"
 }

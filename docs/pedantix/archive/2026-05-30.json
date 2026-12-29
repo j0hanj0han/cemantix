@@ -11,13 +11,15 @@
       "Première lettre : D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "maladie infectieuse contagieuse"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est une maladie infectieuse contagieuse due à Corynebacterium diphtheriae ou bacille de Löffler-Klebs, susceptible de produire une toxine touchant d'abord les voies respiratoires supérieures, puis le cœur et le système nerveux périphérique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La diphtérie est une maladie infectieuse contagieuse due à Corynebacterium diphtheriae ou bacille de Löffler-Klebs, susceptible de produire une toxine touchant d'abord les voies respiratoires supérieures, puis le cœur et le système nerveux périphérique.",
+  "categories": [
+    "maladie infectieuse contagieuse"
+  ],
   "generated_at": "2026-05-31T22:21:48.780424+00:00"
 }

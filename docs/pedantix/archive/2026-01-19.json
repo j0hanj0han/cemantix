@@ -11,13 +11,21 @@
       "Première lettre : V"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "État mélanésien composé de 83 îles, indépendant depuis 1980",
+      "Arc volcanique insulaire",
+      "Ceinture de feu du Pacifique",
+      "Pays membre du Commonwealth"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, en forme longue la république de ___ ou république du ___, est un pays situé en mer de Corail et faisant partie de la Mélanésie."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le Vanuatu, en forme longue la république de Vanuatu ou république du Vanuatu, est un pays situé en mer de Corail et faisant partie de la Mélanésie.",
+  "categories": [
+    "État mélanésien composé de 83 îles, indépendant depuis 1980",
+    "Arc volcanique insulaire",
+    "Ceinture de feu du Pacifique",
+    "Pays membre du Commonwealth"
+  ],
   "generated_at": "2026-04-28T22:16:28.382825+00:00"
 }

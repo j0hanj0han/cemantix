@@ -11,13 +11,21 @@
       "Première lettre : V"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "fleuve de Russie",
+      "Accessibilité : Graphique timeline sans alternative",
+      "Système hydrologique de la Volga",
+      "Cours d'eau dans l'oblast de Kostroma"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est le plus long fleuve d'Europe."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La Volga est le plus long fleuve d'Europe.",
+  "categories": [
+    "fleuve de Russie",
+    "Accessibilité : Graphique timeline sans alternative",
+    "Système hydrologique de la Volga",
+    "Cours d'eau dans l'oblast de Kostroma"
+  ],
   "generated_at": "2026-11-26T23:18:56.851290+00:00"
 }

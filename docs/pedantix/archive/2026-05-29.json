@@ -11,13 +11,15 @@
       "Premières lettres : S · P"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "prévention de maladies et promotion de la santé par des efforts organisés"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est « l'étude, d'une part, des déterminants physiques, psychosociaux et socioculturels de la ___ de la population, et, d'autre part, des actions en vue d'améliorer la ___ de la population »."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La santé publique est « l'étude, d'une part, des déterminants physiques, psychosociaux et socioculturels de la santé de la population, et, d'autre part, des actions en vue d'améliorer la santé de la population ».",
+  "categories": [
+    "prévention de maladies et promotion de la santé par des efforts organisés"
+  ],
   "generated_at": "2026-05-30T22:15:38.770400+00:00"
 }

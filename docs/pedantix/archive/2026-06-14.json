@@ -11,13 +11,15 @@
       "Premières lettres : C · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "civilisation antique"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ ou ___ punique est une ancienne ___ située dans le bassin méditerranéen et à l'origine de l'une des plus grandes puissances commerciales, maritimes, culturelles et militaires de cette région dans l'Antiquité."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La civilisation carthaginoise ou civilisation punique est une ancienne civilisation située dans le bassin méditerranéen et à l'origine de l'une des plus grandes puissances commerciales, maritimes, culturelles et militaires de cette région dans l'Antiquité.",
+  "categories": [
+    "civilisation antique"
+  ],
   "generated_at": "2026-06-15T22:20:30.716435+00:00"
 }

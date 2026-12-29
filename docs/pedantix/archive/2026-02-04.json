@@ -11,13 +11,19 @@
       "Première lettre : K"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "unité SI de mesure de masse",
+      "Unité SI de base",
+      "Unité de masse"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, dont le symbole est kg, est l'unité de base de masse dans le Système international d'unités (SI)."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le kilogramme, dont le symbole est kg, est l'unité de base de masse dans le Système international d'unités (SI).",
+  "categories": [
+    "unité SI de mesure de masse",
+    "Unité SI de base",
+    "Unité de masse"
+  ],
   "generated_at": "2026-04-28T22:16:24.831619+00:00"
 }

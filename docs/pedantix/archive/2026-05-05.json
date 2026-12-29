@@ -11,13 +11,21 @@
       "Premières lettres : J · D"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "peintre français du mouvement néo-classique (1748-1825)",
+      "Peintre français du XVIIIe siècle",
+      "Peintre français du XIXe siècle",
+      "Peintre néo-classique français"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, né le 30 août 1748 à Paris et mort le 29 décembre 1825 à Bruxelles, est un peintre et conventionnel français."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Jacques-Louis David, né le 30 août 1748 à Paris et mort le 29 décembre 1825 à Bruxelles, est un peintre et conventionnel français.",
+  "categories": [
+    "peintre français du mouvement néo-classique (1748-1825)",
+    "Peintre français du XVIIIe siècle",
+    "Peintre français du XIXe siècle",
+    "Peintre néo-classique français"
+  ],
   "generated_at": "2026-05-06T22:16:21.002692+00:00"
 }

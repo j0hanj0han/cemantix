@@ -11,13 +11,21 @@
       "Premières lettres : C · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "modification durable des paramètres statistiques du climat de la Terre",
+      "Thermodynamique atmosphérique",
+      "Effet de serre",
+      "Catastrophe environnementale"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___, également nommé réchauffement ___ ou plus rarement dérèglement ___, est l'effet de l'augmentation rapide de la température moyenne de la surface terrestre en cours aux XXe et XXIe siècles ainsi que, plus généralement, la modification des régimes météorologiques à grande échelle qui en résulte."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le changement climatique, également nommé réchauffement climatique ou plus rarement dérèglement climatique, est l'effet de l'augmentation rapide de la température moyenne de la surface terrestre en cours aux XXe et XXIe siècles ainsi que, plus généralement, la modification des régimes météorologiques à grande échelle qui en résulte.",
+  "categories": [
+    "modification durable des paramètres statistiques du climat de la Terre",
+    "Thermodynamique atmosphérique",
+    "Effet de serre",
+    "Catastrophe environnementale"
+  ],
   "generated_at": "2026-08-26T22:20:52.754501+00:00"
 }

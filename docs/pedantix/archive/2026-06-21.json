@@ -11,13 +11,21 @@
       "Première lettre : R"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "période historique de la péninsule Ibérique",
+      "Conflit militaire géolocalisable sans coordonnées paramétrées",
+      "Événement militaire",
+      "Histoire du catholicisme en Espagne"
     ],
     "level3": [
-      "Extrait non disponible"
+      "La ___ est une succession de conflits entre les royaumes chrétiens du Nord de l'Espagne et les territoires musulmans d'Al-Andalus."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "La Reconquista est une succession de conflits entre les royaumes chrétiens du Nord de l'Espagne et les territoires musulmans d'Al-Andalus.",
+  "categories": [
+    "période historique de la péninsule Ibérique",
+    "Conflit militaire géolocalisable sans coordonnées paramétrées",
+    "Événement militaire",
+    "Histoire du catholicisme en Espagne"
+  ],
   "generated_at": "2026-06-22T22:15:45.000440+00:00"
 }

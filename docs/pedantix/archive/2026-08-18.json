@@ -11,13 +11,21 @@
       "Premières lettres : S · W"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "joueuse de tennis américaine",
+      "Joueuse américaine de tennis",
+      "Championne de tennis titrée en Grand Chelem (simple)",
+      "Championne de tennis titrée en Grand Chelem (double dames)"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, née le 26 septembre 1981 à Saginaw, est une joueuse de tennis américaine."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Serena Williams, née le 26 septembre 1981 à Saginaw, est une joueuse de tennis américaine.",
+  "categories": [
+    "joueuse de tennis américaine",
+    "Joueuse américaine de tennis",
+    "Championne de tennis titrée en Grand Chelem (simple)",
+    "Championne de tennis titrée en Grand Chelem (double dames)"
+  ],
   "generated_at": "2026-08-19T22:21:41.004456+00:00"
 }

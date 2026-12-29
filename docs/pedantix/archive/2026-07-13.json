@@ -11,13 +11,15 @@
       "Premières lettres : R · D · M"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "État grec antique situé au nord de la Grèce antique"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Le ___ est un ___ de la Grèce antique, correspondant avant son expansion principalement à la ___ grecque actuelle."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Le royaume de Macédoine est un royaume de la Grèce antique, correspondant avant son expansion principalement à la Macédoine grecque actuelle.",
+  "categories": [
+    "État grec antique situé au nord de la Grèce antique"
+  ],
   "generated_at": "2026-07-14T22:17:16.666058+00:00"
 }

@@ -11,13 +11,21 @@
       "Première lettre : I"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "ensemble d'institutions créées par l'Église catholique romaine dans le but de combattre l'hérésie",
+      "Répression contre l'athéisme",
+      "Répression du protestantisme",
+      "Relations entre juifs et chrétiens"
     ],
     "level3": [
-      "Extrait non disponible"
+      "L’___ est une juridiction spécialisée créée au XIIe siècle par l'Église catholique et relevant du droit canonique."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "L’Inquisition est une juridiction spécialisée créée au XIIe siècle par l'Église catholique et relevant du droit canonique.",
+  "categories": [
+    "ensemble d'institutions créées par l'Église catholique romaine dans le but de combattre l'hérésie",
+    "Répression contre l'athéisme",
+    "Répression du protestantisme",
+    "Relations entre juifs et chrétiens"
+  ],
   "generated_at": "2026-08-05T22:15:42.672747+00:00"
 }

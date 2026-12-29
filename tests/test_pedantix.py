@@ -168,6 +168,59 @@ class ArchiveRepairTests(unittest.TestCase):
         self.assertEqual(fixed["generated_at"], "2026-11-16T11:05:00+00:00")   # heure d'origine gardée
         self.assertFalse((self.archive / "2026-11-18.json").exists())         # puzzle en cours ignoré
 
+    def test_fill_missing_hints(self):
+        self.write("2026-11-15", 1647, "Volga")                       # indices manquants
+        (self.archive.parent / "solution.json").write_text(json.dumps({"puzzle_num": 1647, "word": "Volga"}))
+        full = {"level1": ["a"], "level2": ["Fleuve"], "level3": ["La ___ est un fleuve."],
+                "extract": "La Volga est un fleuve.", "categories": ["Fleuve"]}
+        with mock.patch.object(px, "build_hints", return_value=full):
+            self.assertEqual(px.fill_missing_hints(), 1)
+            self.assertEqual(px.fill_missing_hints(), 0)              # idempotent
+        entry = self.read("2026-11-15")
+        self.assertEqual(entry["hints"]["level2"], ["Fleuve"])
+        self.assertEqual(entry["generated_at"], "2026-11-01T00:00:00+00:00")
+        solution = json.loads((self.archive.parent / "solution.json").read_text())
+        self.assertEqual(solution["extract"], "La Volga est un fleuve.")
+
+    def test_fill_missing_hints_keeps_archive_when_wikipedia_is_down(self):
+        self.write("2026-11-15", 1647, "Volga")
+        empty = {"level1": ["a"], "level2": [], "level3": [], "extract": "", "categories": []}
+        with mock.patch.object(px, "build_hints", return_value=empty):
+            self.assertEqual(px.fill_missing_hints(), 0)
+        self.assertNotIn("hints", self.read("2026-11-15"))
+
+
+class WikipediaTests(unittest.TestCase):
+    @staticmethod
+    def response(status, data=None):
+        return mock.Mock(status_code=status, json=mock.Mock(return_value=data or {}))
+
+    def test_identified_user_agent_and_retry(self):
+        with mock.patch.object(px._session, "get", side_effect=[self.response(429), self.response(200)]) as get, \
+                mock.patch.object(px.time, "sleep"):
+            self.assertEqual(px._wiki_get("https://fr.wikipedia.org/x").status_code, 200)
+        self.assertEqual(get.call_count, 2)
+        for call in get.call_args_list:
+            self.assertIn("solution-du-jour.fr", call.kwargs["headers"]["User-Agent"])
+
+    def test_first_sentence_not_cut_on_abbreviation(self):
+        text = "Walker Smith Jr. dit Sugar Ray Robinson, né le 3 mai 1921 à Ailey, est un boxeur américain. Il meurt en 1989."
+        self.assertEqual(px._first_sentence(text),
+                         "Walker Smith Jr. dit Sugar Ray Robinson, né le 3 mai 1921 à Ailey, est un boxeur américain.")
+        self.assertEqual(px._first_sentence("Trop court."), "Trop court.")
+        self.assertEqual(px._first_sentence(""), "")
+
+
+class HintLevelsTests(unittest.TestCase):
+    def test_empty_levels_are_hidden(self):
+        l1, l2, l3 = px._hints_html({"level1": ["2 mots"], "level2": ["Catégories non disponibles"],
+                                     "level3": ["Extrait ___"]})
+        card = px._hint_levels_card([("N1", "", l1), ("N2", "", l2), ("N3", "", l3)], "Intro", mode="plain")
+        self.assertIn("N3", card)
+        self.assertNotIn("N2", card)
+        self.assertNotIn("non disponible", card)
+        self.assertEqual(px._hint_levels_card([("N1", "", l1), ("N2", "", ""), ("N3", "", "")], "", mode="plain"), "")
+
 
 if __name__ == "__main__":
     unittest.main()

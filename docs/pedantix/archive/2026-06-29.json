@@ -11,13 +11,21 @@
       "Premières lettres : S · R"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "période de l'histoire de la Chine",
+      "IVe siècle",
+      "Ve siècle",
+      "Histoire de la Chine"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Les ___, nommés par les Chinois ___ pays/___ des Cinq barbares, sont un ensemble de ___ à la durée de vie très courte qui ont été fondés en Chine du Nord de 304 à 439, entre la retraite de la dynastie Jin vers le Sud et l’établissement de la dynastie des Wei du Nord, qui marque le passage dans la période des dynasties du Nord et du Sud (420-589)."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Les Seize Royaumes, nommés par les Chinois seize pays/royaumes des Cinq barbares, sont un ensemble de royaumes à la durée de vie très courte qui ont été fondés en Chine du Nord de 304 à 439, entre la retraite de la dynastie Jin vers le Sud et l’établissement de la dynastie des Wei du Nord, qui marque le passage dans la période des dynasties du Nord et du Sud (420-589).",
+  "categories": [
+    "période de l'histoire de la Chine",
+    "IVe siècle",
+    "Ve siècle",
+    "Histoire de la Chine"
+  ],
   "generated_at": "2026-06-30T22:17:55.564539+00:00"
 }

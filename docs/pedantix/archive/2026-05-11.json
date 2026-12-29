@@ -11,13 +11,21 @@
       "Premières lettres : M · D · R"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "avocat, homme d'État et révolutionnaire français",
+      "Naissance en mai 1758",
+      "Naissance à Arras",
+      "Élève du lycée Louis-le-Grand"
     ],
     "level3": [
-      "Extrait non disponible"
+      "___, ou ___ ___, est un avocat et homme politique français né le 6 mai 1758 à Arras et mort guillotiné le 28 juillet 1794 à Paris, place de la Révolution."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Maximilien de Robespierre, ou Maximilien Robespierre, est un avocat et homme politique français né le 6 mai 1758 à Arras et mort guillotiné le 28 juillet 1794 à Paris, place de la Révolution.",
+  "categories": [
+    "avocat, homme d'État et révolutionnaire français",
+    "Naissance en mai 1758",
+    "Naissance à Arras",
+    "Élève du lycée Louis-le-Grand"
+  ],
   "generated_at": "2026-05-12T22:15:51.815427+00:00"
 }

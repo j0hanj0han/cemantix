@@ -11,14 +11,16 @@ Génère :
 
 import json
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from html import escape as _html_escape
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 from core import (
     date_strip_html,
     page_shell,
-    SITE_URL, DOCS_DIR, PARIS_TZ, _session, date_fr, date_fr_short, atomic_write,
+    SITE_URL, DOCS_DIR, PARIS_TZ, _session, _WIKI_UA, date_fr, date_fr_short, atomic_write,
     load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
@@ -110,21 +112,42 @@ def _get_page(article_slug: str) -> dict | None:
     return None
 
 
+def _wiki_get(url: str, attempts: int = 3):
+    """GET Wikipédia avec User-Agent identifié (sans lui : 403/429) et reprise sur blocage passager."""
+    resp = None
+    for attempt in range(attempts):
+        resp = _session.get(url, headers={"User-Agent": _WIKI_UA}, timeout=10)
+        if resp.status_code not in (403, 429, 500, 502, 503, 504):
+            break
+        if attempt + 1 < attempts:
+            time.sleep(2 * (attempt + 1))
+    if resp.status_code != 200:
+        print(f"   ⚠ Wikipedia HTTP {resp.status_code} : {url}")
+    return resp
+
+
+def _first_sentence(text: str, min_len: int = 60) -> str:
+    """Première phrase, prolongée si elle est trop courte (« Walker Smith Jr. », « né en 382 av. »)."""
+    end = 0
+    while end < min_len:
+        idx = text.find(". ", end)
+        if idx == -1:
+            return text[:400]
+        end = idx + 1
+    return text[:end]
+
+
 def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
     """Retourne (extrait, tags_descriptifs) depuis l'API Wikipedia FR."""
     extract = ""
     categories = []
+    url_slug = quote(unquote(slug), safe="")   # « AC/DC », « Qui ? » : sinon 404
     try:
-        resp = _session.get(
-            f"https://fr.wikipedia.org/api/rest_v1/page/summary/{slug}",
-            timeout=10,
-        )
+        resp = _wiki_get(f"https://fr.wikipedia.org/api/rest_v1/page/summary/{url_slug}")
         if resp.status_code == 200:
             data = resp.json()
             raw = data.get("extract", "").strip()
-            if raw:
-                idx = raw.find(". ")
-                extract = raw[:idx + 1] if idx != -1 else raw[:400]
+            extract = _first_sentence(raw)
             # La description courte est un bon indice de niveau 2
             description = data.get("description", "").strip()
             if description and description.lower() != slug.lower():
@@ -135,10 +158,9 @@ def fetch_wikipedia_data(slug: str) -> tuple[str, list[str]]:
     # Catégories via parse (moins de maintenance que query/categories)
     if len(categories) < 3:
         try:
-            resp2 = _session.get(
-                f"https://fr.wikipedia.org/w/api.php?action=parse&page={slug}"
-                f"&prop=categories&format=json",
-                timeout=10,
+            resp2 = _wiki_get(
+                f"https://fr.wikipedia.org/w/api.php?action=parse&page={url_slug}"
+                f"&prop=categories&format=json&redirects=1"
             )
             if resp2.status_code == 200:
                 cats = resp2.json().get("parse", {}).get("categories", [])
@@ -208,7 +230,7 @@ def build_hints(title_display: str, title_slug: str) -> dict:
 
     extract, categories = fetch_wikipedia_data(title_slug)
 
-    level2 = categories if categories else ["Catégories non disponibles"]
+    level2 = categories   # vide si Wikipédia n'a pas répondu : le niveau n'est alors pas affiché
 
     if extract:
         masked = re.sub(re.escape(title_display), "___", extract, flags=re.IGNORECASE)
@@ -217,7 +239,7 @@ def build_hints(title_display: str, title_slug: str) -> dict:
                 masked = re.sub(re.escape(word), "___", masked, flags=re.IGNORECASE)
         level3 = [masked]
     else:
-        level3 = ["Extrait non disponible"]
+        level3 = []
 
     return {
         "level1": level1,
@@ -277,10 +299,16 @@ def generate_archive_json(today: date, data: dict) -> None:
 
 # ── Blocs HTML réutilisables ──────────────────────────────────────────────────
 
+# Textes que l'ancien code enregistrait quand Wikipédia ne répondait pas
+_EMPTY_HINTS = ("Catégories non disponibles", "Extrait non disponible")
+
+
 def _hints_html(hints: dict) -> tuple[str, str, str]:
     def items_html(items: list) -> str:
         tags = []
         for item in items:
+            if item in _EMPTY_HINTS:
+                continue
             safe = _html_escape(str(item))
             tags.append(f'<span class="hint-tag">{safe}</span>')
         return "".join(tags)
@@ -288,6 +316,23 @@ def _hints_html(hints: dict) -> tuple[str, str, str]:
         items_html(hints.get("level1", [])),
         items_html(hints.get("level2", [])),
         items_html(hints.get("level3", [])),
+    )
+
+
+def _hint_levels_card(levels: list[tuple[str, str, str]], intro: str, mode: str) -> str:
+    """Card « Indices progressifs » sans les niveaux vides. Le niveau 1 répète la card du
+    titre : seul, il ne justifie pas une card, qui est alors omise."""
+    filled = [lvl for lvl in levels if lvl[2]]
+    if len(filled) < 2:
+        return ""
+    return (
+        '\n    <div class="card">'
+        '\n      <h2>Indices progressifs</h2>'
+        '\n      <p class="fs-sm muted mb-4">'
+        f'\n        {intro}'
+        '\n      </p>'
+        f'\n{hint_levels_html(filled, mode=mode)}'
+        '\n    </div>\n'
     )
 
 
@@ -390,15 +435,15 @@ def generate_archive_html(
     og_img = og_image_url("pedantix", d)
     date_display = date_fr(d)
     hints_l1, hints_l2, hints_l3 = _hints_html(hints)
-    hints_l1, hints_l2, hints_l3 = _hints_html(hints)
     title_card = _title_hints_card_html(title_display, puzzle_num, date_display, reveal=True)
     wiki_url = f"https://fr.wikipedia.org/wiki/{title_slug}"
-    hint_levels = hint_levels_html(
+    hint_levels_card = _hint_levels_card(
         [
             ("Niveau 1 — Métadonnées du titre", "Informations générales sur le titre de l'article :", hints_l1),
             ("Niveau 2 — Catégories Wikipedia", "L'article appartenait aux catégories :", hints_l2),
             ("Niveau 3 — Extrait Wikipedia", "Premier extrait de l'article (titre masqué) :", hints_l3),
         ],
+        "Les indices qui accompagnaient ce puzzle, en clair.",
         mode="plain",
     )
     solution_box = solution_box_html(title_display, reveal=True)
@@ -493,15 +538,7 @@ def generate_archive_html(
         {f'<span class="fs-sm muted">{cats_html}</span>' if cats_html else ''}
       </p>
     </div>
-{title_card}
-    <div class="card">
-      <h2>Indices progressifs</h2>
-      <p class="fs-sm muted mb-4">
-        Les indices qui accompagnaient ce puzzle, en clair.
-      </p>
-{hint_levels}
-    </div>
-
+{title_card}{hint_levels_card}
     <div class="card">
       <h2>La solution du {date_display}</h2>
 {solution_box}
@@ -762,12 +799,13 @@ def generate_index_html(
     hints_l1, hints_l2, hints_l3 = _hints_html(hints)
     title_card = _title_hints_card_html(title_display, puzzle_num, date_display)
     wiki_url = f"https://fr.wikipedia.org/wiki/{title_slug}"
-    hint_levels = hint_levels_html(
+    hint_levels_card = _hint_levels_card(
         [
             ("&#127777; Niveau 1 — Métadonnées du titre", "Informations générales sur le titre de l'article :", hints_l1),
             ("&#128293; Niveau 2 — Catégories Wikipedia", "L'article appartient aux catégories :", hints_l2),
             ("&#128561; Niveau 3 — Extrait Wikipedia masqué", "Premier extrait de l'article (titre masqué) :", hints_l3),
         ],
+        "Déverrouillez les indices niveau par niveau. Chaque niveau est plus précis que le précédent.",
         mode="details",
     )
     solution_box = solution_box_html(title_display, reveal=False)
@@ -865,15 +903,7 @@ def generate_index_html(
         vous spoiler, puis la <strong>réponse complète</strong> si vous êtes bloqué.
       </p>
     </div>
-{title_card}
-    <div class="card">
-      <h2>Indices progressifs</h2>
-      <p class="fs-sm muted mb-4">
-        Déverrouillez les indices niveau par niveau. Chaque niveau est plus précis que le précédent.
-      </p>
-{hint_levels}
-    </div>
-
+{title_card}{hint_levels_card}
     <div class="card">
       <h2>La solution du {date_display}</h2>
 {solution_box}
@@ -976,6 +1006,7 @@ def _generate_all_html(
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────
 
+HINTS_REPAIR_LIMIT = 5   # archives aux indices manquants reprises max par run
 BACKFILL_LIMIT = 20   # archives écrites max par run (chacune coûte 2 appels Wikipédia)
 
 
@@ -1027,6 +1058,36 @@ def _sync_finished(finished: list[tuple[int, str, str]], active_num: int) -> int
         atomic_write(path, json.dumps(_archive_entry(num, slug, name, generated_at), ensure_ascii=False, indent=2))
         written += 1
     return written
+
+
+def fill_missing_hints(limit: int = HINTS_REPAIR_LIMIT, delay: float = 0.0) -> int:
+    """
+    Complète les archives dont les indices Wikipédia manquent (API indisponible ce jour-là),
+    les plus récentes d'abord, ainsi que solution.json s'il s'agit du même puzzle.
+    Retourne le nombre d'archives complétées.
+    """
+    missing = [e for e in load_all_archives() if not e.get("extract") or not e.get("categories")][:limit]
+    solution_path = PEDANTIX_DIR / "solution.json"
+    fixed = 0
+    for entry in missing:
+        name = entry.get("title_display") or entry["word"]
+        hints = build_hints(name, entry.get("title_slug") or name)
+        gained = (hints["extract"] and not entry.get("extract")) or (hints["categories"] and not entry.get("categories"))
+        if gained:
+            patch = {
+                "hints": {k: hints[k] for k in ("level1", "level2", "level3")},
+                "extract": hints["extract"], "categories": hints["categories"],
+            }
+            atomic_write(PEDANTIX_ARCHIVE / f"{entry['date']}.json",
+                         json.dumps({**entry, **patch}, ensure_ascii=False, indent=2))
+            if solution_path.exists():
+                solution = json.loads(solution_path.read_text(encoding="utf-8"))
+                if solution.get("puzzle_num") == entry["puzzle_num"]:
+                    atomic_write(solution_path, json.dumps({**solution, **patch}, ensure_ascii=False, indent=2))
+            fixed += 1
+            print(f"[Pédantix] 🔧 Indices complétés : #{entry['puzzle_num']} {name!r}")
+        time.sleep(delay)
+    return fixed
 
 
 def _redate_archives() -> int:
@@ -1099,8 +1160,6 @@ def run(today: date, model=None) -> dict | None:
     `model` : KeyedVectors déjà chargé (sinon le solveur le charge).
     Retourne le dict solution du puzzle en cours, ou None si non résolu.
     """
-    from urllib.parse import unquote
-
     PEDANTIX_DIR.mkdir(parents=True, exist_ok=True)
     PEDANTIX_ARCHIVE.mkdir(parents=True, exist_ok=True)
     _redate_archives()
@@ -1118,6 +1177,7 @@ def run(today: date, model=None) -> dict | None:
     written = _sync_finished(finished, active)
     if written:
         print(f"[Pédantix] ✅ {written} archive(s) écrite(s)")
+    fill_missing_hints()
 
     solution_path = PEDANTIX_DIR / "solution.json"
     if solution_path.exists():

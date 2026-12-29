@@ -11,13 +11,21 @@
       "Premières lettres : T · D · C"
     ],
     "level2": [
-      "Catégories non disponibles"
+      "récit d'événements comme produit de l'action d'un groupe occulte contrairement à l'évidence",
+      "Concept de psychologie",
+      "Psychologie sociale",
+      "Anti-intellectualisme"
     ],
     "level3": [
-      "Extrait non disponible"
+      "Une ___, ___iste, conspirationniste ou conjurationniste est une ___ qui explique un événement comme résultant majoritairement d'un ___, c'est-à-dire d'une action planifiée et dissimulée d'une ou plusieurs personnes en vue de nuire à une ou plusieurs autres personnes."
     ]
   },
-  "extract": "",
-  "categories": [],
+  "extract": "Une théorie du complot, complotiste, conspirationniste ou conjurationniste est une théorie qui explique un événement comme résultant majoritairement d'un complot, c'est-à-dire d'une action planifiée et dissimulée d'une ou plusieurs personnes en vue de nuire à une ou plusieurs autres personnes.",
+  "categories": [
+    "récit d'événements comme produit de l'action d'un groupe occulte contrairement à l'évidence",
+    "Concept de psychologie",
+    "Psychologie sociale",
+    "Anti-intellectualisme"
+  ],
   "generated_at": "2026-08-17T07:51:33.762448+00:00"
 }

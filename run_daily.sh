@@ -73,6 +73,9 @@ trap 'pkill -P "$WATCHDOG_PID" 2>/dev/null; kill "$WATCHDOG_PID" 2>/dev/null; tr
     "$PYTHON" -c "import generate as g; g.ping_daily_indexnow()" || echo "⚠️  ping IndexNow ignoré (voir erreur ci-dessus)"
   fi
 
+  # Sonde de publication (sans effet tant que .healthchecks_env n'existe pas)
+  bash "$SCRIPT_DIR/ping_healthchecks.sh" || true
+
   # Post Reddit (Cémantix uniquement — Sutom désactivé par défaut)
   "$PYTHON" reddit_post.py || echo "⚠️  Reddit post ignoré (voir erreur ci-dessus)"
 

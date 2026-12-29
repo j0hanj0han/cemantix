@@ -91,6 +91,21 @@ Ce workflow GitHub Actions échoue (donc e-mail) si l'archive Cémantix ou Sutom
 pas sur `main`. GitHub lance les workflows planifiés avec 7 h à plus de 24 h de retard : il est
 donc planifié toutes les 4 h, et vérifie la veille tant qu'il n'est pas 3 h du matin à Paris.
 
+### Sonde Healthchecks.io (`ping_healthchecks.sh`)
+
+À la fin de `run_daily.sh`, le Mac envoie un signal à Healthchecks.io si Cémantix et Sutom sont
+à jour. **Pas de signal à l'heure prévue = e-mail**, même si le Mac est éteint ou hors ligne.
+Si un des deux jeux est en retard, l'alerte part tout de suite. Le signal ne contient aucune donnée.
+
+Mise en place, une seule fois :
+
+1. Créer un compte gratuit sur https://healthchecks.io, puis un « check » : horaire **Cron**
+   `15 0 * * *`, fuseau `Europe/Paris`, délai de grâce (*Grace Time*) `1 hour 15 minutes`.
+2. Copier son adresse de ping et l'enregistrer sur le Mac de prod, à la racine du projet, dans
+   `.healthchecks_env` (jamais commité : le dépôt est public) :
+   `HEALTHCHECKS_URL=https://hc-ping.com/<identifiant>`
+3. Tester : `bash ping_healthchecks.sh` doit afficher « publication OK » et le check passer au vert.
+
 ---
 
 ## Fichiers impliqués
@@ -100,6 +115,8 @@ donc planifié toutes les 4 h, et vérifie la veille tant qu'il n'est pas 3 h du
 | `run_daily.sh` | Script exécuté par launchd (pull, generate.py, commit, push, IndexNow, Reddit) |
 | `io.cemantix.daily.plist` | Définition du job launchd, **versionnée dans le repo** — sert de référence |
 | `~/Library/LaunchAgents/io.cemantix.daily.plist` | Copie installée localement sur le Mac de prod (à tenir synchronisée avec celle du repo) |
+| `ping_healthchecks.sh` | Signal de publication vers Healthchecks.io, lancé par `run_daily.sh` |
+| `.healthchecks_env` | Adresse de la sonde, **locale, non versionnée** |
 | `run_daily.log` | Logs du script (stdout+stderr), **local, non versionné** (`.gitignore`) |
 | `venv/` | Environnement Python du projet, non versionné |
 

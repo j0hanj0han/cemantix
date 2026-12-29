@@ -209,7 +209,8 @@ def generate_archive_html(
     if next_date is not None:
         nav_next = f'<a class="nav-link" href="{next_date.isoformat()}">{date_fr(next_date)} &#8594;</a>'
     else:
-        nav_next = '<a class="nav-link" href="../">Dernier tirage &#8594;</a>'
+        # Pas de tirage plus récent : cette page est celle du dernier tirage.
+        nav_next = '<a class="nav-link" href="../">Prochain tirage &#8594;</a>'
 
     html = page_shell(
         date_strip=date_strip,
@@ -364,6 +365,8 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     """Génère docs/euromillions/archive/YYYY.html — récap de tous les tirages de l'année."""
     EM_ARCHIVE.mkdir(parents=True, exist_ok=True)
     count = len(entries)
+    # En janvier, la page démarre avec un seul tirage : « des tirages » plutôt que « des 1 tirages ».
+    draws_label = f"{count} tirages" if count > 1 else "tirages"
     stats = compute_em_stats(entries)
     top_balls_str = " · ".join(f"{b} ({c}×)" for b, c in stats["top_balls"][:5])
 
@@ -383,7 +386,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     html = page_shell(
         game='euromillions',
         head=f"""  <title>EuroMillions {year} — Tous les tirages et numéros gagnants</title>
-  <meta name="description" content="Liste complète des {count} tirages EuroMillions de {year} : numéros gagnants, étoiles et statistiques de l'année.">
+  <meta name="description" content="Liste complète des {draws_label} EuroMillions de {year} : numéros gagnants, étoiles et statistiques de l'année.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/{year}">
 {FEED_LINK_TAG}
@@ -392,7 +395,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
   <meta property="og:title" content="EuroMillions {year} — Tous les tirages">
-  <meta property="og:description" content="Les {count} tirages EuroMillions de {year} avec numéros gagnants et statistiques.">
+  <meta property="og:description" content="Les {draws_label} EuroMillions de {year} avec numéros gagnants et statistiques.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{EM_SITE_URL}/archive/{year}">
   <meta property="og:locale" content="fr_FR">
@@ -403,7 +406,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "EuroMillions {year} — Tous les tirages",
-    "description": "Liste complète des {count} tirages EuroMillions de {year} avec numéros gagnants.",
+    "description": "Liste complète des {draws_label} EuroMillions de {year} avec numéros gagnants.",
     "url": "{EM_SITE_URL}/archive/{year}",
     "isPartOf": {{"@type": "WebSite", "name": "Solutions du Jour", "url": "{SITE_URL}/"}}
   }}
@@ -439,7 +442,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     <div class="card">
       <h2>Tous les tirages EuroMillions de {year}</h2>
       <p>
-        Retrouvez les <strong>{count} tirages EuroMillions de {year}</strong> avec leurs numéros gagnants
+        Retrouvez les <strong>{draws_label} EuroMillions de {year}</strong> avec leurs numéros gagnants
         et étoiles. Boules les plus fréquentes de l'année : <strong>{top_balls_str}</strong>.
       </p>
       <div class="scroll-x">
@@ -489,13 +492,11 @@ def generate_archive_index(
     entries: list[dict],
     years: dict[str, list] | None = None,
     recent_limit: int = 50,
-    latest_date: str | None = None,
 ) -> None:
     """Génère docs/euromillions/archive/index.html, la page « derniers tirages ».
 
-    `entries` : tous les tirages, du plus récent au plus ancien, dernier tirage compris.
-    Le dernier tirage (`latest_date`) n'a pas encore de page d'archive : sa ligne renvoie
-    vers la page du dernier tirage (`../`).
+    `entries` : tous les tirages, du plus récent au plus ancien, dernier tirage compris
+    (il a sa page d'archive dès le soir du tirage).
     """
     EM_ARCHIVE.mkdir(parents=True, exist_ok=True)
 
@@ -505,7 +506,7 @@ def generate_archive_index(
 
     def row_html(i: int, e: dict) -> str:
         d = date.fromisoformat(e["date"])
-        href = "../" if e["date"] == latest_date else e["date"]
+        href = e["date"]
         # Espace demi-cadratin plutôt que « · » : la ligne tient sur 375 px sans défilement.
         balls_str = "&ensp;".join(str(b) for b in e["balls"])
         stars_str = "&ensp;".join(str(s) for s in e["stars"])
@@ -671,6 +672,14 @@ def generate_index_html(
     pub_iso = published_iso(draw_date, generated_at, 21, 30)
     og_img = og_image_url("euromillions", draw_date)
 
+    # Lien vers la page datée de ce tirage, générée juste avant (voir _generate_all_html).
+    archive_link = ""
+    if (EM_ARCHIVE / f"{date_str}.html").exists():
+        archive_link = (
+            '\n      <p class="mt-2 fs-sm">Page permanente de ce tirage : '
+            f'<a href="archive/{date_str}">résultats EuroMillions du {date_display}</a></p>'
+        )
+
     recent_archives_card = ""
     if recent_archives:
         def arch_item(e: dict) -> str:
@@ -805,7 +814,7 @@ def generate_index_html(
       <p>
         Retrouvez les <strong>résultats de l'EuroMillions du {date_display}</strong>.
         Les numéros sont affichés dans l'ordre croissant. Les tirages ont lieu le mardi et le vendredi soir.
-      </p>
+      </p>{archive_link}
     </div>
 
     {ticket_open("EuroMillions", draw_date)}
@@ -1600,11 +1609,13 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
     past_dates = [e["date"] for e in past_archives]
     facts = draw_history_facts(all_archives, "stars")
 
-    print(f"[EuroMillions] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
-    for i, entry in enumerate(past_archives):
+    # Le dernier tirage a sa page d'archive dès le soir du tirage : les recherches
+    # « euromillions <date> » tombent surtout le soir même et le lendemain.
+    print(f"[EuroMillions] Génération des pages HTML d'archive ({len(all_archives)} pages)…")
+    for i, entry in enumerate(all_archives):
         d = date.fromisoformat(entry["date"])
-        prev_date = date.fromisoformat(past_archives[i + 1]["date"]) if i + 1 < len(past_archives) else None
-        next_date = date.fromisoformat(past_archives[i - 1]["date"]) if i > 0 else None
+        prev_date = date.fromisoformat(all_archives[i + 1]["date"]) if i + 1 < len(all_archives) else None
+        next_date = date.fromisoformat(all_archives[i - 1]["date"]) if i > 0 else None
         generate_archive_html(
             d, entry["balls"], entry["stars"], prev_date, next_date,
             jackpot_amount=entry.get("jackpot_amount"),
@@ -1616,7 +1627,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
             date_strip=date_strip_html("euromillions", draw_str, past_dates, current=entry["date"]),
         )
 
-    years = group_by_year(past_archives)
+    years = group_by_year(all_archives)
     year_keys = list(years.keys())
     print(f"[EuroMillions] Génération des pages annuelles ({len(year_keys)} années)…")
     for i, y in enumerate(year_keys):
@@ -1625,7 +1636,7 @@ def _generate_all_html(draw_date: date, data: dict) -> None:
         generate_year_html(y, years[y], prev_y, next_y)
 
     print("[EuroMillions] Génération de docs/euromillions/archive/index.html…")
-    generate_archive_index(all_archives, years, recent_limit=50, latest_date=draw_str)
+    generate_archive_index(all_archives, years, recent_limit=50)
 
     print("[EuroMillions] Calcul des statistiques…")
     em_stats = compute_em_stats(all_archives)
@@ -1739,6 +1750,8 @@ def run(today: date) -> dict | None:
                 print(f"[EuroMillions] Code My Million ajouté : {draw['code']}")
             if updated:
                 atomic_write(solution_path, json.dumps(existing, ensure_ascii=False, indent=2))
+                # L'archive aussi : c'est elle que lit la page datée du tirage.
+                generate_archive_json(existing)
             print(f"[EuroMillions] ℹ Tirage déjà présent ({draw_date_str}) — régénération HTML uniquement.")
             _generate_all_html(date.fromisoformat(draw_date_str), existing)
             return existing

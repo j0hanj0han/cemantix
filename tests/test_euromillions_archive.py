@@ -33,8 +33,8 @@ class ArchiveIndexTest(unittest.TestCase):
         self.addCleanup(patcher.stop)
         self.entries = _draws(120, date(2026, 12, 11))
         self.latest = self.entries[0]["date"]
-        years = {"2026": self.entries[1:]}
-        em.generate_archive_index(self.entries, years, recent_limit=50, latest_date=self.latest)
+        years = {"2026": self.entries}
+        em.generate_archive_index(self.entries, years, recent_limit=50)
         self.html = (Path(self.tmp.name) / "index.html").read_text(encoding="utf-8")
 
     def test_title_h1_et_description_visent_les_derniers_tirages(self):
@@ -49,8 +49,9 @@ class ArchiveIndexTest(unittest.TestCase):
     def test_tableau_de_50_lignes_avec_le_dernier_tirage_en_tete(self):
         rows = re.findall(r"<tr><td class=\"ta-r muted\">(\d+)</td>(.*?)</tr>", self.html)
         self.assertEqual([int(n) for n, _ in rows], list(range(1, 51)))
-        # Le dernier tirage n'a pas de page d'archive : sa ligne renvoie vers la page du dernier tirage.
-        self.assertIn('<a href="../">', rows[0][1])
+        # Le dernier tirage a sa page d'archive dès le soir du tirage : sa ligne y renvoie.
+        self.assertIn(f'<a href="{self.latest}">', rows[0][1])
+        self.assertNotIn('<a href="../">', rows[0][1])
         self.assertIn(f'<a href="{self.entries[1]["date"]}">', rows[1][1])
         # Les étoiles sont dans leur propre colonne (elles étaient masquées sur mobile dans l'ancienne liste).
         first = self.entries[0]
@@ -66,7 +67,7 @@ class ArchiveIndexTest(unittest.TestCase):
 
     def test_peu_de_tirages(self):
         """Avec moins de 50 tirages, le compte affiché suit le nombre réel."""
-        em.generate_archive_index(self.entries[:7], None, recent_limit=50, latest_date=self.latest)
+        em.generate_archive_index(self.entries[:7], None, recent_limit=50)
         h = (Path(self.tmp.name) / "index.html").read_text(encoding="utf-8")
         self.assertIn("<h1>Les 7 derniers tirages EuroMillions</h1>", h)
         self.assertEqual(len(re.findall(r'<tr><td class="ta-r muted">', h)), 7)

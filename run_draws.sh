@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_draws.sh — Publie les résultats Loto / EuroMillions le soir même du tirage
 # Lancé par launchd les soirs de tirage (voir io.cemantix.draws.plist) :
-#   Loto lun/mer/sam 20h40, EuroMillions mar/ven 21h20.
+#   Loto lun/mer/sam 20h40, EuroMillions mar/ven 21h20, tirages spéciaux du jeudi 20h40.
 # Relance generate.py toutes les 5 min jusqu'à ce que le tirage du jour soit publié.
 # Pas de post Reddit ici (déjà fait par run_daily.sh, reddit_post.py ne déduplique pas).
 #
@@ -21,6 +21,13 @@ export GIT_SSH_COMMAND="ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o Se
 case "$(date +%u)" in
   1|3|6) GAME="loto" ;;
   2|5)   GAME="euromillions" ;;
+  4)
+    # Tirages spéciaux du jeudi (dates à compléter quand la FDJ les annonce).
+    # Un Loto spécial le mardi ou le vendredi sort avec le run EuroMillions.
+    case "$(date +%F)" in
+      2026-12-31) GAME="loto" ;;   # Super Loto du Nouvel An
+      *) echo "=== $(date '+%Y-%m-%d %H:%M:%S') — run_draws : pas de tirage aujourd'hui ===" >> "$LOG_FILE"; exit 0 ;;
+    esac ;;
   *)     echo "=== $(date '+%Y-%m-%d %H:%M:%S') — run_draws : pas de tirage aujourd'hui ===" >> "$LOG_FILE"; exit 0 ;;
 esac
 

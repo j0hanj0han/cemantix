@@ -39,6 +39,7 @@ Pour publier les tirages le soir même (et pas à 00h15), un 2ᵉ job launchd la
 |---|---|---|
 | Loto | lun/mer/sam ~20h20 | 20h40 |
 | EuroMillions | mar/ven ~21h05 | 21h20 |
+| Loto, tirages spéciaux du jeudi (dates dans `run_draws.sh`) | ~20h20 | 20h40 |
 
 `run_draws.sh` relance `generate.py` toutes les 5 min (les autres jeux sont idempotents)
 jusqu'à ce que `docs/<jeu>/solution.json` porte la date du jour, puis commit/push/IndexNow.

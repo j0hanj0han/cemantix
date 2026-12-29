@@ -536,6 +536,8 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     """Génère docs/loto/archive/YYYY.html — récap de tous les tirages de l'année."""
     LOTO_ARCHIVE.mkdir(parents=True, exist_ok=True)
     count = len(entries)
+    # En janvier, la page démarre avec un seul tirage : « des tirages » plutôt que « des 1 tirages ».
+    draws_label = f"{count} tirages" if count > 1 else "tirages"
     stats = compute_loto_stats(entries)
     top_balls_str = " · ".join(f"{b} ({c}×)" for b, c in stats["top_balls"][:5])
 
@@ -555,7 +557,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     html = page_shell(
         game='loto',
         head=f"""  <title>Loto {year} — Tous les tirages et numéros gagnants</title>
-  <meta name="description" content="Liste complète des {count} tirages Loto de {year} : numéros gagnants, numéro chance et statistiques de l'année.">
+  <meta name="description" content="Liste complète des {draws_label} Loto de {year} : numéros gagnants, numéro chance et statistiques de l'année.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{LOTO_SITE_URL}/archive/{year}">
 {FEED_LINK_TAG}
@@ -564,7 +566,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
   <meta property="og:title" content="Loto {year} — Tous les tirages">
-  <meta property="og:description" content="Les {count} tirages Loto de {year} avec numéros gagnants et statistiques.">
+  <meta property="og:description" content="Les {draws_label} Loto de {year} avec numéros gagnants et statistiques.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{LOTO_SITE_URL}/archive/{year}">
   <meta property="og:locale" content="fr_FR">
@@ -575,7 +577,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Loto {year} — Tous les tirages",
-    "description": "Liste complète des {count} tirages Loto de {year} avec numéros gagnants.",
+    "description": "Liste complète des {draws_label} Loto de {year} avec numéros gagnants.",
     "url": "{LOTO_SITE_URL}/archive/{year}",
     "isPartOf": {{"@type": "WebSite", "name": "Solutions du Jour", "url": "{SITE_URL}/"}}
   }}
@@ -611,7 +613,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     <div class="card">
       <h2>Tous les tirages Loto de {year}</h2>
       <p>
-        Retrouvez les <strong>{count} tirages Loto de {year}</strong> avec leurs numéros gagnants
+        Retrouvez les <strong>{draws_label} Loto de {year}</strong> avec leurs numéros gagnants
         et numéro chance. Boules les plus fréquentes de l'année : <strong>{top_balls_str}</strong>.
       </p>
       <div class="scroll-x">
@@ -1563,6 +1565,8 @@ def run(today: date) -> dict | None:
                     if codes:
                         existing["codes"] = codes
                         atomic_write(solution_path, json.dumps(existing, ensure_ascii=False, indent=2))
+                        # L'archive aussi : c'est elle que lit la page datée du tirage.
+                        generate_archive_json(existing)
                         print(f"[Loto] Codes ajoutés : {len(codes)} codes gagnants")
             print(f"[Loto] ℹ Tirage déjà présent ({draw_date_str}) — régénération HTML uniquement.")
             _generate_all_html(date.fromisoformat(draw_date_str), existing)

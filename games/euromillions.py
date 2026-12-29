@@ -365,6 +365,8 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     """Génère docs/euromillions/archive/YYYY.html — récap de tous les tirages de l'année."""
     EM_ARCHIVE.mkdir(parents=True, exist_ok=True)
     count = len(entries)
+    # En janvier, la page démarre avec un seul tirage : « des tirages » plutôt que « des 1 tirages ».
+    draws_label = f"{count} tirages" if count > 1 else "tirages"
     stats = compute_em_stats(entries)
     top_balls_str = " · ".join(f"{b} ({c}×)" for b, c in stats["top_balls"][:5])
 
@@ -384,7 +386,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     html = page_shell(
         game='euromillions',
         head=f"""  <title>EuroMillions {year} — Tous les tirages et numéros gagnants</title>
-  <meta name="description" content="Liste complète des {count} tirages EuroMillions de {year} : numéros gagnants, étoiles et statistiques de l'année.">
+  <meta name="description" content="Liste complète des {draws_label} EuroMillions de {year} : numéros gagnants, étoiles et statistiques de l'année.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{EM_SITE_URL}/archive/{year}">
 {FEED_LINK_TAG}
@@ -393,7 +395,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">
 
   <meta property="og:title" content="EuroMillions {year} — Tous les tirages">
-  <meta property="og:description" content="Les {count} tirages EuroMillions de {year} avec numéros gagnants et statistiques.">
+  <meta property="og:description" content="Les {draws_label} EuroMillions de {year} avec numéros gagnants et statistiques.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{EM_SITE_URL}/archive/{year}">
   <meta property="og:locale" content="fr_FR">
@@ -404,7 +406,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "EuroMillions {year} — Tous les tirages",
-    "description": "Liste complète des {count} tirages EuroMillions de {year} avec numéros gagnants.",
+    "description": "Liste complète des {draws_label} EuroMillions de {year} avec numéros gagnants.",
     "url": "{EM_SITE_URL}/archive/{year}",
     "isPartOf": {{"@type": "WebSite", "name": "Solutions du Jour", "url": "{SITE_URL}/"}}
   }}
@@ -440,7 +442,7 @@ def generate_year_html(year: str, entries: list[dict], prev_year, next_year) -> 
     <div class="card">
       <h2>Tous les tirages EuroMillions de {year}</h2>
       <p>
-        Retrouvez les <strong>{count} tirages EuroMillions de {year}</strong> avec leurs numéros gagnants
+        Retrouvez les <strong>{draws_label} EuroMillions de {year}</strong> avec leurs numéros gagnants
         et étoiles. Boules les plus fréquentes de l'année : <strong>{top_balls_str}</strong>.
       </p>
       <div class="scroll-x">
@@ -1748,6 +1750,8 @@ def run(today: date) -> dict | None:
                 print(f"[EuroMillions] Code My Million ajouté : {draw['code']}")
             if updated:
                 atomic_write(solution_path, json.dumps(existing, ensure_ascii=False, indent=2))
+                # L'archive aussi : c'est elle que lit la page datée du tirage.
+                generate_archive_json(existing)
             print(f"[EuroMillions] ℹ Tirage déjà présent ({draw_date_str}) — régénération HTML uniquement.")
             _generate_all_html(date.fromisoformat(draw_date_str), existing)
             return existing

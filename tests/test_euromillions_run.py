@@ -70,6 +70,8 @@ class RunGuardTest(unittest.TestCase):
         self._run(DRAW_0610)
         solution = json.loads((self.dir / "solution.json").read_text(encoding="utf-8"))
         self.assertEqual(solution["code"], "QQ 000 0925")
+        archive = json.loads((self.archive / "2026-10-06.json").read_text(encoding="utf-8"))
+        self.assertEqual(archive["code"], "QQ 000 0925")
 
     def test_code_du_tirage_precedent_jamais_recopie(self):
         self._save(DRAW_0206)

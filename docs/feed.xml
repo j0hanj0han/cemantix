@@ -4,7 +4,7 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-29T02:30:14+01:00</updated>
+  <updated>2026-12-29T12:06:32+01:00</updated>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-29</id>
     <link href="https://solution-du-jour.fr/cemantix/"/>
@@ -36,6 +36,14 @@
     <updated>2026-12-29T00:15:42+01:00</updated>
     <summary>Solution et détails pour le mardi 29 décembre 2026.</summary>
     <content type="html">Mot : &lt;strong&gt;IMPLY&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/pedantix/archive/2026-12-29</id>
+    <link href="https://solution-du-jour.fr/pedantix/"/>
+    <title>Solution Pédantix du mardi 29 décembre 2026</title>
+    <updated>2026-12-29T12:06:32+01:00</updated>
+    <summary>Solution et détails pour le mardi 29 décembre 2026.</summary>
+    <content type="html">Article : &lt;strong&gt;Crocodilia&lt;/strong&gt;</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-28</id>
@@ -71,7 +79,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/pedantix/archive/2026-12-28</id>
-    <link href="https://solution-du-jour.fr/pedantix/"/>
+    <link href="https://solution-du-jour.fr/pedantix/archive/2026-12-28"/>
     <title>Solution Pédantix du lundi 28 décembre 2026</title>
     <updated>2026-12-28T12:07:07+01:00</updated>
     <summary>Solution et détails pour le lundi 28 décembre 2026.</summary>

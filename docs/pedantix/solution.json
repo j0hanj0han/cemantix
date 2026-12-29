@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-28",
-  "puzzle_num": 1690,
-  "word": "Falun Gong",
-  "title_slug": "Falun_Gong",
-  "title_display": "Falun Gong",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Falun_Gong",
+  "date": "2026-12-29",
+  "puzzle_num": 1691,
+  "word": "Crocodilia",
+  "title_slug": "Crocodilia",
+  "title_display": "Crocodilia",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Crocodilia",
   "hints": {
     "level1": [
-      "2 mots · 9 lettres",
-      "Premières lettres : F · G"
+      "1 mot · 10 lettres",
+      "Première lettre : C"
     ],
     "level2": [
-      "mouvement religieux originaire de Chine",
-      "Persécutions en Chine",
-      "Ufologie",
-      "Organisme fondé en 1992"
+      "ordre de reptiles",
+      "Taxobox utilisant une classification non précisée",
+      "Taxobox début par provenance de l'image - A",
+      "Taxobox utilisant une classification phylogénétique non précisée"
     ],
     "level3": [
-      "Le ___, dont le nom officiel est ___ Dafa, est un mouvement spirituel inspiré du qi___, créé en 1992 en Chine par Li Hongzhi."
+      "___ est un ordre de reptiles semi-aquatiques ovipares et carnivores qui vivent dans les zones tropicales et subtropicales de la planète."
     ]
   },
-  "extract": "Le Falun Gong, dont le nom officiel est Falun Dafa, est un mouvement spirituel inspiré du qigong, créé en 1992 en Chine par Li Hongzhi.",
+  "extract": "Crocodilia est un ordre de reptiles semi-aquatiques ovipares et carnivores qui vivent dans les zones tropicales et subtropicales de la planète.",
   "categories": [
-    "mouvement religieux originaire de Chine",
-    "Persécutions en Chine",
-    "Ufologie",
-    "Organisme fondé en 1992"
+    "ordre de reptiles",
+    "Taxobox utilisant une classification non précisée",
+    "Taxobox début par provenance de l'image - A",
+    "Taxobox utilisant une classification phylogénétique non précisée"
   ],
-  "generated_at": "2026-12-28T11:07:07.496292+00:00"
+  "generated_at": "2026-12-29T11:06:32.448099+00:00"
 }

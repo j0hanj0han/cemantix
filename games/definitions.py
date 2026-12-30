@@ -8,6 +8,9 @@ on n'en change que si un autre ressemble nettement plus à ces mots (modèle wor
 
 Une définition qui contient un mot de la même famille (« Action d'enregistrer ») trahit la
 réponse : elle est évitée s'il ne resterait rien d'utile une fois ces mots masqués.
+
+Un mot-indice, lui, est affiché en clair : sa définition peut reprendre sa famille (« Qui a trait à
+la communauté »), mais on évite les sens qui nomment la solution.
 """
 
 import re
@@ -41,6 +44,7 @@ _EMPTY_WORDS = frozenset(
 # Réglés sur les 291 mots de mars à décembre 2026
 _MIN_GAIN = 0.22           # avance minimale (cosinus) pour quitter le premier sens…
 _MIN_GAIN_FALLBACK = 0.15  # … ou le suivant, quand le premier est vieilli ou trahit la réponse
+_MIN_GAIN_HINT = 0.25      # mots-indices (réglé sur 497 d'entre eux) : en cas de doute, garder le premier sens
 _SPECIAL_PENALTY = 0.08    # sens propre à un métier ou à une région
 _RANK_PENALTY = 0.01       # à égalité, l'ordre du Wiktionnaire l'emporte
 
@@ -68,17 +72,23 @@ def fr_senses(wikitext: str) -> list[Sense]:
                 continue
             text = _clean_wikitext(line.lstrip("#")).strip(" ;:")
             text = re.sub(r"^\[[^\]]*\]\s*", "", text)       # « [Postposé] Qui est propre à… »
-            if len(text) >= 8:
+            if len(text.strip(" .")) >= 4:                   # « Aussi. » suffit, « . » non
                 senses.append(Sense(text if text.endswith((".", "…")) else text + ".",
                                     bool(_DATED_RE.search(line)), bool(_SPECIAL_RE.search(line))))
     return senses
 
 
+def same_word(word: str, token: str) -> bool:
+    """`token` est-il `word`, à un accord près ?"""
+    a, b = _strip_accents(word.lower()), _strip_accents(token.lower())
+    return b in (a, a + "s", a + "x", a + "e", a + "es")
+
+
 def same_family(word: str, token: str) -> bool:
     """Le mot `token` est-il de la famille de `word` (enregistrement / enregistrer) ?"""
-    a, b = _strip_accents(word.lower()), _strip_accents(token.lower())
-    if a == b or b in (a + "s", a + "x", a + "e", a + "es"):
+    if same_word(word, token):
         return True
+    a, b = _strip_accents(word.lower()), _strip_accents(token.lower())
     common = 0
     for x, y in zip(a, b):
         if x != y:
@@ -119,23 +129,31 @@ def _mean_vector(words: Iterable[str], model):
     return mean / norm if norm else None
 
 
-def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], model) -> str:
-    """Le premier sens en usage, sauf si un autre colle nettement mieux aux voisins Cémantix."""
+def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], model, hint_for: str = "") -> str:
+    """
+    Le premier sens en usage, sauf si un autre colle nettement mieux aux mots les plus proches.
+    `hint_for` : la solution du jour, quand `word` est un mot-indice.
+    """
     if not senses:
         return ""
     current = [s for s in senses if not s.dated] or senses
-    candidates = [s for s in current if is_useful_hint(word, s.text)] or current
-    default, min_gain = candidates[0], _MIN_GAIN
+    if hint_for:
+        candidates = [s for s in current if mask_family(hint_for, s.text) == s.text] or current
+        ignored, min_gain = same_word, _MIN_GAIN_HINT
+    else:
+        candidates = [s for s in current if is_useful_hint(word, s.text)] or current
+        ignored, min_gain = same_family, _MIN_GAIN
+    default = candidates[0]
     if default is not senses[0]:       # premier sens écarté : le suivant ne doit pas être un sens de métier
         default, min_gain = next((s for s in candidates if not s.special), default), _MIN_GAIN_FALLBACK
     if model is None:
         return default.text
-    target = _mean_vector((n for n in neighbors if not same_family(word, n)), model)
+    target = _mean_vector((n for n in neighbors if not ignored(word, n)), model)
     if target is None:
         return default.text
 
     def score(sense: Sense) -> float:
-        tokens = [t for t in _content_words(sense.text) if not same_family(word, t)]
+        tokens = [t for t in _content_words(sense.text) if not ignored(word, t)]
         vector = _mean_vector(tokens, model)
         likeness = 0.0
         if vector is not None:
@@ -147,11 +165,18 @@ def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], mo
     return best.text if score(best) - score(default) >= min_gain else default.text
 
 
-def fetch_best_definition(word: str, neighbors: Iterable[str], model=None) -> str:
+def usual_neighbors(word: str, model, count: int = 20) -> list[str]:
+    """Les mots les plus proches de `word` dans le modèle local, qui reflètent son sens courant."""
+    if model is None or word not in model:
+        return []
+    return [w for w, _ in model.most_similar(word, topn=count)]
+
+
+def fetch_best_definition(word: str, neighbors: Iterable[str], model=None, hint_for: str = "") -> str:
     """Définition du sens visé par Cémantix ; à défaut, première définition trouvée."""
     try:
         wikitext = _page_wikitext(word)
-        definition = pick_definition(word, fr_senses(wikitext), neighbors, model) if wikitext else ""
+        definition = pick_definition(word, fr_senses(wikitext), neighbors, model, hint_for) if wikitext else ""
     except Exception as e:
         print(f"   ⚠ Choix de la définition : {e}")
         definition = ""

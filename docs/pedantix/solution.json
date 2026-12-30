@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-29",
-  "puzzle_num": 1691,
-  "word": "Crocodilia",
-  "title_slug": "Crocodilia",
-  "title_display": "Crocodilia",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Crocodilia",
+  "date": "2026-12-30",
+  "puzzle_num": 1692,
+  "word": "Danube",
+  "title_slug": "Danube",
+  "title_display": "Danube",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Danube",
   "hints": {
     "level1": [
-      "1 mot · 10 lettres",
-      "Première lettre : C"
+      "1 mot · 6 lettres",
+      "Première lettre : D"
     ],
     "level2": [
-      "ordre de reptiles",
-      "Ordre de suchiens (nom scientifique)",
-      "Taxon décrit par Richard Owen"
+      "fleuve d'Europe",
+      "Système hydrologique de la mer Noire",
+      "Dieu fleuve"
     ],
     "level3": [
-      "___ est un ordre de reptiles semi-aquatiques ovipares et carnivores qui vivent dans les zones tropicales et subtropicales de la planète."
+      "Le ___ est un fleuve qui traverse ou longe dix pays d'Europe."
     ]
   },
-  "extract": "Crocodilia est un ordre de reptiles semi-aquatiques ovipares et carnivores qui vivent dans les zones tropicales et subtropicales de la planète.",
+  "extract": "Le Danube est un fleuve qui traverse ou longe dix pays d'Europe.",
   "categories": [
-    "ordre de reptiles",
-    "Ordre de suchiens (nom scientifique)",
-    "Taxon décrit par Richard Owen"
+    "fleuve d'Europe",
+    "Système hydrologique de la mer Noire",
+    "Dieu fleuve"
   ],
-  "generated_at": "2026-12-29T11:06:32.448099+00:00"
+  "generated_at": "2026-12-30T11:06:31.209679+00:00"
 }

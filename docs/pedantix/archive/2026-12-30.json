@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-30",
+  "puzzle_num": 1692,
+  "word": "Danube",
+  "title_slug": "Danube",
+  "title_display": "Danube",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Danube",
+  "hints": {
+    "level1": [
+      "1 mot · 6 lettres",
+      "Première lettre : D"
+    ],
+    "level2": [
+      "fleuve d'Europe",
+      "Système hydrologique de la mer Noire",
+      "Dieu fleuve"
+    ],
+    "level3": [
+      "Le ___ est un fleuve qui traverse ou longe dix pays d'Europe."
+    ]
+  },
+  "extract": "Le Danube est un fleuve qui traverse ou longe dix pays d'Europe.",
+  "categories": [
+    "fleuve d'Europe",
+    "Système hydrologique de la mer Noire",
+    "Dieu fleuve"
+  ],
+  "generated_at": "2026-12-30T11:06:31.209679+00:00"
+}

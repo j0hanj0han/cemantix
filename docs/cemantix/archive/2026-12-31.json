@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-31",
+  "puzzle_num": 1765,
+  "word": "réacteur",
+  "first_letter": "R",
+  "word_length": 8,
+  "definition": "Réacteur nucléaire.",
+  "hints": {
+    "level1": [
+      {
+        "word": "psychromètre",
+        "percentile": 200,
+        "definition": "Instrument de mesure composé de deux thermomètres, l’un sec et l’autre humide, et qui sert à mesurer le taux d’humidité de l’air. Le thermomètre humide subit l’évaporation de son eau, ce qui lui emprunte une partie de sa chaleur; la différence des températures est alors convertie en une mesure hygro"
+      },
+      {
+        "word": "triphasé",
+        "percentile": 267,
+        "definition": "Qui a trois phases."
+      },
+      {
+        "word": "saturant",
+        "percentile": 334,
+        "definition": "Qui sature, a la propriété de saturer."
+      }
+    ],
+    "level2": [
+      {
+        "word": "venturi",
+        "percentile": 500,
+        "definition": "Rétrécissement d'un tube engendrant une augmentation de la vitesse d'écoulement du fluide y circulant conjointement à une diminution de la pression."
+      },
+      {
+        "word": "nitrification",
+        "percentile": 567,
+        "definition": "Processus microbien aérobie d’oxydation de l’ammoniac ou de l’ammonium en nitrite, puis en nitrate, constituant une étape du cycle de l’azote."
+      },
+      {
+        "word": "monoplan",
+        "percentile": 634,
+        "definition": "Avion qui n’a qu’un seul plan de sustentation."
+      }
+    ],
+    "level3": [
+      {
+        "word": "pipe-line",
+        "percentile": 800,
+        "definition": "Pipeline : canalisation."
+      },
+      {
+        "word": "imbrûlé",
+        "percentile": 850,
+        "definition": "Qualifie un corps qui n’a pas été consumé dans une combustion."
+      },
+      {
+        "word": "thermiquement",
+        "percentile": 900,
+        "definition": "Du point de vue de la chaleur, par la chaleur."
+      }
+    ]
+  },
+  "tried_count": 73,
+  "generated_at": "2026-12-30T23:15:55.996436+00:00",
+  "nearby_top": [
+    {
+      "word": "réacteur",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "caloporteur",
+      "percentile": 999,
+      "similarity": 55.97
+    },
+    {
+      "word": "électronucléaire",
+      "percentile": 998,
+      "similarity": 54.73
+    },
+    {
+      "word": "surgénérateur",
+      "percentile": 997,
+      "similarity": 54.15
+    },
+    {
+      "word": "thermonucléaire",
+      "percentile": 996,
+      "similarity": 52.4
+    },
+    {
+      "word": "actinide",
+      "percentile": 995,
+      "similarity": 49.45
+    },
+    {
+      "word": "fission",
+      "percentile": 994,
+      "similarity": 48.98
+    },
+    {
+      "word": "neutronique",
+      "percentile": 993,
+      "similarity": 48.61
+    },
+    {
+      "word": "combustible",
+      "percentile": 992,
+      "similarity": 48.2
+    },
+    {
+      "word": "corium",
+      "percentile": 991,
+      "similarity": 47.32
+    },
+    {
+      "word": "tokamak",
+      "percentile": 990,
+      "similarity": 46.19
+    },
+    {
+      "word": "surrégénérateur",
+      "percentile": 989,
+      "similarity": 45.96
+    },
+    {
+      "word": "nucléaire",
+      "percentile": 988,
+      "similarity": 45.78
+    },
+    {
+      "word": "refroidissement",
+      "percentile": 987,
+      "similarity": 45.28
+    },
+    {
+      "word": "reformeur",
+      "percentile": 986,
+      "similarity": 44.65
+    },
+    {
+      "word": "spallation",
+      "percentile": 985,
+      "similarity": 44.35
+    },
+    {
+      "word": "américium",
+      "percentile": 984,
+      "similarity": 44.23
+    },
+    {
+      "word": "tuyère",
+      "percentile": 983,
+      "similarity": 44.22
+    },
+    {
+      "word": "mox",
+      "percentile": 982,
+      "similarity": 44.03
+    },
+    {
+      "word": "moteur-fusée",
+      "percentile": 981,
+      "similarity": 43.6
+    }
+  ]
+}

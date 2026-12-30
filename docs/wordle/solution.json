@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-30",
-  "puzzle_num": 2020,
-  "word": "TIMID",
+  "date": "2026-12-31",
+  "puzzle_num": 2021,
+  "word": "SHINY",
   "letter_count": 5,
-  "translation": "timide",
+  "translation": "brillant",
   "senses": [
     {
       "pos": "adjectif",
-      "text": "Timide."
+      "text": "Brillant."
     }
   ],
-  "definition_en": "Adjectif : Lacking in courage or confidence.",
+  "definition_en": "Adjectif : Reflecting light.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-29T23:15:45.159686+00:00"
+  "generated_at": "2026-12-30T23:15:57.882229+00:00"
 }

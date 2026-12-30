@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-30",
-  "puzzle_num": 1764,
-  "word": "technologique",
-  "first_letter": "T",
-  "word_length": 13,
-  "definition": "Relatif à la technologie.",
+  "date": "2026-12-31",
+  "puzzle_num": 1765,
+  "word": "réacteur",
+  "first_letter": "R",
+  "word_length": 8,
+  "definition": "Réacteur nucléaire.",
   "hints": {
     "level1": [
       {
-        "word": "préfabrication",
+        "word": "psychromètre",
         "percentile": 200,
-        "definition": "La préfabrication est une technique de construction qui consiste à fabriquer à l'écart de l'ouvrage les éléments constitutifs, puis à les assembler sur le site de l'ouvrage pour le former."
+        "definition": "Instrument de mesure composé de deux thermomètres, l’un sec et l’autre humide, et qui sert à mesurer le taux d’humidité de l’air. Le thermomètre humide subit l’évaporation de son eau, ce qui lui emprunte une partie de sa chaleur; la différence des températures est alors convertie en une mesure hygro"
       },
       {
-        "word": "trisannuel",
+        "word": "triphasé",
         "percentile": 267,
-        "definition": "Qui se produit tous les trois ans."
+        "definition": "Qui a trois phases."
       },
       {
-        "word": "génique",
+        "word": "saturant",
         "percentile": 334,
-        "definition": "Qui concerne les gènes."
+        "definition": "Qui sature, a la propriété de saturer."
       }
     ],
     "level2": [
       {
-        "word": "phytochimie",
+        "word": "venturi",
         "percentile": 500,
-        "definition": "Étude biochimique des substances végétales."
+        "definition": "Rétrécissement d'un tube engendrant une augmentation de la vitesse d'écoulement du fluide y circulant conjointement à une diminution de la pression."
       },
       {
-        "word": "crucial",
+        "word": "nitrification",
         "percentile": 567,
-        "definition": "Qui est en forme de croix."
+        "definition": "Processus microbien aérobie d’oxydation de l’ammoniac ou de l’ammonium en nitrite, puis en nitrate, constituant une étape du cycle de l’azote."
       },
       {
-        "word": "décisionnel",
+        "word": "monoplan",
         "percentile": 634,
-        "definition": "Qui permet de décider."
+        "definition": "Avion qui n’a qu’un seul plan de sustentation."
       }
     ],
     "level3": [
       {
-        "word": "environnemental",
+        "word": "pipe-line",
         "percentile": 800,
-        "definition": "Relatif à l’environnement."
+        "definition": "Pipeline : canalisation."
       },
       {
-        "word": "agroalimentaire",
+        "word": "imbrûlé",
         "percentile": 850,
-        "definition": "Qualifie l'ensemble des activités de transformation des produits alimentaires."
+        "definition": "Qualifie un corps qui n’a pas été consumé dans une combustion."
       },
       {
-        "word": "bioscience",
+        "word": "thermiquement",
         "percentile": 900,
-        "definition": "Science biologique."
+        "definition": "Du point de vue de la chaleur, par la chaleur."
       }
     ]
   },
-  "tried_count": 53,
-  "generated_at": "2026-12-29T23:15:43.422423+00:00",
+  "tried_count": 73,
+  "generated_at": "2026-12-30T23:15:55.996436+00:00",
   "nearby_top": [
     {
-      "word": "technologique",
+      "word": "réacteur",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "technologie",
+      "word": "caloporteur",
       "percentile": 999,
-      "similarity": 71.13
+      "similarity": 55.97
     },
     {
-      "word": "innovation",
+      "word": "électronucléaire",
       "percentile": 998,
-      "similarity": 61.62
+      "similarity": 54.73
     },
     {
-      "word": "industriel",
+      "word": "surgénérateur",
       "percentile": 997,
-      "similarity": 57.47
+      "similarity": 54.15
     },
     {
-      "word": "technique",
+      "word": "thermonucléaire",
       "percentile": 996,
-      "similarity": 54.95
+      "similarity": 52.4
     },
     {
-      "word": "innovant",
+      "word": "actinide",
       "percentile": 995,
-      "similarity": 53.63
+      "similarity": 49.45
     },
     {
-      "word": "développement",
+      "word": "fission",
       "percentile": 994,
-      "similarity": 53.22
+      "similarity": 48.98
     },
     {
-      "word": "scientifique",
+      "word": "neutronique",
       "percentile": 993,
-      "similarity": 52.66
+      "similarity": 48.61
     },
     {
-      "word": "développer",
+      "word": "combustible",
       "percentile": 992,
-      "similarity": 49.22
+      "similarity": 48.2
     },
     {
-      "word": "biotechnologie",
+      "word": "corium",
       "percentile": 991,
-      "similarity": 48.77
+      "similarity": 47.32
     },
     {
-      "word": "savoir-faire",
+      "word": "tokamak",
       "percentile": 990,
-      "similarity": 48.09
+      "similarity": 46.19
     },
     {
-      "word": "filière",
+      "word": "surrégénérateur",
       "percentile": 989,
-      "similarity": 47.69
+      "similarity": 45.96
     },
     {
-      "word": "stratégique",
+      "word": "nucléaire",
       "percentile": 988,
-      "similarity": 46.38
+      "similarity": 45.78
     },
     {
-      "word": "expertise",
+      "word": "refroidissement",
       "percentile": 987,
-      "similarity": 46.08
+      "similarity": 45.28
     },
     {
-      "word": "organisationnel",
+      "word": "reformeur",
       "percentile": 986,
-      "similarity": 45.97
+      "similarity": 44.65
     },
     {
-      "word": "recherche",
+      "word": "spallation",
       "percentile": 985,
-      "similarity": 45.64
+      "similarity": 44.35
     },
     {
-      "word": "valorisation",
+      "word": "américium",
       "percentile": 984,
-      "similarity": 45.57
+      "similarity": 44.23
     },
     {
-      "word": "émergent",
+      "word": "tuyère",
       "percentile": 983,
-      "similarity": 44.98
+      "similarity": 44.22
     },
     {
-      "word": "économique",
+      "word": "mox",
       "percentile": 982,
-      "similarity": 44.63
+      "similarity": 44.03
     },
     {
-      "word": "mécatronique",
+      "word": "moteur-fusée",
       "percentile": 981,
-      "similarity": 44.38
+      "similarity": 43.6
     }
   ]
 }

@@ -5,6 +5,7 @@ Lancement : venv/bin/python3 -m unittest tests.test_definitions
 
 import unittest
 from datetime import date
+from unittest import mock
 
 from core import _clean_wikitext
 from games import cemantix as cx
@@ -152,6 +153,46 @@ class RichCluesTests(unittest.TestCase):
         old = cx._word_hints_card_html("barrage", "")
         self.assertNotIn("Nature du mot", old)
         self.assertNotIn("trou", old)
+
+    def test_short_synonym_is_a_definition(self):
+        wt = "== {{langue|fr}} ==\n=== {{S|adverbe|fr}} ===\n# [[aussi|Aussi]].\n# {{term|absent}}.\n# D’une façon similaire."
+        self.assertEqual([s.text for s in df.fr_senses(wt)], ["Aussi.", "D’une façon similaire."])
+
+
+class HintWordTests(unittest.TestCase):
+    """Les mots-indices sont affichés en clair : seule la solution du jour est à protéger."""
+
+    def test_usual_sense_wins(self):
+        senses = df.fr_senses(CRUCIAL)
+        self.assertEqual(df.pick_sense("crucial", senses, ["essentiel", "primordial"], MODEL, hint_for="technologique").text,
+                         "Qui est très important, décisif.")
+        self.assertEqual(df.pick_sense("crucial", senses, [], None, hint_for="technologique").text,
+                         "Qui est en forme de croix.")
+
+    def test_own_family_is_allowed(self):
+        senses = [df.Sense("Qui a trait à la communauté."), df.Sense("Relatif à l’Union européenne.")]
+        self.assertEqual(df.pick_sense("communautaire", senses, [], None, hint_for="technologique"), senses[0])
+
+    def test_sense_naming_the_solution_is_avoided(self):
+        senses = [df.Sense("Conversation virtuelle."), df.Sense("Discussion en ligne.")]
+        self.assertEqual(df.pick_sense("tchat", senses, [], None, hint_for="virtuel"), senses[1])
+        self.assertEqual(df.pick_sense("tchat", senses[:1], [], None, hint_for="virtuel"), senses[0])
+
+    def test_usual_neighbors(self):
+        model = mock.MagicMock()
+        model.__contains__.side_effect = lambda w: w == "crucial"
+        model.most_similar.return_value = [("décisif", 0.8), ("important", 0.7)]
+        self.assertEqual(df.usual_neighbors("crucial", model), ["décisif", "important"])
+        self.assertEqual(df.usual_neighbors("inconnu", model), [])
+        self.assertEqual(df.usual_neighbors("crucial", None), [])
+
+    def test_enrich_hints_keeps_known_definitions(self):
+        hints = {"level1": [{"word": "a", "definition": "Déjà là."}], "level2": [{"word": "crucial"}], "level3": ["ancien"]}
+        with mock.patch.object(df, "_page_wikitext", return_value=CRUCIAL) as page:
+            cx.enrich_hints_with_definitions(hints, "technologique")
+        page.assert_called_once_with("crucial")
+        self.assertEqual(hints["level1"][0]["definition"], "Déjà là.")
+        self.assertEqual(hints["level2"][0]["definition"], "Qui est en forme de croix.")
 
 
 class MaskTests(unittest.TestCase):

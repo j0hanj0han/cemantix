@@ -20,9 +20,11 @@ from core import (
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write, load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block,
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
-    fetch_definition, render_page, month_fr, de_month_fr, group_by_month,
+    render_page, month_fr, de_month_fr, group_by_month,
 )
-from games.definitions import betrays, closest_words, fetch_best_sense, gap_sentence, is_useful_hint, mask_family
+from games.definitions import (
+    betrays, closest_words, fetch_best_sense, gap_sentence, is_useful_hint, mask_family, usual_neighbors,
+)
 import og_images
 
 # ── Configuration Cémantix ────────────────────────────────────────────────────
@@ -127,12 +129,13 @@ def select_hints(nearby: list[dict], word: str = "") -> dict:
     return {f"level{n}": pick(band) for n, band in enumerate(bands, 1)}
 
 
-def enrich_hints_with_definitions(hints: dict) -> dict:
-    """Ajoute la définition Wikipedia à chaque mot-indice (si non déjà présente)."""
+def enrich_hints_with_definitions(hints: dict, solution: str, model=None) -> dict:
+    """Ajoute à chaque mot-indice la définition de son sens courant (si non déjà présente)."""
     for level in ("level1", "level2", "level3"):
         for item in hints.get(level, []):
             if isinstance(item, dict) and "definition" not in item:
-                item["definition"] = fetch_definition(item["word"])
+                item["definition"] = fetch_best_sense(
+                    item["word"], usual_neighbors(item["word"], model), model, hint_for=solution).text
     return hints
 
 
@@ -1315,7 +1318,7 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
             hints = existing.get("hints", {"level1": [], "level2": [], "level3": []})
             definition = existing.get("definition", "")
             # Enrichir les définitions des mots-indices si absentes
-            updated = enrich_hints_with_definitions(hints)
+            updated = enrich_hints_with_definitions(hints, word)
             if updated is not hints or any(
                 isinstance(i, dict) and "definition" in i
                 for lvl in updated.values() for i in lvl
@@ -1362,7 +1365,7 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
 
     # Définitions des mots-indices
     print("[Cémantix] Récupération des définitions des mots-indices…")
-    hints = enrich_hints_with_definitions(hints)
+    hints = enrich_hints_with_definitions(hints, word, model)
 
     # Définition via Wiktionnaire
     print("[Cémantix] Récupération de la définition…")

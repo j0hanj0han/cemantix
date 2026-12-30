@@ -1,165 +1,165 @@
 {
-  "date": "2026-12-29",
-  "puzzle_num": 1763,
-  "word": "cynique",
-  "first_letter": "C",
-  "word_length": 7,
-  "definition": "Qui est désabusé, désillusionné ou qui accuse un désintérêt blasé à l'égard de quelque chose.",
+  "date": "2026-12-30",
+  "puzzle_num": 1764,
+  "word": "technologique",
+  "first_letter": "T",
+  "word_length": 13,
+  "definition": "Relatif à la technologie.",
   "hints": {
     "level1": [
       {
-        "word": "détourner",
+        "word": "préfabrication",
         "percentile": 200,
-        "definition": "Éloigner dans une autre direction."
+        "definition": "La préfabrication est une technique de construction qui consiste à fabriquer à l'écart de l'ouvrage les éléments constitutifs, puis à les assembler sur le site de l'ouvrage pour le former."
       },
       {
-        "word": "binoclard",
+        "word": "trisannuel",
         "percentile": 267,
-        "definition": "souvent Qui porte des lunettes."
+        "definition": "Qui se produit tous les trois ans."
       },
       {
-        "word": "autocritiquer",
+        "word": "génique",
         "percentile": 334,
-        "definition": "Se critiquer soi-même."
+        "definition": "Qui concerne les gènes."
       }
     ],
     "level2": [
       {
-        "word": "simpliste",
+        "word": "phytochimie",
         "percentile": 500,
-        "definition": "Qui donne une vision simple, mais trompeuse, parce qu’elle oublie de prendre certaines choses en compte."
+        "definition": "Étude biochimique des substances végétales."
       },
       {
-        "word": "gloriole",
+        "word": "crucial",
         "percentile": 567,
-        "definition": "Vaine gloire que l’on tire de petites choses."
+        "definition": "Qui est en forme de croix."
       },
       {
-        "word": "râleur",
+        "word": "décisionnel",
         "percentile": 634,
-        "definition": "Qui est porté à protester de façon hargneuse."
+        "definition": "Qui permet de décider."
       }
     ],
     "level3": [
       {
-        "word": "ingénu",
+        "word": "environnemental",
         "percentile": 800,
-        "definition": "Qui a de la simplicité et presque de la naïveté dans la franchise."
+        "definition": "Relatif à l’environnement."
       },
       {
-        "word": "pacotille",
+        "word": "agroalimentaire",
         "percentile": 850,
-        "definition": "Les marchandises, qu’il était permis à ceux qui s’embarquaient sur un vaisseau, comme officiers, matelots, gens de l’équipage ou passagers, d’emporter avec eux, afin d’en faire commerce pour leur propre compte."
+        "definition": "Qualifie l'ensemble des activités de transformation des produits alimentaires."
       },
       {
-        "word": "inepte",
+        "word": "bioscience",
         "percentile": 900,
-        "definition": "Qui fait preuve de sottise, d’absurdité."
+        "definition": "Science biologique."
       }
     ]
   },
-  "tried_count": 56,
-  "generated_at": "2026-12-28T23:15:37.899719+00:00",
+  "tried_count": 53,
+  "generated_at": "2026-12-29T23:15:43.422423+00:00",
   "nearby_top": [
     {
-      "word": "cynique",
+      "word": "technologique",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "cynisme",
+      "word": "technologie",
       "percentile": 999,
-      "similarity": 62.29
+      "similarity": 71.13
     },
     {
-      "word": "ironique",
+      "word": "innovation",
       "percentile": 998,
-      "similarity": 58.16
+      "similarity": 61.62
     },
     {
-      "word": "amoral",
+      "word": "industriel",
       "percentile": 997,
-      "similarity": 57.17
+      "similarity": 57.47
     },
     {
-      "word": "naïf",
+      "word": "technique",
       "percentile": 996,
-      "similarity": 55.65
+      "similarity": 54.95
     },
     {
-      "word": "désabuser",
+      "word": "innovant",
       "percentile": 995,
-      "similarity": 54.78
+      "similarity": 53.63
     },
     {
-      "word": "arrogant",
+      "word": "développement",
       "percentile": 994,
-      "similarity": 54.55
+      "similarity": 53.22
     },
     {
-      "word": "jouisseur",
+      "word": "scientifique",
       "percentile": 993,
-      "similarity": 54.4
+      "similarity": 52.66
     },
     {
-      "word": "cupide",
+      "word": "développer",
       "percentile": 992,
-      "similarity": 53.4
+      "similarity": 49.22
     },
     {
-      "word": "pathétique",
+      "word": "biotechnologie",
       "percentile": 991,
-      "similarity": 53.25
+      "similarity": 48.77
     },
     {
-      "word": "sarcastique",
+      "word": "savoir-faire",
       "percentile": 990,
-      "similarity": 52.25
+      "similarity": 48.09
     },
     {
-      "word": "moralisateur",
+      "word": "filière",
       "percentile": 989,
-      "similarity": 51.95
+      "similarity": 47.69
     },
     {
-      "word": "naïveté",
+      "word": "stratégique",
       "percentile": 988,
-      "similarity": 51.67
+      "similarity": 46.38
     },
     {
-      "word": "faussement",
+      "word": "expertise",
       "percentile": 987,
-      "similarity": 51.33
+      "similarity": 46.08
     },
     {
-      "word": "arrivisme",
+      "word": "organisationnel",
       "percentile": 986,
-      "similarity": 50.56
+      "similarity": 45.97
     },
     {
-      "word": "arriviste",
+      "word": "recherche",
       "percentile": 985,
-      "similarity": 50.33
+      "similarity": 45.64
     },
     {
-      "word": "machiavélique",
+      "word": "valorisation",
       "percentile": 984,
-      "similarity": 50.04
+      "similarity": 45.57
     },
     {
-      "word": "hypocrite",
+      "word": "émergent",
       "percentile": 983,
-      "similarity": 49.96
+      "similarity": 44.98
     },
     {
-      "word": "hâbleur",
+      "word": "économique",
       "percentile": 982,
-      "similarity": 49.83
+      "similarity": 44.63
     },
     {
-      "word": "nihiliste",
+      "word": "mécatronique",
       "percentile": 981,
-      "similarity": 49.8
+      "similarity": 44.38
     }
   ]
 }

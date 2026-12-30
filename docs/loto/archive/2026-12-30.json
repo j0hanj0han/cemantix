@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-30",
+  "balls": [
+    9,
+    22,
+    34,
+    35,
+    45
+  ],
+  "lucky_ball": 7,
+  "draw_num": "26157",
+  "jackpot_amount": 4000000.0,
+  "jackpot_won": false,
+  "jackpot_winners": 0,
+  "next_jackpot": 13000000.0,
+  "generated_at": "2026-12-30T19:40:10.336572+00:00"
+}

@@ -1,16 +1,20 @@
 {
-  "date": "2026-12-31",
-  "puzzle_num": 2021,
-  "word": "SHINY",
+  "date": "2027-01-01",
+  "puzzle_num": 2022,
+  "word": "LYRIC",
   "letter_count": 5,
-  "translation": "brillant",
+  "translation": "lyrique",
   "senses": [
     {
       "pos": "adjectif",
-      "text": "Brillant."
+      "text": "Lyrique."
+    },
+    {
+      "pos": "nom",
+      "text": "Parole d’une chanson."
     }
   ],
-  "definition_en": "Adjectif : Reflecting light.",
+  "definition_en": "Adjectif : Of, or relating to a type of poetry (such as a sonnet or ode) that expresses subjective thoughts and feelings, often in a songlike style.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-30T23:15:57.882229+00:00"
+  "generated_at": "2026-12-31T23:15:52.501307+00:00"
 }

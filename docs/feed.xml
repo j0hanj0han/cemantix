@@ -4,10 +4,34 @@
   <link href="https://solution-du-jour.fr/feed.xml" rel="self"/>
   <link href="https://solution-du-jour.fr/"/>
   <id>https://solution-du-jour.fr/</id>
-  <updated>2026-12-31T12:06:31+01:00</updated>
+  <updated>2027-01-01T00:15:53+01:00</updated>
+  <entry>
+    <id>https://solution-du-jour.fr/cemantix/archive/2027-01-01</id>
+    <link href="https://solution-du-jour.fr/cemantix/"/>
+    <title>Solution Cémantix du vendredi 1 janvier 2027</title>
+    <updated>2027-01-01T00:15:50+01:00</updated>
+    <summary>Solution et détails pour le vendredi 1 janvier 2027.</summary>
+    <content type="html">Mot : &lt;strong&gt;DÉFAILLANCE&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/sutom/archive/2027-01-01</id>
+    <link href="https://solution-du-jour.fr/sutom/"/>
+    <title>Solution Sutom du vendredi 1 janvier 2027</title>
+    <updated>2027-01-01T00:15:51+01:00</updated>
+    <summary>Solution et détails pour le vendredi 1 janvier 2027.</summary>
+    <content type="html">Mot : &lt;strong&gt;EMPREINTE&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/wordle/archive/2027-01-01</id>
+    <link href="https://solution-du-jour.fr/wordle/"/>
+    <title>Réponse Wordle du vendredi 1 janvier 2027</title>
+    <updated>2027-01-01T00:15:52+01:00</updated>
+    <summary>Solution et détails pour le vendredi 1 janvier 2027.</summary>
+    <content type="html">Mot : &lt;strong&gt;LYRIC&lt;/strong&gt;</content>
+  </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-31</id>
-    <link href="https://solution-du-jour.fr/cemantix/"/>
+    <link href="https://solution-du-jour.fr/cemantix/archive/2026-12-31"/>
     <title>Solution Cémantix du jeudi 31 décembre 2026</title>
     <updated>2026-12-31T00:15:55+01:00</updated>
     <summary>Solution et détails pour le jeudi 31 décembre 2026.</summary>
@@ -15,7 +39,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/sutom/archive/2026-12-31</id>
-    <link href="https://solution-du-jour.fr/sutom/"/>
+    <link href="https://solution-du-jour.fr/sutom/archive/2026-12-31"/>
     <title>Solution Sutom du jeudi 31 décembre 2026</title>
     <updated>2026-12-31T00:15:56+01:00</updated>
     <summary>Solution et détails pour le jeudi 31 décembre 2026.</summary>
@@ -31,7 +55,7 @@
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/wordle/archive/2026-12-31</id>
-    <link href="https://solution-du-jour.fr/wordle/"/>
+    <link href="https://solution-du-jour.fr/wordle/archive/2026-12-31"/>
     <title>Réponse Wordle du jeudi 31 décembre 2026</title>
     <updated>2026-12-31T00:15:57+01:00</updated>
     <summary>Solution et détails pour le jeudi 31 décembre 2026.</summary>
@@ -44,6 +68,14 @@
     <updated>2026-12-31T12:06:31+01:00</updated>
     <summary>Solution et détails pour le jeudi 31 décembre 2026.</summary>
     <content type="html">Article : &lt;strong&gt;Callisto (lune)&lt;/strong&gt;</content>
+  </entry>
+  <entry>
+    <id>https://solution-du-jour.fr/loto/archive/2026-12-31</id>
+    <link href="https://solution-du-jour.fr/loto/archive/2026-12-31"/>
+    <title>Résultats Loto du jeudi 31 décembre 2026</title>
+    <updated>2027-01-01T00:15:53+01:00</updated>
+    <summary>Solution et détails pour le jeudi 31 décembre 2026.</summary>
+    <content type="html">Numéros : &lt;strong&gt;14 · 21 · 22 · 43 · 44&lt;/strong&gt; + chance 2</content>
   </entry>
   <entry>
     <id>https://solution-du-jour.fr/cemantix/archive/2026-12-30</id>
@@ -1380,53 +1412,5 @@
     <updated>2026-12-03T00:15:51+01:00</updated>
     <summary>Solution et détails pour le mercredi 2 décembre 2026.</summary>
     <content type="html">Numéros : &lt;strong&gt;9 · 26 · 39 · 44 · 49&lt;/strong&gt; + chance 2</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/cemantix/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/cemantix/archive/2026-12-01"/>
-    <title>Solution Cémantix du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T00:18:50+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Mot : &lt;strong&gt;PIÈGE&lt;/strong&gt;</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/sutom/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/sutom/archive/2026-12-01"/>
-    <title>Solution Sutom du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T00:18:52+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Mot : &lt;strong&gt;TOURNESOL&lt;/strong&gt;</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/tusmo/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/tusmo/archive/2026-12-01"/>
-    <title>Solution Tusmo du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T02:30:13+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Mot : &lt;strong&gt;MILANAIS&lt;/strong&gt;</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/wordle/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/wordle/archive/2026-12-01"/>
-    <title>Réponse Wordle du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T00:18:54+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Mot : &lt;strong&gt;SAUCE&lt;/strong&gt;</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/pedantix/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/pedantix/archive/2026-12-01"/>
-    <title>Solution Pédantix du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T21:26:56+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Article : &lt;strong&gt;Schizophrénie&lt;/strong&gt;</content>
-  </entry>
-  <entry>
-    <id>https://solution-du-jour.fr/euromillions/archive/2026-12-01</id>
-    <link href="https://solution-du-jour.fr/euromillions/archive/2026-12-01"/>
-    <title>Résultats EuroMillions du mardi 1 décembre 2026</title>
-    <updated>2026-12-01T21:26:52+01:00</updated>
-    <summary>Solution et détails pour le mardi 1 décembre 2026.</summary>
-    <content type="html">Numéros : &lt;strong&gt;10 · 14 · 15 · 17 · 23&lt;/strong&gt; — Étoiles : 8 · 12</content>
   </entry>
 </feed>

@@ -1,0 +1,165 @@
+{
+  "date": "2027-01-01",
+  "puzzle_num": 1766,
+  "word": "défaillance",
+  "first_letter": "D",
+  "word_length": 11,
+  "definition": "Perte momentanée des forces physiques accompagnée souvent d’une perte de connaissance.",
+  "hints": {
+    "level1": [
+      {
+        "word": "dette",
+        "percentile": 200,
+        "definition": "Somme due à un créancier."
+      },
+      {
+        "word": "foudroiement",
+        "percentile": 267,
+        "definition": "Action de foudroyer."
+      },
+      {
+        "word": "invoquer",
+        "percentile": 334,
+        "definition": "Appeler à son secours, à son aide, par une prière."
+      }
+    ],
+    "level2": [
+      {
+        "word": "raisonnablement",
+        "percentile": 500,
+        "definition": "Avec raison, conformément à la raison, à l’équité."
+      },
+      {
+        "word": "relever",
+        "percentile": 567,
+        "definition": "Lever à nouveau."
+      },
+      {
+        "word": "pénalement",
+        "percentile": 634,
+        "definition": "Avec un caractère pénal."
+      }
+    ],
+    "level3": [
+      {
+        "word": "incohérence",
+        "percentile": 800,
+        "definition": "État de ce qui est incohérent."
+      },
+      {
+        "word": "enclenchement",
+        "percentile": 850,
+        "definition": "Action d'enclencher, résultat de cette action."
+      },
+      {
+        "word": "constatation",
+        "percentile": 900,
+        "definition": "Action d'établir la réalité d'un fait, de constater l'état d'une chose, d'un lieu ; la relation qui en est faite."
+      }
+    ]
+  },
+  "tried_count": 66,
+  "generated_at": "2026-12-31T23:15:50.522280+00:00",
+  "nearby_top": [
+    {
+      "word": "défaillance",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "dysfonctionnement",
+      "percentile": 999,
+      "similarity": 60.97
+    },
+    {
+      "word": "défaillant",
+      "percentile": 998,
+      "similarity": 58.74
+    },
+    {
+      "word": "panne",
+      "percentile": 997,
+      "similarity": 53.0
+    },
+    {
+      "word": "insuffisance",
+      "percentile": 996,
+      "similarity": 51.16
+    },
+    {
+      "word": "incident",
+      "percentile": 995,
+      "similarity": 50.68
+    },
+    {
+      "word": "défectuosité",
+      "percentile": 994,
+      "similarity": 47.74
+    },
+    {
+      "word": "survenance",
+      "percentile": 993,
+      "similarity": 47.01
+    },
+    {
+      "word": "disfonctionnement",
+      "percentile": 992,
+      "similarity": 46.66
+    },
+    {
+      "word": "défectueux",
+      "percentile": 991,
+      "similarity": 46.45
+    },
+    {
+      "word": "criticité",
+      "percentile": 990,
+      "similarity": 46.23
+    },
+    {
+      "word": "risque",
+      "percentile": 989,
+      "similarity": 45.92
+    },
+    {
+      "word": "interruption",
+      "percentile": 988,
+      "similarity": 45.21
+    },
+    {
+      "word": "conséquence",
+      "percentile": 987,
+      "similarity": 44.33
+    },
+    {
+      "word": "perte",
+      "percentile": 986,
+      "similarity": 44.04
+    },
+    {
+      "word": "accidentel",
+      "percentile": 985,
+      "similarity": 43.14
+    },
+    {
+      "word": "imputable",
+      "percentile": 984,
+      "similarity": 42.87
+    },
+    {
+      "word": "fiabilité",
+      "percentile": 983,
+      "similarity": 42.66
+    },
+    {
+      "word": "insolvabilité",
+      "percentile": 982,
+      "similarity": 42.32
+    },
+    {
+      "word": "impossibilité",
+      "percentile": 981,
+      "similarity": 42.08
+    }
+  ]
+}

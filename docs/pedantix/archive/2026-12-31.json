@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-31",
+  "puzzle_num": 1693,
+  "word": "Callisto (lune)",
+  "title_slug": "Callisto_(lune)",
+  "title_display": "Callisto (lune)",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Callisto_(lune)",
+  "hints": {
+    "level1": [
+      "2 mots · 14 lettres",
+      "Premières lettres : C · ("
+    ],
+    "level2": [
+      "satellite de Jupiter",
+      "Satellite naturel découvert en 1610",
+      "Objet céleste nommé d'après un personnage de la mythologie grecque",
+      "Objet céleste découvert par Galilée"
+    ],
+    "level3": [
+      "___, ou Jupiter IV, est un satellite naturel de la planète Jupiter, découvert en 1610 par Galilée."
+    ]
+  },
+  "extract": "Callisto, ou Jupiter IV, est un satellite naturel de la planète Jupiter, découvert en 1610 par Galilée.",
+  "categories": [
+    "satellite de Jupiter",
+    "Satellite naturel découvert en 1610",
+    "Objet céleste nommé d'après un personnage de la mythologie grecque",
+    "Objet céleste découvert par Galilée"
+  ],
+  "generated_at": "2026-12-31T11:06:31.656079+00:00"
+}

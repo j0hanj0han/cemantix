@@ -1,0 +1,165 @@
+{
+  "date": "2027-01-02",
+  "puzzle_num": 1767,
+  "word": "voleur",
+  "first_letter": "V",
+  "word_length": 6,
+  "definition": "Homme qui effectue un vol, qui dérobe, s’approprie le bien d’autrui, ou l’a déjà fait.",
+  "hints": {
+    "level1": [
+      {
+        "word": "affamer",
+        "percentile": 200,
+        "definition": "Réduire à la faim par la suppression des vivres."
+      },
+      {
+        "word": "fusil",
+        "percentile": 267,
+        "definition": "Arme à feu portative qu’on tire en l’épaulant, et munie d’un mécanisme dont le mouvement de percussion enflamme la poudre renfermée dans le canon."
+      },
+      {
+        "word": "djellaba",
+        "percentile": 334,
+        "definition": "Longue tunique qui descend aux chevilles et généralement munie d’une capuche."
+      }
+    ],
+    "level2": [
+      {
+        "word": "traîner",
+        "percentile": 500,
+        "definition": "Tirer après soi."
+      },
+      {
+        "word": "serrure",
+        "percentile": 567,
+        "definition": "Mécanisme permettant d'ouvrir ou de fermer une porte, un panneau, un vantail, etc., au moyen d’une clé."
+      },
+      {
+        "word": "bagarreur",
+        "percentile": 634,
+        "definition": "Qui cherche à se bagarrer, qui aime se battre."
+      }
+    ],
+    "level3": [
+      {
+        "word": "suspect",
+        "percentile": 800,
+        "definition": "Qui peut être soupçonné, qui prête au soupçon ; il se dit des personnes et des choses."
+      },
+      {
+        "word": "ripou",
+        "percentile": 850,
+        "definition": "Personnage corrompu."
+      },
+      {
+        "word": "malin",
+        "percentile": 900,
+        "definition": "Porté à nuire, à faire du mal à autrui."
+      }
+    ]
+  },
+  "tried_count": 39,
+  "generated_at": "2027-01-01T23:15:29.118802+00:00",
+  "nearby_top": [
+    {
+      "word": "voleur",
+      "percentile": 1000,
+      "similarity": 100.0
+    },
+    {
+      "word": "larcin",
+      "percentile": 999,
+      "similarity": 57.28
+    },
+    {
+      "word": "voler",
+      "percentile": 998,
+      "similarity": 56.66
+    },
+    {
+      "word": "cambrioleur",
+      "percentile": 997,
+      "similarity": 55.47
+    },
+    {
+      "word": "détrousser",
+      "percentile": 996,
+      "similarity": 54.39
+    },
+    {
+      "word": "brigand",
+      "percentile": 995,
+      "similarity": 53.82
+    },
+    {
+      "word": "bandit",
+      "percentile": 994,
+      "similarity": 53.62
+    },
+    {
+      "word": "pickpocket",
+      "percentile": 993,
+      "similarity": 52.35
+    },
+    {
+      "word": "cambrioler",
+      "percentile": 992,
+      "similarity": 52.3
+    },
+    {
+      "word": "racketteur",
+      "percentile": 991,
+      "similarity": 51.21
+    },
+    {
+      "word": "dérober",
+      "percentile": 990,
+      "similarity": 51.14
+    },
+    {
+      "word": "volé",
+      "percentile": 989,
+      "similarity": 51.09
+    },
+    {
+      "word": "assassin",
+      "percentile": 988,
+      "similarity": 50.77
+    },
+    {
+      "word": "malfrat",
+      "percentile": 987,
+      "similarity": 50.75
+    },
+    {
+      "word": "malfaiteur",
+      "percentile": 986,
+      "similarity": 50.69
+    },
+    {
+      "word": "receleur",
+      "percentile": 985,
+      "similarity": 50.08
+    },
+    {
+      "word": "escroc",
+      "percentile": 984,
+      "similarity": 49.55
+    },
+    {
+      "word": "butin",
+      "percentile": 983,
+      "similarity": 49.25
+    },
+    {
+      "word": "pilleur",
+      "percentile": 982,
+      "similarity": 49.06
+    },
+    {
+      "word": "voyou",
+      "percentile": 981,
+      "similarity": 46.58
+    }
+  ]
+}

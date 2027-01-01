@@ -1,20 +1,16 @@
 {
-  "date": "2027-01-01",
-  "puzzle_num": 2022,
-  "word": "LYRIC",
+  "date": "2027-01-02",
+  "puzzle_num": 2023,
+  "word": "CORPS",
   "letter_count": 5,
-  "translation": "lyrique",
+  "translation": "corps",
   "senses": [
     {
-      "pos": "adjectif",
-      "text": "Lyrique."
-    },
-    {
       "pos": "nom",
-      "text": "Parole d’une chanson."
+      "text": "Corps."
     }
   ],
-  "definition_en": "Adjectif : Of, or relating to a type of poetry (such as a sonnet or ode) that expresses subjective thoughts and feelings, often in a songlike style.",
+  "definition_en": "Nom : A battlefield formation composed of two or more divisions.",
   "editor": "Tracy Bennett",
-  "generated_at": "2026-12-31T23:15:52.501307+00:00"
+  "generated_at": "2027-01-01T23:15:34.391862+00:00"
 }

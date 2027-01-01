@@ -1,165 +1,165 @@
 {
-  "date": "2027-01-01",
-  "puzzle_num": 1766,
-  "word": "défaillance",
-  "first_letter": "D",
-  "word_length": 11,
-  "definition": "Perte momentanée des forces physiques accompagnée souvent d’une perte de connaissance.",
+  "date": "2027-01-02",
+  "puzzle_num": 1767,
+  "word": "voleur",
+  "first_letter": "V",
+  "word_length": 6,
+  "definition": "Homme qui effectue un vol, qui dérobe, s’approprie le bien d’autrui, ou l’a déjà fait.",
   "hints": {
     "level1": [
       {
-        "word": "dette",
+        "word": "affamer",
         "percentile": 200,
-        "definition": "Somme due à un créancier."
+        "definition": "Réduire à la faim par la suppression des vivres."
       },
       {
-        "word": "foudroiement",
+        "word": "fusil",
         "percentile": 267,
-        "definition": "Action de foudroyer."
+        "definition": "Arme à feu portative qu’on tire en l’épaulant, et munie d’un mécanisme dont le mouvement de percussion enflamme la poudre renfermée dans le canon."
       },
       {
-        "word": "invoquer",
+        "word": "djellaba",
         "percentile": 334,
-        "definition": "Appeler à son secours, à son aide, par une prière."
+        "definition": "Longue tunique qui descend aux chevilles et généralement munie d’une capuche."
       }
     ],
     "level2": [
       {
-        "word": "raisonnablement",
+        "word": "traîner",
         "percentile": 500,
-        "definition": "Avec raison, conformément à la raison, à l’équité."
+        "definition": "Tirer après soi."
       },
       {
-        "word": "relever",
+        "word": "serrure",
         "percentile": 567,
-        "definition": "Lever à nouveau."
+        "definition": "Mécanisme permettant d'ouvrir ou de fermer une porte, un panneau, un vantail, etc., au moyen d’une clé."
       },
       {
-        "word": "pénalement",
+        "word": "bagarreur",
         "percentile": 634,
-        "definition": "Avec un caractère pénal."
+        "definition": "Qui cherche à se bagarrer, qui aime se battre."
       }
     ],
     "level3": [
       {
-        "word": "incohérence",
+        "word": "suspect",
         "percentile": 800,
-        "definition": "État de ce qui est incohérent."
+        "definition": "Qui peut être soupçonné, qui prête au soupçon ; il se dit des personnes et des choses."
       },
       {
-        "word": "enclenchement",
+        "word": "ripou",
         "percentile": 850,
-        "definition": "Action d'enclencher, résultat de cette action."
+        "definition": "Personnage corrompu."
       },
       {
-        "word": "constatation",
+        "word": "malin",
         "percentile": 900,
-        "definition": "Action d'établir la réalité d'un fait, de constater l'état d'une chose, d'un lieu ; la relation qui en est faite."
+        "definition": "Porté à nuire, à faire du mal à autrui."
       }
     ]
   },
-  "tried_count": 66,
-  "generated_at": "2026-12-31T23:15:50.522280+00:00",
+  "tried_count": 39,
+  "generated_at": "2027-01-01T23:15:29.118802+00:00",
   "nearby_top": [
     {
-      "word": "défaillance",
+      "word": "voleur",
       "percentile": 1000,
       "similarity": 100.0
     },
     {
-      "word": "dysfonctionnement",
+      "word": "larcin",
       "percentile": 999,
-      "similarity": 60.97
+      "similarity": 57.28
     },
     {
-      "word": "défaillant",
+      "word": "voler",
       "percentile": 998,
-      "similarity": 58.74
+      "similarity": 56.66
     },
     {
-      "word": "panne",
+      "word": "cambrioleur",
       "percentile": 997,
-      "similarity": 53.0
+      "similarity": 55.47
     },
     {
-      "word": "insuffisance",
+      "word": "détrousser",
       "percentile": 996,
-      "similarity": 51.16
+      "similarity": 54.39
     },
     {
-      "word": "incident",
+      "word": "brigand",
       "percentile": 995,
-      "similarity": 50.68
+      "similarity": 53.82
     },
     {
-      "word": "défectuosité",
+      "word": "bandit",
       "percentile": 994,
-      "similarity": 47.74
+      "similarity": 53.62
     },
     {
-      "word": "survenance",
+      "word": "pickpocket",
       "percentile": 993,
-      "similarity": 47.01
+      "similarity": 52.35
     },
     {
-      "word": "disfonctionnement",
+      "word": "cambrioler",
       "percentile": 992,
-      "similarity": 46.66
+      "similarity": 52.3
     },
     {
-      "word": "défectueux",
+      "word": "racketteur",
       "percentile": 991,
-      "similarity": 46.45
+      "similarity": 51.21
     },
     {
-      "word": "criticité",
+      "word": "dérober",
       "percentile": 990,
-      "similarity": 46.23
+      "similarity": 51.14
     },
     {
-      "word": "risque",
+      "word": "volé",
       "percentile": 989,
-      "similarity": 45.92
+      "similarity": 51.09
     },
     {
-      "word": "interruption",
+      "word": "assassin",
       "percentile": 988,
-      "similarity": 45.21
+      "similarity": 50.77
     },
     {
-      "word": "conséquence",
+      "word": "malfrat",
       "percentile": 987,
-      "similarity": 44.33
+      "similarity": 50.75
     },
     {
-      "word": "perte",
+      "word": "malfaiteur",
       "percentile": 986,
-      "similarity": 44.04
+      "similarity": 50.69
     },
     {
-      "word": "accidentel",
+      "word": "receleur",
       "percentile": 985,
-      "similarity": 43.14
+      "similarity": 50.08
     },
     {
-      "word": "imputable",
+      "word": "escroc",
       "percentile": 984,
-      "similarity": 42.87
+      "similarity": 49.55
     },
     {
-      "word": "fiabilité",
+      "word": "butin",
       "percentile": 983,
-      "similarity": 42.66
+      "similarity": 49.25
     },
     {
-      "word": "insolvabilité",
+      "word": "pilleur",
       "percentile": 982,
-      "similarity": 42.32
+      "similarity": 49.06
     },
     {
-      "word": "impossibilité",
+      "word": "voyou",
       "percentile": 981,
-      "similarity": 42.08
+      "similarity": 46.58
     }
   ]
 }

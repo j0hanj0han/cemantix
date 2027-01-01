@@ -1,0 +1,25 @@
+{
+  "date": "2027-01-01",
+  "puzzle_num": 1694,
+  "word": "Parfum",
+  "title_slug": "Parfum",
+  "title_display": "Parfum",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Parfum",
+  "hints": {
+    "level1": [
+      "1 mot · 6 lettres",
+      "Première lettre : P"
+    ],
+    "level2": [
+      "composition odorante"
+    ],
+    "level3": [
+      "Un ___ est une odeur ou plus souvent une composition odorante plus ou moins persistante naturellement émise par une plante, un animal, un champignon ou un environnement."
+    ]
+  },
+  "extract": "Un parfum est une odeur ou plus souvent une composition odorante plus ou moins persistante naturellement émise par une plante, un animal, un champignon ou un environnement.",
+  "categories": [
+    "composition odorante"
+  ],
+  "generated_at": "2027-01-01T11:06:12.098127+00:00"
+}

@@ -293,7 +293,7 @@ ADSENSE_SLOTS = {
     "contenu": "2637811477",  # sdj-contenu : juste après le bloc de la solution ou du tirage
     "bas": "2438180122",      # sdj-bas : en fin de contenu
     "colonne": "5954239955",  # sdj-colonne : haut de la colonne latérale, écrans larges seulement
-    # Jeux de mots, petits écrans seulement : sous les dates, avant l'introduction.
+    # Jeux de mots, petits écrans seulement : après la carte d'introduction, avant les indices.
     # Même bloc que la colonne : les deux ne s'affichent jamais ensemble, et les rapports AdSense
     # par plate-forme les distinguent.
     "haut": "5954239955",
@@ -417,18 +417,11 @@ def insert_content_ad(body: str, ad_html: str) -> str:
     return body if end is None else f"{body[:end]}\n{ad_html}{body[end:]}"
 
 
-# Repère sous l'emplacement « haut » : la flèche part de l'annonce vers les indices. Ne jamais la
-# placer au-dessus : le règlement AdSense interdit les flèches qui désignent une annonce. Simple
-# texte, pas un lien, pour ne pas provoquer de clics accidentels à côté de l'annonce.
-SCROLL_CUE_HTML = (
-    '<p class="scroll-cue">Indices et solution juste en dessous '
-    '<span aria-hidden="true">↓</span></p>'
-)
-
-
 def insert_top_ad(body: str, ad_html: str) -> str:
-    """Jeux de mots : place `ad_html` et le repère de défilement avant la première carte
-    (introduction). Rien si cette carte donne déjà la solution ou si la page n'en donne pas."""
+    """Jeux de mots : place `ad_html` après la première carte (introduction), donc avant les indices
+    et à l'écart de leurs boutons : la page s'ouvre sur son contenu, pas sur une annonce. Rien si
+    cette carte donne déjà la solution (l'emplacement « contenu » la suit) ou si la page n'en donne
+    pas."""
     first_card = body.find('<div class="card')
     solution = body.find('class="solution-word"')
     if not ad_html or first_card < 0 or solution < 0:
@@ -436,7 +429,7 @@ def insert_top_ad(body: str, ad_html: str) -> str:
     end = _top_level_block_end(body, first_card)
     if end is None or end > solution:
         return body
-    return f"{body[:first_card]}{ad_html}\n{SCROLL_CUE_HTML}\n    {body[first_card:]}"
+    return f"{body[:end]}\n{ad_html}{body[end:]}"
 
 
 def _top_level_block_end(body: str, pos: int) -> int | None:
@@ -711,7 +704,7 @@ def page_shell(
     ads          : None = selon ads_allowed(game) ; False = aucune balise Google sur la page.
                    Les emplacements ne vont que sur les pages d'un jeu : après la solution ou le
                    ticket du tirage, en fin de contenu, en haut de la colonne (écrans larges) et,
-                   pour les jeux de mots, avant l'introduction (petits écrans).
+                   pour les jeux de mots, après l'introduction (petits écrans).
     """
     breadcrumb = ""
     m = _LEADING_BREADCRUMB.match(body)

@@ -621,10 +621,9 @@ a.ds-item:hover { border-color: var(--accent); }
   position: absolute; inset: 0; overflow: auto; text-align: left;
   display: flex; flex-direction: column; justify-content: center;
 }
-.content .scroll-cue { margin-top: 12px; text-align: center; font-weight: 700; color: var(--accent-ink); }
 @media (max-width: 959px) { .ad-slot--colonne { display: none; } }
-@media (max-width: 599px) { .page:has(.ad-slot--haut) .subtitle { display: none; } }
 @media (min-width: 960px) {
-  .ad-slot--haut, .scroll-cue { display: none; }
-  .content .scroll-cue + .card { margin-top: 0; }
+  .ad-slot--haut { display: none; }
 }
+/* Ancien repère « juste en dessous ↓ » : n'existe plus que sur les pages pas encore régénérées. */
+.scroll-cue { display: none; }

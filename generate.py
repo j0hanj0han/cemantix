@@ -14,11 +14,12 @@ Produit :
 
 import argparse
 import json
+from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from xml.sax.saxutils import escape as _xml_escape
 
-from core import SITE_URL, DOCS_DIR, page_shell, date_fr, atomic_write, published_iso, FEED_LINK_TAG, ping_indexnow
+from core import SITE_URL, DOCS_DIR, page_shell, date_fr, atomic_write, published_iso, FEED_LINK_TAG, ping_indexnow, draw_indexable
 
 MODEL_PATH_DEFAULT = "frWac_non_lem_no_postag_no_phrase_200_cbow_cut100.bin"
 
@@ -622,9 +623,13 @@ def _archive_dates(archive_dir: Path) -> list[date]:
 
 def _game_sitemap(
     slug: str, site_url: str, archive_dir: Path, index_lastmod: str,
-    *, month_pages: bool = False, year_pages: bool = False,
+    *, month_pages: bool = False, year_pages: bool = False, indexable: Callable[[date], bool] | None = None,
 ) -> list[str]:
-    """Construit les URLs d'un jeu : index, archive index, mois/années éventuels, dates."""
+    """Construit les URLs d'un jeu : index, archive index, mois/années éventuels, dates.
+
+    `indexable` écarte les pages datées en noindex (un sitemap ne liste que des pages à indexer) ;
+    les pages mensuelles et annuelles sont gardées.
+    """
     urls = [_url_entry(f"{site_url}/", index_lastmod)]
     dates = _archive_dates(archive_dir)
     if not dates:
@@ -654,6 +659,8 @@ def _game_sitemap(
             urls.append(_url_entry(f"{site_url}/archive/{y}", d.isoformat()))
 
     for d in dates:
+        if indexable is not None and not indexable(d):
+            continue
         d_str = d.isoformat()
         if not (archive_dir / f"{d_str}.html").exists():
             continue
@@ -757,12 +764,12 @@ def generate_global_sitemap(today: date, game_data: dict | None = None) -> None:
 
     loto_dates = _archive_dates(LOTO_ARCHIVE)
     _write_urlset(DOCS_DIR / "sitemap-loto.xml", _game_sitemap(
-        "loto", LOTO_SITE_URL, LOTO_ARCHIVE, _index_lastmod("loto", LOTO_ARCHIVE), year_pages=True,
+        "loto", LOTO_SITE_URL, LOTO_ARCHIVE, _index_lastmod("loto", LOTO_ARCHIVE), year_pages=True, indexable=draw_indexable,
     ))
 
     em_dates = _archive_dates(EM_ARCHIVE)
     _write_urlset(DOCS_DIR / "sitemap-euromillions.xml", _game_sitemap(
-        "euromillions", EM_SITE_URL, EM_ARCHIVE, _index_lastmod("euromillions", EM_ARCHIVE), year_pages=True,
+        "euromillions", EM_SITE_URL, EM_ARCHIVE, _index_lastmod("euromillions", EM_ARCHIVE), year_pages=True, indexable=draw_indexable,
     ))
 
     _write_urlset(DOCS_DIR / "sitemap-pages.xml", _pages_sitemap(today_str, loto_dates, em_dates))

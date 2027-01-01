@@ -106,6 +106,25 @@ def published_iso(d: date, generated_at: str | None, hh: int, mm: int) -> str:
     return utc_iso_to_paris(generated_at) if generated_at else iso_paris(d, hh, mm)
 
 
+# Tirages Loto / EuroMillions antérieurs à cette année : la page reste en ligne et liée depuis les
+# listes annuelles, mais sort de l'index (noindex) et du sitemap. Ces 4 605 pages de même gabarit
+# formaient les trois quarts du site ; l'index est gardé pour les pages utiles.
+# Ne pas bloquer ces URLs dans robots.txt : Google doit pouvoir les relire pour voir le noindex.
+DRAW_INDEX_FROM_YEAR = 2026
+
+
+def draw_indexable(d: date) -> bool:
+    """Vrai si la page de ce tirage Loto / EuroMillions doit être indexée et figurer au sitemap."""
+    return d.year >= DRAW_INDEX_FROM_YEAR
+
+
+def draw_robots(d: date) -> str:
+    """Contenu de la balise meta robots de la page d'un tirage Loto / EuroMillions."""
+    if draw_indexable(d):
+        return "index, follow, max-image-preview:large, max-snippet:-1"
+    return "noindex, follow"
+
+
 FEED_LINK_TAG = f'  <link rel="alternate" type="application/atom+xml" title="Solutions du Jour" href="{SITE_URL}/feed.xml">'
 
 OG_IMAGE_DEFAULT = f"{SITE_URL}/og-image.png"

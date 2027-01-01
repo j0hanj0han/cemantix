@@ -31,7 +31,7 @@ from core import (ticket_open, TICKET_CLOSE,
     date_strip_html,
     page_shell,
     SITE_URL, DOCS_DIR, _session, date_fr, date_fr_short, atomic_write,
-    fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html,
+    fetch_static_html, jackpot_html, draw_history_facts, draw_facts_html, draw_robots,
     load_all_archives as _load_archives,
     published_iso, og_image_url, FEED_LINK_TAG, updated_block, group_by_year,
     faq_jsonld, faq_html, breadcrumb_html, breadcrumb_jsonld,
@@ -217,7 +217,7 @@ def generate_archive_html(
         game='euromillions',
         head=f"""  <title>Résultats EuroMillions du {date_fr_short(draw_date)} : numéros</title>
   <meta name="description" content="Résultats du tirage EuroMillions du {date_display}. Numéros : {balls_str}. Étoiles : {stars_str}.">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="{draw_robots(draw_date)}">
   <link rel="canonical" href="{EM_SITE_URL}/archive/{date_str}">
 {FEED_LINK_TAG}
   <meta name="google-site-verification" content="KLhfwprI4hatb7c2RyrwsiYjulATuj0vJueDdJt0yLs">

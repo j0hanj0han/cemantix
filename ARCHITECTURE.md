@@ -152,6 +152,12 @@ source des pages : si la FDJ ne répond pas, on garde l'existant. Pas de page d'
 La grille des gains (`PAYTABLE`) et les probabilités du multiplicateur viennent du règlement FDJ
 (décision ANJ 2025-PR-174) : à mettre à jour à la main si la FDJ change la formule.
 
+## Pages hors index
+
+Les pages de tirage Loto et EuroMillions antérieures à 2026 portent `noindex, follow` et ne figurent pas au
+sitemap ; elles restent en ligne et liées depuis les listes annuelles, qui sont indexées. La règle tient dans
+`core.DRAW_INDEX_FROM_YEAR`. Ne jamais bloquer ces URLs dans `robots.txt` : Google ne verrait plus le `noindex`.
+
 ## Structure des fichiers générés
 
 ```

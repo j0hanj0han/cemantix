@@ -1,0 +1,27 @@
+{
+  "date": "2027-01-02",
+  "puzzle_num": 1695,
+  "word": "Ligue nationale de hockey",
+  "title_slug": "Ligue_nationale_de_hockey",
+  "title_display": "Ligue nationale de hockey",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Ligue_nationale_de_hockey",
+  "hints": {
+    "level1": [
+      "4 mots · 22 lettres",
+      "Premières lettres : L · N · D · H"
+    ],
+    "level2": [
+      "association sportive professionnelle nord-américaine de hockey sur glace",
+      "Organisme fondé en 1917"
+    ],
+    "level3": [
+      "La ___ ou LNH est une association sportive professionnelle nord-américaine regroupant des franchises de ___ sur glace du Canada et des États-Unis."
+    ]
+  },
+  "extract": "La Ligue nationale de hockey ou LNH est une association sportive professionnelle nord-américaine regroupant des franchises de hockey sur glace du Canada et des États-Unis.",
+  "categories": [
+    "association sportive professionnelle nord-américaine de hockey sur glace",
+    "Organisme fondé en 1917"
+  ],
+  "generated_at": "2027-01-02T11:06:13.679262+00:00"
+}

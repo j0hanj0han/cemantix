@@ -1,25 +1,27 @@
 {
-  "date": "2027-01-01",
-  "puzzle_num": 1694,
-  "word": "Parfum",
-  "title_slug": "Parfum",
-  "title_display": "Parfum",
-  "wikipedia_url": "https://fr.wikipedia.org/wiki/Parfum",
+  "date": "2027-01-02",
+  "puzzle_num": 1695,
+  "word": "Ligue nationale de hockey",
+  "title_slug": "Ligue_nationale_de_hockey",
+  "title_display": "Ligue nationale de hockey",
+  "wikipedia_url": "https://fr.wikipedia.org/wiki/Ligue_nationale_de_hockey",
   "hints": {
     "level1": [
-      "1 mot · 6 lettres",
-      "Première lettre : P"
+      "4 mots · 22 lettres",
+      "Premières lettres : L · N · D · H"
     ],
     "level2": [
-      "composition odorante"
+      "association sportive professionnelle nord-américaine de hockey sur glace",
+      "Organisme fondé en 1917"
     ],
     "level3": [
-      "Un ___ est une odeur ou plus souvent une composition odorante plus ou moins persistante naturellement émise par une plante, un animal, un champignon ou un environnement."
+      "La ___ ou LNH est une association sportive professionnelle nord-américaine regroupant des franchises de ___ sur glace du Canada et des États-Unis."
     ]
   },
-  "extract": "Un parfum est une odeur ou plus souvent une composition odorante plus ou moins persistante naturellement émise par une plante, un animal, un champignon ou un environnement.",
+  "extract": "La Ligue nationale de hockey ou LNH est une association sportive professionnelle nord-américaine regroupant des franchises de hockey sur glace du Canada et des États-Unis.",
   "categories": [
-    "composition odorante"
+    "association sportive professionnelle nord-américaine de hockey sur glace",
+    "Organisme fondé en 1917"
   ],
-  "generated_at": "2027-01-01T11:06:12.098127+00:00"
+  "generated_at": "2027-01-02T11:06:13.679262+00:00"
 }

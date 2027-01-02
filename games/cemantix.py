@@ -22,7 +22,9 @@ from core import (
     hint_levels_html, solution_box_html, faq_jsonld, faq_html,
     render_page, month_fr, de_month_fr, group_by_month,
 )
-from games.definitions import fetch_best_definition, is_useful_hint, mask_family, usual_neighbors
+from games.definitions import (
+    betrays, closest_words, fetch_best_sense, gap_sentence, is_useful_hint, mask_family, usual_neighbors,
+)
 import og_images
 
 # ── Configuration Cémantix ────────────────────────────────────────────────────
@@ -97,30 +99,34 @@ def get_nearby(word: str, puzzle_num: int) -> list[dict]:
 
 # ── Sélection des indices ─────────────────────────────────────────────────────
 
-def select_hints(nearby: list[dict]) -> dict:
+def select_hints(nearby: list[dict], word: str = "") -> dict:
     """
-    Sélectionne 3 niveaux d'indices depuis la liste des voisins triés.
+    Sélectionne 3 niveaux d'indices depuis la liste des voisins triés, sans les mots
+    qui trahissent la solution `word`.
 
     Niveau 1 (vague)       : percentile ~200-400
     Niveau 2 (proche)      : percentile ~500-700
     Niveau 3 (très proche) : percentile ~800-950
+
+    Certains jours, /nearby ne renvoie que les mots les plus proches (900 et plus) : les mots
+    disponibles sous 980 sont alors répartis en trois tiers, pour ne laisser aucun niveau vide.
     """
-    def pick(lo: int, hi: int, count: int = 3) -> list[dict]:
-        candidates = [
-            {"word": item["word"], "percentile": item["percentile"]}
-            for item in nearby
-            if lo <= item["percentile"] <= hi
-        ]
+    usable = [item for item in nearby if not (word and betrays(word, item["word"]))]
+
+    def pick(candidates: list[dict], count: int = 3) -> list[dict]:
+        candidates = [{"word": c["word"], "percentile": c["percentile"]} for c in candidates]
         if len(candidates) <= count:
             return candidates
         step = len(candidates) // count
         return [candidates[i * step] for i in range(count)]
 
-    return {
-        "level1": pick(200, 400),
-        "level2": pick(500, 700),
-        "level3": pick(800, 950),
-    }
+    bands = [[i for i in usable if lo <= i["percentile"] <= hi] for lo, hi in ((200, 400), (500, 700), (800, 950))]
+    if not all(bands):
+        rest = [i for i in usable if i["percentile"] < 980]
+        third = len(rest) // 3
+        if third:
+            bands = [rest[:third], rest[third:2 * third], rest[2 * third:]]
+    return {f"level{n}": pick(band) for n, band in enumerate(bands, 1)}
 
 
 def enrich_hints_with_definitions(hints: dict, solution: str, model=None) -> dict:
@@ -128,8 +134,8 @@ def enrich_hints_with_definitions(hints: dict, solution: str, model=None) -> dic
     for level in ("level1", "level2", "level3"):
         for item in hints.get(level, []):
             if isinstance(item, dict) and "definition" not in item:
-                item["definition"] = fetch_best_definition(
-                    item["word"], usual_neighbors(item["word"], model), model, hint_for=solution)
+                item["definition"] = fetch_best_sense(
+                    item["word"], usual_neighbors(item["word"], model), model, hint_for=solution).text
     return hints
 
 
@@ -157,6 +163,8 @@ def generate_solution_json(
     tried_count: int,
     definition: str = "",
     nearby: list[dict] | None = None,
+    nature: str = "",
+    example: str = "",
 ) -> dict:
     data = {
         "date": today.isoformat(),
@@ -165,6 +173,8 @@ def generate_solution_json(
         "first_letter": word[0].upper() if word else "",
         "word_length": len(word),
         "definition": definition,
+        "nature": nature,
+        "example": example,
         "hints": hints,
         "tried_count": tried_count,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -182,7 +192,70 @@ def generate_archive_json(today: date, data: dict) -> None:
                  json.dumps(data, ensure_ascii=False, indent=2))
 
 
-def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> str:
+def _word_hint_row(icon: str, label: str, value: str, key: str = "", css: str = "") -> str:
+    """Ligne « indice du mot ». Avec `key`, la valeur est masquée derrière un bouton Révéler."""
+    classes = " ".join(c for c in ("word-hint-value", "" if key else "visible", css) if c)
+    value_id = f' id="wh-{key}"' if key else ""
+    button = (
+        f'\n          <button class="word-hint-btn" id="wh-{key}-btn" onclick="revealWordHint(\'{key}\')">'
+        'R&#233;v&#233;ler</button>'
+    ) if key else ""
+    return (
+        '\n        <div class="word-hint-item">'
+        f'\n          <span class="word-hint-icon">{icon}</span>'
+        f'\n          <span class="word-hint-label">{label}</span>'
+        f'\n          <span class="{classes}"{value_id}>{_html_escape(value)}</span>'
+        f'{button}'
+        '\n        </div>'
+    )
+
+
+def _nature_row(nature: str, key: str = "") -> str:
+    return _word_hint_row("&#127991;", "Nature du mot", nature[0].upper() + nature[1:], key) if nature else ""
+
+
+def _gap_row(word: str, example: str, key: str = "gap") -> str:
+    """Ligne « Phrase à trou » de la page du jour ("" si le mot n'a pas de bonne phrase)."""
+    gap = gap_sentence(word, example) if example else ""
+    return _word_hint_row("&#9999;&#65039;", "Phrase &#224; trou", gap, key, "definition") if gap else ""
+
+
+def _day_levels(word: str, hints: dict, nearby_top: list | None) -> list[tuple[str, str, str]]:
+    """Niveaux d'indices de la page du jour ; le 4e (mots collés à la solution) dépend de `nearby_top`."""
+    l1, l2, l3 = _hints_html(hints)
+    levels = [
+        ("&#127777; Niveau 1 — Indices vagues", "Ces mots sont <strong>sémantiquement proches</strong> de la solution (zone tiède) :", l1),
+        ("&#128293; Niveau 2 — Indices proches", "Ces mots sont <strong>très proches</strong> de la solution (zone chaude) :", l2),
+        ("&#128561; Niveau 3 — Indices très proches", "Ces mots sont <strong>extrêmement proches</strong> de la solution (zone brûlante) :", l3),
+    ]
+    closest = closest_words(word, nearby_top or [])
+    if closest:
+        tags = "".join(f'<span class="hint-tag">{_html_escape(w)}</span>' for w in closest)
+        levels.append((
+            "&#129327; Niveau 4 — Presque la solution",
+            "Ces mots font partie des <strong>20 plus proches</strong> de la solution&nbsp;:", tags,
+        ))
+    return levels
+
+
+def _clue_sentence(word: str, subject: str, nature: str, hints: dict) -> str:
+    """Indice rédigé, sans la solution : « Le mot … est un adjectif de 7 lettres qui commence par C. »"""
+    n = len(word)
+    letters = f"{n} lettre{'s' if n > 1 else ''}"
+    if nature and " ou " not in nature:
+        article = "une" if nature in ("préposition", "conjonction", "interjection") else "un"
+        text = f"{subject} est {article} {nature} de {letters} qui commence par {word[0].upper()}."
+    else:
+        text = f"{subject} compte {letters} et commence par {word[0].upper()}."
+    warm = [i["word"] if isinstance(i, dict) else i for i in hints.get("level2", [])][:2]
+    if warm:
+        text += f" Il est proche de {' et de '.join(f'« {w} »' for w in warm)}."
+    return text
+
+
+def _word_hints_card_html(
+    word: str, definition: str, reveal: bool = False, nature: str = "", example: str = "",
+) -> str:
     """Card 'Indices du mot' / 'Le mot en détail' : nb lettres, première lettre, définition.
     reveal=False (page du jour) : chaque valeur masquée derrière un bouton JS (anti-spoiler).
     reveal=True (archive passée) : tout affiché directement, sans JS."""
@@ -204,6 +277,7 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
             '\n    <div class="card">'
             '\n      <h2>Le mot en d&#233;tail</h2>'
             '\n      <div class="word-hints">'
+            f'{_nature_row(nature)}'
             '\n        <div class="word-hint-item">'
             '\n          <span class="word-hint-icon">&#128207;</span>'
             '\n          <span class="word-hint-label">Nombre de lettres</span>'
@@ -215,6 +289,7 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
             f'\n          <span class="word-hint-value visible">{first_letter}</span>'
             '\n        </div>'
             f'{def_row}'
+            f'{_word_hint_row("&#9999;&#65039;", "Exemple", example, css="definition") if example else ""}'
             '\n      </div>'
             '\n    </div>'
         )
@@ -237,6 +312,7 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
         '\n        R&#233;v&#233;lez chaque indice s&#233;par&#233;ment — du moins au plus spoiler.'
         '\n      </p>'
         '\n      <div class="word-hints">'
+        f'{_nature_row(nature, "nature")}'
         '\n        <div class="word-hint-item">'
         '\n          <span class="word-hint-icon">&#128207;</span>'
         '\n          <span class="word-hint-label">Nombre de lettres</span>'
@@ -249,6 +325,7 @@ def _word_hints_card_html(word: str, definition: str, reveal: bool = False) -> s
         f'\n          <span class="word-hint-value" id="wh-letter">{first_letter}</span>'
         "\n          <button class=\"word-hint-btn\" id=\"wh-letter-btn\" onclick=\"revealWordHint('letter')\">R&#233;v&#233;ler</button>"
         '\n        </div>'
+        f'{_gap_row(word, example)}'
         f'{def_row}'
         '\n      </div>'
         '\n    </div>'
@@ -284,7 +361,9 @@ def _hints_html(hints: dict) -> tuple:
     )
 
 
-def _faq_items(word: str, puzzle_num: int, date_display: str, definition: str, *, is_index: bool) -> list[tuple[str, str]]:
+def _faq_items(
+    word: str, puzzle_num: int, date_display: str, definition: str, *, is_index: bool, clue: str = "", n_levels: int = 3,
+) -> list[tuple[str, str]]:
     first_letter = word[0].upper() if word else "?"
     word_length = len(word)
     plural = "s" if word_length > 1 else ""
@@ -301,9 +380,8 @@ def _faq_items(word: str, puzzle_num: int, date_display: str, definition: str, *
         ))
         items.append((
             "Comment avoir des indices pour Cémantix ?",
-            f"Cette page propose 3 niveaux d'indices progressifs : des mots sémantiquement tièdes, "
-            f"chauds, puis brûlants. Déverrouillez chaque niveau selon votre besoin pour le Cémantix "
-            f"du {date_display}.",
+            f"{clue} Cette page propose aussi {n_levels} niveaux de mots proches, des plus vagues aux plus "
+            f"parlants, à déverrouiller selon votre besoin.".strip(),
         ))
     items.append((
         f"Quelle est la première lettre du Cémantix du {date_display} ?",
@@ -378,6 +456,8 @@ def generate_archive_html(
     nearby_top: list | None = None,
     generated_at: str | None = None,
     date_strip: str = "",
+    nature: str = "",
+    example: str = "",
 ) -> None:
     """Génère docs/cemantix/archive/YYYY-MM-DD.html — solution, indices et mots proches en clair."""
     CEMANTIX_ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -386,7 +466,7 @@ def generate_archive_html(
     og_img = og_image_url("cemantix", d)
     date_display = date_fr(d)
     hints_l1, hints_l2, hints_l3 = _hints_html(hints)
-    word_hints_card = _word_hints_card_html(word, definition, reveal=True)
+    word_hints_card = _word_hints_card_html(word, definition, reveal=True, nature=nature, example=example)
     hint_levels = hint_levels_html(
         [
             ("Niveau 1 — Indices vagues", "Ces mots étaient sémantiquement proches de la solution (zone tiède) :", hints_l1),
@@ -818,24 +898,21 @@ def generate_index_html(
     recent_archives: list | None = None,
     generated_at: str | None = None,
     date_strip: str = "",
+    nature: str = "",
+    example: str = "",
+    nearby_top: list | None = None,
 ) -> None:
     """Génère docs/cemantix/index.html."""
     date_str = today.isoformat()
     date_display = date_fr(today)
     pub_iso = published_iso(today, generated_at, 0, 15)
     og_img = og_image_url("cemantix", today)
-    hints_l1, hints_l2, hints_l3 = _hints_html(hints)
-    word_hints_card = _word_hints_card_html(word, definition)
-    hint_levels = hint_levels_html(
-        [
-            ("&#127777; Niveau 1 \u2014 Indices vagues", "Ces mots sont <strong>s\u00e9mantiquement proches</strong> de la solution (zone ti\u00e8de) :", hints_l1),
-            ("&#128293; Niveau 2 \u2014 Indices proches", "Ces mots sont <strong>tr\u00e8s proches</strong> de la solution (zone chaude) :", hints_l2),
-            ("&#128561; Niveau 3 \u2014 Indices tr\u00e8s proches", "Ces mots sont <strong>extr\u00eamement proches</strong> de la solution (zone br\u00fblante) :", hints_l3),
-        ],
-        mode="details",
-    )
+    word_hints_card = _word_hints_card_html(word, definition, nature=nature, example=example)
+    levels = _day_levels(word, hints, nearby_top)
+    hint_levels = hint_levels_html(levels, mode="details")
+    clue = _clue_sentence(word, f"Le mot du Cémantix #{puzzle_num} du {date_display}", nature, hints)
     solution_box = solution_box_html(word, reveal=False)
-    faq_items = _faq_items(word, puzzle_num, date_display, definition, is_index=True)
+    faq_items = _faq_items(word, puzzle_num, date_display, definition, is_index=True, clue=clue, n_levels=len(levels))
     faq_visible = faq_html(faq_items, open_first=False)
 
     recent_archives_card = ""
@@ -1026,6 +1103,9 @@ def generate_indice_html(
     hints: dict,
     definition: str = "",
     generated_at: str | None = None,
+    nature: str = "",
+    example: str = "",
+    nearby_top: list | None = None,
 ) -> None:
     """Génère docs/cemantix/indice/index.html — indices visibles, sans la solution.
     Cible la requête « indice cemantix » (fort volume, CTR très faible sur la page
@@ -1035,17 +1115,13 @@ def generate_indice_html(
     date_short = date_fr_short(today)
     pub_iso = published_iso(today, generated_at, 0, 15)
     og_img = og_image_url("cemantix", today)
-    hints_l1, hints_l2, hints_l3 = _hints_html(hints)
-    hint_levels = hint_levels_html(
-        [
-            ("&#127777; Niveau 1 — Indices vagues", "Ces mots sont <strong>sémantiquement proches</strong> de la solution (zone tiède) :", hints_l1),
-            ("&#128293; Niveau 2 — Indices proches", "Ces mots sont <strong>très proches</strong> de la solution (zone chaude) :", hints_l2),
-            ("&#128561; Niveau 3 — Indices très proches", "Ces mots sont <strong>extrêmement proches</strong> de la solution (zone brûlante) :", hints_l3),
-        ],
-        mode="details",
-    )
-    # Contrairement à l'index principal : les 3 niveaux sont ouverts par défaut.
-    hint_levels = hint_levels.replace("<details>", "<details open>")
+    levels = _day_levels(word, hints, nearby_top)
+    # Contrairement à l'index principal, les 3 premiers niveaux sont ouverts ; le 4e donne presque la solution.
+    hint_levels = hint_levels_html(levels, mode="details").replace("<details>", "<details open>", 3)
+    levels_intro = "Les 3 niveaux sont déjà ouverts ci-dessous"
+    if len(levels) > 3:
+        levels_intro = "Les 3 premiers niveaux sont déjà ouverts ci-dessous, le 4e reste fermé car il donne presque la réponse"
+    clue = _clue_sentence(word, f"Le mot du Cémantix #{puzzle_num} du {date_display}", nature, hints)
 
     first_letter = word[0].upper() if word else "?"
     word_length = len(word)
@@ -1054,10 +1130,11 @@ def generate_indice_html(
     title = f"Indices Cémantix #{puzzle_num} du {date_short} (sans solution)"
     description = (
         f"Indices progressifs pour le Cémantix #{puzzle_num} du {date_display}, sans la solution : "
-        f"1ère lettre, longueur du mot, définition masquée et 3 niveaux d'indices sémantiques."
+        f"1ère lettre, longueur du mot, définition masquée et {len(levels)} niveaux d'indices sémantiques."
     )
     canonical = f"{CEMANTIX_SITE_URL}/indice/"
 
+    gap_row = _gap_row(word, example)
     def_row = ""
     if definition and is_useful_hint(word, definition):
         masked = _html_escape(mask_family(word, definition))
@@ -1073,8 +1150,7 @@ def generate_indice_html(
     faq_items = [
         (
             "Comment avoir des indices pour le Cémantix du jour sans voir la solution ?",
-            f"Cette page affiche directement les 3 niveaux d'indices progressifs du Cémantix #{puzzle_num} "
-            f"du {date_display} (mots sémantiquement proches, 1ère lettre, longueur du mot), sans révéler la réponse.",
+            f"{clue} Cette page affiche aussi {len(levels)} niveaux de mots proches, sans révéler la réponse.",
         ),
         (
             "Où trouver la solution complète du Cémantix du jour ?",
@@ -1087,8 +1163,7 @@ def generate_indice_html(
       <h2>Indices Cémantix #{puzzle_num} — <time datetime="{date_str}">{date_display}</time></h2>
       <p>
         Vous voulez des <strong>indices pour le Cémantix du {date_display}</strong> (puzzle #{puzzle_num})
-        sans voir tout de suite la solution ? Cette page affiche directement les 3 niveaux d'indices
-        progressifs ainsi que la première lettre et la longueur du mot.
+        sans voir tout de suite la solution ? {_html_escape(_clue_sentence(word, "Le mot du jour", nature, hints))}
       </p>
     </div>
     <div class="card">
@@ -1103,13 +1178,13 @@ def generate_indice_html(
           <span class="word-hint-icon">&#128288;</span>
           <span class="word-hint-label">Première lettre</span>
           <span class="word-hint-value visible">{first_letter}</span>
-        </div>{def_row}
+        </div>{_nature_row(nature)}{gap_row}{def_row}
       </div>
     </div>
     <div class="card">
       <h2>Indices progressifs</h2>
       <p class="fs-sm muted mb-4">
-        Les 3 niveaux sont déjà ouverts ci-dessous — aucune solution n'est révélée sur cette page.
+        {levels_intro}. La solution n'est pas révélée sur cette page.
       </p>
 {hint_levels}
     </div>
@@ -1119,7 +1194,7 @@ def generate_indice_html(
     </div>"""
 
     scripts = ""
-    if def_row:
+    if def_row or gap_row:
         scripts = (
             "<script>\n"
             "  function revealWordHint(key) {\n"
@@ -1182,6 +1257,9 @@ def _generate_all_html(
     today_str = today.isoformat()
     past_archives = [e for e in all_archives if e["date"] != today_str]
     past_dates = [e["date"] for e in past_archives]
+    entry_today = next((e for e in all_archives if e["date"] == today_str), {})
+    extra = {"nature": entry_today.get("nature", ""), "example": entry_today.get("example", ""),
+             "nearby_top": entry_today.get("nearby_top")}
 
     print(f"[Cémantix] Génération des pages HTML d'archive ({len(past_archives)} pages)…")
     for i, entry in enumerate(past_archives):
@@ -1195,6 +1273,7 @@ def _generate_all_html(
             entry_definition, entry.get("nearby_top"),
             generated_at=entry.get("generated_at"),
             date_strip=date_strip_html("cemantix", today_str, past_dates, current=entry["date"]),
+            nature=entry.get("nature", ""), example=entry.get("example", ""),
         )
 
     # Pages récapitulatives mensuelles (past_archives est trié DESC)
@@ -1213,10 +1292,10 @@ def _generate_all_html(
 
     recent_archives = [e for e in past_archives[:7] if (CEMANTIX_ARCHIVE / f"{e['date']}.html").exists()]
     print("[Cémantix] Génération de docs/cemantix/index.html…")
-    generate_index_html(today, puzzle_num, word, hints, definition, recent_archives, generated_at, date_strip=date_strip_html("cemantix", today_str, past_dates))
+    generate_index_html(today, puzzle_num, word, hints, definition, recent_archives, generated_at, date_strip=date_strip_html("cemantix", today_str, past_dates), **extra)
 
     print("[Cémantix] Génération de docs/cemantix/indice/index.html…")
-    generate_indice_html(today, puzzle_num, word, hints, definition, generated_at)
+    generate_indice_html(today, puzzle_num, word, hints, definition, generated_at, **extra)
 
 
 # ── Point d'entrée ────────────────────────────────────────────────────────────
@@ -1279,7 +1358,7 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
     nearby = get_nearby(word, puzzle_num)
     print(f"[Cémantix]    {len(nearby)} voisins récupérés")
 
-    hints = select_hints(nearby)
+    hints = select_hints(nearby, word)
     print(f"[Cémantix]    Indices niveau 1 : {[i['word'] for i in hints['level1']]}")
     print(f"[Cémantix]    Indices niveau 2 : {[i['word'] for i in hints['level2']]}")
     print(f"[Cémantix]    Indices niveau 3 : {[i['word'] for i in hints['level3']]}")
@@ -1290,14 +1369,16 @@ def run(today: date, model_path: str, forced_puzzle: int | None = None) -> dict 
 
     # Définition via Wiktionnaire
     print("[Cémantix] Récupération de la définition…")
-    definition = fetch_best_definition(word, [n["word"] for n in _compute_nearby_top(nearby)], model)
+    sense = fetch_best_sense(word, [n["word"] for n in _compute_nearby_top(nearby)], model)
+    definition = sense.text
     if definition:
         print(f"[Cémantix]    Définition : {definition[:80]}…")
     else:
         print("[Cémantix]    Aucune définition trouvée.")
 
     # Fichiers JSON
-    data = generate_solution_json(today, puzzle_num, word, hints, len(tried), definition, nearby)
+    data = generate_solution_json(today, puzzle_num, word, hints, len(tried), definition, nearby,
+                                  nature=sense.nature, example=sense.example)
     generate_archive_json(today, data)
 
     # HTML

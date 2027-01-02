@@ -53,6 +53,30 @@ class Sense(NamedTuple):
     text: str
     dated: bool = False      # rare, vieilli
     special: bool = False    # réservé à un domaine (marine, chasse…) ou à une région
+    nature: str = ""         # « nom masculin », « adjectif », « verbe »…
+    example: str = ""        # phrase d'exemple qui contient le mot
+
+
+def _nature(section: str, body: str) -> str:
+    """Nature du mot d'après l'en-tête de section, avec le genre pour un nom."""
+    kind = section.split("|")[0].strip().removesuffix(" commun")
+    if kind != "nom":
+        return kind
+    headword = next((line for line in body.splitlines() if line.startswith("'''")), "")
+    gender = re.search(r"\{\{(m|f)(?:\|[^}]*)?\}\}", headword)
+    return {"m": "nom masculin", "f": "nom féminin"}[gender.group(1)] if gender else "nom"
+
+
+def _example(line: str) -> str:
+    """Texte d'une ligne d'exemple « #* … », ou "" si elle cite un auteur ou ne tient pas en une phrase."""
+    if re.search(r"source|\{\{réf|\{\{R\|", line, re.IGNORECASE):
+        return ""
+    m = re.search(r"\{\{exemple\s*\|(.*)\}\}\s*$", line, re.IGNORECASE)
+    if m:
+        fields = [f.strip() for f in re.split(r"\|(?![^\[]*\]\])(?![^{]*\}\})", m.group(1))]
+        line = next((f for f in fields if f and not re.match(r"\w+\s*=", f)), "")
+    text = _clean_wikitext(line.lstrip("#*")).strip()
+    return text if 30 <= len(text) <= 160 and not re.search(r"[{}\[\]|=]", text) else ""
 
 
 def fr_senses(wikitext: str) -> list[Sense]:
@@ -67,14 +91,19 @@ def fr_senses(wikitext: str) -> list[Sense]:
     for section, body in _SECTION_RE.findall(rest):
         if any(skip in section for skip in _SKIPPED_SECTIONS):
             continue
+        nature = _nature(section, body)
         for line in body.splitlines():
-            if not re.match(r"#+\s*[^*:#\s]", line):      # ni exemple (#*), ni suite (#:)
+            if re.match(r"#+\*", line):                      # exemple du sens qui précède
+                if senses and senses[-1].nature == nature and not senses[-1].example:
+                    senses[-1] = senses[-1]._replace(example=_example(line))
+                continue
+            if not re.match(r"#+\s*[^*:#\s]", line):          # ni suite (#:)
                 continue
             text = _clean_wikitext(line.lstrip("#")).strip(" ;:")
             text = re.sub(r"^\[[^\]]*\]\s*", "", text)       # « [Postposé] Qui est propre à… »
             if len(text.strip(" .")) >= 4:                   # « Aussi. » suffit, « . » non
                 senses.append(Sense(text if text.endswith((".", "…")) else text + ".",
-                                    bool(_DATED_RE.search(line)), bool(_SPECIAL_RE.search(line))))
+                                    bool(_DATED_RE.search(line)), bool(_SPECIAL_RE.search(line)), nature))
     return senses
 
 
@@ -129,13 +158,59 @@ def _mean_vector(words: Iterable[str], model):
     return mean / norm if norm else None
 
 
-def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], model, hint_for: str = "") -> str:
+def natures(senses: list[Sense]) -> str:
+    """Nature du mot (« adjectif », « adjectif ou nom masculin »), "" au-delà de deux possibilités.
+
+    On n'affiche jamais une seule nature quand le mot en a deux : elle égarerait le joueur."""
+    kinds = list(dict.fromkeys(s.nature for s in senses if s.nature and not s.dated))
+    if len(kinds) > 1 and all(k.startswith("nom") for k in kinds):
+        return "nom"
+    return " ou ".join(kinds) if len(kinds) <= 2 else ""
+
+
+def betrays(word: str, candidate: str) -> bool:
+    """Version large de `same_family`, pour choisir des mots-indices : écarter un mot de trop
+    ne coûte rien, en laisser passer un donne la réponse (aptitude pour apte, décrédibiliser
+    pour crédibilité)."""
+    a, b = _strip_accents(word.lower()), _strip_accents(candidate.lower())
+    if a in b or (len(a) >= 6 and a[:5] in b):
+        return True
+    common = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        common += 1
+    return common >= 3 and common >= 0.4 * min(len(a), len(b))
+
+
+def closest_words(word: str, nearby_top: list[dict], count: int = 3, min_percentile: int = 980) -> list[str]:
+    """Les mots les plus proches de la solution qui ne la trahissent pas, du moins au plus proche.
+
+    Écarte la solution, sa famille (cynisme pour cynique) et ses composés (sous-continent)."""
+    kept: list[str] = []
+    for item in sorted(nearby_top, key=lambda x: x["percentile"], reverse=True):
+        if item["percentile"] < min_percentile or len(kept) == count:
+            break
+        candidate = item["word"]
+        if any(betrays(k, candidate) for k in (word, *kept)):
+            continue
+        kept.append(candidate)
+    return kept[::-1]
+
+
+def gap_sentence(word: str, example: str) -> str:
+    """Phrase à trou tirée de l'exemple, ou "" si elle n'apprend rien ou ne contient pas le mot."""
+    masked = mask_family(word, example)
+    return masked if "___" in masked and len(_content_words(masked.replace("___", " "))) >= 2 else ""
+
+
+def pick_sense(word: str, senses: list[Sense], neighbors: Iterable[str], model, hint_for: str = "") -> Sense | None:
     """
     Le premier sens en usage, sauf si un autre colle nettement mieux aux mots les plus proches.
     `hint_for` : la solution du jour, quand `word` est un mot-indice.
     """
     if not senses:
-        return ""
+        return None
     current = [s for s in senses if not s.dated] or senses
     if hint_for:
         candidates = [s for s in current if mask_family(hint_for, s.text) == s.text] or current
@@ -147,10 +222,10 @@ def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], mo
     if default is not senses[0]:       # premier sens écarté : le suivant ne doit pas être un sens de métier
         default, min_gain = next((s for s in candidates if not s.special), default), _MIN_GAIN_FALLBACK
     if model is None:
-        return default.text
+        return default
     target = _mean_vector((n for n in neighbors if not ignored(word, n)), model)
     if target is None:
-        return default.text
+        return default
 
     def score(sense: Sense) -> float:
         tokens = [t for t in _content_words(sense.text) if not ignored(word, t)]
@@ -162,7 +237,7 @@ def pick_definition(word: str, senses: list[Sense], neighbors: Iterable[str], mo
         return likeness - _SPECIAL_PENALTY * sense.special - _RANK_PENALTY * candidates.index(sense)
 
     best = max(candidates, key=score)
-    return best.text if score(best) - score(default) >= min_gain else default.text
+    return best if score(best) - score(default) >= min_gain else default
 
 
 def usual_neighbors(word: str, model, count: int = 20) -> list[str]:
@@ -172,12 +247,13 @@ def usual_neighbors(word: str, model, count: int = 20) -> list[str]:
     return [w for w, _ in model.most_similar(word, topn=count)]
 
 
-def fetch_best_definition(word: str, neighbors: Iterable[str], model=None, hint_for: str = "") -> str:
-    """Définition du sens visé par Cémantix ; à défaut, première définition trouvée."""
+def fetch_best_sense(word: str, neighbors: Iterable[str], model=None, hint_for: str = "") -> Sense:
+    """Sens visé par Cémantix (définition, nature, exemple) ; à défaut, première définition trouvée."""
+    sense = None
     try:
-        wikitext = _page_wikitext(word)
-        definition = pick_definition(word, fr_senses(wikitext), neighbors, model, hint_for) if wikitext else ""
+        senses = fr_senses(_page_wikitext(word) or "")
+        sense = pick_sense(word, senses, neighbors, model, hint_for)
+        sense = sense and sense._replace(nature=natures(senses))
     except Exception as e:
         print(f"   ⚠ Choix de la définition : {e}")
-        definition = ""
-    return definition[:300] if definition else fetch_definition(word)
+    return sense._replace(text=sense.text[:300]) if sense else Sense(fetch_definition(word))
